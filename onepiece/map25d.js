@@ -117,9 +117,19 @@
         this.canvas.style.cursor = hit ? "pointer" : "default";
       });
 
-      this.canvas.addEventListener("click", () => {
-        if (this.hoveredArc && this.cb.onSelectArc) {
-          this.cb.onSelectArc(this.hoveredArc.id);
+      this.canvas.addEventListener("click", (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        let hit = this.hoveredArc;
+        for (const n of this.hitNodes) {
+          if (Math.hypot(mx - n.x, my - n.y) <= n.r + 12) {
+            hit = n.arc;
+            break;
+          }
+        }
+        if (hit && this.cb.onSelectArc) {
+          this.cb.onSelectArc(hit.id);
         }
       });
 
@@ -689,6 +699,20 @@
           return reg;
         }
       }
+      // 1b. Also prioritize direct proximity to a landmark crystal/beacon center (36px) before residents
+      if (allowProximityFallback && this.arc && (this.arc.buildings || []).length) {
+        let nearB = null;
+        let nearD = 36 * Math.min(1.5, Math.max(0.85, this.zoom));
+        for (const b of this.arc.buildings) {
+          const pt = this.projectPoint(b.gx, b.gy);
+          const d = Math.hypot(mx - pt.x, my - pt.y);
+          if (d < nearD) {
+            nearD = d;
+            nearB = b;
+          }
+        }
+        if (nearB) return { kind: "building", data: nearB };
+      }
       // 2. Check characters & remaining clickable regions front-to-back
       for (let i = this.hitRegions.length - 1; i >= 0; i--) {
         const reg = this.hitRegions[i];
@@ -696,10 +720,10 @@
           return reg;
         }
       }
-      // 3. On click: if user clicked directly on a painted building/house near a landmark beacon (within 88px), enter that landmark's Submap!
+      // 3. On click: if user clicked directly on a painted building/house near a landmark beacon (within 110px), enter that landmark's Submap!
       if (allowProximityFallback && this.arc && (this.arc.buildings || []).length) {
         let bestB = null;
-        let bestD = 88 * Math.min(1.5, Math.max(0.85, this.zoom));
+        let bestD = 110 * Math.min(1.5, Math.max(0.85, this.zoom));
         for (const b of this.arc.buildings) {
           const pt = this.projectPoint(b.gx, b.gy);
           const d = Math.hypot(mx - pt.x, my - pt.y);
@@ -714,10 +738,12 @@
     }
 
     _bindEvents() {
+      this._suppressNextClick = false;
       this.canvas.addEventListener("pointerdown", (e) => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
         this.isDragging = true;
         this.movedDuringDrag = false;
+        this._suppressNextClick = false;
         this.dragStart = { x: e.clientX, y: e.clientY };
         this.panStart = { x: this.targetPanX, y: this.targetPanY };
         try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
@@ -751,21 +777,33 @@
       });
 
       this.canvas.addEventListener("pointerup", (e) => {
-        const wasDrag = this.movedDuringDrag;
+        this._suppressNextClick = this.movedDuringDrag;
         this.isDragging = false;
-        if (!wasDrag) {
-          const rect = this.canvas.getBoundingClientRect();
-          const mx = e.clientX - rect.left;
-          const my = e.clientY - rect.top;
-          const hit = this._hitTest(mx, my, true) || this.hoveredItem;
-          if (hit) {
-            this.selectedItem = hit;
-            if (hit.kind === "pirate" && this.cb.onSelectPirate) {
-              this.highlightedCharKey = hit.data.key;
-              this.cb.onSelectPirate(hit.data);
-            } else if (hit.kind === "building" && this.cb.onSelectBuilding) {
-              this.cb.onSelectBuilding(hit.data);
-            }
+        try {
+          if (this.canvas.hasPointerCapture(e.pointerId)) {
+            this.canvas.releasePointerCapture(e.pointerId);
+          }
+        } catch (_) {}
+      });
+
+      // Open modals on native `click` (AFTER pointerup completes) so Chrome's
+      // native <dialog closedby="any"> light-dismiss NEVER auto-closes the modal!
+      this.canvas.addEventListener("click", (e) => {
+        if (this._suppressNextClick) {
+          this._suppressNextClick = false;
+          return;
+        }
+        const rect = this.canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const hit = this._hitTest(mx, my, true) || this.hoveredItem;
+        if (hit) {
+          this.selectedItem = hit;
+          if (hit.kind === "pirate" && this.cb.onSelectPirate) {
+            this.highlightedCharKey = hit.data.key;
+            this.cb.onSelectPirate(hit.data);
+          } else if (hit.kind === "building" && this.cb.onSelectBuilding) {
+            this.cb.onSelectBuilding(hit.data);
           }
         }
       });
@@ -874,13 +912,17 @@
       ctx.fillText(label, bx + bw / 2, by + (bh === 23 ? 15 : 13.5));
       ctx.restore();
 
+      const hitX = Math.min(bx - 12, pt.x - 44);
+      const hitY = Math.min(by - 10, py - 20);
+      const hitRight = Math.max(bx + bw + 12, pt.x + 44);
+      const hitBottom = Math.max(by + bh + 10, pt.y + 26);
       this.hitRegions.push({
         kind: "building",
         data: b,
-        x: Math.min(bx - 10, pt.x - 42),
-        y: Math.min(by - 8, py - 18),
-        w: Math.max(bw + 20, 84),
-        h: Math.max(pt.y - by + 34, 62),
+        x: hitX,
+        y: hitY,
+        w: hitRight - hitX,
+        h: hitBottom - hitY,
       });
     }
 
@@ -1453,12 +1495,15 @@
     }
 
     _bindEvents() {
+      this._suppressNextClick = false;
       this.canvas.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0 && e.pointerType === "mouse") return;
         this.isDragging = true;
         this.movedDuringDrag = false;
+        this._suppressNextClick = false;
         this.dragStart = { x: e.clientX, y: e.clientY };
         this.panStart = { x: this.targetPanX, y: this.targetPanY };
-        this.canvas.setPointerCapture(e.pointerId);
+        try { this.canvas.setPointerCapture(e.pointerId); } catch (_) {}
       });
 
       this.canvas.addEventListener("pointermove", (e) => {
@@ -1486,26 +1531,37 @@
       });
 
       this.canvas.addEventListener("pointerup", (e) => {
-        const wasDrag = this.movedDuringDrag;
+        this._suppressNextClick = this.movedDuringDrag;
         this.isDragging = false;
-        if (!wasDrag) {
-          const rect = this.canvas.getBoundingClientRect();
-          const mx = e.clientX - rect.left;
-          const my = e.clientY - rect.top;
-          const hit = this._hitTest(mx, my) || this.hoveredItem;
-          if (hit) {
-            this.selectedItem = hit;
-            if (hit.kind === "actor" && this.cb.onSelectActor) {
-              this.highlightedKey = hit.data.key;
-              this.cb.onSelectActor(hit.data);
-            } else if (hit.kind === "room" && this.cb.onSelectRoom) {
-              this.cb.onSelectRoom(hit.data);
-            } else if (hit.kind === "artifact" && this.cb.onSelectArtifact) {
-              this.cb.onSelectArtifact(hit.data);
-            }
+        try {
+          if (this.canvas.hasPointerCapture(e.pointerId)) {
+            this.canvas.releasePointerCapture(e.pointerId);
+          }
+        } catch (_) {}
+      });
+
+      // Handle submap room/artifact/actor clicks on native `click` so nested
+      // <dialog closedby="any"> modals (charModal) are NEVER auto-dismissed!
+      this.canvas.addEventListener("click", (e) => {
+        if (this._suppressNextClick) {
+          this._suppressNextClick = false;
+          return;
+        }
+        const rect = this.canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const hit = this._hitTest(mx, my) || this.hoveredItem;
+        if (hit) {
+          this.selectedItem = hit;
+          if (hit.kind === "actor" && this.cb.onSelectActor) {
+            this.highlightedKey = hit.data.key;
+            this.cb.onSelectActor(hit.data);
+          } else if (hit.kind === "room" && this.cb.onSelectRoom) {
+            this.cb.onSelectRoom(hit.data);
+          } else if (hit.kind === "artifact" && this.cb.onSelectArtifact) {
+            this.cb.onSelectArtifact(hit.data);
           }
         }
-        this.isDragging = false;
       });
 
       this.canvas.addEventListener(

@@ -519,7 +519,26 @@
     for (const v of arc.villages || []) {
       const li = document.createElement("li");
       li.className = "village-item";
-      li.innerHTML = `<strong>🏘️ ${v.name}</strong><p>${v.desc}</p>`;
+      const vBtn = document.createElement("button");
+      vBtn.type = "button";
+      vBtn.className = "village-item-btn";
+      vBtn.innerHTML = `<strong>🏘️ ${v.name}</strong><p>${v.desc}</p><span class="b-indoor-tag">🚪 Vào Submap khu vực này</span>`;
+      vBtn.addEventListener("click", () => {
+        const blds = arc.buildings || [];
+        if (blds.length) {
+          let bestB = blds[0], bestD = Infinity;
+          for (const bb of blds) {
+            const d = Math.hypot((bb.gx || 0) - (v.gx || 0), (bb.gy || 0) - (v.gy || 0));
+            if (d < bestD) { bestD = d; bestB = bb; }
+          }
+          if (bestB.id === "sunny_coated") {
+            switchView("sunny");
+            return;
+          }
+          openLandmarkModal(bestB, arc);
+        }
+      });
+      li.appendChild(vBtn);
       vList.appendChild(li);
     }
 

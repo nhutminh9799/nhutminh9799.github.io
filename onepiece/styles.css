@@ -725,10 +725,31 @@ svg {
 }
 
 .village-item {
-  padding: 9px 11px;
   border-radius: 10px;
   background: rgba(254, 243, 199, 0.08);
   border: 1px solid rgba(251, 191, 36, 0.24);
+  overflow: hidden;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.village-item:hover {
+  border-color: var(--gold-bright);
+  background: rgba(251, 191, 36, 0.15);
+}
+.village-item-btn {
+  display: block;
+  inline-size: 100%;
+  padding: 9px 11px;
+  text-align: start;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font-family: inherit;
+  cursor: pointer;
+}
+.village-item-btn:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: -2px;
+  border-radius: 9px;
 }
 .village-item strong {
   display: block;
