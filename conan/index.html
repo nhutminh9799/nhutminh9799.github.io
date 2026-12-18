@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>Detective Conan · Bách Khoa Nhân Vật (S–F) & Bản Đồ Vụ Án Nhật Bản</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../universe-bar.css?v=20261218">
+  <link rel="stylesheet" href="styles.css?v=12">
+</head>
+<body class="has-universe-bar">
+  <nav class="universe-bar" aria-label="Chuyển đổi Vũ trụ Anime">
+    <div class="universe-bar-inner">
+      <a class="universe-brand" href="../">
+        <span class="universe-brand-dot" aria-hidden="true"></span>
+        <span>ANIME GRAND UNIVERSE</span>
+        <span class="universe-brand-sub">· HUB</span>
+      </a>
+      <ul class="universe-links">
+        <li><a href="../" data-universe="hub"><span aria-hidden="true">🏠</span><span>Trang Chủ</span></a></li>
+        <li><a href="../onepiece/" data-universe="onepiece"><span aria-hidden="true">🏴‍☠️</span><span>One Piece Grand Atlas</span><span class="universe-pill">34 Đảo</span></a></li>
+        <li><a href="./" data-universe="conan" aria-current="page"><span aria-hidden="true">🔎</span><span>Detective Conan Archive</span><span class="universe-pill">47 Tỉnh</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="scope-ring"></span>
+          <span class="scope-cross"></span>
+        </div>
+        <div class="brand-text">
+          <h1>DETECTIVE CONAN <span class="brand-accent">ARCHIVE</span></h1>
+          <p>Bách Khoa Sức Mạnh Nhân Vật (S → F) &amp; Bản Đồ Vụ Án 47 Tỉnh Nhật Bản</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Chuyển đổi trang">
+        <button type="button" class="nav-tab is-active" data-view="characters">
+          <span class="tab-icon">⚡</span>
+          <span>Nhân Vật &amp; Sức Mạnh</span>
+          <span class="tab-pill" id="navCharCount">79</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="tierlist">
+          <span class="tab-icon">🏆</span>
+          <span>Bảng Xếp Hạng S–F</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="map">
+          <span class="tab-icon">🗾</span>
+          <span>Bản Đồ Vụ Án Nhật Bản</span>
+          <span class="tab-pill" id="navCaseCount">61</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="weapons">
+          <span class="tab-icon">🗡️</span>
+          <span>Kho Vũ Khí &amp; Hiện Trường</span>
+          <span class="tab-pill" id="navWeaponCount">24</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- ==================== VIEW 1: CHARACTERS ==================== -->
+    <section id="view-characters" class="view-section is-active" aria-labelledby="charsHeading">
+      <!-- Hero Showcase Banner -->
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="hero-kicker">
+            <span class="pulse-dot"></span>
+            HỒ SƠ MẬT THÁM TỬ LỪNG DANH CONAN · PHIÊN BẢN ĐẦY ĐỦ
+          </div>
+          <h2 id="charsHeading">Toàn Bộ Nhân Vật <span class="text-gradient">Detective Conan</span> &amp; Hiệu Ứng Sức Mạnh</h2>
+          <p class="hero-desc">
+            Tổng hợp <strong>toàn bộ nhân vật PNG tách nền toàn thân từ Tập 1 → Hiện tại &amp; đủ 27 Movie</strong> (Thám tử, Tổ chức Áo Đen, FBI/CIA/MI6, Cảnh sát, Kaito Kid, Đội Thám Tử Nhí, <strong>Hung Thủ &amp; Nạn Nhân từng vụ án</strong>) — kèm <strong>16 Vũ Khí PNG</strong> và <strong>12 Ảnh Hiện Trường</strong> phủ kín <strong>47/47 tỉnh thành Nhật Bản</strong>.
+          </p>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong id="heroTotalChars">95</strong>
+              <span>Nhân vật PNG</span>
+            </div>
+            <div class="stat-box">
+              <strong>S → F</strong>
+              <span>7 Cấp Sức Mạnh</span>
+            </div>
+            <div class="stat-box">
+              <strong id="heroTotalWeapons">24</strong>
+              <span>Vũ khí &amp; Hung khí</span>
+            </div>
+            <div class="stat-box">
+              <strong id="heroTotalCases">163</strong>
+              <span>Vol. 01–108 · 47 Tỉnh</span>
+            </div>
+          </div>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" id="btnPowerSurge">
+              <span>⚡</span> Kích Hoạt Toàn Lực (Power Surge)
+            </button>
+            <button type="button" class="btn-secondary" id="btnJumpMap">
+              <span>🗾</span> Mở Bản Đồ Vụ Án Nhật Bản
+            </button>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-aura-stage">
+            <div class="hero-ring hero-ring-outer"></div>
+            <div class="hero-ring hero-ring-inner"></div>
+            <div class="hero-sparks"></div>
+            <img src="assets/characters/conan_edogawa.png" alt="Edogawa Conan PNG" class="hero-conan-png" fetchpriority="high">
+            <div class="hero-rank-float">
+              <span class="rank-letter">S</span>
+              <span class="rank-meta">POWER 98 · IQ 99</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier Strip Filter (S -> F) -->
+      <div class="tier-strip" id="tierStrip" role="group" aria-label="Lọc theo cấp bậc sức mạnh"></div>
+
+      <!-- Controls Bar -->
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <span class="search-ico" aria-hidden="true">🔍</span>
+          <input type="search" id="charSearch" placeholder="Tìm nhân vật (Conan, Akai, Gin, Kyogoku, Kid, Yamamura...)" autocomplete="off">
+        </div>
+        <div class="select-wrap">
+          <label for="factionSelect" class="sr-only">Lọc theo phe phái</label>
+          <select id="factionSelect"></select>
+        </div>
+        <div class="select-wrap">
+          <label for="sortSelect" class="sr-only">Sắp xếp</label>
+          <select id="sortSelect">
+            <option value="tier">Sắp xếp: Cấp bậc (S → F)</option>
+            <option value="power">Sức mạnh tổng (Cao → Thấp)</option>
+            <option value="iq">Trí tuệ / Suy luận (Cao → Thấp)</option>
+            <option value="combat">Võ thuật / Thể lực (Cao → Thấp)</option>
+            <option value="gadgets">Trang bị / Kỹ năng (Cao → Thấp)</option>
+          </select>
+        </div>
+        <div class="result-counter" id="charResultCounter">Hiển thị 79 / 79 nhân vật</div>
+      </div>
+
+      <!-- Character Grid -->
+      <div class="characters-grid" id="charactersGrid"></div>
+    </section>
+
+    <!-- ==================== VIEW 2: TIER LIST MATRIX ==================== -->
+    <section id="view-tierlist" class="view-section" aria-labelledby="tierlistHeading">
+      <div class="section-header">
+        <div>
+          <h2 id="tierlistHeading">Bảng Xếp Hạng Sức Mạnh Toàn Vũ Trụ Conan <span class="text-gradient">(S → F)</span></h2>
+          <p>Toàn cảnh thứ bậc sức mạnh tổng hợp (Trí tuệ · Võ thuật · Trang bị · Ảnh hưởng). Nhấn vào bất kỳ nhân vật PNG nào để kích hoạt hào quang &amp; xem hồ sơ chi tiết.</p>
+        </div>
+        <button type="button" class="btn-secondary" id="btnTierSurge">⚡ Hiệu Ứng Toàn Lực</button>
+      </div>
+      <div class="tierlist-board" id="tierlistBoard"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: JAPAN CRIME MAP ==================== -->
+    <section id="view-map" class="view-section" aria-labelledby="mapHeading">
+      <div class="section-header map-header">
+        <div>
+          <div class="hero-kicker">
+            <span class="pulse-dot red"></span>
+            HỆ THỐNG ĐỊNH VỊ VỤ ÁN &amp; HUNG THỦ TOÀN NHẬT BẢN
+          </div>
+          <h2 id="mapHeading">Bản Đồ Vụ Án Detective Conan <span class="text-gradient">47 Tỉnh Thành Nhật Bản</span></h2>
+          <p>Nhấn vào từng tỉnh trên bản đồ Nhật Bản để xem chi tiết địa danh, <strong>hung thủ</strong>, <strong>nạn nhân</strong>, <strong>thủ pháp gây án</strong> và <strong>động cơ</strong> từng vụ án kinh điển.</p>
+        </div>
+        <div class="map-header-tools">
+          <label class="spoiler-toggle">
+            <input type="checkbox" id="spoilerToggle">
+            <span class="toggle-track"></span>
+            <span>Chế độ Ẩn Hung Thủ (Chống Spoiler)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Map Filter Toolbar -->
+      <div class="map-controls">
+        <div class="region-pills" id="eraPills" role="group" aria-label="Lọc theo tập Manga Volume 01-108"></div>
+        <details class="volume-drawer" open>
+          <summary class="volume-drawer-summary">
+            <span>📚 <strong>Lưới Chọn Nhanh Trọn Bộ 108 Tập Manga (Vol. 01 → Vol. 108)</strong> — Nhấn số Tập để định vị đúng tỉnh &amp; mở hồ sơ vụ án</span>
+            <span class="vol-badge-count">108 / 108 Tập</span>
+          </summary>
+          <div class="volume-grid" id="volumeGrid"></div>
+        </details>
+        <div class="region-pills" id="regionPills" role="group" aria-label="Lọc theo vùng Nhật Bản"></div>
+        <div class="map-sub-controls">
+          <div class="category-pills" id="categoryPills" role="group" aria-label="Lọc theo loại vụ án"></div>
+          <div class="search-wrap map-search">
+            <span class="search-ico" aria-hidden="true">🔎</span>
+            <input type="search" id="caseSearch" placeholder="Tìm tỉnh, tên vụ án, thủ pháp hoặc tên hung thủ..." autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <!-- Map + Dossier Workspace -->
+      <div class="map-workspace">
+        <!-- Interactive Japan Map Container -->
+        <div class="map-stage-card">
+          <div class="map-stage-bar">
+            <div class="map-legend">
+              <span class="legend-title">Mật độ vụ án:</span>
+              <span class="legend-item"><i class="swatch s-0"></i>Chưa ghi nhận</span>
+              <span class="legend-item"><i class="swatch s-1"></i>1 vụ</span>
+              <span class="legend-item"><i class="swatch s-2"></i>2 vụ</span>
+              <span class="legend-item"><i class="swatch s-3"></i>3–4 vụ</span>
+              <span class="legend-item"><i class="swatch s-5"></i>5+ vụ (Điểm nóng)</span>
+            </div>
+            <div class="map-zoom-controls">
+              <button type="button" class="zoom-btn" id="zoomInBtn" title="Phóng to">+</button>
+              <button type="button" class="zoom-btn" id="zoomOutBtn" title="Thu nhỏ">−</button>
+              <button type="button" class="zoom-btn" id="zoomResetBtn" title="Đặt lại bản đồ">↺</button>
+            </div>
+          </div>
+
+          <div class="map-viewport" id="mapViewport">
+            <div class="map-canvas-wrap" id="mapCanvasWrap">
+              <div class="map-loading">Đang tải bản đồ 47 tỉnh Nhật Bản...</div>
+            </div>
+            <div class="map-tooltip" id="mapTooltip" hidden></div>
+          </div>
+
+          <div class="map-quick-hotspots" id="mapQuickHotspots"></div>
+        </div>
+
+        <!-- Prefecture & Case Dossier Panel -->
+        <aside class="dossier-panel" id="dossierPanel" aria-live="polite">
+          <!-- Populated dynamically -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: WEAPONS & CRIME SCENES ==================== -->
+    <section id="view-weapons" class="view-section" aria-labelledby="weaponsHeading">
+      <div class="section-header">
+        <div>
+          <div class="hero-kicker">
+            <span class="pulse-dot red"></span>
+            KHO TANG VẬT PHÁP Y · VŨ KHÍ GÂY ÁN &amp; ẢNH HIỆN TRƯỜNG NẠN NHÂN
+          </div>
+          <h2 id="weaponsHeading">Kho Vũ Khí Gây Án (PNG) &amp; <span class="text-gradient">Hiện Trường Kinh Điển</span></h2>
+          <p>Toàn bộ 16 hung khí / đạo cụ gây án tách nền PNG và 12 ảnh hiện trường nạn nhân bị sát hại theo phong cách Detective Conan. Nhấn vào từng vũ khí hoặc hiện trường để xem ngay các vụ án liên quan trên bản đồ Nhật Bản.</p>
+        </div>
+      </div>
+
+      <h3 class="sub-section-title">🗡️ 16 Vũ Khí &amp; Hung Khí Gây Án (PNG Tách Nền)</h3>
+      <div class="weapons-grid" id="weaponsGrid"></div>
+
+      <h3 class="sub-section-title" style="margin-block-start:2.2rem;">📸 20 Ảnh Nạn Nhân Gục Ngã / Bị Thương &amp; Hiện Trường Kinh Điển</h3>
+      <div class="scenes-gallery" id="scenesGallery"></div>
+    </section>
+  </main>
+
+  <!-- Native Accessible Crime Scene Lightbox Dialog -->
+  <dialog id="sceneDialog" class="scene-dialog" closedby="any" aria-labelledby="sceneDialogTitle">
+    <div class="scene-dialog-shell">
+      <button type="button" class="dialog-close" id="sceneCloseBtn" aria-label="Đóng ảnh hiện trường">✕</button>
+      <img id="sceneDialogImg" src="" alt="" class="scene-dialog-img">
+      <div class="scene-dialog-meta">
+        <h1 id="sceneDialogTitle" class="scene-dialog-title"></h1>
+        <p id="sceneDialogCaption" class="scene-dialog-caption"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Accessible Character Detail Dialog (Modern Web Guidance) -->
+  <dialog id="charDialog" class="char-dialog" closedby="any" aria-labelledby="dialogCharName">
+    <div class="dialog-shell" id="dialogShell">
+      <button type="button" class="dialog-close" id="dialogCloseBtn" aria-label="Đóng hồ sơ">✕</button>
+      <div class="dialog-grid">
+        <div class="dialog-visual-col" id="dialogVisualCol">
+          <canvas id="auraCanvas" class="aura-canvas" width="420" height="460" aria-hidden="true"></canvas>
+          <div class="dialog-ring-outer"></div>
+          <div class="dialog-ring-inner"></div>
+          <img id="dialogCharImg" src="" alt="" class="dialog-char-png">
+          <div class="dialog-tier-stamp" id="dialogTierStamp">S</div>
+          <div class="dialog-power-pill" id="dialogPowerPill">POWER 99</div>
+        </div>
+
+        <div class="dialog-info-col">
+          <div class="dialog-header-meta">
+            <span class="dialog-faction-badge" id="dialogFaction"></span>
+            <span class="dialog-first-app" id="dialogFirstApp"></span>
+          </div>
+          <h1 id="dialogCharName" class="dialog-name"></h1>
+          <p class="dialog-jp" id="dialogJpName"></p>
+          <p class="dialog-alias" id="dialogAlias"></p>
+
+          <blockquote class="dialog-quote" id="dialogQuote"></blockquote>
+
+          <div class="dialog-effect-banner" id="dialogEffectBanner"></div>
+
+          <div class="dialog-stats-section">
+            <h3>Chỉ Số Sức Mạnh</h3>
+            <div class="dialog-stats-layout">
+              <svg id="radarSvg" class="radar-svg" viewBox="-26 -8 272 236" aria-label="Biểu đồ chỉ số sức mạnh"></svg>
+              <div class="dialog-bars" id="dialogBars"></div>
+            </div>
+          </div>
+
+          <div class="dialog-block">
+            <h3>Kỹ Năng &amp; Tuyệt Chiêu Đặc Trưng</h3>
+            <p id="dialogSignature"></p>
+          </div>
+
+          <div class="dialog-block">
+            <h3>Hồ Sơ Chi Tiết</h3>
+            <p id="dialogBio"></p>
+          </div>
+
+          <div class="dialog-block" id="dialogCasesBlock">
+            <h3>Vụ Án Tiêu Biểu Trên Bản Đồ Nhật Bản</h3>
+            <div class="dialog-case-links" id="dialogCaseLinks"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>Detective Conan Encyclopedia &amp; Japan 47-Prefecture Crime Atlas · 119 nhân vật PNG cấp S–F (gồm trọn bộ Hung Thủ &amp; Nạn Nhân từ Tập 1 → Hiện tại &amp; 27 Movie), 16 Vũ Khí PNG &amp; 12 Ảnh Hiện Trường phủ kín 47/47 tỉnh Nhật Bản.</p>
+  </footer>
+
+  <script type="module" src="app.js?v=13"></script>
+</body>
+</html>

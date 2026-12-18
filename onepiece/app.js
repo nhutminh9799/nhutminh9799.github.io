@@ -1,0 +1,1591 @@
+/* ============================================================================
+   ONE PIECE GRAND ATLAS — FULL APPLICATION CONTROLLER
+   - 32 Ultra-HD 16:9 3D Islands + Spacious Residence Links
+   - 1,610 Canon One Piece Characters (100% Full-Body Transparent PNGs)
+   - 30-Level Power Classification (EX+, EX, EX- ... F+, F, F-)
+   - Dynamic Per-Character Aura Effects & 6-Axis Hexagonal Power Radar Chart
+   ============================================================================ */
+
+(function () {
+  "use strict";
+
+  const SAGAS = window.ONEPIECE_SAGAS || [];
+  const ARCS = window.ONEPIECE_ARCS || [];
+  const CHARS = window.ONEPIECE_CHARACTERS || [];
+  const INDOORS = window.ONEPIECE_INDOORS || null;
+  const DF_SYSTEMS = window.DEVIL_FRUIT_SYSTEMS || [];
+  const DEVIL_FRUITS = window.ONEPIECE_DEVIL_FRUITS || [];
+  const SUNNY_DATA = window.THOUSAND_SUNNY_DATA || null;
+  const { WorldVoyage25D, Island25D, IndoorSubmap25D, FACTION_COLORS, resolveCharStageForArc } = window.OnePieceMap25D;
+
+  const TIER_GROUPS = [
+    { id: "EX",  label: "EX",  title: "Thần Thoại · Đỉnh Cao Lịch Sử", color: "#fde047", glow: "rgba(253, 224, 71, 0.55)" },
+    { id: "SSS", label: "SSS", title: "Tứ Hoàng · Đô Đốc · Huyền Thoại", color: "#f43f5e", glow: "rgba(244, 63, 94, 0.5)" },
+    { id: "SS",  label: "SS",  title: "Chỉ Huy Tứ Hoàng YC1 · Thất Vũ Hải", color: "#c084fc", glow: "rgba(192, 132, 252, 0.48)" },
+    { id: "S",   label: "S",   title: "Cán Bộ Chủ Chốt · SWORD · Cửu Hồng Bao", color: "#38bdf8", glow: "rgba(56, 189, 248, 0.45)" },
+    { id: "A",   label: "A",   title: "Cao Thủ Tân Thế Giới · Đội Trưởng", color: "#34d399", glow: "rgba(52, 211, 153, 0.42)" },
+    { id: "B",   label: "B",   title: "Thuyền Trưởng Đại Hải Trình", color: "#fb923c", glow: "rgba(251, 146, 60, 0.4)" },
+    { id: "C",   label: "C",   title: "Chiến Binh Biển Xanh · Sĩ Quan", color: "#a3e635", glow: "rgba(163, 230, 53, 0.35)" },
+    { id: "D",   label: "D",   title: "Hải Tặc & Binh Sĩ Phổ Thông", color: "#94a3b8", glow: "rgba(148, 163, 184, 0.32)" },
+    { id: "E",   label: "E",   title: "Chiến Đấu Sơ Cấp · Thợ Thuyền", color: "#cbd5e1", glow: "rgba(203, 213, 225, 0.28)" },
+    { id: "F",   label: "F",   title: "Thường Dân · Không Chiến Đấu", color: "#64748b", glow: "rgba(100, 116, 139, 0.25)" },
+  ];
+  const TIER_META = Object.fromEntries(TIER_GROUPS.map((t) => [t.id, t]));
+
+  const FX_LABELS = {
+    nika: "☀️ TRỐNG GIẢI PHÓNG NIKA",
+    conqueror: "⚡ HAKI BÁ VƯƠNG",
+    magma: "🌋 DUNG NHAM HỦY DIỆT",
+    ice: "❄️ BĂNG GIÁ VĨNH CỬU",
+    light: "✨ TỐC ĐỘ ÁNH SÁNG",
+    darkness: "🌑 HỐ ĐEN BÓNG TỐI",
+    dragon: "🐉 LONG UY THANH LONG",
+    flame: "🔥 HỎA DIỄM / IFRIT",
+    lightning: "⚡ LÔI ĐÌNH THIÊN LÔI",
+    spirit: "👻 LINH HỒN / ÁC QUỶ",
+    gravity: "🪐 TRỌNG LỰC VŨ TRỤ",
+    sword: "⚔️ KIẾM KHÍ HẮC KIẾM",
+    cyber: "🤖 CÔNG NGHỆ TƯƠNG LAI",
+    giant: "🪓 UY LỰC KHỔNG LỒ ELBAF",
+    holy: "👑 QUYỀN NĂNG THÁNH ĐỊA",
+    ocean: "🌊 HẢI LƯU ĐẠI DƯƠNG",
+    wind: "🌪️ BÃO TỐ CÁCH MẠNG",
+    quake: "💥 CHẤN ĐỘNG HỦY DIỆT",
+  };
+
+  function rankModText(rank) {
+    if (!rank) return "Bình thường";
+    const base = rank.replace(/[+-]$/, "");
+    if (rank.endsWith("+")) return `Hạng ${rank} · Cao nhất của bậc ${base}`;
+    if (rank.endsWith("-")) return `Hạng ${rank} · Hơi nhỉnh / Cận bậc ${base}`;
+    return `Hạng ${rank} · Chuẩn bình thường bậc ${base}`;
+  }
+
+  // =========================================================================
+  // 0. 6-AXIS HEXAGONAL POWER RADAR SVG GENERATOR
+  // =========================================================================
+  const RADAR_AXES = ["Sức Mạnh", "Tốc Độ", "Haki", "DF/Kỹ Năng", "Chịu Đựng", "Trí Tuệ"];
+
+  function buildHexRadarSVG(stats, rankGroup, size = 240) {
+    const vals = Array.isArray(stats) && stats.length === 6 ? stats : [50, 50, 50, 50, 50, 50];
+    const meta = TIER_META[rankGroup] || TIER_META.S;
+    const col = meta.color;
+    const vw = size + 56;
+    const vh = size;
+    const cx = vw / 2;
+    const cy = vh / 2;
+    const R = size * 0.31;
+
+    const ptAt = (idx, frac) => {
+      const ang = -Math.PI / 2 + (idx * Math.PI) / 3;
+      return [cx + Math.cos(ang) * R * frac, cy + Math.sin(ang) * R * frac];
+    };
+
+    // Concentric hexagon grid rings
+    const rings = [0.2, 0.4, 0.6, 0.8, 1.0].map((f) => {
+      const pts = [0, 1, 2, 3, 4, 5].map((i) => ptAt(i, f).map((n) => n.toFixed(1)).join(",")).join(" ");
+      return `<polygon points="${pts}" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`;
+    }).join("");
+
+    // Radial spokes
+    const spokes = [0, 1, 2, 3, 4, 5].map((i) => {
+      const [x, y] = ptAt(i, 1);
+      return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>`;
+    }).join("");
+
+    // Character data polygon
+    const dataCoords = vals.map((v, i) => ptAt(i, Math.max(0.08, Math.min(1, v / 100))));
+    const polyPts = dataCoords.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+
+    // Glowing vertices
+    const dots = dataCoords.map(([x, y]) =>
+      `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#ffffff" stroke="${col}" stroke-width="2"/>`
+    ).join("");
+
+    // Axis labels + numeric values
+    const labels = RADAR_AXES.map((lbl, i) => {
+      const [lx, ly] = ptAt(i, 1.24);
+      const anchor = Math.abs(lx - cx) < 6 ? "middle" : lx > cx ? "start" : "end";
+      const dy = ly < cy - 8 ? -4 : ly > cy + 8 ? 10 : 4;
+      return `
+        <text x="${lx.toFixed(1)}" y="${(ly + dy - 6).toFixed(1)}" text-anchor="${anchor}" fill="#e2e8f0" font-size="9.5" font-weight="700" font-family="Be Vietnam Pro, sans-serif">${lbl}</text>
+        <text x="${lx.toFixed(1)}" y="${(ly + dy + 6).toFixed(1)}" text-anchor="${anchor}" fill="${col}" font-size="10" font-weight="800" font-family="Chakra Petch, sans-serif">${vals[i]}</text>
+      `;
+    }).join("");
+
+    const gradId = `hexGrad_${rankGroup}_${Math.floor(Math.random() * 100000)}`;
+    return `
+      <svg viewBox="0 0 ${vw} ${vh}" width="100%" height="${vh}" style="max-width:${vw}px;overflow:visible" role="img" aria-label="Biểu đồ lục giác sức mạnh: ${RADAR_AXES.map((a, i) => `${a} ${vals[i]}`).join(", ")}">
+        <defs>
+          <radialGradient id="${gradId}" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="${col}" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="${col}" stop-opacity="0.16"/>
+          </radialGradient>
+        </defs>
+        ${rings}
+        ${spokes}
+        <polygon points="${polyPts}" fill="url(#${gradId})" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>
+        ${dots}
+        ${labels}
+      </svg>
+    `;
+  }
+
+  function buildMiniHexSVG(stats, rankGroup) {
+    const vals = Array.isArray(stats) && stats.length === 6 ? stats : [50, 50, 50, 50, 50, 50];
+    const col = (TIER_META[rankGroup] || TIER_META.S).color;
+    const cx = 24, cy = 24, R = 19;
+    const pt = (i, f) => {
+      const a = -Math.PI / 2 + (i * Math.PI) / 3;
+      return `${(cx + Math.cos(a) * R * f).toFixed(1)},${(cy + Math.sin(a) * R * f).toFixed(1)}`;
+    };
+    const outer = [0, 1, 2, 3, 4, 5].map((i) => pt(i, 1)).join(" ");
+    const data = vals.map((v, i) => pt(i, Math.max(0.12, v / 100))).join(" ");
+    return `<svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" class="mini-hex-svg">
+      <polygon points="${outer}" fill="rgba(15,23,42,0.7)" stroke="rgba(148,163,184,0.35)" stroke-width="1"/>
+      <polygon points="${data}" fill="${col}" fill-opacity="0.42" stroke="${col}" stroke-width="1.6"/>
+    </svg>`;
+  }
+
+  // Build quick lookup maps
+  const charByKey = Object.create(null);
+  const charsByArc = Object.create(null);
+  for (const a of ARCS) charsByArc[a.id] = [];
+
+  for (const c of CHARS) {
+    charByKey[c.key] = c;
+    const targetArcs = Array.isArray(c.arcs) && c.arcs.length ? c.arcs : [c.debutArc];
+    for (const aid of targetArcs) {
+      if (charsByArc[aid]) charsByArc[aid].push(c);
+    }
+  }
+
+  const sagaById = Object.create(null);
+  for (const s of SAGAS) sagaById[s.id] = s;
+  const evoFeaturedChars = CHARS.filter((c) => c.hasCustomEvo || c.role === "MAIN" || c.role === "FEATURED").slice(0, 24);
+
+  let currentArcId = ARCS[0]?.id || "romance_dawn";
+  let activeSagaFilter = "all";
+  let autoVoyageTimer = null;
+  let currentSpotlightKey = "luffy";
+  let currentSpotlightStageIdx = 0;
+
+  let filteredChars = CHARS.slice();
+  let visibleCharLimit = 60;
+  let islandResidentLimit = 18;
+  let islandResidentQuery = "";
+  let activeModalChar = null;
+  let powerSurgeOn = true;
+
+  const navTabs = document.querySelectorAll(".nav-tab");
+  const viewSections = {
+    voyage: document.getElementById("view-voyage"),
+    evolutions: document.getElementById("view-evolutions"),
+    characters: document.getElementById("view-characters"),
+    tierlist: document.getElementById("view-tierlist"),
+    devilfruits: document.getElementById("view-devilfruits"),
+    sunny: document.getElementById("view-sunny"),
+  };
+
+  document.getElementById("navArcCount").textContent = `${ARCS.length} Đảo 3D`;
+  document.getElementById("navEvoCount").textContent = `${evoFeaturedChars.length}`;
+  document.getElementById("navCharCount").textContent = CHARS.length.toLocaleString("vi-VN");
+  document.getElementById("totalCharNum").textContent = CHARS.length.toLocaleString("vi-VN");
+  const navFruitCountEl = document.getElementById("navFruitCount");
+  if (navFruitCountEl) navFruitCountEl.textContent = `${DEVIL_FRUITS.length} Trái`;
+  document.body.classList.add("power-surge-on");
+
+  // =========================================================================
+  // 1. TAB NAVIGATION
+  // =========================================================================
+  function switchView(viewName) {
+    navTabs.forEach((tab) => {
+      const active = tab.dataset.view === viewName;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-pressed", String(active));
+    });
+    for (const [k, el] of Object.entries(viewSections)) {
+      if (!el) continue;
+      const show = k === viewName;
+      el.hidden = !show;
+      el.classList.toggle("is-active", show);
+    }
+    const titles = {
+      voyage: "Bản Đồ Đảo 3D & Chỗ Sinh Sống (Tập 1 → Elbaf) | One Piece Grand Atlas",
+      evolutions: "Giai Đoạn Tiến Hóa Nhân Vật Full-Body PNG | One Piece Grand Atlas",
+      characters: `Toàn Bộ ${CHARS.length} Nhân Vật One Piece Canon PNG | One Piece Grand Atlas`,
+      tierlist: "Bảng Xếp Hạng Sức Mạnh EX+ → F− | One Piece Grand Atlas",
+      devilfruits: `Hệ Thống Trái Ác Quỷ (${DEVIL_FRUITS.length} Trái Canon · 100% PNG Độc Bản) | One Piece Grand Atlas`,
+      sunny: "Nội Thất 12 Phòng Tàu Thousand Sunny & Chức Năng | One Piece Grand Atlas",
+    };
+    document.title = titles[viewName] || document.title;
+
+    if (viewName === "voyage") {
+      requestAnimationFrame(() => {
+        worldMap.resize();
+        islandMap.resize();
+      });
+    } else if (viewName === "tierlist") {
+      renderTierList();
+    } else if (viewName === "devilfruits") {
+      renderDevilFruitsView();
+    } else if (viewName === "sunny") {
+      renderSunnyView();
+    }
+  }
+
+  navTabs.forEach((tab) => tab.addEventListener("click", () => switchView(tab.dataset.view)));
+
+  // =========================================================================
+  // 2. 3D ISLAND & GRAND VOYAGE MAPS
+  // =========================================================================
+  const calloutEl = document.getElementById("isoCallout");
+  const calloutTag = document.getElementById("calloutTag");
+  const calloutTitle = document.getElementById("calloutTitle");
+  const calloutDesc = document.getElementById("calloutDesc");
+
+  const worldMap = new WorldVoyage25D(
+    document.getElementById("worldMapCanvas"),
+    ARCS,
+    SAGAS,
+    { onSelectArc: (arcId) => selectArc(arcId) }
+  );
+
+  const islandMap = new Island25D(
+    document.getElementById("islandMapCanvas"),
+    charByKey,
+    {
+      onHover: (hit) => {
+        if (!hit) {
+          calloutEl.hidden = true;
+          return;
+        }
+        calloutEl.hidden = false;
+        if (hit.kind === "building") {
+          calloutTag.textContent = `🏛️ ${hit.data.village || "ĐỊA ĐIỂM NỔI TIẾNG"} · BẤM ĐỂ XEM NỘI THẤT`;
+          calloutTitle.textContent = hit.data.name;
+          calloutDesc.textContent = `${hit.data.desc} (Bấm để mở ảnh & mô tả không gian bên trong!)`;
+        } else if (hit.kind === "pirate") {
+          const ch = charByKey[hit.data.key];
+          const rk = hit.data.rank || (ch ? ch.rank : "S");
+          const stageTxt = hit.data.stageLabel ? ` · ${hit.data.stageLabel}` : "";
+          calloutTag.textContent = `🏆 Hạng ${rk} (Thời Điểm Arc Này)${stageTxt}`;
+          calloutTitle.textContent = `${hit.data.name} (${hit.data.bounty})`;
+          calloutDesc.textContent = `🏠 ${hit.data.homePlace || "Trên đảo này"} — “${hit.data.quote}”`;
+        }
+      },
+      onSelectBuilding: (b) => {
+        calloutEl.hidden = false;
+        calloutTag.textContent = `🏛️ ${b.village || "ĐỊA ĐIỂM 3D"}`;
+        calloutTitle.textContent = b.name;
+        calloutDesc.textContent = b.desc;
+        if (b.id === "sunny_coated") {
+          switchView("sunny");
+          return;
+        }
+        const arc = ARCS.find((a) => a.id === currentArcId);
+        openLandmarkModal(b, arc);
+      },
+      onSelectPirate: (p) => {
+        const ch = charByKey[p.key];
+        if (ch) openCharModal(ch, typeof p.stageIdx === "number" ? p.stageIdx : undefined);
+      },
+    }
+  );
+
+  document.getElementById("btnRotLeft").addEventListener("click", () => islandMap.rotateCamera(-1));
+  document.getElementById("btnRotRight").addEventListener("click", () => islandMap.rotateCamera(1));
+  document.getElementById("btnZoomIn").addEventListener("click", () => islandMap.setZoom(islandMap.targetZoom + 0.28));
+  document.getElementById("btnZoomOut").addEventListener("click", () => islandMap.setZoom(islandMap.targetZoom - 0.28));
+  document.getElementById("btnResetCam").addEventListener("click", () => islandMap.resetCamera());
+
+  const btnPirates = document.getElementById("btnTogglePirates");
+  btnPirates.addEventListener("click", () => {
+    islandMap.showPirates = !islandMap.showPirates;
+    btnPirates.classList.toggle("is-on", islandMap.showPirates);
+    btnPirates.setAttribute("aria-pressed", String(islandMap.showPirates));
+  });
+
+  const btnHomes = document.getElementById("btnToggleHomes");
+  btnHomes.addEventListener("click", () => {
+    islandMap.showHomes = !islandMap.showHomes;
+    btnHomes.classList.toggle("is-on", islandMap.showHomes);
+    btnHomes.setAttribute("aria-pressed", String(islandMap.showHomes));
+  });
+
+  const btnDense = document.getElementById("btnToggleDense");
+  const CROWD_CYCLE = ["medium", "all", "normal"];
+  const CROWD_LABELS = {
+    normal: "👥 Mật Độ: Vừa (20)",
+    medium: "👥 Đông Đúc (48) · Bấm Phủ Toàn Đảo!",
+    all: "🔥 PHỦ KÍN TOÀN ĐẢO (100% Cư Dân!)",
+  };
+  btnDense.addEventListener("click", () => {
+    const idx = CROWD_CYCLE.indexOf(islandMap.crowdMode);
+    const next = CROWD_CYCLE[(idx + 1) % CROWD_CYCLE.length];
+    islandMap.setCrowdMode(next);
+    btnDense.textContent = CROWD_LABELS[next];
+    btnDense.classList.toggle("is-on", next !== "normal");
+    btnDense.setAttribute("aria-pressed", String(next !== "normal"));
+  });
+
+  const btnVillages = document.getElementById("btnToggleVillages");
+  btnVillages.addEventListener("click", () => {
+    islandMap.showVillages = !islandMap.showVillages;
+    btnVillages.classList.toggle("is-on", islandMap.showVillages);
+    btnVillages.setAttribute("aria-pressed", String(islandMap.showVillages));
+  });
+
+  const btnNight = document.getElementById("btnToggleNight");
+  btnNight.addEventListener("click", () => {
+    islandMap.nightMode = !islandMap.nightMode;
+    btnNight.classList.toggle("is-on", islandMap.nightMode);
+    btnNight.setAttribute("aria-pressed", String(islandMap.nightMode));
+  });
+
+  // =========================================================================
+  // 3. SAGA BAR, 32-ARC RAIL & ISLAND RESIDENTS DIRECTORY
+  // =========================================================================
+  const resSearchInput = document.getElementById("islandResidentSearch");
+  const btnShowMoreRes = document.getElementById("btnShowMoreResidents");
+
+  function renderSagaBar() {
+    const bar = document.getElementById("sagaBar");
+    bar.innerHTML = "";
+    const allBtn = document.createElement("button");
+    allBtn.type = "button";
+    allBtn.className = `saga-pill ${activeSagaFilter === "all" ? "is-active" : ""}`;
+    allBtn.textContent = `Tất Cả ${SAGAS.length} Saga (${ARCS.length} Đảo)`;
+    allBtn.addEventListener("click", () => {
+      activeSagaFilter = "all";
+      renderSagaBar();
+      renderArcRail();
+    });
+    bar.appendChild(allBtn);
+
+    for (const s of SAGAS) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `saga-pill ${activeSagaFilter === s.id ? "is-active" : ""}`;
+      btn.style.setProperty("--saga-color", s.color);
+      btn.innerHTML = `<span class="saga-dot" aria-hidden="true"></span>${s.nameVi}`;
+      btn.addEventListener("click", () => {
+        activeSagaFilter = s.id;
+        renderSagaBar();
+        renderArcRail();
+        const firstArc = ARCS.find((a) => a.sagaId === s.id);
+        if (firstArc) selectArc(firstArc.id);
+      });
+      bar.appendChild(btn);
+    }
+  }
+
+  function renderArcRail() {
+    const rail = document.getElementById("arcRail");
+    rail.innerHTML = "";
+    const list = activeSagaFilter === "all" ? ARCS : ARCS.filter((a) => a.sagaId === activeSagaFilter);
+
+    for (const arc of list) {
+      const saga = sagaById[arc.sagaId];
+      const count = (charsByArc[arc.id] || []).length;
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `arc-chip ${arc.id === currentArcId ? "is-active" : ""} ${arc.id === "elbaf" ? "is-elbaf" : ""}`;
+      btn.style.setProperty("--arc-col", saga ? saga.color : "#fbbf24");
+      btn.innerHTML = `
+        <span class="arc-chip-num">#${String(arc.order).padStart(2, "0")} · ${count} cư dân</span>
+        <strong class="arc-chip-title">${arc.name}</strong>
+        <span class="arc-chip-sub">${arc.chapters}</span>
+      `;
+      btn.addEventListener("click", () => selectArc(arc.id));
+      li.appendChild(btn);
+      rail.appendChild(li);
+    }
+  }
+
+  function renderIslandResidentList(arc) {
+    const pList = document.getElementById("mapPirateList");
+    pList.innerHTML = "";
+
+    const seen = new Set();
+    const combined = [];
+    for (const p of arc.pirates || []) {
+      const ch = charByKey[p.key];
+      if (!ch || seen.has(ch.key)) continue;
+      seen.add(ch.key);
+      combined.push({ ch, role: p.role });
+    }
+    for (const ch of charsByArc[arc.id] || []) {
+      if (seen.has(ch.key)) continue;
+      seen.add(ch.key);
+      combined.push({ ch, role: ch.epithet });
+    }
+
+    const q = islandResidentQuery.trim().toLowerCase();
+    const filtered = q
+      ? combined.filter(({ ch }) => `${ch.name} ${ch.homePlace} ${ch.rank} ${ch.factionVi}`.toLowerCase().includes(q))
+      : combined;
+
+    document.getElementById("mapPirateCount").textContent = `${filtered.length} người`;
+
+    const slice = filtered.slice(0, islandResidentLimit);
+    const frag = document.createDocumentFragment();
+    const arcOrder = arc.order || 1;
+    for (const item of slice) {
+      const ch = item.ch;
+      const era = resolveCharStageForArc ? resolveCharStageForArc(ch, arcOrder) : null;
+      const col = FACTION_COLORS[ch.faction] || "#fbbf24";
+      const eraRank = (era && era.rank) || ch.rank;
+      const eraGroup = (era && era.rankGroup) || ch.rankGroup;
+      const eraPng = (era && era.png) || ch.png;
+      const eraOvr = (era && era.powerScore) || ch.powerScore;
+      const eraBounty = (era && era.bounty) || ch.bounty;
+      const eraIdx = era ? era.stageIdx : undefined;
+      const tMeta = TIER_META[eraGroup] || TIER_META.C;
+      const li = document.createElement("li");
+      li.className = "resident-row";
+      li.style.setProperty("--fac", col);
+      li.innerHTML = `
+        <button type="button" class="map-pirate-btn" data-action="info">
+          <img src="${eraPng}?v=5" alt="${ch.name}" width="48" height="58" loading="lazy">
+          <span class="mp-info">
+            <span class="mp-name-line">
+              <strong>${ch.name}</strong>
+              <span class="rank-pill rank-${eraGroup}" style="--rc:${tMeta.color}">${eraRank}</span>
+            </span>
+            <span class="mp-home">🏠 ${ch.homePlace || arc.nameVi}</span>
+            <span class="mp-bounty">OVR ${eraOvr} · ${eraBounty}</span>
+          </span>
+        </button>
+        <button type="button" class="btn-locate-pin" data-action="locate" aria-label="Tìm vị trí nhà của ${ch.name} trên bản đồ 3D">📍</button>
+      `;
+      li.querySelector('[data-action="info"]').addEventListener("click", () => openCharModal(ch, eraIdx));
+      li.querySelector('[data-action="locate"]').addEventListener("click", () => {
+        islandMap.focusOnResident(ch.key);
+        calloutEl.hidden = false;
+        calloutTag.textContent = `🏆 Hạng ${eraRank} (Thời Điểm Arc Này) · 🏠 CHỖ SINH SỐNG`;
+        calloutTitle.textContent = `${ch.name} — ${ch.homePlace || arc.nameVi}`;
+        calloutDesc.textContent = `Đã phóng bản đồ 3D tới khu vực sinh sống của ${ch.name} (${era ? era.stageLabel : ch.epithet}).`;
+      });
+      frag.appendChild(li);
+    }
+    pList.appendChild(frag);
+
+    const remaining = filtered.length - islandResidentLimit;
+    btnShowMoreRes.hidden = remaining <= 0;
+    if (remaining > 0) {
+      btnShowMoreRes.textContent = `Xem thêm cư dân trên đảo này (còn ${remaining} nhân vật)`;
+    }
+  }
+
+  resSearchInput.addEventListener("input", () => {
+    islandResidentQuery = resSearchInput.value;
+    islandResidentLimit = 24;
+    const arc = ARCS.find((a) => a.id === currentArcId);
+    if (arc) renderIslandResidentList(arc);
+  });
+
+  btnShowMoreRes.addEventListener("click", () => {
+    islandResidentLimit += 36;
+    const arc = ARCS.find((a) => a.id === currentArcId);
+    if (arc) renderIslandResidentList(arc);
+  });
+
+  function selectArc(arcId) {
+    const arc = ARCS.find((a) => a.id === arcId);
+    if (!arc) return;
+    currentArcId = arc.id;
+    islandResidentLimit = 18;
+    islandResidentQuery = "";
+    resSearchInput.value = "";
+
+    const arcResidents = charsByArc[arc.id] || [];
+    worldMap.setSelectedArc(arc.id);
+    islandMap.loadArc(arc, arcResidents);
+    calloutEl.hidden = true;
+
+    const saga = sagaById[arc.sagaId];
+    document.getElementById("arcStepBadge").textContent = `${arc.order} / ${ARCS.length}`;
+    document.getElementById("isoArcOrder").textContent = `ARC #${String(arc.order).padStart(2, "0")} · ${arc.sea}`;
+    document.getElementById("isoArcTitle").textContent = arc.nameVi;
+    document.getElementById("isoArcMeta").textContent = `${saga ? saga.name : ""} · ${arc.chapters} · ${arcResidents.length} nhân vật cư trú · Tàu: ${arc.ship}`;
+    document.getElementById("arcBountyText").textContent = arc.bountyUpdate;
+    document.getElementById("arcSummary").textContent = arc.summary;
+
+    const vList = document.getElementById("villageList");
+    vList.innerHTML = "";
+    document.getElementById("villageCount").textContent = String((arc.villages || []).length);
+    for (const v of arc.villages || []) {
+      const li = document.createElement("li");
+      li.className = "village-item";
+      li.innerHTML = `<strong>🏘️ ${v.name}</strong><p>${v.desc}</p>`;
+      vList.appendChild(li);
+    }
+
+    const bList = document.getElementById("buildingList");
+    const submapBar = document.getElementById("islandSubmapBar");
+    bList.innerHTML = "";
+    if (submapBar) submapBar.innerHTML = "";
+    document.getElementById("buildingCount").textContent = String((arc.buildings || []).length);
+    for (const b of arc.buildings || []) {
+      const li = document.createElement("li");
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "building-btn";
+      btn.innerHTML = `
+        <span class="b-swatch" style="--sw:${b.roofColor}" aria-hidden="true"></span>
+        <span class="b-info">
+          <strong>🏠 ${b.name}</strong>
+          <small>${b.village} · ${b.desc}</small>
+          <span class="b-indoor-tag">🚪 Vào Submap Bên Trong (Ảnh + Nhân Vật)</span>
+        </span>
+      `;
+      const enterSubmap = () => {
+        islandMap.selectedItem = { kind: "building", data: b };
+        calloutEl.hidden = false;
+        calloutTag.textContent = `🏛️ ${b.village}`;
+        calloutTitle.textContent = b.name;
+        calloutDesc.textContent = b.desc;
+        if (b.id === "sunny_coated") {
+          switchView("sunny");
+          return;
+        }
+        openLandmarkModal(b, arc);
+      };
+      btn.addEventListener("click", enterSubmap);
+      li.appendChild(btn);
+      bList.appendChild(li);
+
+      if (submapBar) {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "submap-portal-pill";
+        const shortB = b.name.split("(")[0].trim();
+        pill.innerHTML = `<span>🚪</span><span>${shortB}</span>`;
+        pill.addEventListener("click", enterSubmap);
+        submapBar.appendChild(pill);
+      }
+    }
+
+    renderIslandResidentList(arc);
+    renderArcRail();
+  }
+
+  document.getElementById("btnPrevArc").addEventListener("click", () => {
+    const idx = ARCS.findIndex((a) => a.id === currentArcId);
+    selectArc(ARCS[(idx - 1 + ARCS.length) % ARCS.length].id);
+  });
+  document.getElementById("btnNextArc").addEventListener("click", () => {
+    const idx = ARCS.findIndex((a) => a.id === currentArcId);
+    selectArc(ARCS[(idx + 1) % ARCS.length].id);
+  });
+  document.getElementById("btnJumpElbaf").addEventListener("click", () => {
+    activeSagaFilter = "all";
+    renderSagaBar();
+    selectArc("elbaf");
+  });
+  document.getElementById("btnJumpPostElbaf")?.addEventListener("click", () => {
+    activeSagaFilter = "final_horizon";
+    renderSagaBar();
+    renderArcRail();
+    selectArc("lodestar");
+  });
+
+  const btnAuto = document.getElementById("btnAutoVoyage");
+  const autoLbl = document.getElementById("autoVoyageLabel");
+  btnAuto.addEventListener("click", () => {
+    if (autoVoyageTimer) {
+      clearInterval(autoVoyageTimer);
+      autoVoyageTimer = null;
+      autoLbl.textContent = "Chạy Hành Trình (Tập 1 → Elbaf)";
+      btnAuto.classList.remove("is-running");
+      return;
+    }
+    btnAuto.classList.add("is-running");
+    autoLbl.textContent = "Tạm Dừng Hành Trình ⏸";
+    autoVoyageTimer = setInterval(() => {
+      const idx = ARCS.findIndex((a) => a.id === currentArcId);
+      if (idx >= ARCS.length - 1) {
+        clearInterval(autoVoyageTimer);
+        autoVoyageTimer = null;
+        autoLbl.textContent = "Chạy Lại Từ Tập 1 → Elbaf";
+        btnAuto.classList.remove("is-running");
+        return;
+      }
+      selectArc(ARCS[idx + 1].id);
+    }, 2800);
+  });
+
+  // =========================================================================
+  // 4. VIEW 2: MULTI-STAGE EVOLUTION PNG STUDIO (+ LIVE HEX RADAR + AURA FX)
+  // =========================================================================
+  function renderEvolutionView() {
+    const selBar = document.getElementById("evoSelectorBar");
+    selBar.innerHTML = "";
+    for (const ch of evoFeaturedChars) {
+      const tMeta = TIER_META[ch.rankGroup] || TIER_META.S;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `evo-char-pill ${ch.key === currentSpotlightKey ? "is-active" : ""}`;
+      btn.innerHTML = `
+        <img src="${ch.png}?v=5" alt="" width="34" height="38" loading="lazy">
+        <span>${ch.name.split("(")[0].trim()}</span>
+        <span class="rank-pill rank-${ch.rankGroup}" style="--rc:${tMeta.color}">${ch.rank}</span>
+      `;
+      btn.addEventListener("click", () => {
+        currentSpotlightKey = ch.key;
+        currentSpotlightStageIdx = ch.evolutions.length - 1;
+        renderEvolutionView();
+      });
+      selBar.appendChild(btn);
+    }
+
+    const ch = charByKey[currentSpotlightKey] || evoFeaturedChars[0];
+    if (!ch) return;
+    if (currentSpotlightStageIdx >= ch.evolutions.length) currentSpotlightStageIdx = 0;
+    const activeStage = ch.evolutions[currentSpotlightStageIdx];
+    const stageRank = activeStage.rank || ch.rank;
+    const stageGroup = stageRank.replace(/[+-]$/, "");
+    const stageStats = activeStage.stats || ch.stats;
+    const stageOvr = Math.round(stageStats.reduce((a, b) => a + b, 0) / 6);
+    const tMeta = TIER_META[stageGroup] || TIER_META.S;
+
+    const body = document.getElementById("evoStageBody");
+    body.innerHTML = `
+      <div class="evo-hero-visual aura-box" data-fx="${ch.fx}" data-rank="${stageGroup}" style="--aura:${tMeta.color}">
+        <div class="png-checker" aria-hidden="true"></div>
+        <div class="aura-layer aura-ring" aria-hidden="true"></div>
+        <div class="aura-layer aura-sparks" aria-hidden="true"></div>
+        <img src="${activeStage.png}?v=5" alt="${ch.name} - ${activeStage.stage}" width="360" height="400" class="evo-hero-img">
+        <span class="rank-badge-lg rank-${stageGroup}" style="--rc:${tMeta.color}">${stageRank}</span>
+        <span class="png-badge">${FX_LABELS[ch.fx] || "FULL-BODY PNG"}</span>
+      </div>
+      <div class="evo-hero-details">
+        <div class="evo-top-split">
+          <div>
+            <span class="modal-faction-pill" style="--fac:${tMeta.color}">${ch.factionVi} · ${rankModText(stageRank)}</span>
+            <h3>${ch.name}</h3>
+            <p class="evo-stage-title">${activeStage.stage}</p>
+            <div class="evo-meta-row">
+              <span><strong>🏠 Chỗ ở:</strong> ${ch.homePlace}</span>
+              <span><strong>Truy nã:</strong> ${activeStage.bounty}</span>
+            </div>
+            <p class="evo-power-pill">⚡ ${activeStage.power}</p>
+            <p class="evo-stage-desc">${activeStage.desc}</p>
+          </div>
+          <div class="evo-radar-box">
+            <div class="hex-radar-head">
+              <h4>Lục Giác Sức Mạnh</h4>
+              <span class="hex-ovr-pill" style="--rc:${tMeta.color}">OVR ${stageOvr}</span>
+            </div>
+            ${buildHexRadarSVG(stageStats, stageGroup, 218)}
+          </div>
+        </div>
+
+        <div class="evo-timeline-strip" role="group" aria-label="Chọn giai đoạn tiến hóa của ${ch.name}">
+          ${ch.evolutions
+            .map(
+              (st, idx) => {
+                const sr = st.rank || ch.rank;
+                const sg = sr.replace(/[+-]$/, "");
+                const sm = TIER_META[sg] || TIER_META.S;
+                return `
+            <button type="button" class="evo-step-card ${idx === currentSpotlightStageIdx ? "is-active" : ""}" data-stage-idx="${idx}">
+              <div class="evo-step-thumb">
+                <img src="${st.png}?v=5" alt="" width="76" height="86" loading="lazy">
+              </div>
+              <span class="rank-pill rank-${sg}" style="--rc:${sm.color}">${sr}</span>
+              <strong>${st.stage.replace(/^Giai đoạn \d+\s*·\s*/, "")}</strong>
+            </button>
+          `;
+              }
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+
+    body.querySelectorAll("[data-stage-idx]").forEach((b) => {
+      b.addEventListener("click", () => {
+        currentSpotlightStageIdx = Number(b.dataset.stageIdx);
+        renderEvolutionView();
+      });
+    });
+
+    const grid = document.getElementById("evoCardsGrid");
+    grid.innerHTML = "";
+    for (const item of evoFeaturedChars) {
+      const tm = TIER_META[item.rankGroup] || TIER_META.S;
+      const card = document.createElement("article");
+      card.className = "evo-overview-card";
+      card.style.setProperty("--fac", tm.color);
+      card.innerHTML = `
+        <div class="evo-card-head">
+          <div>
+            <h4>${item.name} <span class="rank-pill rank-${item.rankGroup}" style="--rc:${tm.color}">${item.rank}</span></h4>
+            <p>🏠 ${item.homePlace}</p>
+          </div>
+          <span class="bounty-mini">OVR ${item.powerScore}</span>
+        </div>
+        <div class="evo-thumbs-row">
+          ${item.evolutions
+            .map(
+              (ev, i) => `
+            <div class="evo-mini-node">
+              <div class="evo-mini-bg aura-box" data-fx="${item.fx}" data-rank="${(ev.rank || item.rank).replace(/[+-]$/, "")}" style="--aura:${tm.color}">
+                <img src="${ev.png}?v=5" alt="${item.name} ${ev.stage}" width="110" height="124" loading="lazy">
+              </div>
+              <span>${ev.rank || item.rank} · Cấp ${i + 1}</span>
+            </div>
+          `
+            )
+            .join('<span class="evo-arrow" aria-hidden="true">→</span>')}
+        </div>
+        <button type="button" class="btn-outline btn-card-full">Xem Biểu Đồ Lục Giác &amp; Tiến Hóa PNG</button>
+      `;
+      card.querySelector(".btn-card-full").addEventListener("click", () => openCharModal(item));
+      grid.appendChild(card);
+    }
+  }
+
+  // =========================================================================
+  // 5. VIEW 3: ALL 1,610 CANON CHARACTERS (FULL-BODY PNG + AURA FX + MINI HEX)
+  // =========================================================================
+  const searchInput = document.getElementById("charSearchInput");
+  const factionFilter = document.getElementById("factionFilter");
+  const tierFilter = document.getElementById("tierFilter");
+  const evoOnlyFilter = document.getElementById("evoOnlyFilter");
+  const charGrid = document.getElementById("charGrid");
+  const charStatus = document.getElementById("charFilterStatus");
+  const loadMoreWrap = document.getElementById("loadMoreWrap");
+  const btnLoadMore = document.getElementById("btnLoadMore");
+  const btnPowerSurge = document.getElementById("btnPowerSurge");
+
+  btnPowerSurge.addEventListener("click", () => {
+    powerSurgeOn = !powerSurgeOn;
+    document.body.classList.toggle("power-surge-on", powerSurgeOn);
+    btnPowerSurge.setAttribute("aria-pressed", String(powerSurgeOn));
+    btnPowerSurge.textContent = powerSurgeOn ? "⚡ Hiệu Ứng Haki: BẬT" : "⚡ Hiệu Ứng Haki: TẮT";
+  });
+
+  function applyCharFilters(resetLimit = true) {
+    if (resetLimit) visibleCharLimit = 60;
+    const q = searchInput.value.trim().toLowerCase();
+    const fac = factionFilter.value;
+    const tier = tierFilter.value;
+    const mode = evoOnlyFilter.value;
+
+    filteredChars = CHARS.filter((c) => {
+      if (fac !== "all" && c.faction !== fac) return false;
+      if (tier !== "all" && c.rankGroup !== tier) return false;
+      if (mode === "fullbody" && !c.fullBody) return false;
+      if (mode === "evo" && !c.hasCustomEvo) return false;
+      if (mode === "featured" && c.role === "SUPPORTING") return false;
+      if (mode === "elbaf" && c.debutArc !== "elbaf" && !(c.arcs || []).includes("elbaf")) return false;
+      if (q) {
+        const hay = `${c.name} ${c.originalName} ${c.rank} ${c.epithet} ${c.factionVi} ${c.devilFruit} ${c.debutLabel} ${c.homePlace}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    charStatus.textContent = `Tìm thấy ${filteredChars.length.toLocaleString("vi-VN")} / ${CHARS.length.toLocaleString("vi-VN")} nhân vật Canon (100% Full-Body PNG · EX+ → F−)`;
+    renderCharGrid();
+  }
+
+  function renderCharGrid() {
+    charGrid.innerHTML = "";
+    const slice = filteredChars.slice(0, visibleCharLimit);
+    const frag = document.createDocumentFragment();
+
+    for (const c of slice) {
+      const tMeta = TIER_META[c.rankGroup] || TIER_META.C;
+      const card = document.createElement("article");
+      card.className = `char-card rank-card-${c.rankGroup}`;
+      card.style.setProperty("--fac", tMeta.color);
+      card.style.setProperty("--aura", tMeta.color);
+      card.innerHTML = `
+        <button type="button" class="char-card-btn">
+          <div class="char-img-box aura-box" data-fx="${c.fx}" data-rank="${c.rankGroup}">
+            <div class="png-checker-sm" aria-hidden="true"></div>
+            <div class="aura-layer aura-ring" aria-hidden="true"></div>
+            <div class="aura-layer aura-sparks" aria-hidden="true"></div>
+            <img src="${c.png}?v=5" alt="${c.name}" width="180" height="210" loading="lazy">
+            <span class="rank-badge-card rank-${c.rankGroup}" style="--rc:${tMeta.color}">${c.rank}</span>
+            ${c.hasCustomEvo ? `<span class="evo-pill-badge">⚡ ${c.evolutions.length} Cấp</span>` : `<span class="png-pill-sm">OVR ${c.powerScore}</span>`}
+          </div>
+          <div class="char-card-body">
+            <div class="char-body-top">
+              <div class="char-body-meta">
+                <span class="char-fac-tag">${c.factionVi}</span>
+                <h3>${c.name}</h3>
+                <p class="char-home-line">🏠 ${c.homePlace || c.debutLabel}</p>
+              </div>
+              ${buildMiniHexSVG(c.stats, c.rankGroup)}
+            </div>
+            <div class="char-foot">
+              <span class="char-bounty">${c.bounty}</span>
+              <span class="fx-mini-tag">${(FX_LABELS[c.fx] || "⚡").split(" ")[0]}</span>
+            </div>
+          </div>
+        </button>
+      `;
+      card.querySelector(".char-card-btn").addEventListener("click", () => openCharModal(c));
+      frag.appendChild(card);
+    }
+
+    charGrid.appendChild(frag);
+    const remaining = filteredChars.length - visibleCharLimit;
+    loadMoreWrap.hidden = remaining <= 0;
+    if (remaining > 0) {
+      btnLoadMore.textContent = `Tải thêm nhân vật PNG (còn ${remaining.toLocaleString("vi-VN")} nhân vật)`;
+    }
+  }
+
+  searchInput.addEventListener("input", () => applyCharFilters(true));
+  factionFilter.addEventListener("change", () => applyCharFilters(true));
+  tierFilter.addEventListener("change", () => applyCharFilters(true));
+  evoOnlyFilter.addEventListener("change", () => applyCharFilters(true));
+  btnLoadMore.addEventListener("click", () => {
+    visibleCharLimit += 90;
+    renderCharGrid();
+  });
+
+  // =========================================================================
+  // 6. VIEW 4: COMPLETE EX+ -> F- POWER TIER LIST
+  // =========================================================================
+  let tierListRendered = false;
+  function renderTierList() {
+    if (tierListRendered) return;
+    tierListRendered = true;
+
+    const jumpBar = document.getElementById("tierJumpBar");
+    const container = document.getElementById("tierRowsContainer");
+    jumpBar.innerHTML = "";
+    container.innerHTML = "";
+
+    for (const tg of TIER_GROUPS) {
+      const members = CHARS.filter((c) => c.rankGroup === tg.id).sort((a, b) => a.rankOrder - b.rankOrder || b.powerScore - a.powerScore);
+
+      // Jump pill
+      const jBtn = document.createElement("button");
+      jBtn.type = "button";
+      jBtn.className = `tier-jump-pill rank-${tg.id}`;
+      jBtn.style.setProperty("--rc", tg.color);
+      jBtn.innerHTML = `<strong>${tg.label}</strong><span>${members.length}</span>`;
+      jBtn.addEventListener("click", () => {
+        const el = document.getElementById(`tier-row-${tg.id}`);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      jumpBar.appendChild(jBtn);
+
+      // Group row with sub-buckets (+ / base / -)
+      const row = document.createElement("section");
+      row.id = `tier-row-${tg.id}`;
+      row.className = `tier-row tier-row-${tg.id}`;
+      row.style.setProperty("--rc", tg.color);
+
+      const maxShow = tg.id === "EX" || tg.id === "SSS" || tg.id === "SS" || tg.id === "S" ? 60 : 28;
+      const shown = members.slice(0, maxShow);
+
+      row.innerHTML = `
+        <div class="tier-row-badge">
+          <span class="tier-big-letter">${tg.label}</span>
+          <span class="tier-sub-mods">${tg.label}+ · ${tg.label} · ${tg.label}−</span>
+          <span class="tier-row-count">${members.length} nhân vật</span>
+        </div>
+        <div class="tier-row-content">
+          <div class="tier-row-head">
+            <h3>Bậc ${tg.label} — ${tg.title}</h3>
+            ${members.length > maxShow ? `<button type="button" class="btn-mini btn-view-all-tier" data-tier="${tg.id}">Xem đủ ${members.length} nhân vật bậc ${tg.label} →</button>` : ""}
+          </div>
+          <div class="tier-tiles-grid"></div>
+        </div>
+      `;
+
+      const tilesGrid = row.querySelector(".tier-tiles-grid");
+      for (const ch of shown) {
+        const tile = document.createElement("button");
+        tile.type = "button";
+        tile.className = `tier-tile aura-box`;
+        tile.dataset.fx = ch.fx;
+        tile.dataset.rank = ch.rankGroup;
+        tile.style.setProperty("--aura", tg.color);
+        tile.innerHTML = `
+          <span class="tier-tile-mod rank-${ch.rankGroup}" style="--rc:${tg.color}">${ch.rank}</span>
+          <img src="${ch.png}?v=5" alt="${ch.name}" width="78" height="92" loading="lazy">
+          <strong>${ch.name.split("(")[0].trim()}</strong>
+          <small>OVR ${ch.powerScore}</small>
+        `;
+        tile.addEventListener("click", () => openCharModal(ch));
+        tilesGrid.appendChild(tile);
+      }
+
+      const viewAllBtn = row.querySelector(".btn-view-all-tier");
+      if (viewAllBtn) {
+        viewAllBtn.addEventListener("click", () => {
+          tierFilter.value = tg.id;
+          applyCharFilters(true);
+          switchView("characters");
+        });
+      }
+
+      container.appendChild(row);
+    }
+  }
+
+  // =========================================================================
+  // 7. NATIVE <DIALOG> CHARACTER INFO, HEXAGONAL RADAR & AURA DOSSIER
+  // =========================================================================
+  const charModal = document.getElementById("charModal");
+  const modalPngFrame = document.getElementById("modalPngFrame");
+  const modalRankBadge = document.getElementById("modalRankBadge");
+  const modalFxBadge = document.getElementById("modalFxBadge");
+  const modalOvrPill = document.getElementById("modalOvrPill");
+  const modalHexRadar = document.getElementById("modalHexRadar");
+  const modalRankNote = document.getElementById("modalRankNote");
+  const modalFactionPill = document.getElementById("modalFactionPill");
+  const modalCharName = document.getElementById("modalCharName");
+  const modalEpithet = document.getElementById("modalEpithet");
+  const modalCharImg = document.getElementById("modalCharImg");
+  const modalEvoTabs = document.getElementById("modalEvoTabs");
+  const modalBounty = document.getElementById("modalBounty");
+  const modalHomePlace = document.getElementById("modalHomePlace");
+  const modalDebut = document.getElementById("modalDebut");
+  const modalFruit = document.getElementById("modalFruit");
+  const modalHaki = document.getElementById("modalHaki");
+  const modalStageName = document.getElementById("modalStageName");
+  const modalStagePower = document.getElementById("modalStagePower");
+  const modalStageDesc = document.getElementById("modalStageDesc");
+  const btnJumpCharArc = document.getElementById("btnJumpCharArc");
+
+  function setModalStage(ch, stageIdx) {
+    const st = ch.evolutions[stageIdx] || ch.evolutions[0];
+    const stRank = st.rank || ch.rank;
+    const stGroup = stRank.replace(/[+-]$/, "");
+    const stStats = st.stats || ch.stats;
+    const stOvr = Math.round(stStats.reduce((a, b) => a + b, 0) / 6);
+    const tm = TIER_META[stGroup] || TIER_META.S;
+
+    modalPngFrame.dataset.fx = ch.fx;
+    modalPngFrame.dataset.rank = stGroup;
+    modalPngFrame.style.setProperty("--aura", tm.color);
+    charModal.style.setProperty("--fac", tm.color);
+
+    modalCharImg.src = `${st.png}?v=5`;
+    modalCharImg.alt = `${ch.name} — ${st.stage}`;
+    modalRankBadge.textContent = stRank;
+    modalRankBadge.className = `rank-badge-lg rank-${stGroup}`;
+    modalRankBadge.style.setProperty("--rc", tm.color);
+    modalFxBadge.textContent = FX_LABELS[ch.fx] || "FULL-BODY PNG";
+
+    modalOvrPill.textContent = `OVR ${stOvr} · ${stRank}`;
+    modalOvrPill.style.setProperty("--rc", tm.color);
+    modalHexRadar.innerHTML = buildHexRadarSVG(stStats, stGroup, 240);
+    modalRankNote.textContent = rankModText(stRank);
+
+    modalBounty.textContent = st.bounty || ch.bounty;
+    modalStageName.textContent = st.stage;
+    modalStagePower.textContent = `⚡ ${st.power}`;
+    modalStageDesc.textContent = st.desc || ch.bio;
+
+    modalEvoTabs.querySelectorAll("button").forEach((b, i) => {
+      b.classList.toggle("is-active", i === stageIdx);
+      b.setAttribute("aria-pressed", String(i === stageIdx));
+    });
+  }
+
+  function openCharModal(ch, initialStageIdx) {
+    activeModalChar = ch;
+    const targetStageIdx =
+      typeof initialStageIdx === "number" && initialStageIdx >= 0 && initialStageIdx < ch.evolutions.length
+        ? initialStageIdx
+        : ch.evolutions.length - 1;
+    const initSt = ch.evolutions[targetStageIdx] || ch.evolutions[0];
+    modalFactionPill.textContent = `${ch.factionVi} · Hạng ${(initSt && initSt.rank) || ch.rank}`;
+    modalCharName.textContent = ch.name;
+    modalEpithet.textContent = ch.epithet;
+    modalHomePlace.textContent = ch.homePlace || ch.debutLabel;
+    modalDebut.textContent = ch.debutLabel;
+    modalFruit.textContent = ch.devilFruit;
+    modalHaki.textContent = ch.haki;
+
+    modalEvoTabs.innerHTML = "";
+    ch.evolutions.forEach((st, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "modal-evo-btn";
+      const sr = st.rank || ch.rank;
+      btn.textContent = ch.evolutions.length > 1 ? `[${sr}] Cấp ${idx + 1}: ${st.arc.split("→")[0].trim()}` : `[${sr}] Hình Thái Toàn Thân PNG`;
+      btn.addEventListener("click", () => setModalStage(ch, idx));
+      modalEvoTabs.appendChild(btn);
+    });
+
+    setModalStage(ch, targetStageIdx);
+    if (!charModal.open) charModal.showModal();
+  }
+
+  btnJumpCharArc.addEventListener("click", () => {
+    if (!activeModalChar) return;
+    const targetArc = activeModalChar.debutArc || "romance_dawn";
+    const key = activeModalChar.key;
+    charModal.close();
+    if (landmarkModal && landmarkModal.open) landmarkModal.close();
+    switchView("voyage");
+    selectArc(targetArc);
+    setTimeout(() => islandMap.focusOnResident(key), 120);
+  });
+
+  charModal.addEventListener("close", () => { charModal.returnValue = ""; });
+
+  // =========================================================================
+  // 8. TRUE INTERACTIVE 2.5D/3D INDOOR CUTAWAY SUBMAP (<DIALOG> + <CANVAS>)
+  // =========================================================================
+  const landmarkModal = document.getElementById("landmarkModal");
+  const lmArcBadge = document.getElementById("lmArcBadge");
+  const lmVillageBadge = document.getElementById("lmVillageBadge");
+  const lmAtmosphere = document.getElementById("lmAtmosphere");
+  const lmTitle = document.getElementById("lmTitle");
+  const lmIndoorTitle = document.getElementById("lmIndoorTitle");
+  const lmSummary = document.getElementById("lmSummary");
+  const lmRoomsList = document.getElementById("lmRoomsList");
+  const lmArtifactsList = document.getElementById("lmArtifactsList");
+  const lmEvents = document.getElementById("lmEvents");
+  const lmResidentsGrid = document.getElementById("lmResidentsGrid");
+  const submapCallout = document.getElementById("submapCallout");
+  const submapCalloutTag = document.getElementById("submapCalloutTag");
+  const submapCalloutText = document.getElementById("submapCalloutText");
+
+  let activeSubmapArc = null;
+  let activeSubmapBuildingIdx = 0;
+
+  const submapCanvasEl = document.getElementById("submapCanvas");
+  const submap25D = submapCanvasEl && IndoorSubmap25D
+    ? new IndoorSubmap25D(submapCanvasEl, {
+        onHover: (hit) => {
+          if (!hit) {
+            if (submapCallout) submapCallout.hidden = true;
+            return;
+          }
+          if (!submapCallout) return;
+          submapCallout.hidden = false;
+          if (hit.kind === "room") {
+            submapCalloutTag.textContent = `🚪 PHÒNG ${hit.data.idx + 1} · BẤM ĐỂ PHÓNG VÀO PHÒNG`;
+            submapCalloutText.textContent = hit.data.desc;
+          } else if (hit.kind === "artifact") {
+            submapCalloutTag.textContent = `✨ BẢO VẬT & BÍ MẬT BÊN TRONG`;
+            submapCalloutText.textContent = hit.data.desc;
+          } else if (hit.kind === "actor") {
+            submapCalloutTag.textContent = `🏆 [${hit.data.rank}] ${hit.data.name} · Đang ở: ${hit.data.roomTitle}`;
+            submapCalloutText.textContent = `“${hit.data.quote}” — Bấm để mở Hồ Sơ & Biểu Đồ Lục Giác!`;
+          }
+        },
+        onSelectRoom: (r) => {
+          if (submapCallout) {
+            submapCallout.hidden = false;
+            submapCalloutTag.textContent = `🚪 PHÒNG ${r.idx + 1}: ${r.title}`;
+            submapCalloutText.textContent = r.desc;
+          }
+          submap25D.focusOnPoint(r.gx, r.gy, 1.85);
+        },
+        onSelectArtifact: (a) => {
+          if (submapCallout) {
+            submapCallout.hidden = false;
+            submapCalloutTag.textContent = `✨ BẢO VẬT & CHI TIẾT ĐẶC TRƯNG`;
+            submapCalloutText.textContent = a.desc;
+          }
+          submap25D.focusOnPoint(a.gx, a.gy, 2.0);
+        },
+        onSelectActor: (a) => {
+          const ch = charByKey[a.key];
+          if (ch) openCharModal(ch, a.stageIdx);
+        },
+      })
+    : null;
+
+  function openLandmarkModal(building, arc) {
+    if (!landmarkModal || !building || !INDOORS) return;
+    const info = INDOORS.getIndoorProfile(building, arc);
+    if (!info) return;
+
+    activeSubmapArc = arc || ARCS.find((a) => a.id === currentArcId) || ARCS[0];
+    const bListArr = activeSubmapArc?.buildings || [];
+    const bIdx = bListArr.findIndex((x) => x.id === building.id);
+    activeSubmapBuildingIdx = bIdx >= 0 ? bIdx : 0;
+
+    lmArcBadge.textContent = activeSubmapArc
+      ? `ARC #${String(activeSubmapArc.order).padStart(2, "0")} · SUBMAP 2.5D (${activeSubmapBuildingIdx + 1}/${Math.max(1, bListArr.length)})`
+      : "SUBMAP 2.5D";
+    lmVillageBadge.textContent = `🏘️ ${building.village || activeSubmapArc?.nameVi || "Grand Line"}`;
+    lmAtmosphere.textContent = `🗺️ ${info.atmosphere}`;
+    lmTitle.textContent = building.name;
+    lmIndoorTitle.textContent = info.indoorTitle;
+    lmSummary.textContent = info.summary;
+    if (submapCallout) submapCallout.hidden = true;
+
+    // Clickable Room List -> clicking any room zooms the 2.5D Submap straight into that room!
+    lmRoomsList.innerHTML = "";
+    (info.rooms || []).forEach((r, idx) => {
+      const li = document.createElement("li");
+      li.className = "lm-room-interactive";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "lm-room-focus-btn";
+      btn.innerHTML = `<span class="lm-room-badge">P${idx + 1}</span><span>${r}</span>`;
+      btn.addEventListener("click", () => {
+        if (submap25D) submap25D.focusOnRoom(idx);
+      });
+      li.appendChild(btn);
+      lmRoomsList.appendChild(li);
+    });
+
+    lmArtifactsList.innerHTML = "";
+    for (const a of info.artifacts || []) {
+      const li = document.createElement("li");
+      li.textContent = a;
+      lmArtifactsList.appendChild(li);
+    }
+
+    lmEvents.textContent = info.events || building.desc;
+
+    // Gather era-accurate residents located inside this landmark
+    lmResidentsGrid.innerHTML = "";
+    const arcChars = [];
+    const quoteByKey = Object.create(null);
+    const seen = new Set();
+    for (const p of activeSubmapArc?.pirates || []) {
+      const ch = charByKey[p.key];
+      if (ch && !seen.has(ch.key)) {
+        seen.add(ch.key);
+        arcChars.push(ch);
+        quoteByKey[ch.key] = p.quote;
+      }
+    }
+    for (const ch of charsByArc[activeSubmapArc?.id] || []) {
+      if (!seen.has(ch.key)) {
+        seen.add(ch.key);
+        arcChars.push(ch);
+      }
+    }
+
+    const tokens = `${building.name} ${building.village || ""}`
+      .toLowerCase()
+      .split(/[\s,·()&/–-]+/)
+      .filter((t) => t.length >= 3 && !["làng", "nhà", "tháp", "đảo", "phố", "khu", "của", "các", "trong", "cổng", "bên", "tầng"].includes(t));
+
+    const scored = arcChars.map((ch) => {
+      const hp = `${ch.homePlace || ""} ${ch.name} ${ch.epithet} ${ch.bio || ""}`.toLowerCase();
+      let score = 0;
+      for (const tk of tokens) {
+        if (hp.includes(tk)) score += 3;
+      }
+      if (quoteByKey[ch.key]) score += 2;
+      if (ch.role === "MAIN" || ch.role === "FEATURED") score += 1;
+      return { ch, score };
+    });
+    scored.sort((a, b) => b.score - a.score || (b.ch.powerScore || 0) - (a.ch.powerScore || 0));
+
+    const topRes = scored.slice(0, 8).map((s) => s.ch);
+    const lmArcOrder = activeSubmapArc ? activeSubmapArc.order || 1 : 32;
+    const submapActors = [];
+
+    for (const ch of topRes) {
+      const era = resolveCharStageForArc ? resolveCharStageForArc(ch, lmArcOrder) : null;
+      const eraRank = (era && era.rank) || ch.rank;
+      const eraGroup = (era && era.rankGroup) || ch.rankGroup;
+      const eraPng = (era && era.png) || ch.png;
+      const eraOvr = (era && era.powerScore) || ch.powerScore;
+      const eraIdx = era ? era.stageIdx : undefined;
+      const tm = TIER_META[eraGroup] || TIER_META.S;
+
+      submapActors.push({
+        key: ch.key,
+        name: ch.name,
+        png: eraPng,
+        rank: eraRank,
+        rankGroup: eraGroup,
+        stageIdx: eraIdx,
+        color: tm.color,
+        quote: quoteByKey[ch.key] || ch.epithet || `Đang ở trong ${building.name}`,
+      });
+
+      const wrap = document.createElement("div");
+      wrap.className = "lm-res-card";
+      wrap.style.setProperty("--rc", tm.color);
+      wrap.innerHTML = `
+        <button type="button" class="lm-res-btn" data-act="profile">
+          <img src="${eraPng}?v=5" alt="${ch.name}" width="58" height="68" loading="lazy">
+          <strong>${ch.name.split("(")[0].trim()}</strong>
+          <small>${eraRank} · OVR ${eraOvr}</small>
+        </button>
+        <button type="button" class="lm-res-locate" data-act="focus" title="Phóng bản đồ con tới nhân vật này">📍 Vị trí phòng</button>
+      `;
+      wrap.querySelector('[data-act="profile"]').addEventListener("click", () => openCharModal(ch, eraIdx));
+      wrap.querySelector('[data-act="focus"]').addEventListener("click", () => {
+        if (submap25D) submap25D.focusOnActor(ch.key);
+      });
+      lmResidentsGrid.appendChild(wrap);
+    }
+
+    if (!landmarkModal.open) landmarkModal.showModal();
+    if (submap25D) {
+      submap25D.setActive(true);
+      submap25D.loadSubmap({
+        buildingName: building.name,
+        submapImage: info.submapImage,
+        sceneImage: info.image,
+        rooms: info.rooms || [],
+        artifacts: info.artifacts || [],
+        actors: submapActors,
+      });
+    }
+  }
+
+  // Submap 2.5D Canvas Toolbar Controls
+  document.getElementById("btnSubmapPrev")?.addEventListener("click", () => {
+    const blds = activeSubmapArc?.buildings || [];
+    if (!blds.length) return;
+    openLandmarkModal(blds[(activeSubmapBuildingIdx - 1 + blds.length) % blds.length], activeSubmapArc);
+  });
+  document.getElementById("btnSubmapNext")?.addEventListener("click", () => {
+    const blds = activeSubmapArc?.buildings || [];
+    if (!blds.length) return;
+    openLandmarkModal(blds[(activeSubmapBuildingIdx + 1) % blds.length], activeSubmapArc);
+  });
+  const btnSubmapViewMode = document.getElementById("btnSubmapViewMode");
+  btnSubmapViewMode?.addEventListener("click", () => {
+    if (!submap25D) return;
+    const next = submap25D.viewMode === "submap" ? "scene" : "submap";
+    submap25D.setViewMode(next);
+    btnSubmapViewMode.textContent = next === "submap" ? "🗺️ Bản Đồ 2.5D" : "🖼️ Ảnh Phối Cảnh";
+    btnSubmapViewMode.setAttribute("aria-pressed", String(next === "submap"));
+  });
+  document.getElementById("btnSubmapRot")?.addEventListener("click", () => submap25D?.rotateCamera(1));
+  document.getElementById("btnSubmapZoomIn")?.addEventListener("click", () => submap25D?.setZoom(submap25D.targetZoom + 0.35));
+  document.getElementById("btnSubmapZoomOut")?.addEventListener("click", () => submap25D?.setZoom(submap25D.targetZoom - 0.35));
+  document.getElementById("btnSubmapReset")?.addEventListener("click", () => submap25D?.resetCamera());
+  const btnSubmapChars = document.getElementById("btnSubmapChars");
+  btnSubmapChars?.addEventListener("click", () => {
+    if (!submap25D) return;
+    submap25D.showActors = !submap25D.showActors;
+    btnSubmapChars.classList.toggle("is-on", submap25D.showActors);
+    btnSubmapChars.setAttribute("aria-pressed", String(submap25D.showActors));
+  });
+  const btnSubmapHotspots = document.getElementById("btnSubmapHotspots");
+  btnSubmapHotspots?.addEventListener("click", () => {
+    if (!submap25D) return;
+    submap25D.showRooms = !submap25D.showRooms;
+    btnSubmapHotspots.classList.toggle("is-on", submap25D.showRooms);
+    btnSubmapHotspots.setAttribute("aria-pressed", String(submap25D.showRooms));
+  });
+  const btnSubmapTorch = document.getElementById("btnSubmapTorch");
+  btnSubmapTorch?.addEventListener("click", () => {
+    if (!submap25D) return;
+    submap25D.torchMode = !submap25D.torchMode;
+    btnSubmapTorch.classList.toggle("is-on", submap25D.torchMode);
+    btnSubmapTorch.setAttribute("aria-pressed", String(submap25D.torchMode));
+  });
+
+  if (landmarkModal) {
+    landmarkModal.addEventListener("close", () => {
+      landmarkModal.returnValue = "";
+      submap25D?.setActive(false);
+    });
+  }
+
+  // =========================================================================
+  // 9. VIEW 5: DEVIL FRUIT SYSTEM ENCYCLOPEDIA (36 UNIQUE NON-REPEATING PNGs)
+  // =========================================================================
+  let dfRenderedOnce = false;
+  let activeDfFilter = "all";
+  let activeDfQuery = "";
+
+  const DF_SYSTEM_COLORS = {
+    Paramecia: "#f472b6",
+    Zoan: "#fbbf24",
+    Logia: "#38bdf8",
+  };
+
+  const DF_FILTERS = [
+    { id: "all", label: `Tất Cả (${DEVIL_FRUITS.length} Trái Canon)` },
+    { id: "Paramecia", label: `✨ Paramecia (${DEVIL_FRUITS.filter((f) => f.system === "Paramecia").length})` },
+    { id: "Zoan", label: `🐉 Zoan (${DEVIL_FRUITS.filter((f) => f.system === "Zoan").length})` },
+    { id: "mythical", label: `👑 Zoan Thần Thoại (${DEVIL_FRUITS.filter((f) => f.subType.includes("Thần Thoại")).length})` },
+    { id: "ancient", label: `🦖 Zoan Cổ Đại (${DEVIL_FRUITS.filter((f) => f.subType.includes("Cổ Đại")).length})` },
+    { id: "Logia", label: `⚡ Logia (${DEVIL_FRUITS.filter((f) => f.system === "Logia").length})` },
+    { id: "awakened", label: `🔥 Đã Thức Tỉnh (${DEVIL_FRUITS.filter((f) => f.awakened).length})` },
+  ];
+
+  function renderDevilFruitsGrid() {
+    const grid = document.getElementById("dfGrid");
+    const statusEl = document.getElementById("dfFilterStatus");
+    if (!grid) return;
+
+    const q = activeDfQuery.trim().toLowerCase();
+    const list = DEVIL_FRUITS.filter((f) => {
+      if (activeDfFilter === "Paramecia" && f.system !== "Paramecia") return false;
+      if (activeDfFilter === "Zoan" && f.system !== "Zoan") return false;
+      if (activeDfFilter === "Logia" && f.system !== "Logia") return false;
+      if (activeDfFilter === "mythical" && !f.subType.includes("Thần Thoại")) return false;
+      if (activeDfFilter === "ancient" && !f.subType.includes("Cổ Đại")) return false;
+      if (activeDfFilter === "awakened" && !f.awakened) return false;
+      if (q) {
+        const hay = `${f.name} ${f.alias} ${f.nameVi} ${f.system} ${f.subType} ${f.ownerName} ${f.pastOwner} ${f.shapeDesc} ${f.abilities} ${f.awakening}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (statusEl) {
+      statusEl.textContent = `Đang hiển thị ${list.length} / ${DEVIL_FRUITS.length} Trái Ác Quỷ (100% hình dáng PNG riêng biệt không trùng lặp)`;
+    }
+
+    grid.innerHTML = "";
+    const frag = document.createDocumentFragment();
+    list.forEach((f, idx) => {
+      const sysCol = DF_SYSTEM_COLORS[f.system] || "#fbbf24";
+      const rkBase = (f.rank || "S").replace(/[+-]$/, "");
+      const rc = (TIER_META[rkBase] || TIER_META.S).color;
+      const ownerObj = charByKey[f.ownerKey];
+
+      const card = document.createElement("article");
+      card.className = "df-card";
+      card.style.setProperty("--sys-col", sysCol);
+      card.style.setProperty("--rc", rc);
+
+      card.innerHTML = `
+        <div class="df-stage aura-box" data-fx="${f.fx || "conqueror"}" data-rank="${rkBase}" style="--aura:${sysCol}">
+          <div class="aura-layer aura-ring" aria-hidden="true"></div>
+          <span class="df-sys-chip">${f.subType}</span>
+          <span class="df-rank-chip">${f.rank}</span>
+          <span class="df-num-tag">#${String(DEVIL_FRUITS.indexOf(f) + 1).padStart(2, "0")}</span>
+          ${f.awakened ? '<span class="df-awake-pill">🔥 THỨC TỈNH</span>' : ""}
+          <img src="${f.png}?v=2" alt="${f.name} — ${f.nameVi}" width="174" height="174" loading="lazy">
+        </div>
+        <div class="df-body">
+          <h3>${f.name}</h3>
+          <p class="df-vi-name">${f.nameVi}</p>
+          <div class="df-shape-box"><strong>🎨 Hình dáng độc bản:</strong> ${f.shapeDesc}</div>
+          <p class="df-ability">${f.abilities}</p>
+          <p class="df-awake-note">⚡ ${f.awakening}</p>
+          <div class="df-footer">
+            <div class="df-owner-meta">
+              <span>Chủ sở hữu ${f.pastOwner && f.pastOwner !== "—" ? `(Trước: ${f.pastOwner})` : "hiện tại"}</span>
+              <strong>${f.ownerName}</strong>
+            </div>
+            ${ownerObj ? `<button type="button" class="btn-df-owner" data-owner="${f.ownerKey}">👤 Hồ Sơ</button>` : ""}
+          </div>
+        </div>
+      `;
+
+      const ownerBtn = card.querySelector(".btn-df-owner");
+      if (ownerBtn && ownerObj) {
+        ownerBtn.addEventListener("click", () => openCharModal(ownerObj));
+      }
+      frag.appendChild(card);
+    });
+    grid.appendChild(frag);
+  }
+
+  function renderDevilFruitsView() {
+    if (!dfRenderedOnce) {
+      dfRenderedOnce = true;
+
+      const sysWrap = document.getElementById("dfSystemCards");
+      if (sysWrap) {
+        sysWrap.innerHTML = "";
+        for (const s of DF_SYSTEMS) {
+          const card = document.createElement("article");
+          card.className = "df-sys-card";
+          card.style.setProperty("--sc", s.color);
+          card.innerHTML = `
+            <div class="df-sys-top">
+              <h3 class="df-sys-title"><span aria-hidden="true">${s.icon}</span> ${s.name}</h3>
+              <span class="df-sys-badge">${s.badge}</span>
+            </div>
+            <p class="df-sys-desc">${s.desc}</p>
+            <p class="df-sys-awake"><strong>⚡ Điểm nổi bật:</strong> ${s.awakening}</p>
+          `;
+          sysWrap.appendChild(card);
+        }
+      }
+
+      const pillsWrap = document.getElementById("dfFilterPills");
+      if (pillsWrap) {
+        pillsWrap.innerHTML = "";
+        for (const pf of DF_FILTERS) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `df-pill-btn ${pf.id === activeDfFilter ? "is-active" : ""}`;
+          btn.textContent = pf.label;
+          btn.addEventListener("click", () => {
+            activeDfFilter = pf.id;
+            pillsWrap.querySelectorAll(".df-pill-btn").forEach((b) => b.classList.remove("is-active"));
+            btn.classList.add("is-active");
+            renderDevilFruitsGrid();
+          });
+          pillsWrap.appendChild(btn);
+        }
+      }
+
+      const dfSearch = document.getElementById("dfSearchInput");
+      if (dfSearch) {
+        dfSearch.addEventListener("input", () => {
+          activeDfQuery = dfSearch.value;
+          renderDevilFruitsGrid();
+        });
+      }
+    }
+    renderDevilFruitsGrid();
+  }
+
+  // =========================================================================
+  // 10. VIEW 6: THOUSAND SUNNY INTERACTIVE SHIP INTERIOR & 12 ROOMS EXPLORER
+  // =========================================================================
+  let sunnyRenderedOnce = false;
+  let activeSunnyRoomIdx = 0;
+
+  function selectSunnyRoom(idx) {
+    if (!SUNNY_DATA || !SUNNY_DATA.rooms.length) return;
+    const rooms = SUNNY_DATA.rooms;
+    activeSunnyRoomIdx = ((idx % rooms.length) + rooms.length) % rooms.length;
+    const r = rooms[activeSunnyRoomIdx];
+
+    const imgEl = document.getElementById("sunnyRoomImg");
+    imgEl.src = `${r.image}?v=2`;
+    imgEl.alt = `${r.name} — Nội thất Thousand Sunny`;
+    document.getElementById("sunnyRoomNum").textContent = `PHÒNG ${r.num} / ${rooms.length}`;
+    document.getElementById("sunnyRoomDeck").textContent = `${r.deck} · ${r.zone}`;
+    document.getElementById("sunnyRoomTitle").textContent = r.name;
+    document.getElementById("sunnyRoomSub").textContent = r.nameEn;
+    document.getElementById("sunnyRoomSummary").textContent = r.summary;
+    document.getElementById("sunnyRoomHighlight").textContent = `⭐ Điểm độc đáo: ${r.highlight}`;
+
+    const fnList = document.getElementById("sunnyRoomFuncs");
+    fnList.innerHTML = "";
+    for (const fn of r.functions || []) {
+      const li = document.createElement("li");
+      li.textContent = fn;
+      fnList.appendChild(li);
+    }
+
+    const crewWrap = document.getElementById("sunnyRoomCrew");
+    crewWrap.innerHTML = "";
+    for (const key of r.owners || []) {
+      const ch = charByKey[key];
+      if (!ch) continue;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sunny-crew-btn";
+      btn.innerHTML = `<img src="${ch.png}?v=5" alt="${ch.name}" width="32" height="36"><span>${ch.name.split("(")[0].trim()}</span>`;
+      btn.addEventListener("click", () => openCharModal(ch));
+      crewWrap.appendChild(btn);
+    }
+
+    document.querySelectorAll(".sunny-pin").forEach((pin, i) => {
+      pin.classList.toggle("is-active", i === activeSunnyRoomIdx);
+      pin.setAttribute("aria-pressed", String(i === activeSunnyRoomIdx));
+    });
+    document.querySelectorAll(".sunny-room-thumb").forEach((card, i) => {
+      card.classList.toggle("is-active", i === activeSunnyRoomIdx);
+      card.setAttribute("aria-pressed", String(i === activeSunnyRoomIdx));
+    });
+  }
+
+  function renderSunnyView() {
+    if (!SUNNY_DATA) return;
+    if (!sunnyRenderedOnce) {
+      sunnyRenderedOnce = true;
+
+      // Spec chips
+      const specsWrap = document.getElementById("sunnySpecsBar");
+      if (specsWrap) {
+        const sp = SUNNY_DATA.specs;
+        const specEntries = [
+          ["🚢 Tên Chiến Hạm", sp.name],
+          ["🔧 Thợ Đóng Tàu", sp.shipwright],
+          ["🌳 Vật Liệu", sp.material],
+          ["📐 Kích Thước", sp.type],
+          ["⚡ Động Cơ", sp.propulsion],
+          ["💥 Hỏa Lực", sp.armament],
+        ];
+        specsWrap.innerHTML = specEntries
+          .map(([k, v]) => `<div class="sunny-spec-chip"><span>${k}</span><strong>${v}</strong></div>`)
+          .join("");
+      }
+
+      // Interactive pins on Cutaway Ship Blueprint
+      const pinsLayer = document.getElementById("sunnyPinsLayer");
+      const gridWrap = document.getElementById("sunnyRoomsGrid");
+      if (pinsLayer) pinsLayer.innerHTML = "";
+      if (gridWrap) gridWrap.innerHTML = "";
+
+      SUNNY_DATA.rooms.forEach((r, idx) => {
+        if (pinsLayer) {
+          const pin = document.createElement("button");
+          pin.type = "button";
+          pin.className = "sunny-pin";
+          pin.style.left = `${r.bp.x}%`;
+          pin.style.top = `${r.bp.y}%`;
+          pin.style.setProperty("--pc", r.color);
+          pin.title = `Phòng ${r.num}: ${r.name}`;
+          pin.setAttribute("aria-label", `Xem phòng ${r.num}: ${r.name}`);
+          pin.textContent = r.num;
+          pin.addEventListener("click", () => selectSunnyRoom(idx));
+          pinsLayer.appendChild(pin);
+        }
+
+        if (gridWrap) {
+          const card = document.createElement("button");
+          card.type = "button";
+          card.className = "sunny-room-thumb";
+          card.style.setProperty("--rc", r.color);
+          card.innerHTML = `
+            <div class="sunny-thumb-img-wrap">
+              <img src="${r.image}?v=2" alt="${r.name}" width="320" height="190" loading="lazy">
+              <span class="sunny-thumb-num">PHÒNG ${r.num}</span>
+            </div>
+            <div class="sunny-thumb-info">
+              <strong>${r.name}</strong>
+              <small>${r.deck} · ${r.zone}</small>
+            </div>
+          `;
+          card.addEventListener("click", () => {
+            selectSunnyRoom(idx);
+            document.getElementById("sunnySpotlightCard")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+          gridWrap.appendChild(card);
+        }
+      });
+
+      document.getElementById("btnSunnyPrev")?.addEventListener("click", () => selectSunnyRoom(activeSunnyRoomIdx - 1));
+      document.getElementById("btnSunnyNext")?.addEventListener("click", () => selectSunnyRoom(activeSunnyRoomIdx + 1));
+    }
+
+    selectSunnyRoom(activeSunnyRoomIdx);
+  }
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    const outside = (e, dialog) => {
+      const r = dialog.getBoundingClientRect();
+      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    };
+    for (const dlg of [charModal, landmarkModal]) {
+      if (!dlg) continue;
+      let pressedOutside = false;
+      dlg.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dlg); });
+      dlg.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dlg)) dlg.close(); });
+    }
+  }
+
+  renderSagaBar();
+  selectArc(ARCS[0].id);
+  renderEvolutionView();
+  applyCharFilters(true);
+
+  const initialView = new URLSearchParams(window.location.search).get("view");
+  if (initialView && viewSections[initialView]) {
+    switchView(initialView);
+  }
+})();

@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="dark">
+  <title>One Piece Grand Atlas · Hành Trình 2.5D (Tập 1 → Elbaf) &amp; Toàn Bộ Nhân Vật PNG</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@600;700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../universe-bar.css?v=20261218">
+  <link rel="stylesheet" href="styles.css?v=20261218">
+</head>
+<body class="has-universe-bar">
+  <a href="#main-content" class="skip-link visually-hidden">Chuyển đến nội dung chính</a>
+  <nav class="universe-bar" aria-label="Chuyển đổi Vũ trụ Anime">
+    <div class="universe-bar-inner">
+      <a class="universe-brand" href="../">
+        <span class="universe-brand-dot" aria-hidden="true"></span>
+        <span>ANIME GRAND UNIVERSE</span>
+        <span class="universe-brand-sub">· HUB</span>
+      </a>
+      <ul class="universe-links">
+        <li><a href="../" data-universe="hub"><span aria-hidden="true">🏠</span><span>Trang Chủ</span></a></li>
+        <li><a href="./" data-universe="onepiece" aria-current="page"><span aria-hidden="true">🏴‍☠️</span><span>One Piece Grand Atlas</span><span class="universe-pill">34 Đảo</span></a></li>
+        <li><a href="../conan/" data-universe="conan"><span aria-hidden="true">🔎</span><span>Detective Conan Archive</span><span class="universe-pill">47 Tỉnh</span></a></li>
+      </ul>
+    </div>
+  </nav>
+  <div class="ocean-bg" aria-hidden="true"></div>
+  <div class="ocean-glow ocean-glow-gold" aria-hidden="true"></div>
+  <div class="ocean-glow ocean-glow-cyan" aria-hidden="true"></div>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true">
+            <circle cx="24" cy="24" r="21" fill="#0f172a" stroke="#fbbf24" stroke-width="2.5"/>
+            <ellipse cx="24" cy="26" rx="16" ry="5.5" fill="#fbbf24" stroke="#92400e" stroke-width="1.5"/>
+            <path d="M12 24 C12 13, 36 13, 36 24 Z" fill="#fde047" stroke="#92400e" stroke-width="1.5"/>
+            <rect x="12.5" y="21" width="23" height="3.8" rx="1.5" fill="#dc2626"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ONE PIECE <span class="brand-gold">GRAND ATLAS</span></h1>
+          <p>Hành Trình 2.5D Từ Tập 1 (Foosha) → Elbaf &amp; Toàn Bộ Nhân Vật Tiến Hóa PNG</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-tab is-active" data-view="voyage" aria-pressed="true">
+          <span class="tab-ico" aria-hidden="true">🗺️</span>
+          <span>Bản Đồ 3D</span>
+          <span class="tab-pill" id="navArcCount">34 Đảo</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="evolutions" aria-pressed="false">
+          <span class="tab-ico" aria-hidden="true">⚡</span>
+          <span>Tiến Hóa PNG</span>
+          <span class="tab-pill" id="navEvoCount">24</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="characters" aria-pressed="false">
+          <span class="tab-ico" aria-hidden="true">🏴‍☠️</span>
+          <span>Nhân Vật</span>
+          <span class="tab-pill" id="navCharCount">1.611</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="tierlist" aria-pressed="false">
+          <span class="tab-ico" aria-hidden="true">🏆</span>
+          <span>Hạng EX→F</span>
+          <span class="tab-pill">30 Bậc</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="devilfruits" aria-pressed="false">
+          <span class="tab-ico" aria-hidden="true">🍇</span>
+          <span>Trái Ác Quỷ</span>
+          <span class="tab-pill" id="navFruitCount">150 Trái</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="sunny" aria-pressed="false">
+          <span class="tab-ico" aria-hidden="true">🚢</span>
+          <span>Thousand Sunny</span>
+          <span class="tab-pill">12 Phòng</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-main" tabindex="-1">
+    <!-- ===================================================================
+         VIEW 1: 2.5D GRAND VOYAGE & ISOMETRIC VILLAGE / ISLAND MAPS
+         =================================================================== -->
+    <section id="view-voyage" class="view-section is-active" aria-labelledby="voyageHeading">
+      <div class="hero-strip">
+        <div class="hero-strip-text">
+          <div class="kicker-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            CHAP 1 (FOOSHA) → ELBAF (HIỆN TẠI) → 🌟 GIẢ TƯỞNG LODESTAR &amp; LAUGH TALE
+          </div>
+          <h2 id="voyageHeading">Hành Trình Đại Hải Trình <span class="text-gold">2.5D Isometric</span></h2>
+          <p>
+            Khám phá từng hòn đảo từ Tập 1 → Elbaf và <strong>2 Arc Giả Tưởng Hồi Kết (Lodestar &amp; Laugh Tale)</strong> với bản đồ 3D, nội thất bên trong địa điểm và <strong>nhân vật PNG đúng thời điểm từng đảo</strong>!
+          </p>
+        </div>
+        <div class="hero-strip-actions">
+          <button type="button" class="btn-gold" id="btnAutoVoyage">
+            <span aria-hidden="true">⛵</span> <span id="autoVoyageLabel">Chạy Hành Trình (Tập 1 → Laugh Tale)</span>
+          </button>
+          <button type="button" class="btn-outline" id="btnJumpElbaf">
+            <span aria-hidden="true">🌳</span> Chap Elbaf Hiện Tại
+          </button>
+          <button type="button" class="btn-outline" id="btnJumpPostElbaf">
+            <span aria-hidden="true">🌟</span> Arc Sau Elbaf (Lodestar → Laugh Tale)
+          </button>
+        </div>
+      </div>
+
+      <!-- Saga Filter Pills -->
+      <div class="saga-bar" id="sagaBar" role="group" aria-label="Lọc theo Saga"></div>
+
+      <!-- 2.5D Grand Line World Overview Map -->
+      <div class="world-map-card">
+        <div class="card-bar">
+          <div class="card-bar-left">
+            <h3>🌊 Bản Đồ Thế Giới Đại Hải Trình (East Blue → Paradise → New World → Elbaf)</h3>
+            <span class="hint-text">Bấm vào hòn đảo bất kỳ để phóng vào bản đồ 2.5D chi tiết</span>
+          </div>
+          <div class="card-bar-right">
+            <button type="button" class="btn-mini" id="btnPrevArc" aria-label="Arc trước">← Arc Trước</button>
+            <span class="arc-step-badge" id="arcStepBadge">1 / 32</span>
+            <button type="button" class="btn-mini" id="btnNextArc" aria-label="Arc tiếp theo">Arc Sau →</button>
+          </div>
+        </div>
+        <div class="world-canvas-wrap">
+          <canvas id="worldMapCanvas" aria-label="Bản đồ 2.5D lộ trình hải trình One Piece từ Làng Foosha đến Elbaf"></canvas>
+        </div>
+      </div>
+
+      <!-- Main Split: Interactive 2.5D Isometric Island Village Map + Inspector Panel -->
+      <div class="island-workspace">
+        <!-- Left/Main 2.5D Isometric Canvas Stage -->
+        <div class="iso-stage-card">
+          <div class="iso-toolbar">
+            <div class="iso-title-group">
+              <span class="arc-order-pill" id="isoArcOrder">ARC #01</span>
+              <div>
+                <h3 id="isoArcTitle">Làng Foosha &amp; Shells Town</h3>
+                <p id="isoArcMeta" class="iso-meta">East Blue · Chap 1–7 · Tập 1–3</p>
+              </div>
+            </div>
+
+            <div class="iso-controls" role="toolbar" aria-label="Điều khiển bản đồ 3D">
+              <button type="button" class="ctrl-btn" id="btnRotLeft" aria-label="Xoay bản đồ sang trái">⟲ Xoay</button>
+              <button type="button" class="ctrl-btn" id="btnRotRight" aria-label="Xoay bản đồ sang phải">⟳ Xoay</button>
+              <button type="button" class="ctrl-btn" id="btnZoomOut" aria-label="Thu nhỏ">−</button>
+              <button type="button" class="ctrl-btn" id="btnZoomIn" aria-label="Phóng to">+</button>
+              <button type="button" class="ctrl-btn" id="btnResetCam" aria-label="Đặt lại góc nhìn">↺ Reset</button>
+              <button type="button" class="ctrl-btn is-on" id="btnTogglePirates" aria-pressed="true">🏴‍☠️ Cư Dân</button>
+              <button type="button" class="ctrl-btn is-on" id="btnToggleHomes" aria-pressed="true">🏠 Chỗ Ở</button>
+              <button type="button" class="ctrl-btn is-on" id="btnToggleDense" aria-pressed="true">👥 Đông Đúc (48) · Bấm để Phủ Toàn Đảo!</button>
+              <button type="button" class="ctrl-btn is-on" id="btnToggleVillages" aria-pressed="true">🏘️ Làng</button>
+              <button type="button" class="ctrl-btn" id="btnToggleNight" aria-pressed="false">🌙 Đêm</button>
+            </div>
+          </div>
+
+          <div class="iso-canvas-wrap">
+            <canvas id="islandMapCanvas" aria-label="Bản đồ 2.5D chi tiết ngôi làng, ngôi nhà, địa điểm nổi tiếng và hải tặc"></canvas>
+            <!-- Floating Hover / Selected Landmark Callout -->
+            <div class="iso-callout" id="isoCallout" hidden>
+              <div class="callout-tag" id="calloutTag">ĐỊA ĐIỂM NỔI TIẾNG</div>
+              <h4 id="calloutTitle">Cối Xay Gió Làng Foosha</h4>
+              <p id="calloutDesc">Biểu tượng cao nhất của Làng Foosha.</p>
+            </div>
+            <!-- Legend Strip -->
+            <div class="iso-legend" aria-label="Chú giải phe phái">
+              <span><i class="dot" style="--c:#fbbf24"></i> Mũ Rơm</span>
+              <span><i class="dot" style="--c:#ef4444"></i> Tứ Hoàng</span>
+              <span><i class="dot" style="--c:#a855f7"></i> Thất Vũ Hải</span>
+              <span><i class="dot" style="--c:#38bdf8"></i> Hải Quân</span>
+              <span><i class="dot" style="--c:#f59e0b"></i> Khổng Lồ Elbaf</span>
+              <span><i class="dot" style="--c:#f43f5e"></i> Kỵ Sĩ Thánh / Boss</span>
+            </div>
+          </div>
+
+          <!-- Instant Submap Portal Strip right beneath the 3D Island Map -->
+          <div class="island-submap-strip" aria-label="Vào nhanh Submap bên trong từng địa điểm">
+            <span class="submap-strip-lbl">🚪 Vào Submap Bên Trong:</span>
+            <div class="submap-strip-pills" id="islandSubmapBar"></div>
+          </div>
+        </div>
+
+        <!-- Right Inspector Sidebar: Arc Lore, Villages, Famous Houses, Pirates on Map -->
+        <aside class="inspector-panel" aria-label="Thông tin chi tiết hòn đảo">
+          <div class="inspector-scroll">
+            <div class="bounty-banner" id="arcBountyBanner">
+              <span class="bounty-lbl">CỘT MỐC TRUY NÃ &amp; SỰ KIỆN</span>
+              <strong id="arcBountyText">0 Belly</strong>
+            </div>
+
+            <p class="arc-summary" id="arcSummary"></p>
+
+            <div class="inspector-block">
+              <div class="block-head">
+                <h4>🏘️ Ngôi Làng &amp; Khu Vực Trong Đảo</h4>
+                <span class="count-pill" id="villageCount">0</span>
+              </div>
+              <ul class="village-list" id="villageList"></ul>
+            </div>
+
+            <div class="inspector-block">
+              <div class="block-head">
+                <h4>🏛️ Ngôi Nhà &amp; Địa Điểm Nổi Tiếng (2.5D)</h4>
+                <span class="count-pill" id="buildingCount">0</span>
+              </div>
+              <ul class="building-list" id="buildingList"></ul>
+            </div>
+
+            <div class="inspector-block">
+              <div class="block-head">
+                <h4>🏴‍☠️ Cư Dân &amp; Hải Tặc Sống Trên Đảo Này</h4>
+                <span class="count-pill" id="mapPirateCount">0</span>
+              </div>
+              <div class="resident-search-wrap">
+                <label for="islandResidentSearch" class="visually-hidden">Tìm cư dân trên đảo này</label>
+                <input type="search" id="islandResidentSearch" class="resident-search-input" placeholder="Tìm nhanh trong hàng chục/trăm cư dân đảo này...">
+              </div>
+              <ul class="map-pirate-list" id="mapPirateList"></ul>
+              <button type="button" class="btn-mini btn-show-more-res" id="btnShowMoreResidents" hidden>Xem thêm cư dân trên đảo</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Chronological 32-Arc Voyage Timeline Strip -->
+      <div class="timeline-rail-wrap">
+        <div class="rail-head">
+          <h3>📜 Mục Lục Toàn Bộ 34 Chặng Hành Trình (Chap 1 → Elbaf → 🌟 Lodestar &amp; Laugh Tale)</h3>
+          <span class="hint-text">Cuộn ngang hoặc bấm để chuyển hòn đảo tức thì</span>
+        </div>
+        <ol class="arc-rail" id="arcRail"></ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 2: CHARACTER EVOLUTION TIMELINES (TRANSPARENT FULL-BODY PNG)
+         =================================================================== -->
+    <section id="view-evolutions" class="view-section" aria-labelledby="evoHeading" hidden>
+      <div class="hero-strip">
+        <div class="hero-strip-text">
+          <div class="kicker-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            PNG TÁCH NỀN TOÀN THÂN · TỪNG GIAI ĐOẠN TIẾN HÓA SỨC MẠNH
+          </div>
+          <h2 id="evoHeading">Giai Đoạn Tiến Hóa Nhân Vật <span class="text-gold">One Piece (PNG)</span></h2>
+          <p>
+            So sánh trọn vẹn từng cấp độ tiến hóa dạng <strong>PNG tách nền trong suốt</strong> từ Tập 1 (East Blue) → Gear 2/3 → Post-Timeskip → Gear 4 → <strong>Gear 5 Thần Mặt Trời Nika</strong> → <strong>Trang phục Viking Elbaf</strong> của Băng Mũ Rơm, Tứ Hoàng và các huyền thoại!
+          </p>
+        </div>
+      </div>
+
+      <!-- Interactive Spotlight Evolution Stage Viewer -->
+      <div class="evo-spotlight" id="evoSpotlight">
+        <div class="evo-selector-bar" id="evoSelectorBar" role="group" aria-label="Chọn nhân vật xem tiến hóa"></div>
+        <div class="evo-stage-body" id="evoStageBody"></div>
+      </div>
+
+      <!-- Complete Multi-Stage Evolution Cards Grid -->
+      <div class="section-subhead">
+        <h3>🧬 Tất Cả Chuỗi Tiến Hóa Nổi Bật (Bấm để phóng to &amp; xem chi tiết)</h3>
+      </div>
+      <div class="evo-cards-grid" id="evoCardsGrid"></div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 3: ALL 466 ONE PIECE CHARACTERS (MAIN + SUPPORTING PNG)
+         =================================================================== -->
+    <section id="view-characters" class="view-section" aria-labelledby="charsHeading" hidden>
+      <div class="hero-strip">
+        <div class="hero-strip-text">
+          <div class="kicker-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            BÁCH KHOA NHÂN VẬT CHÍNH &amp; PHỤ · TỪ LÃNH ĐỊA EAST BLUE ĐẾN ELBAF
+          </div>
+          <h2 id="charsHeading">Toàn Bộ <span class="text-gold" id="totalCharNum">1,610</span> Nhân Vật One Piece <span class="text-cyan">Canon PNG</span></h2>
+          <p>
+            Đầy đủ <strong>1.600+ nhân vật chính truyện (Canon) từ Tập 1 (Làng Foosha) → Chap Elbaf hiện tại</strong> — mỗi nhân vật đều có ảnh PNG tách nền, chỗ sinh sống cụ thể trên bản đồ đảo 3D và hồ sơ chi tiết khi bấm vào!
+          </p>
+        </div>
+      </div>
+
+      <search class="filter-bar">
+        <div class="search-field">
+          <label for="charSearchInput">Tìm kiếm nhân vật (Tên, biệt hiệu, Trái Ác Quỷ, phe phái)</label>
+          <input type="search" id="charSearchInput" placeholder="VD: Luffy, Zoro, Loki, Shanks, Vegapunk, Elbaf, Gear 5...">
+        </div>
+        <div class="filter-selects">
+          <div class="select-wrap">
+            <label for="factionFilter">Phe phái</label>
+            <select id="factionFilter">
+              <option value="all">Tất cả phe phái</option>
+              <option value="strawhat">Băng Mũ Rơm (Straw Hats)</option>
+              <option value="yonko">Các Băng Tứ Hoàng (Yonko)</option>
+              <option value="warlord">Thất Vũ Hải &amp; Cross Guild</option>
+              <option value="supernova">Thế Hệ Tồi Tệ Nhất</option>
+              <option value="marine">Hải Quân &amp; SWORD</option>
+              <option value="giant">Vương Quốc Người Khổng Lồ Elbaf</option>
+              <option value="holyknight">Kỵ Sĩ Thánh &amp; Ngũ Lão Tinh</option>
+              <option value="ally">Đồng Minh &amp; Quân Cách Mạng</option>
+              <option value="villain">Hải Tặc &amp; Nhân Vật Phụ</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label for="tierFilter">Hạng sức mạnh (EX → F)</label>
+            <select id="tierFilter">
+              <option value="all">Tất cả hạng (EX+ → F-)</option>
+              <option value="EX">Hạng EX (EX+ / EX / EX-)</option>
+              <option value="SSS">Hạng SSS (SSS+ / SSS / SSS-)</option>
+              <option value="SS">Hạng SS (SS+ / SS / SS-)</option>
+              <option value="S">Hạng S (S+ / S / S-)</option>
+              <option value="A">Hạng A (A+ / A / A-)</option>
+              <option value="B">Hạng B (B+ / B / B-)</option>
+              <option value="C">Hạng C (C+ / C / C-)</option>
+              <option value="D">Hạng D (D+ / D / D-)</option>
+              <option value="E">Hạng E (E+ / E / E-)</option>
+              <option value="F">Hạng F (F+ / F / F-)</option>
+            </select>
+          </div>
+          <div class="select-wrap">
+            <label for="evoOnlyFilter">Phân loại</label>
+            <select id="evoOnlyFilter">
+              <option value="all">Toàn bộ (1.600+ Chính + Phụ)</option>
+              <option value="fullbody">Chỉ Full-Body Toàn Thân PNG</option>
+              <option value="evo">Chỉ nhân vật có nhiều cấp Tiến Hóa PNG</option>
+              <option value="featured">Nhân vật Chính &amp; Chủ chốt</option>
+              <option value="elbaf">Nhân vật Arc Elbaf mới nhất</option>
+            </select>
+          </div>
+        </div>
+        <div class="filter-actions-row">
+          <div class="filter-status" aria-live="polite" id="charFilterStatus">Đang hiển thị 1.610 nhân vật</div>
+          <button type="button" class="btn-surge" id="btnPowerSurge" aria-pressed="true">⚡ Hiệu Ứng Haki: BẬT</button>
+        </div>
+      </search>
+
+      <div class="char-grid" id="charGrid"></div>
+
+      <div class="load-more-wrap" id="loadMoreWrap">
+        <button type="button" class="btn-gold" id="btnLoadMore">Xem thêm nhân vật PNG</button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 4: POWER TIER LIST EX+ -> F- (30 SUB-RANKS + HEX RADAR)
+         =================================================================== -->
+    <section id="view-tierlist" class="view-section" aria-labelledby="tierHeading" hidden>
+      <div class="hero-strip">
+        <div class="hero-strip-text">
+          <div class="kicker-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            HỆ THỐNG PHÂN HẠNG 30 BẬC: EX · SSS · SS · S · A · B · C · D · E · F
+          </div>
+          <h2 id="tierHeading">Bảng Xếp Hạng Sức Mạnh One Piece <span class="text-gold">EX+ → F−</span></h2>
+          <p>
+            Mỗi bậc gồm 3 phân mức rõ ràng: <strong>(+) Cao nhất của bậc</strong> · <strong>(Thường) Chuẩn bậc</strong> · <strong>(−) Hơi nhỉnh / Cận bậc</strong>. Bấm vào nhân vật bất kỳ để xem <strong>Biểu Đồ Lục Giác Sức Mạnh</strong>, hiệu ứng Haki và chỗ sinh sống trên đảo 3D!
+          </p>
+        </div>
+        <div class="tier-legend-pills">
+          <span class="mod-pill mod-plus"><strong>+</strong> Cao nhất lĩnh vực</span>
+          <span class="mod-pill mod-base"><strong>Chuẩn</strong> Bình thường bậc</span>
+          <span class="mod-pill mod-minus"><strong>−</strong> Hơi nhỉnh / Cận bậc</span>
+        </div>
+      </div>
+
+      <div class="tier-jump-bar" id="tierJumpBar" role="group" aria-label="Nhảy nhanh tới bậc sức mạnh"></div>
+      <div class="tier-rows-container" id="tierRowsContainer"></div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 5: DEVIL FRUIT SYSTEM ENCYCLOPEDIA (36 UNIQUE NON-REPEATING PNGs)
+         =================================================================== -->
+    <section id="view-devilfruits" class="view-section" aria-labelledby="dfHeading" hidden>
+      <div class="hero-strip">
+        <div class="hero-strip-text">
+          <div class="kicker-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            TOÀN BỘ 150 TRÁI ÁC QUỶ CANON (TẬP 1 → ELBAF) · 150 HÌNH DÁNG PNG ĐỘC BẢN KHÔNG TRÙNG LẶP
+          </div>
+          <h2 id="dfHeading">Hệ Thống <span class="text-gold">Trái Ác Quỷ</span> (Akuma no Mi · 150 Trái Canon)</h2>
+          <p>
+            Đầy đủ toàn bộ <strong>150 Trái Ác Quỷ chính truyện tính đến Chap Elbaf hiện tại</strong> — gồm <strong>92 Paramecia · 45 Zoan (Thường / Cổ Đại / Thần Thoại: Nika, Nidhöggr, Kirin, Ratatoskr...) · 13 Logia</strong>, kèm cơ chế <strong>Thức Tỉnh (Awakening)</strong> và <strong>150 thiết kế hình dạng &amp; hoa văn xoắn ốc PNG hoàn toàn khác nhau không trùng lặp</strong>!
+          </p>
+        </div>
+      </div>
+
+      <!-- 4 System Classification Cards -->
+      <div class="df-systems-grid" id="dfSystemCards"></div>
+
+      <!-- Search & Filter Bar -->
+      <search class="filter-bar df-filter-bar">
+        <div class="search-field">
+          <label for="dfSearchInput">Tìm kiếm Trái Ác Quỷ (Tên trái, chủ sở hữu, hình dáng, kỹ năng)</label>
+          <input type="search" id="dfSearchInput" placeholder="VD: Nika, Ope Ope, Kaido, Logia, trái tim, nấm, thức tỉnh...">
+        </div>
+        <div class="df-filter-pills" id="dfFilterPills" role="group" aria-label="Lọc theo hệ Trái Ác Quỷ"></div>
+        <div class="filter-status" aria-live="polite" id="dfFilterStatus">Đang hiển thị 150 Trái Ác Quỷ độc bản</div>
+      </search>
+
+      <!-- 150 Unique Non-Repeating Devil Fruits Grid -->
+      <div class="df-grid" id="dfGrid"></div>
+    </section>
+
+    <!-- ===================================================================
+         VIEW 6: THOUSAND SUNNY INTERACTIVE SHIP INTERIOR & 12 ROOMS EXPLORER
+         =================================================================== -->
+    <section id="view-sunny" class="view-section" aria-labelledby="sunnyHeading" hidden>
+      <div class="hero-strip">
+        <div class="hero-strip-text">
+          <div class="kicker-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            THOUSAND SUNNY · CHIẾN HẠM GỖ BẢO THỤ ADAM · 12 PHÒNG &amp; HỆ THỐNG SOLDIER DOCK
+          </div>
+          <h2 id="sunnyHeading">Khám Phá Bên Trong Tàu <span class="text-gold">Thousand Sunny</span></h2>
+          <p>
+            Bấm trực tiếp vào <strong>12 chấm phòng trên sơ đồ cắt lớp thân tàu</strong> hoặc chọn nhanh từ danh sách bên dưới để xem <strong>hình ảnh nội thất Anime chi tiết</strong>, <strong>chức năng vận hành từng phòng</strong>, mật mã tủ lạnh Sanji, hệ thống <strong>Soldier Dock Kênh 0→4</strong> và động cơ <strong>Coup de Burst</strong>!
+          </p>
+        </div>
+        <div class="hero-strip-actions">
+          <button type="button" class="btn-outline" id="btnSunnyPrev">← Phòng Trước</button>
+          <button type="button" class="btn-gold" id="btnSunnyNext">Tham Quan Phòng Tiếp →</button>
+        </div>
+      </div>
+
+      <!-- Technical Ship Spec Bar -->
+      <div class="sunny-specs-bar" id="sunnySpecsBar"></div>
+
+      <!-- Interactive Split: Cutaway Ship Blueprint + Selected Room Interior Spotlight -->
+      <div class="sunny-explorer-grid">
+        <div class="sunny-blueprint-card">
+          <div class="sunny-card-head">
+            <h3>🗺️ Sơ Đồ Cắt Lớp Thousand Sunny (Bấm Chọn Phòng)</h3>
+            <span class="hint-text">12 vị trí chuẩn thiết kế của Franky</span>
+          </div>
+          <div class="sunny-blueprint-stage" id="sunnyBlueprintStage">
+            <!-- Styled Architectural Cutaway SVG of Thousand Sunny -->
+            <svg viewBox="0 0 600 370" class="sunny-cutaway-svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="sunnySky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0c2650"/>
+                  <stop offset="72%" stop-color="#143b73"/>
+                  <stop offset="73%" stop-color="#0a2d5a"/>
+                  <stop offset="100%" stop-color="#061936"/>
+                </linearGradient>
+                <linearGradient id="adamWood" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#c27a3e"/>
+                  <stop offset="100%" stop-color="#7c3f16"/>
+                </linearGradient>
+                <linearGradient id="sailGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fffbeb"/>
+                  <stop offset="100%" stop-color="#fde68a"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="370" rx="16" fill="url(#sunnySky)"/>
+              <!-- Ocean Waves -->
+              <path d="M0,275 Q60,265 120,275 T240,275 T360,275 T480,275 T600,275 L600,370 L0,370 Z" fill="#0d4f8b" opacity="0.55"/>
+              <path d="M0,295 Q75,286 150,295 T300,295 T450,295 T600,295 L600,370 L0,370 Z" fill="#08325c" opacity="0.72"/>
+              <!-- Main Mast & Crow's Nest Tower -->
+              <rect x="292" y="42" width="16" height="160" rx="4" fill="#9a5625" stroke="#fde68a" stroke-width="1.2"/>
+              <rect x="266" y="34" width="68" height="32" rx="12" fill="#1e3a5f" stroke="#fbbf24" stroke-width="2"/>
+              <path d="M266,46 L334,46" stroke="#38bdf8" stroke-width="2" opacity="0.65"/>
+              <!-- Main Sail & Fore Sail -->
+              <path d="M292,76 Q220,104 238,162 L292,154 Z" fill="url(#sailGrad)" opacity="0.22" stroke="#fde68a" stroke-width="1.2"/>
+              <path d="M308,76 Q372,102 356,160 L308,154 Z" fill="url(#sailGrad)" opacity="0.22" stroke="#fde68a" stroke-width="1.2"/>
+              <!-- Aft Mast & Rear Tower (Library + Bathhouse) -->
+              <rect x="385" y="108" width="128" height="86" rx="14" fill="#7c3f16" stroke="#fbbf24" stroke-width="2"/>
+              <path d="M385,148 L513,148" stroke="#fde68a" stroke-width="1.4" stroke-dasharray="4 3" opacity="0.65"/>
+              <!-- Bathhouse Dome on top stern -->
+              <path d="M446,108 Q484,78 518,108 Z" fill="#b45309" stroke="#fde68a" stroke-width="1.6"/>
+              <!-- Forward Deck Cabin (Women's & Men's Quarters) -->
+              <rect x="122" y="152" width="118" height="58" rx="10" fill="#8b4513" stroke="#fbbf24" stroke-width="1.8"/>
+              <!-- Green Lawn Main Deck Strip -->
+              <rect x="124" y="192" width="388" height="14" rx="5" fill="#22c55e" stroke="#bbf7d0" stroke-width="1.2"/>
+              <!-- Main Ship Hull Cutaway -->
+              <path d="M88,200 L526,200 Q542,272 478,308 L156,308 Q96,274 88,200 Z" fill="url(#adamWood)" stroke="#fbbf24" stroke-width="2.6"/>
+              <!-- Internal Deck Divider Lines -->
+              <line x1="112" y1="252" x2="514" y2="252" stroke="#fef3c7" stroke-width="1.4" stroke-dasharray="5 4" opacity="0.6"/>
+              <line x1="215" y1="204" x2="215" y2="304" stroke="#fef3c7" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45"/>
+              <line x1="382" y1="204" x2="382" y2="304" stroke="#fef3c7" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45"/>
+              <!-- Soldier Dock Circular Turntable in Lower Core -->
+              <circle cx="300" cy="286" r="36" fill="#0f172a" stroke="#f97316" stroke-width="2.4" opacity="0.88"/>
+              <circle cx="300" cy="286" r="14" fill="#f97316" opacity="0.4"/>
+              <!-- Aquarium Bar Blue Glass Compartment -->
+              <rect x="392" y="212" width="106" height="46" rx="10" fill="#0284c7" opacity="0.55" stroke="#38bdf8" stroke-width="1.8"/>
+              <!-- Iconic Lion Figurehead (Bow Left) -->
+              <circle cx="88" cy="186" r="30" fill="#f59e0b" stroke="#fef08a" stroke-width="2.4"/>
+              <circle cx="88" cy="186" r="19" fill="#fde047" stroke="#92400e" stroke-width="1.6"/>
+              <circle cx="82" cy="182" r="2.6" fill="#1e293b"/>
+              <circle cx="94" cy="182" r="2.6" fill="#1e293b"/>
+              <circle cx="88" cy="193" r="5" fill="#7c2d12"/>
+              <!-- Coup de Burst Stern Exhaust -->
+              <path d="M524,226 L562,216 L562,248 L524,238 Z" fill="#38bdf8" opacity="0.45" stroke="#7dd3fc" stroke-width="1.5"/>
+              <!-- Subtle Deck Labels -->
+              <text x="88" y="232" text-anchor="middle" fill="#fde68a" font-size="9" font-weight="800">MŨI SƯ TỬ</text>
+              <text x="540" y="268" text-anchor="middle" fill="#7dd3fc" font-size="8.2" font-weight="800">COUP DE BURST</text>
+              <text x="300" y="338" text-anchor="middle" fill="#fdba74" font-size="9" font-weight="800">SOLDIER DOCK KÊNH 0 → 4</text>
+            </svg>
+            <div class="sunny-pins-layer" id="sunnyPinsLayer"></div>
+          </div>
+          <div class="sunny-mini-legend">
+            <span>👆 Bấm bất kỳ nút số <strong>01 → 12</strong> trên thân tàu để xem nội thất &amp; chức năng phòng!</span>
+          </div>
+        </div>
+
+        <!-- Room Interior Spotlight Panel -->
+        <article class="sunny-spotlight-card" id="sunnySpotlightCard">
+          <div class="sunny-hero-media">
+            <img id="sunnyRoomImg" src="" alt="" width="720" height="420">
+            <div class="sunny-media-badges">
+              <span class="sunny-num-pill" id="sunnyRoomNum">PHÒNG 01</span>
+              <span class="sunny-deck-pill" id="sunnyRoomDeck">Boong Chính</span>
+            </div>
+          </div>
+          <div class="sunny-spotlight-body">
+            <div class="sunny-title-row">
+              <div>
+                <h3 id="sunnyRoomTitle">Boong Cỏ Xanh &amp; Đầu Sư Tử Gaon Cannon</h3>
+                <p id="sunnyRoomSub" class="sunny-room-sub">Lawn Deck &amp; Lion Figurehead</p>
+              </div>
+            </div>
+            <p id="sunnyRoomSummary" class="sunny-room-summary"></p>
+            <div class="sunny-highlight-pill" id="sunnyRoomHighlight"></div>
+            <div class="sunny-func-box">
+              <h4>⚙️ Chức Năng &amp; Cơ Chế Nổi Bật Của Phòng</h4>
+              <ul id="sunnyRoomFuncs" class="sunny-func-list"></ul>
+            </div>
+            <div class="sunny-crew-box">
+              <h4>🏴‍☠️ Thành Viên Gắn Liền (Bấm Xem Hồ Sơ)</h4>
+              <div id="sunnyRoomCrew" class="sunny-crew-row"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Visual 12-Room Quick-Browse Strip -->
+      <div class="section-subhead">
+        <h3>🚪 Toàn Bộ 12 Phòng &amp; Khoang Tàu Thousand Sunny (Chọn Nhanh)</h3>
+      </div>
+      <div class="sunny-rooms-grid" id="sunnyRoomsGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>One Piece Grand Atlas · Hành trình 3D Ultra-HD từ Tập 1 (Foosha) → Elbaf → 🌟 Giả Tưởng Lodestar &amp; Laugh Tale · 34 Đảo 16:9 · 1.611 Nhân Vật PNG · 150 Trái Ác Quỷ Độc Bản · 12 Phòng Thousand Sunny</p>
+  </footer>
+
+  <!-- Native Accessible Modal Dialog for Character & Evolution Inspection -->
+  <dialog id="charModal" class="char-modal" closedby="any" aria-labelledby="modalCharName">
+    <div class="modal-shell">
+      <div class="modal-top">
+        <div>
+          <span class="modal-faction-pill" id="modalFactionPill">Băng Mũ Rơm</span>
+          <h1 id="modalCharName">Monkey D. Luffy</h1>
+          <p class="modal-epithet" id="modalEpithet">Tứ Hoàng · Thần Mặt Trời Nika</p>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="modal-close-btn" aria-label="Đóng hồ sơ nhân vật">✕</button>
+        </form>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-visual-col">
+          <div class="png-stage-frame aura-box" id="modalPngFrame" data-fx="conqueror" data-rank="EX">
+            <div class="png-checker" aria-hidden="true"></div>
+            <div class="aura-layer aura-ring" aria-hidden="true"></div>
+            <div class="aura-layer aura-sparks" aria-hidden="true"></div>
+            <img id="modalCharImg" src="" alt="" width="320" height="360">
+            <span class="rank-badge-lg" id="modalRankBadge">EX</span>
+            <span class="png-badge" id="modalFxBadge">HAKI BÁ VƯƠNG</span>
+          </div>
+          <div class="modal-evo-tabs" id="modalEvoTabs" role="group" aria-label="Chọn giai đoạn tiến hóa"></div>
+          <!-- 6-Axis Hexagonal Power Radar Chart -->
+          <div class="hex-radar-card">
+            <div class="hex-radar-head">
+              <h2>Biểu Đồ Lục Giác Sức Mạnh</h2>
+              <span class="hex-ovr-pill" id="modalOvrPill">OVR 98</span>
+            </div>
+            <div id="modalHexRadar" class="hex-radar-svg-wrap"></div>
+            <p class="hex-mod-note" id="modalRankNote">Bậc EX · Chuẩn lĩnh vực</p>
+          </div>
+        </div>
+
+        <div class="modal-info-col">
+          <div class="wanted-strip">
+            <span class="wanted-label">TRUY NÃ (BOUNTY)</span>
+            <strong id="modalBounty">3,000,000,000 Belly</strong>
+          </div>
+
+          <dl class="dossier-specs">
+            <div class="home-spec-box"><dt>🏠 Chỗ Sinh Sống / Nơi Cư Trú</dt><dd id="modalHomePlace">—</dd></div>
+            <div><dt>Xuất hiện đầu tiên</dt><dd id="modalDebut">—</dd></div>
+            <div><dt>Trái Ác Quỷ</dt><dd id="modalFruit">—</dd></div>
+            <div><dt>Haki &amp; Kỹ năng</dt><dd id="modalHaki">—</dd></div>
+            <div><dt>Giai đoạn đang xem</dt><dd id="modalStageName">—</dd></div>
+          </dl>
+
+          <div class="stage-desc-box">
+            <h2>Mô Tả Giai Đoạn &amp; Hồ Sơ Nhân Vật</h2>
+            <p id="modalStagePower" class="stage-power-line"></p>
+            <p id="modalStageDesc"></p>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-gold" id="btnJumpCharArc">📍 Phóng Tới Chỗ Sinh Sống Trên Đảo 3D</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Native Accessible Interactive INDOOR SUBMAP Modal (<dialog>) -->
+  <dialog id="landmarkModal" class="landmark-modal" closedby="any" aria-labelledby="lmTitle">
+    <div class="lm-shell">
+      <!-- Submap Navigation Toolbar -->
+      <div class="submap-topbar">
+        <div class="submap-top-left">
+          <form method="dialog">
+            <button type="submit" class="ctrl-btn submap-back-btn">← Về Bản Đồ Đảo</button>
+          </form>
+          <div class="lm-badges">
+            <span class="lm-arc-badge" id="lmArcBadge">ARC #01</span>
+            <span class="lm-village-badge" id="lmVillageBadge">🏘️ Làng Foosha</span>
+          </div>
+        </div>
+        <div class="submap-top-controls" role="toolbar" aria-label="Điều khiển bản đồ con 2.5D">
+          <button type="button" class="ctrl-btn" id="btnSubmapPrev" aria-label="Địa điểm trước">← Địa Điểm Trước</button>
+          <button type="button" class="ctrl-btn" id="btnSubmapNext" aria-label="Địa điểm tiếp">Sau →</button>
+          <button type="button" class="ctrl-btn is-on" id="btnSubmapViewMode" aria-pressed="true">🗺️ Bản Đồ 2.5D</button>
+          <button type="button" class="ctrl-btn" id="btnSubmapRot" aria-label="Xoay bản đồ con">⟳ Xoay</button>
+          <button type="button" class="ctrl-btn" id="btnSubmapZoomOut" aria-label="Thu nhỏ">−</button>
+          <button type="button" class="ctrl-btn" id="btnSubmapZoomIn" aria-label="Phóng to">+</button>
+          <button type="button" class="ctrl-btn" id="btnSubmapReset" aria-label="Đặt lại góc nhìn">↺ Reset</button>
+          <button type="button" class="ctrl-btn is-on" id="btnSubmapChars" aria-pressed="true">👥 Nhân Vật</button>
+          <button type="button" class="ctrl-btn is-on" id="btnSubmapHotspots" aria-pressed="true">🚪 Phòng</button>
+          <button type="button" class="ctrl-btn" id="btnSubmapTorch" aria-pressed="false">🕯️ Đêm</button>
+          <form method="dialog">
+            <button type="submit" class="modal-close-btn" aria-label="Đóng Submap địa điểm">✕</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- True Interactive 2.5D/3D Indoor Cutaway Floorplan SUBMAP Canvas! -->
+      <div class="submap-stage" id="submapStage">
+        <canvas id="submapCanvas" class="submap-canvas" aria-label="Bản đồ con 2.5D cắt lớp nội thất bên trong địa điểm có thể phóng to, kéo thả và bấm vào phòng hoặc nhân vật"></canvas>
+
+        <!-- Top-Left Title HUD inside Submap -->
+        <div class="submap-title-hud">
+          <span class="lm-atmos-pill" id="lmAtmosphere">🗺️ Bản đồ con 2.5D cắt lớp bên trong</span>
+          <h1 id="lmTitle">Quán Rượu Partys Bar</h1>
+          <p id="lmIndoorTitle" class="lm-indoor-subtitle">Bản Đồ 2.5D Bên Trong Quán Rượu Partys Bar</p>
+        </div>
+
+        <!-- Floating Submap Inspector Callout (Top-Right, never covers characters) -->
+        <div class="submap-callout" id="submapCallout" hidden>
+          <div class="submap-callout-tag" id="submapCalloutTag">🚪 CHI TIẾT PHÒNG</div>
+          <p id="submapCalloutText"></p>
+        </div>
+
+        <div class="submap-hint-bar">
+          <span>🖱️ <strong>Kéo thả</strong> để di chuyển · <strong>Cuộn chuột</strong> phóng to 3.8x · Bấm vào <strong>phòng 🚪 / bí mật ✨ / nhân vật PNG</strong> ngay trên bản đồ cắt lớp!</span>
+        </div>
+      </div>
+
+      <div class="lm-body">
+        <p id="lmSummary" class="lm-summary"></p>
+
+        <div class="lm-columns">
+          <div class="lm-col">
+            <div class="lm-box">
+              <h2>🚪 Mô Tả Kiến Trúc &amp; Không Gian Bên Trong (Indoor)</h2>
+              <ul id="lmRoomsList" class="lm-rooms-list"></ul>
+            </div>
+            <div class="lm-box">
+              <h2>✨ Bảo Vật · Di Vật &amp; Chi Tiết Đặc Trưng</h2>
+              <ul id="lmArtifactsList" class="lm-artifacts-list"></ul>
+            </div>
+          </div>
+
+          <div class="lm-col">
+            <div class="lm-box lm-events-box">
+              <h2>📜 Sự Kiện Lịch Sử Nổi Bật Bên Trong</h2>
+              <p id="lmEvents"></p>
+            </div>
+            <div class="lm-box">
+              <h2>🏴‍☠️ Nhân Vật Đang Hiện Diện Trong Submap Này</h2>
+              <div id="lmResidentsGrid" class="lm-residents-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="data/voyage_arcs.js?v=20261218"></script>
+  <script src="data/characters_db.js?v=20261218"></script>
+  <script src="data/indoor_scenes.js?v=20261218b"></script>
+  <script src="data/devil_fruits.js?v=20261218"></script>
+  <script src="data/thousand_sunny.js?v=20261218"></script>
+  <script src="map25d.js?v=20261218"></script>
+  <script src="app.js?v=20261218"></script>
+</body>
+</html>

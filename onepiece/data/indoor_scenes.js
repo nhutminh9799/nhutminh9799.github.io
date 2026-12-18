@@ -1,0 +1,923 @@
+/* ============================================================================
+   ONE PIECE GRAND ATLAS — LANDMARK & INDOOR INTERIOR DATABASE
+   Covers all 129 landmarks across all 32 arcs (Chapter 1 -> Elbaf)
+   with 24 bespoke hand-painted anime interior scenes + room-by-room indoor lore
+   ============================================================================ */
+
+window.ONEPIECE_INDOORS = (function () {
+  // Exact per-building bespoke indoor profiles (iconics across every saga)
+  const BY_BUILDING_ID = {
+    // --- ROMANCE DAWN ---
+    partys_bar: {
+      image: "assets/indoors/partys_bar.png",
+      indoorTitle: "Không Gian Bên Trong Quán Rượu Partys Bar",
+      atmosphere: "Ấm cúng · Mùi gỗ sồi, rượu rum & tiếng cười hải tặc",
+      summary: "Quán rượu gỗ mộc mạc nhưng ấm áp nhất Làng Foosha do chị Makino làm chủ — nơi Băng Tóc Đỏ đóng quân suốt một năm và cũng là căn phòng định mệnh nơi cậu bé Luffy 7 tuổi ăn nhầm Trái Gomu Gomu no Mi (Hito Hito no Mi, Model: Nika) trong chiếc rương gỗ đặt ngay trên quầy bar.",
+      rooms: [
+        "Quầy bar gỗ dài chữ L: Kệ trưng bày hàng chục chai rượu East Blue, bình sữa tươi cho Luffy và sổ ghi nợ 'Kho Báu Tương Lai' của cậu bé.",
+        "Khu bàn ghế gỗ sồi trung tâm: Nơi Shanks, Benn Beckman, Lucky Roux và Yasopp từng ngồi nâng ly cùng dân làng Foosha và chạm trán sơn tặc Higuma.",
+        "Góc tủ rương chiến lợi phẩm: Vị trí từng đặt chiếc rương chứa Trái Ác Quỷ màu tím xoắn ốc mà Shanks cướp từ tàu CP9 (Who's-Who).",
+        "Gác xép sinh hoạt tầng 2: Phòng ở gọn gàng của Makino với cửa sổ gỗ nhìn thẳng ra Cối Xay Gió và vịnh biển Dawn Island."
+      ],
+      artifacts: [
+        "Chiếc rương gỗ trống từng chứa Trái Gomu Gomu no Mi",
+        "Hóa đơn ghi nợ bằng... lời hứa trở thành Vua Hải Tặc của Luffy",
+        "Bức ảnh truy nã đầu tiên của Luffy (30 triệu Belly) dán trang trọng sau quầy"
+      ],
+      events: "Luffy tự rạch vết sẹo dưới mắt trái để chứng minh lòng dũng cảm, ăn Trái Ác Quỷ huyền thoại và nghe Shanks kể chuyện Đại Hải Trình."
+    },
+    windmill_foosha: {
+      image: "assets/indoors/partys_bar.png",
+      indoorTitle: "Bên Trong Tháp Cối Xay Gió Làng Foosha",
+      atmosphere: "Gió biển lồng lộng · Mùi bột mì & bánh răng gỗ cổ",
+      summary: "Biểu tượng cao nhất của Làng Foosha. Bên trong tháp là hệ thống trục bánh răng gỗ khổng lồ quay nhịp nhàng nhờ gió biển East Blue, đồng thời là đài quan sát cao nhất nơi Luffy thuở nhỏ thường trèo lên ngóng tàu hải tặc ngoài khơi.",
+      rooms: [
+        "Tầng trệt nghiền bột: Cối đá tròn khổng lồ, bao tải lúa mì xếp dọc tường đá và mùi thơm rơm khô đồng quê.",
+        "Tầng trục truyền động gỗ: Hệ thống bánh răng, dây chão và trục xoay nối thẳng ra bốn cánh quạt vải bạt trắng bên ngoài.",
+        "Ban công đỉnh tháp: Cửa chớp gỗ mở ra toàn cảnh Làng Foosha, Núi Colubo và mũi đá nơi Shanks trao lại chiếc Mũ Rơm."
+      ],
+      artifacts: ["Hệ thống bánh răng gỗ sồi 50 năm tuổi", "Kính viễn vọng đồng cũ của dân làng gác bờ biển"],
+      events: "Điểm ngắm hoàng hôn quen thuộc của Luffy và nơi dân làng chạy lên reo hò mỗi khi báo hải âu đưa tin về chiến công mới của Băng Mũ Rơm."
+    },
+    dadan_hut: {
+      image: "assets/indoors/elbaf_viking_hall.png",
+      indoorTitle: "Bên Trong Căn Cứ Sơn Tặc Gia Đình Dadan (Núi Colubo)",
+      atmosphere: "Ồn ào · Khói bếp thịt thú rừng & đậm tình huynh đệ ASL",
+      summary: "Ngôi nhà gỗ rộng lớn nằm sâu giữa rừng già Núi Colubo do bà trùm sơn tặc Curly Dadan cai quản. Dù mang tiếng ổ sơn tặc, đây thực chất là mái ấm tuổi thơ rộn rã tiếng cãi vã và tiếng cười của ba anh em kết nghĩa Ace – Sabo – Luffy.",
+      rooms: [
+        "Phòng sinh hoạt chung & Bếp lửa lớn: Chiếc bàn dài nơi Ace, Sabo và Luffy tranh nhau từng miếng thịt lợn rừng, cá sấu khổng lồ săn được ngoài rừng.",
+        "Phòng ngủ tập thể tầng trên: Ba chiếc đệm kề sát nhau đầy vết sứt mẻ do ba cậu nhóc luyện tập đấu vật mỗi tối.",
+        "Kho cất vũ khí & Chiến lợi phẩm: Chất đầy ống sắt của Sabo, gậy gỗ của Ace và các tấm áp phích truy nã Garp ném lại."
+      ],
+      artifacts: ["Ba chén rượu sake kết nghĩa anh em ASL (cất giữ tại gốc cây gần nhà)", "Tờ báo đưa tin Luffy sống sót sau Marineford thấm đẫm nước mắt của Dadan"],
+      events: "Phó Đô Đốc Garp gửi gắm Ace và Luffy tại đây; ba anh em lớn lên, rèn luyện sinh tồn trước khi lần lượt dong buồm ra khơi."
+    },
+    marine_base_153: {
+      image: "assets/indoors/marineford_warroom.png",
+      indoorTitle: "Bên Trong Căn Cứ Hải Quân Chi Nhánh 153 (Shells Town)",
+      atmosphere: "Nghiêm nghị · Tường đá trắng & cờ Hải Quân",
+      summary: "Pháo đài Hải Quân nằm trên ngọn đồi cao nhất Shells Town, từng bị Đại Tá Morgan Tay Rìu cai trị bằng thiết quân luật trước khi bị Luffy và Zoro lật đổ.",
+      rooms: [
+        "Văn phòng Chỉ huy tầng thượng: Đặt bàn làm việc bằng đá cẩm thạch và lối thẳng ra sân thượng dựng bức tượng khổng lồ của Morgan.",
+        "Phòng giam & Kho vũ khí: Nơi cất giữ ba thanh kiếm (trong đó có Wado Ichimonji) của Roronoa Zoro trước khi Luffy lấy lại.",
+        "Doanh trại thủy binh: Sảnh điểm danh nơi Koby lần đầu khoác lên bộ quân phục Hải Quân và nhận cái chào quân lễ danh dự."
+      ],
+      artifacts: ["Cọc gỗ hành quyết ngoài sân cỏ nơi Zoro chịu đói 9 ngày", "Quân hàm lính mới đầu tiên của Koby"],
+      events: "Luffy giải cứu Zoro, đánh bại Đại Tá Morgan, chính thức chiêu mộ kiếm sĩ đầu tiên của Băng Mũ Rơm và mở ra giấc mơ Đô Đốc của Koby."
+    },
+
+    // --- BARATIE ---
+    baratie_ship: {
+      image: "assets/indoors/baratie_hall.png",
+      indoorTitle: "Bên Trong Nhà Hàng Biển Baratie (Đại Sảnh & Căn Bếp Chiến Trường)",
+      atmosphere: "Náo nhiệt · Hương thơm ẩm thực biển thượng hạng & mùi thuốc súng",
+      summary: "Nhà hàng nổi khổng lồ hình cá khổng lồ neo giữa biển East Blue do 'Chân Đỏ' Zeff sáng lập. Không gian bên trong lộng lẫy như nhà hàng 5 sao nhưng các đầu bếp lại là những gã giang hồ sẵn sàng tung cước dạy dỗ thực khách quỵt tiền.",
+      rooms: [
+        "Đại sảnh ăn uống tròn tầng 1: Sàn gỗ bóng loáng, đèn chùm pha lê biển, bàn phủ khăn trắng thanh lịch và cửa kính tròn ngắm sóng đại dương.",
+        "Căn bếp mở rực lửa: Hàng chục chảo gang, lò nướng hải sản khổng lồ và đảo bếp nơi Sanji rèn luyện nghệ thuật nấu nướng đỉnh cao để tìm All Blue.",
+        "Tầng hầm cơ khí 'Vây Chiến Đấu': Khoang kỹ thuật bật ra hai sàn đấu nổi bằng gỗ bên mạn tàu dùng để tiếp đón các băng hải tặc gây rối.",
+        "Kho thực phẩm lạnh & Phòng Chủ tiệm Zeff: Nơi cất giữ công thức ẩm thực biển quý hiếm và chiếc nhật ký hành trình Grand Line của Zeff."
+      ],
+      artifacts: ["Tấm đĩa hải sản miễn phí Sanji nấu cho Gin lúc đói lả", "Thực đơn hải sản huyền thoại của Baratie"],
+      events: "Zoro quyết đấu định mệnh với Đệ Nhất Kiếm Sĩ Dracule Mihawk; Luffy hạ Don Krieg; Sanji quỳ lạy cảm tạ ân tình nuôi dưỡng của Zeff để lên đường tìm All Blue."
+    },
+
+    // --- ARLONG PARK ---
+    arlong_tower: {
+      image: "assets/indoors/arlong_map_room.png",
+      indoorTitle: "Bên Trong Tháp Arlong Park & Phòng Bản Đồ Tầng Thượng Của Nami",
+      atmosphere: "Ngột ngạt u tối · Mùi giấy mực cũ & dấu ấn 8 năm nước mắt",
+      summary: "Tòa tháp bê tông 5 tầng kiểu chùa cá mập thống trị đảo Conomi. Tầng trệt là hồ bơi nối thẳng ra biển của băng Người Cá, còn căn phòng đỉnh tháp là 'nhà tù không song sắt' nơi Nami bị ép vẽ hải đồ suốt 8 năm ròng để chuộc lại Làng Cocoyasi.",
+      rooms: [
+        "Phòng Bản Đồ Tầng Thượng (Nami's Map Room): Chiếc bàn vẽ gỗ dài ngập ngụa thước đo, la bàn, bút lông chấm mực đỏ-đen và những giá sách chất cao tới trần chứa hàng nghìn tấm hải đồ bị khóa chặt.",
+        "Đại sảnh ngai vàng Arlong: Căn phòng rộng ốp đá vảy cá với chiếc ghế bành lớn và lối đi nối thẳng ra hồ bơi lộ thiên.",
+        "Tầng kho chứa vũ khí & Tiền cống nạp: Nơi Arlong cất thanh đại đao răng cưa Kiribachi và sổ thu thuế hàng tháng của 20 ngôi làng."
+      ],
+      artifacts: ["Cây bút vẽ nhuốm máu của Nami", "Tủ gỗ chứa hàng nghìn hải đồ bị Luffy dùng 'Gomu Gomu no Ono' đập tan nát để giải phóng Nami"],
+      events: "Luffy đập vỡ toàn bộ căn phòng bản đồ cùng tòa tháp Arlong Park bằng cú đá rìu từ trời giáng, hét vang: 'Nami, cậu là đồng đội của tớ!'."
+    },
+
+    // --- DRUM ISLAND ---
+    drum_castle: {
+      image: "assets/indoors/drum_clinic.png",
+      indoorTitle: "Bên Trong Lâu Đài Drum & Phòng Y Khoa Bác Sĩ Kureha",
+      atmosphere: "Ấm áp giữa bão tuyết · Mùi thảo dược & ánh lửa lò sưởi",
+      summary: "Tòa lâu đài đá cổ nằm chót vót trên đỉnh núi Drum Rockies cao 5.000m. Sau khi Wapol bỏ chạy, Bác sĩ Kureha biến nơi đây thành trung tâm nghiên cứu y học và phòng điều trị ấm áp, đồng thời là nơi Tony Tony Chopper học trọn bộ y thuật cứu người.",
+      rooms: [
+        "Phòng Khám & Điều Chế Thảo Dược: Đầy ắp giá sách y học hàng trăm năm tuổi, hàng trăm lọ thủy tinh đựng thuốc, cối giã thảo dược và chiếc lò sưởi rực lửa sưởi ấm cho Nami.",
+        "Phòng Thí Nghiệm Rumble Ball của Chopper: Góc bàn gỗ nhỏ với kính hiển vi, ống nghiệm và bản ghi chép công thức viên thuốc biến hình 7 cấp độ.",
+        "Tháp Canh Cờ Hải Tặc Hiriluk: Nơi đặt chiếc đại bác bắn loại bột hóa học biến tuyết rơi toàn vương quốc thành hoa anh đào hồng rực."
+      ],
+      artifacts: ["Lá cờ hải tặc đầu lâu hoa anh đào của Bác sĩ Hiriluk", "Công thức bột hoa anh đào 30 năm nghiên cứu"],
+      events: "Luffy leo tay trần lên vách núi băng 5.000m cõng Nami và Sanji, bảo vệ lá cờ của Hiriluk và chiêu mộ bác sĩ tuần lộc Chopper."
+    },
+
+    // --- ALABASTA ---
+    alubarna_palace: {
+      image: "assets/indoors/alubarna_tomb.png",
+      indoorTitle: "Bên Trong Hoàng Cung Alubarna & Lăng Mộ Hoàng Gia (Hầm Poneglyph)",
+      atmosphere: "Uy nghiêm cổ kính · Ánh nắng sa mạc & bí mật 800 năm dưới lòng đất",
+      summary: "Hoàng cung tráng lệ mang kiến trúc Ả Rập trắng-vàng của gia tộc Nefertari. Ẩn sâu bên dưới sàn đá của Lăng Mộ Hoàng Gia là căn hầm tối cổ đại cất giữ phiến Poneglyph khắc bí mật về Vũ Khí Cổ Đại Pluton.",
+      rooms: [
+        "Đại Sảnh Ngai Vàng Alubarna: Các cột đá sa thạch chạm khắc hoa văn hoàng gia, mái vòm cao đón nắng sa mạc và thảm nhung đỏ dẫn tới ngai vàng Vua Cobra.",
+        "Phòng Tiệc & Khu Bể Tắm Hoàng Gia: Nơi Băng Mũ Rơm được khoản đãi bữa đại tiệc lịch sử sau khi giải phóng Alabasta khỏi hạn hán.",
+        "Hầm Mộ Hoàng Gia Bí Mật (Tomb of the Kings): Lối cầu thang đá xoắn ốc dẫn xuống căn phòng ngầm tối sẫm, chính giữa đặt khối đá vuông Poneglyph màu xanh đen không thể phá hủy."
+      ],
+      artifacts: ["Phiến Poneglyph Alabasta khắc vị trí Vũ Khí Cổ Đại Pluton", "Lá thư cổ 800 năm của Nữ Hoàng Nefertari D. Lili"],
+      events: "Trận quyết chiến sinh tử giữa Luffy và Thất Vũ Hải Crocodile làm sụp đổ tầng hầm lăng mộ; Nico Robin đọc Poneglyph và quyết định gia nhập Băng Mũ Rơm."
+    },
+
+    // --- SKYPIEA ---
+    shandora_ruins: {
+      image: "assets/indoors/shandora_temple.png",
+      indoorTitle: "Bên Trong Đền Vàng Cổ Đại Shandora & Bệ Chuông Vàng",
+      atmosphere: "Huyền bí chói lọi · Ánh vàng 1.100 năm & dây leo rừng rậm",
+      summary: "Thành phố Vàng huyền thoại từng nằm ở Jaya trước khi bị cột nước Knock Up Stream hất văng lên trời 400 năm trước. Bên trong những ngôi đền bằng vàng nguyên khối là di tích của nền văn minh cổ đại đã chiến đấu bảo vệ Poneglyph.",
+      rooms: [
+        "Đền Thờ Trung Tâm Shandora: Những cột đá khắc hoa văn Maya dát vàng ròng, dây leo xanh khổng lồ xuyên qua mái đá đổ nát đón tia nắng Biển Trắng.",
+        "Bệ Đá Poneglyph & Lời Nhắn Gol D. Roger: Tọa lạc tại chân Chuông Vàng — mang theo dòng chữ Cổ Ngữ do Vua Hải Tặc nhờ Kozuki Oden khắc lại: 'Ta đã đến đây và sẽ dẫn đoạn văn này tới tận cùng thế giới'.",
+        "Kho Vàng Cổ Đại: Nơi những cột vàng khổng lồ nằm ẩn dưới gốc cây đậu khổng lồ Giant Jack."
+      ],
+      artifacts: ["Chuông Vàng Shandora (Ánh Lửa Shandora)", "Phiến Poneglyph tiết lộ vị trí Vũ Khí Cổ Đại Poseidon"],
+      events: "Luffy dùng đòn 'Gomu Gomu no Ogon Rifle' đánh bay Enel vào Chuông Vàng, gióng lên hồi chuông vang vọng khắp Biển Xanh minh oan cho lời hứa 400 năm của Mont Blanc Noland."
+    },
+    giant_jack: {
+      image: "assets/indoors/shandora_temple.png",
+      indoorTitle: "Bên Trong Vòm Đỉnh Cây Đậu Giant Jack & Tháp Chuông Vàng",
+      atmosphere: "Lộng gió trên tầng mây 10.000m · Tiếng chuông vàng vang dội",
+      summary: "Thân cây đậu khổng lồ vươn xuyên qua tầng mây Upper Yard, ôm trọn di tích tháp Chuông Vàng Shandora trên đỉnh cao nhất Skypiea.",
+      rooms: [
+        "Lối leo xoắn ốc bên trong thân cây khổng lồ: Các rãnh vỏ cây rộng như đại lộ nơi xe Waver có thể phóng vút lên trời.",
+        "Đỉnh Tháp Chuông Vàng: Không gian mở dưới bầu trời quang đãng với khối chuông vàng cao hàng chục mét."
+      ],
+      artifacts: ["Quả Chuông Vàng nguyên khối cao hơn 10m", "Hầm khắc chữ của Gol D. Roger"],
+      events: "Màn gióng chuông lịch sử kết thúc cuộc chiến 400 năm giữa người Skypiea và tộc chiến binh Shandia."
+    },
+
+    // --- WATER 7 ---
+    dock_one: {
+      image: "assets/indoors/water7_dock1.png",
+      indoorTitle: "Bên Trong Xưởng Đóng Tàu Dock 1 — Công Ty Galley-La",
+      atmosphere: "Năng động rộn ràng · Mùi gỗ quý, tiếng búa cưa & hơi nước kênh đào",
+      summary: "Xưởng đóng tàu vĩ đại nhất thế giới tại Thủ Đô Nước Water 7. Không gian mái vòm thép-gỗ khổng lồ chứa cùng lúc nhiều con tàu chiến khổng lồ trên hệ thống ụ tàu kênh đào hiện đại.",
+      rooms: [
+        "Ụ Đóng Tàu Chính Dock 1: Kênh nước xanh ngọc dẫn thẳng vào bên trong nhà xưởng, hai bên là giàn giáo gỗ cao vút và cần cẩu khổng lồ.",
+        "Xưởng Chạm Khắc & Bản Vẽ Kỹ Thuật: Nơi các Đốc công hàng đầu (Paulie, Tilestone, Lulu, Kaku, Rob Lucci) đọc bản thiết kế và chế tác mũi tàu.",
+        "Văn phòng Thị trưởng Iceburg (nối liền khu quản trị): Phòng làm việc kiểu Venice sang trọng — nơi từng giấu bản thiết kế Vũ Khí Cổ Đại Pluton."
+      ],
+      artifacts: ["Gỗ Bảo Thụ Adam dùng để đóng Thousand Sunny", "Bản thiết kế gốc Vũ Khí Cổ Đại Pluton (đã bị Franky đốt tại Enies Lobby)"],
+      events: "Trận đột kích bất ngờ của gián điệp CP9 ẩn náu 5 năm; sau đó Franky cùng Iceburg ngày đêm hoàn thiện siêu chiến hạm Thousand Sunny ngay tại bến xưởng."
+    },
+
+    // --- ENIES LOBBY ---
+    tower_justice: {
+      image: "assets/indoors/enies_tower_law.png",
+      indoorTitle: "Bên Trong Tháp Tư Pháp (Tower of Law) — Căn Cứ Bí Mật CP9",
+      atmosphere: "Lạnh lẽo uy nghiêm · Cẩm thạch trắng, thảm đỏ & tiếng sóng gầm",
+      summary: "Tòa pháo đài đồ sộ nằm ngay phía sau Tòa Án Enies Lobby, là đại bản doanh của cơ quan tình báo tuyệt mật CP9 với hàng loạt căn phòng đối đầu sinh tử trước lối dẫn ra Cầu Do Dự.",
+      rooms: [
+        "Phòng Tổng Tư Lệnh Spandam: Trải thảm đỏ uy quyền, đặt tượng công lý, bảng lệnh Buster Call và chiếc Đen Đen Mushi Vàng nguy hiểm.",
+        "Các Phòng Chiến Đấu Tầng 1–3: Nhà bếp nơi Sanji đấu Jabra, phòng tắm hơi của Kalifa, phòng làm việc sụp đổ dưới đường kiếm Asura của Zoro trước Kaku.",
+        "Đường Hầm Dưới Đáy Biển: Hành lang kính-đá ngầm chạy dưới đáy vực xoáy nước nối thẳng sang Trụ Cột Cầu Do Dự — nơi Luffy tung Jet Gatling hạ Rob Lucci."
+      ],
+      artifacts: ["Chùm chìa khóa còng Đá Biển của Nico Robin", "Ốc Sên Truyền Tin Vàng kích hoạt Buster Call"],
+      events: "Băng Mũ Rơm đứng ngang hàng trên nóc Tòa Án tuyên chiến với Chính Phủ Thế Giới; Robin bật khóc hét lên: 'Tôi muốn sống!'."
+    },
+    courthouse: {
+      image: "assets/indoors/enies_tower_law.png",
+      indoorTitle: "Bên Trong Tòa Án Tối Cao Enies Lobby",
+      atmosphere: "Trang nghiêm đáng sợ · Búa phán quyết & tiếng hô 'Có Tội!'",
+      summary: "Phòng xử án khổng lồ với hàng trăm ghế bồi thẩm đoàn (vốn là các tử tù) và ghế Chánh án 3 đầu Baskerville, nơi chưa từng tuyên một bản án vô tội nào trong 800 năm.",
+      rooms: [
+        "Khán phòng xét xử chính: Sàn đá caro đen trắng, bục chánh án khổng lồ và cửa sổ nhìn thẳng ra vực thác không đáy.",
+        "Mái vòm Tòa Án: Nơi Sogeking (Usopp) dùng súng cao su Kabuto bắn cháy lá cờ Chính Phủ Thế Giới từ khoảng cách hàng trăm mét."
+      ],
+      artifacts: ["Chiếc búa xét xử khổng lồ của tòa án Chính Phủ", "Đòn bẩy hạ Cầu Kéo sang Tháp Tư Pháp"],
+      events: "Franky và Gia tộc Franky cùng hai người khổng lồ Oimo – Kashii san phẳng tuyến phòng thủ để mở đường cho Luffy tiến vào Tháp Tư Pháp."
+    },
+
+    // --- THRILLER BARK ---
+    mast_castle: {
+      image: "assets/indoors/thriller_hall.png",
+      indoorTitle: "Bên Trong Lâu Đài Cột Buồm Gothic (Thriller Bark Mansion)",
+      atmosphere: "Rùng rợn huyền bí · Nến tím lập lòe, mạng nhện & tiếng cười 'Kishishishi'",
+      summary: "Tòa lâu đài Gothic khổng lồ dựng ngay trên cột buồm chính của con tàu-hòn đảo lớn nhất thế giới Thriller Bark. Bên trong đầy rẫy những bức tranh biết cử động, hành lang tối tăm và phòng thí nghiệm zombie của Tiến sĩ Hogback.",
+      rooms: [
+        "Đại Sảnh Khiêu Vũ Gothic: Cầu thang xoắn trải thảm nhung đỏ, đèn chùm pha lê bụi bặm, cửa sổ kính màu ánh trăng và hàng chục zombie quý tộc.",
+        "Phòng Thí Nghiệm Phẫu Thuật Dr. Hogback: Căn phòng đầy bàn mổ, ống hóa chất phát sáng nơi Gecko Moria nhét chiếc bóng bị đánh cắp vào xác các huyền thoại.",
+        "Hầm Đóng Băng Khổng Lồ (Oars' Freezer): Kho lạnh khổng lồ chứa xác Quỷ Khổng Lồ Oars — Zombie số 900 mang chiếc bóng của Luffy."
+      ],
+      artifacts: ["Thanh Đại Bảo Kiếm Thu Thủy (Shusui) từ xác Samurai Ryuma", "Chiếc hộp chứa bóng của hơn 100 chiến binh (Nightmare Luffy)"],
+      events: "Băng Mũ Rơm hợp sức đánh bại Oars & Gecko Moria; Zoro gánh trọn toàn bộ nỗi đau của Luffy trước Bartholomew Kuma ('Chẳng có chuyện gì xảy ra cả!'); Brook gia nhập băng."
+    },
+
+    // --- SABAODY ---
+    shakkys_bar: {
+      image: "assets/indoors/shakkys_bar.png",
+      indoorTitle: "Bên Trong Quán Rượu Shakky's Rip-Off Bar (Khu Đước Số 13)",
+      atmosphere: "Sành điệu trầm ấm · Tiếng nhạc jazz nhẹ & bong bóng nhựa cây bay ngoài cửa",
+      summary: "Quán bar ẩn mình yên tĩnh trên sườn đồi rễ cây đước Khu 13 do cựu Nữ hoàng băng Kuja Shakuyaku mở, đồng thời là nơi ở quen thuộc của 'Vua Bóng Tối' Silvers Rayleigh — Thuyền phó Băng Vua Hải Tặc.",
+      rooms: [
+        "Quầy Bar Gỗ Cổ Điển: Ghế bọc da cao, tủ rượu quý sưu tầm từ khắp Tân Thế Giới và hóa đơn tính tiền 'cắt cổ' cho kẻ dám gây sự.",
+        "Góc Bàn Đọc Báo Của Rayleigh: Nơi thuyền phó Băng Roger nhâm nhi rượu mạnh, đọc tin về 11 Siêu Tân Tinh và trò chuyện cùng Luffy về Gol D. Roger.",
+        "Cửa sổ lớn nhìn ra Rừng Đước: Thấy rõ hàng ngàn bong bóng khổng lồ bay lên từ rễ cây Yarukiman."
+      ],
+      artifacts: ["Tấm thẻ Vivre Card của Silvers Rayleigh chia cho từng thành viên Băng Mũ Rơm", "Bộ dụng cụ bọc bong bóng tàu lặn xuống Đảo Người Cá"],
+      events: "Rayleigh hé lộ bí mật về Gol D. Roger, Thế Kỷ Trống và One Piece — nhưng Luffy từ chối nghe đáp án vì muốn tự mình phiêu lưu."
+    },
+
+    // --- IMPEL DOWN ---
+    newkama_hall: {
+      image: "assets/indoors/newkama_land.png",
+      indoorTitle: "Bên Trong Tầng 5.5 Bí Mật — Thiên Đường Newkama Land",
+      atmosphere: "Rực rỡ sôi động · Đèn sân khấu lấp lánh giữa lòng địa ngục đá",
+      summary: "Khu vườn bí mật nằm kẹt giữa Tầng 5 (Địa Ngục Băng Giá) và Tầng 6 (Địa Ngục Vĩnh Hằng) do một tù nhân có năng lực đào hầm tạo ra và Nữ Hoàng Emporio Ivankov biến thành đại sảnh tiệc tùng bất tận ngoài tầm kiểm soát của cai ngục.",
+      rooms: [
+        "Đại Sảnh Sân Khấu & Tiệc Tùng: Bàn tiệc dài đầy rượu ngon và thịt nướng, ánh đèn màu lấp lánh cùng màn hình giám sát trộm toàn bộ camera của Impel Down.",
+        "Phòng Điều Trị Hormone của Ivankov: Căn phòng y tế đặc biệt nơi Luffy trải qua hơn 20 giờ đấu tranh sinh tử chống lại kịch độc Hydra của Magellan bằng Hormone Chữa Lành.",
+        "Đường Ống Bí Mật Thông Tầng 6: Lối đi bí mật dẫn Luffy, Ivankov và Inazuma xuống thẳng ngục sâu giải cứu Jinbe và Crocodile."
+      ],
+      artifacts: ["Hệ thống màn hình theo dõi trực tiếp mọi tầng Impel Down", "Tờ báo cập nhật giờ hành quyết Portgas D. Ace"],
+      events: "Bon Clay cõng Luffy hấp hối vượt qua bão tuyết Tầng 5 đến đây; Ivankov cứu sống Luffy và lập nên Liên Minh Vượt Ngục Lịch Sử."
+    },
+
+    // --- MARINEFORD ---
+    marine_hq_mf: {
+      image: "assets/indoors/marineford_warroom.png",
+      indoorTitle: "Bên Trong Pháo Đài Tổng Bộ Hải Quân Marineford (Đại Sảnh Công Lý)",
+      atmosphere: "Uy nghiêm tối thượng · Bức thư pháp 'CHÍNH NGHĨA' & bản đồ chiến lược",
+      summary: "Trái tim quyền lực của Hải Quân trước Timeskip, thiết kế theo kiến trúc thành quách Nhật Bản hùng vĩ. Bên trong chứa phòng họp chiến lược của Thủy Sư Đô Đốc Sengoku, 3 Đô Đốc và nơi tập hợp Thất Vũ Hải trước trận Thượng Đỉnh.",
+      rooms: [
+        "Đại Sảnh Tác Chiến (Great War Room): Treo bức thư pháp khổng lồ '正義' (Chính Nghĩa), giữa phòng là bàn sa bàn bản đồ Vịnh Lưỡi Liềm Marineford dùng để dàn trận chống Râu Trắng.",
+        "Phòng Làm Việc Thủy Sư Đô Đốc: Nơi Sengoku ra mệnh lệnh chiến dịch và trao đổi trực tiếp với Ngũ Lão Tinh qua Ốc Sên Truyền Tin.",
+        "Hành Lang Thông Ra Đài Hành Quyết: Lối dẫn trực tiếp từ tháp chính ra bục gỗ cao nơi Portgas D. Ace bị giam giữ trước 100.000 tinh binh Hải Quân."
+      ],
+      artifacts: ["Sa bàn tác chiến Trận Chiến Thượng Đỉnh Marineford", "Lá cờ Hải Quân và bức đại tự Chính Nghĩa"],
+      events: "Nơi vạch ra kế hoạch bao vây Băng Tứ Hoàng Râu Trắng; bị cú đấm Gura Gura no Mi của Râu Trắng đánh nứt đôi trong trận chiến thay đổi kỷ nguyên."
+    },
+
+    // --- FISH-MAN ISLAND ---
+    ryugu_palace: {
+      image: "assets/indoors/ryugu_throne.png",
+      indoorTitle: "Bên Trong Long Cung Ryugu & Tháp Vỏ Cứng Công Chúa Shirahoshi",
+      atmosphere: "Lung linh huyền ảo · Ánh sáng dưới đáy biển 10.000m & san hô phát sáng",
+      summary: "Cung điện dưới đáy đại dương bọc trong bong bóng khí khổng lồ của Vua Neptune. Nội thất được xây hoàn toàn từ san hô hồng ngọc, ngọc trai khổng lồ và các dòng nước lưu thông nối liền từng căn phòng lộng lẫy.",
+      rooms: [
+        "Đại Sảnh Ngai Vàng San Hô: Mái vòm trong suốt nhìn thấy đàn cá voi và rạn san hô phát quang bên ngoài, chính giữa đặt chiếc ngai sò khổng lồ của Vua Neptune.",
+        "Tháp Vỏ Cứng (Hard-Shell Tower): Căn phòng khổng lồ phủ vải lụa và cửa thép dày nơi Công chúa Nhân ngư Shirahoshi (Vũ Khí Cổ Đại Poseidon) ẩn náu suốt 10 năm tránh lời nguyền Vander Decken.",
+        "Hầm Kho Báu Hoàng Gia & Rương Tamatebako: Nơi lưu giữ kho vàng khổng lồ cùng chiếc rương truyền thuyết chứa thuốc tăng lực Energy Steroid (và quả bom do Bộ trưởng gài)."
+      ],
+      artifacts: ["Chiếc rương báu Tamatebako", "Đinh ba hoàng gia Neptune & Lời thề hòa bình của Hoàng hậu Otohime"],
+      events: "Luffy đánh thức lòng dũng cảm của Shirahoshi, ngăn chặn cuộc đảo chính của Hody Jones và tuyên bố biến Đảo Người Cá thành lãnh thổ dưới sự bảo hộ của mình."
+    },
+
+    // --- PUNK HAZARD ---
+    caesar_lab: {
+      image: "assets/indoors/punk_sad_lab.png",
+      indoorTitle: "Bên Trong Tổ Hợp Phòng Thí Nghiệm Caesar Clown (Nhà Máy SAD)",
+      atmosphere: "Hóa học lạnh lẽo · Ánh đèn xanh lục neon, ống khí độc & bồn SAD",
+      summary: "Khu phức hợp nghiên cứu khổng lồ từng thuộc về Tiến sĩ Vegapunk nay bị nhà khoa học điên Caesar Clown chiếm dụng để chế tạo khí độc Shinokuni và dung dịch SAD sản xuất Trái Ác Quỷ Nhân Tạo SMILE cho Doflamingo và Kaido.",
+      rooms: [
+        "Tòa Nhà R — Phòng Sản Xuất SAD: Căn phòng khổng lồ chứa bồn thủy tinh khổng lồ đầy dung dịch phát sáng màu lục-vàng và hàng trăm ống dẫn áp suất cao — nơi Trafalgar Law chém đứt đôi cả ngọn núi.",
+        "Phòng Kẹo Trẻ Em (Biscuits Room): Căn phòng vẽ tranh cổ tích nhưng thực chất là nơi giam giữ những đứa trẻ bị ép ăn kẹo chứa chất gây nghiện NHC10 để thí nghiệm hóa khổng lồ.",
+        "Phòng Điều Khiển Khí Độc & Màn Hình Phát Sóng Thế Giới Ngầm: Nơi Caesar trình diễn vũ khí hủy diệt trước các trùm Thế Giới Ngầm."
+      ],
+      artifacts: ["Bể chứa dung dịch SAD tối mật", "Trái Ác Quỷ Nhân Tạo đầu tiên của Vegapunk (trái Rồng Hồng mà Momonosuke ăn nhầm)"],
+      events: "Liên minh Hải tặc Luffy – Law chính thức ra đời để hạ bệ Tứ Hoàng Kaido; Chopper và Nami giải cứu toàn bộ trẻ em khỏi thí nghiệm tàn độc."
+    },
+
+    // --- DRESSROSA ---
+    corrida_colosseum: {
+      image: "assets/indoors/corrida_colosseum.png",
+      indoorTitle: "Bên Trong Đấu Trường La Mã Corrida Colosseum (Hành Lang Võ Sĩ)",
+      atmosphere: "Hừng hực khí thế · Tiếng hò reo 50.000 khán giả & mùi thép kiếm",
+      summary: "Đấu trường cổ đại vĩ đại lấy cảm hứng từ Đấu trường La Mã — nơi Doflamingo tổ chức giải đấu sinh tử với phần thưởng gây chấn động thế giới: Trái Ác Quỷ Hệ Logia Mera Mera no Mi của Portgas D. Ace.",
+      rooms: [
+        "Sảnh Chờ & Phòng Trang Bị Võ Sĩ: Hàng chục giá vũ khí, giáp trụ La Mã, tường đá vòm mở thẳng ra sân đấu ngập nắng và hồ Cá Chọi hung dữ.",
+        "Sảnh Tượng Đồng Đấu Sĩ Huyền Thoại Kyros: Hành lang trang trọng đặt bức tượng vị võ sĩ bất bại 3.000 trận — người cha bị biến thành Lính Chì Một Chân của Rebecca.",
+        "Đường Hầm Bí Mật Dẫn Xuống Cảng Giao Dịch Ngầm: Cửa sập bên dưới sàn đấu nơi các võ sĩ bại trận bị biến thành đồ chơi lao động khổ sai."
+      ],
+      artifacts: ["Chiếc rương trưng bày Trái Mera Mera no Mi rực lửa", "Bức tượng đồng Kyros bất bại"],
+      events: "Luffy giả danh 'Lucy' đại náo bảng C; Sabo bất ngờ xuất hiện trong nước mắt đoàn tụ, thay Luffy vào chung kết ăn Trái Mera Mera no Mi và tung Long Trảo Quyền đánh sập sàn đấu."
+    },
+
+    // --- WHOLE CAKE ISLAND ---
+    whole_cake_chateau: {
+      image: "assets/indoors/whole_cake_ballroom.png",
+      indoorTitle: "Bên Trong Lâu Đài Bánh Kem Whole Cake Chateau",
+      atmosphere: "Ngọt ngào ma mị · Kem tươi khổng lồ, đèn pha lê & gương thần kỳ",
+      summary: "Tòa lâu đài bánh gato cao ngất trời làm từ bánh ngọt, sô-cô-la và kẹo cứng của Tứ Hoàng Big Mom. Bên trong là mê cung của những căn phòng hoàng gia hoa lệ, thư viện sinh vật sống và kho báu cất giữ Road Poneglyph.",
+      rooms: [
+        "Đại Sảnh Tiệc Trà & Sân Thượng Đám Cưới: Bàn tiệc dài bất tận phủ bánh ngọt, trà quý và chiếc bánh cưới cao 10 tầng — nơi diễn ra âm mưu ám sát Big Mom của liên minh Luffy – Bege – Germa 66.",
+        "Phòng Kho Báu Hoàng Gia (Treasure Room): Căn phòng bọc thép canh gác cực nghiêm chứa 3 phiến Poneglyph (gồm 1 Road Poneglyph Đỏ cực hiếm) mà Brook liều mạng chép bản in giấy giấu trong hộp sọ.",
+        "Thư Viện Tù Nhân Sách (Prisoner Library): Căn phòng trưng bày các cuốn sách khổng lồ của Mont-d'Or nhốt sống sinh vật kỳ lạ khắp thế giới.",
+        "Hành Lang Gương Kết Nối Thế Giới Gương (Mirro-World): Hàng trăm tấm gương lớn là cánh cửa dẫn vào lãnh địa của Brûlée và trận quyết đấu kinh điển Luffy vs Katakuri."
+      ],
+      artifacts: ["Phiến Road Poneglyph Đỏ (1 trong 4 tấm chỉ đường tới Laugh Tale)", "Bức ảnh Mẹ Carmel mà Big Mom nâng niu tuyệt đối"],
+      events: "Brook một mình đối đầu Big Mom để cướp bản sao Road Poneglyph; Luffy đột phá Haki Quan Sát Nhìn Thấu Tương Lai trong cuộc chiến với Katakuri."
+    },
+
+    // --- MARY GEOISE (LEVELY) ---
+    pangaea_castle: {
+      image: "assets/indoors/mary_geoise_throne.png",
+      indoorTitle: "Bên Trong Lâu Đài Pangaea — Đại Sảnh Ngai Vàng Trống",
+      atmosphere: "Thánh thiện rợn người · Cẩm thạch trắng tinh khiết & bí mật thống trị thế giới",
+      summary: "Trái tim quyền lực tối cao của Chính Phủ Thế Giới trên đỉnh Red Line. Tại trung tâm lâu đài là Đại Sảnh Ngai Vàng Trống — biểu tượng giả tạo của sự bình đẳng giữa 20 vương quốc, nhưng thực tế lại có một vị vua bí ẩn ngự trị: Imu.",
+      rooms: [
+        "Đại Sảnh Ngai Vàng Trống (Empty Throne Hall): Cầu thang đá phủ thảm đỏ dẫn lên chiếc ngai vàng chạm trổ tinh xảo, bao quanh bởi 20 thanh kiếm cắm xuống bậc thềm tượng trưng lời thề 800 năm trước.",
+        "Phòng Quyền Lực Ngũ Lão Tinh (Room of Authority): Căn phòng tiếp kiến sang trọng nơi 5 Trưởng Lão bàn mưu tính kế và biến hình thành yêu thú khổng lồ khi Sabo đột nhập.",
+        "Hầm Băng Bí Mật Tầng Sâu: Căn phòng đông lạnh tối mật nơi Imu cất giữ một chiếc Mũ Rơm Khổng Lồ đầy bí ẩn."
+      ],
+      artifacts: ["Ngai Vàng Trống & 20 thanh kiếm sáng lập", "Chiếc Mũ Rơm Khổng Lồ trong hầm lạnh"],
+      events: "Vua Cobra chất vấn về chữ D. và Nữ Hoàng Lili rồi hy sinh; Sabo chứng kiến sự tồn tại của Imu và thoát thân trong gang tấc."
+    },
+    room_of_flowers: {
+      image: "assets/indoors/mary_geoise_throne.png",
+      indoorTitle: "Bên Trong Vườn Hoa Cấm Của Imu (Room of Flowers)",
+      atmosphere: "Tĩnh lặng siêu thực · Hoa bướm nở rộ trong tòa lâu đài kín bưng",
+      summary: "Khu vườn trong nhà tuyệt mật ẩn sâu trong Lâu Đài Pangaea, nơi Imu bước đi giữa những khóm hoa rực rỡ và cánh bướm trong khi tay cầm ảnh truy nã bị cắt nát của Luffy, Râu Đen, Shirahoshi và Công chúa Vivi.",
+      rooms: [
+        "Sảnh Vườn Mái Vòm Ánh Sáng: Không gian đầy cây cỏ hiếm, dòng suối nhỏ và lối đi lát đá trắng tuyệt đối cấm mọi người kể cả Thiên Long Nhân bén mảng."
+      ],
+      artifacts: ["Các tấm áp phích truy nã Luffy & Râu Đen bị đâm kiếm", "Đoàn bướm quanh bóng dáng bí ẩn của Imu"],
+      events: "Imu chọn mục tiêu thanh trừng tiếp theo của lịch sử và hạ lệnh sử dụng Mother Flame xóa sổ Vương quốc Lulusia."
+    },
+
+    // --- WANO COUNTRY & ONIGASHIMA ---
+    flower_castle: {
+      image: "assets/indoors/wano_flower_castle.png",
+      indoorTitle: "Bên Trong Lâu Đài Shogun Hoa Đô (Lâu Đài Kozuki / Hoa Đô)",
+      atmosphere: "Cổ điển tráng lệ · Cửa trượt dát vàng, chiếu tatami & hương hoa anh đào",
+      summary: "Biểu tượng quyền uy của Wano Quốc tọa lạc giữa Hoa Đô rực rỡ sắc anh đào. Bên trong là hệ thống đại sảnh phong cách Edo dát vàng lộng lẫy và đường hầm bí mật dẫn xuống đáy núi Phú Sĩ Wano cổ đại.",
+      rooms: [
+        "Đại Sảnh Tiếp Kiến Shogun: Sàn trải chiếu tatami mịn, cửa trượt fusuma vẽ hổ-rồng-anh đào bằng vàng lá và bệ ngồi chính của Tướng Quân Kozuki Momonosuke.",
+        "Phòng Tiệc Geisha & Sân Khấu Shamisen: Nơi Hiyori (Komurasaki) từng gảy bản nhạc 'Ánh Trăng Công Chúa' che giấu thân phận suốt 20 năm.",
+        "Hầm Bí Mật Dưới Đáy Lâu Đài (Wano Old Town): Đường hầm dẫn xuống thành phố Wano cổ bị nhấn chìm dưới nước mưa — nơi cất giấu Road Poneglyph Đỏ và Vũ Khí Cổ Đại Pluton đang ngủ yên."
+      ],
+      artifacts: ["Phiến Road Poneglyph Đỏ dưới lòng đất Wano", "Tượng búp bê Kokeshi & Lối phong ấn chiến hạm cổ Pluton"],
+      events: "Sau 20 năm đen tối dưới ách Orochi & Kaido, Kozuki Momonosuke bước lên làm Tướng Quân vĩ đại nhất lịch sử Wano; Nico Robin và Kozuki Sukiyaki xuống đáy lâu đài khám phá sự thật về Pluton."
+    },
+    onigashima_skull: {
+      image: "assets/indoors/onigashima_live_floor.png",
+      indoorTitle: "Bên Trong Vòm Đầu Lâu Onigashima — Sân Khấu Sống (Live Floor)",
+      atmosphere: "Rực lửa chiến trận · Đèn lồng đỏ khổng lồ, trống trận & sấm sét Haki",
+      summary: "Không gian bên trong hộp sọ đá khổng lồ của hòn đảo Onigashima — căn cứ địa của Băng Bách Thú Kaido với cấu trúc 5 tầng gỗ khổng lồ ôm quanh đại sảnh tiệc tùng khổng lồ mang tên Live Floor.",
+      rooms: [
+        "Sân Khấu Sống (Live Floor): Đại sảnh trung tâm cao hàng trăm mét với vô số thùng rượu sake khổng lồ, ban công gỗ nhiều tầng và sàn đấu nơi 5.400 Samurai đối đầu 30.000 quân Bách Thú.",
+        "Kho Vũ Khí & Phòng Tầng 1–5 (Lộ trình lên Đỉnh Đầu Lâu): Chuỗi hành lang chiến đấu của Tobi Roppo, Black Maria, Who's-Who, Sasaki, Queen và King.",
+        "Mái Vòm Đỉnh Đầu Lâu (Skull Dome Roof): Sân khấu mở dưới ánh trăng tròn Sulong — nơi 5 Siêu Tân Tinh quyết đấu 2 Tứ Hoàng và Luffy thức tỉnh GEAR 5 THẦN MẶT TRỜI NIKA!"
+      ],
+      artifacts: ["Tiếng trống giải phóng 'Doom Dut Da Da' vang dội xuyên mái vòm", "Thanh kiếm Enma của Zoro bộc phát Haki Bá Vương"],
+      events: "Trận Tập Kích Đêm Lễ Hội Lửa lịch sử hạ bệ hai Tứ Hoàng Kaido và Big Mom, giải phóng Wano Quốc sau 20 năm."
+    },
+
+    // --- EGGHEAD ISLAND ---
+    punk_records: {
+      image: "assets/indoors/egghead_labophase.png",
+      indoorTitle: "Bên Trong Punk Records & Phòng Thí Nghiệm Labophase (Egghead)",
+      atmosphere: "Tương lai 500 năm · Ánh sáng hologram xanh lam & công nghệ cổ đại",
+      summary: "Đỉnh quả trứng khổng lồ chứa bộ não vĩ đại nhất nhân loại của Tiến sĩ Vegapunk, kết nối trực tiếp với toàn bộ 6 phân thân Satellite và mạng lưới dữ liệu toàn cầu. Bên trong là phòng thí nghiệm tối tân đi trước thế giới 500 năm.",
+      rooms: [
+        "Khoang Trung Tâm Punk Records: Quả cầu dữ liệu khổng lồ chứa não bộ Vegapunk lưu trữ tri thức toàn bộ sách Ohara và bản ghi thông điệp phát sóng toàn thế giới.",
+        "Phòng Nghiên Cứu Labophase & Lò Phản Ứng Mother Flame: Căn phòng kính trắng phát sáng chứa bể năng lượng Mother Flame và các buồng nuôi dưỡng Seraphim.",
+        "Phòng Ký Ức Của Kuma (Paw Room): Căn phòng đặt quả cầu bong bóng khổng lồ chứa trọn ký ức đau thương cả cuộc đời Bartholomew Kuma mà Jewelry Bonney chạm vào."
+      ],
+      artifacts: ["Lò năng lượng Mother Flame", "Bản ghi phát sóng sự thật Thế Kỷ Trống & nước biển dâng 200m của Tiến sĩ Vegapunk"],
+      events: "Vegapunk phát sóng sự thật chấn động toàn thế giới; 5 Ngũ Lão Tinh cùng giáng lâm Egghead; Người Máy Cổ Đại Emet giải phóng nút thắt Haki Bá Vương 800 năm của Joy Boy."
+    },
+    labophase_ring: {
+      image: "assets/indoors/egghead_labophase.png",
+      indoorTitle: "Bên Trong Khu Nghiên Cứu Trên Mây Labophase & Frontier Dome",
+      atmosphere: "Công nghệ tối tân · Màn chắn laser & hành lang kính trắng tinh",
+      summary: "Tổ hợp phòng nghiên cứu bao quanh phần trên của đảo mây Egghead, được bảo vệ bởi khiên laser Frontier Dome 100% và nối liền các phòng chế tạo của 6 Vegapunk Satellite.",
+      rooms: [
+        "Trung Tâm Kiểm Soát Frontier Dome: Bảng điều khiển toàn cảnh đảo Egghead, màn hình radar theo dõi hạm đội Buster Call 100 chiến hạm.",
+        "Xưởng Chế Tạo Vegaforce-01 & Máy Tạo Thức Ăn Tự Động: Nơi mọi món ăn xuất hiện chỉ trong 1 giây bằng ánh sáng tổng hợp.",
+        "Phòng Điều Khiển Seraphim: Khu lưu trữ lệnh cấp quyền điều khiển S-Hawk, S-Snake, S-Bear và S-Shark."
+      ],
+      artifacts: ["Hệ thống khiên laser Frontier Dome", "Găng tay Ánh Sáng giúp chạm vào hologram"],
+      events: "Cuộc rượt đuổi nghẹt thở tìm kẻ phản bội York, trận tái đấu Gear 5 Luffy vs Rob Lucci & Đô Đốc Kizaru."
+    },
+
+    // --- ELBAF (ELBAPH — WARLAND, CHAPTER HIỆN TẠI!) ---
+    aurust_castle: {
+      image: "assets/indoors/elbaf_aurust_hall.png",
+      indoorTitle: "Bên Trong Lâu Đài Hoàng Gia Aurust & Bức Bích Họa Cổ Harley (Elbaf)",
+      atmosphere: "Hùng vĩ thần thoại · Gỗ cổ đại Viking, lửa đuốc & ánh sáng tiên tri 3 Thế Giới",
+      summary: "Lâu đài hoàng gia khổng lồ của Vua Harald tọa lạc tại Tầng Mặt Trời (Sun World) trên thân Cây Thế Giới Yggdrasil. Nơi đây lưu giữ dấu tích bi kịch năm xưa của Vua Harald và những bí mật cổ xưa nhất về Ba Thế Giới trong văn bản thiêng Harley.",
+      rooms: [
+        "Đại Sảnh Ngai Vàng Viking Aurust: Cột gỗ Bảo Thụ Adam cao hàng chục mét chạm khắc hoa văn Bắc Âu, cờ chiến Elbaf, bàn đá khổng lồ và vết tích trận chiến định mệnh của Vua Harald.",
+        "Phòng Triển Lãm Bức Bích Họa Cổ Harley: Bức tranh khắc đá khổng lồ vẽ từ Thế Kỷ Trống mô tả Thần Mặt Trời Nika cầm khiên-giáo dẫn đầu các chủng tộc (Người Khổng Lồ, Người Cá, Tộc Mink, Samurai, Emeth) đại chiến Hắc Ám.",
+        "Sảnh Vòng Triệu Hồi Ma Pháp (Abyss Circle): Nơi các Kỵ Sĩ Thánh (Shamrock Figarland & Gunko) bất ngờ xuất hiện thông qua vòng tròn ma thuật."
+      ],
+      artifacts: ["Bức Bích Họa Cổ Đại Harley (3 Thế Giới)", "Thanh kiếm cổ & Ngai Vàng của Vua Harald"],
+      events: "Vòng ma thuật Abyss kích hoạt ngay trong lâu đài; Kỵ Sĩ Thánh xâm nhập Elbaf nhằm thu phục Hoàng tử Loki và khuất phục Vương Quốc Người Khổng Lồ."
+    },
+    owl_library: {
+      image: "assets/indoors/elbaf_owl_library.png",
+      indoorTitle: "Bên Trong Thư Viện Cú Khổng Lồ (Owl Library — Kho Sách Ohara)",
+      atmosphere: "Huyền diệu ấm áp · Mùi giấy cổ, đèn đồng vàng & phép thuật phóng đại sách",
+      summary: "Thư viện kỳ diệu nằm ẩn trong nhánh cây khổng lồ của Yggdrasil tại Elbaf, do Chú Cú Khổng Lồ Biblo (ăn Trái Iku Iku no Mi giúp phóng to mọi vật vô tri) canh giữ. Đây là nơi lưu giữ toàn bộ kho tàng sách lịch sử Ohara mà Jaguar D. Saul và đội quân Elbaf đã trục vớt 22 năm trước!",
+      rooms: [
+        "Vòm Giá Sách Khổng Lồ Ohara: Hàng chục tầng kệ gỗ hình xoắn ốc chứa những cuốn sách được phép thuật phóng to thành kích cỡ khổng lồ để cả Người Khổng Lồ lẫn con người đều đọc được.",
+        "Góc Nghiên Cứu Của Giáo Sư Jaguar D. Saul: Bàn đọc sách lớn ngập ánh nắng xuyên qua tán lá Yggdrasil — nơi Nico Robin cuối cùng được ôm chầm lấy người ân nhân còn sống sau 22 năm chia cách!",
+        "Tủ Văn Bản Cổ Harley & Bản Đồ Thế Giới Cổ: Cất giữ những cuộn giấy quý nhất về lịch sử Thế Kỷ Trống."
+      ],
+      artifacts: ["Kho tàng sách cứu từ hồ Ohara 22 năm trước", "Cuốn thánh thư cổ 'Harley' ghi chép về 3 Thế Giới"],
+      events: "Cuộc hội ngộ đẫm nước mắt giữa Nico Robin và Jaguar D. Saul; Franky và Ripley cùng Băng Mũ Rơm khám phá di sản tri thức vĩ đại của Ohara."
+    },
+    loki_chains: {
+      image: "assets/indoors/elbaf_underworld_cavern.png",
+      indoorTitle: "Bên Trong Hang Động Băng Minh Giới (Underworld) & Xiềng Xích Hoàng Tử Loki",
+      atmosphere: "Lạnh thấu xương · Băng tuyết vĩnh cửu, ánh cực quang & xích Đá Biển khổng lồ",
+      summary: "Tầng thấp nhất và nguy hiểm nhất của Elbaf — vùng đất băng giá tối tăm bao quanh bộ rễ khổng lồ của Cây Thế Giới Yggdrasil. Giữa lòng hang băng sương mù, 'Hoàng Tử Bị Nguyền Rủa' Loki bị trói chặt suốt 6 năm bằng xiềng xích Đá Biển khổng lồ sau khi bị Tứ Hoàng Shanks đánh bại.",
+      rooms: [
+        "Đấu Trường Rễ Cây Băng Giá: Không gian băng tuyết rộng mênh mông đầy sói khổng lồ và quái thú cổ đại làm bạn đồng hành cùng Loki.",
+        "Cột Trói Đá Biển Cây Bảo Thụ Adam: Gốc rễ khổng lồ quấn hàng chục vòng xích Đá Biển đen tuyền khóa chặt sức mạnh Trái Ác Quỷ Huyền Thoại của Loki.",
+        "Bệ Để Chiến Búa Thần Ragnir: Nơi đặt cây búa chiến khổng lồ mang sức mạnh sấm sét của Hoàng tử Loki."
+      ],
+      artifacts: ["Xiềng xích Đá Biển khổng lồ", "Chiến Búa Thần Ragnir gọi sét trời"],
+      events: "Luffy tình cờ gặp gỡ Loki, nghe lời đề nghị trao đổi thông tin về Shanks; Scopper Gaban xuất hiện thử thách Luffy để trao chìa khóa mở xiềng xích Loki."
+    },
+    western_village_b: {
+      image: "assets/indoors/elbaf_viking_hall.png",
+      indoorTitle: "Bên Trong Nhà Dài Viking & Quán Rượu Mật Ong Làng Phía Tây (Elbaf)",
+      atmosphere: "Rộn rã hào sảng · Lửa trại rừng rực, rượu mật ong khổng lồ & tiệc thịt nướng",
+      summary: "Ngôi làng ấm cúng và náo nhiệt nhất Tầng Mặt Trời Elbaf, nơi Dorry, Brogy, Hajrudin và các chiến binh Người Khổng Lồ mở đại tiệc đón chào 'Thần Mặt Trời' Luffy cùng Băng Mũ Rơm bằng những cốc rượu mật ong cao hơn cả người thường!",
+      rooms: [
+        "Đại Sảnh Tiệc Longhouse Viking: Mái vòm gỗ chạm hình đầu rồng Bắc Âu, lò sưởi trung tâm nướng nguyên con thú rừng khổng lồ và dãy bàn tiệc dài vô tận.",
+        "Hầm Ủ Rượu Mật Ong Elbaf (Brewery): Chứa những thùng gỗ sồi cao như tòa nhà 3 tầng ủ thứ rượu ngon nhất Tân Thế Giới.",
+        "Sảnh Treo Khiên & Rìu Chiến Huyền Thoại: Trưng bày khiên gỗ khổng lồ, mũ sừng Viking và câu chuyện 100 năm quyết đấu của hai thuyền trưởng Dorry & Brogy."
+      ],
+      artifacts: ["Những cốc rượu mật ong khổng lồ Elbaf", "Trang phục áo choàng & mũ giáp Viking mới của Băng Mũ Rơm"],
+      events: "Băng Mũ Rơm tái ngộ trọn vẹn 10 thành viên trong trang phục Viking Elbaf, nâng ly ăn mừng cùng toàn thể Vương Quốc Người Khổng Lồ và gặp gỡ 'Cánh Tay Trái Vua Hải Tặc' Scopper Gaban!"
+    },
+    yggdrasil_tree: {
+      image: "assets/indoors/elbaf_aurust_hall.png",
+      indoorTitle: "Bên Trong Thân Cây Thế Giới Yggdrasil (Bảo Thụ Adam 3 Tầng)",
+      atmosphere: "Thần bí vĩ đại · Rừng mây tầng trời & gỗ bất diệt nghìn năm",
+      summary: "Cây Bảo Thụ Adam khổng lồ nhất thế giới chia vương quốc Elbaf thành 3 tầng không gian riêng biệt: Minh Giới (Underworld) dưới rễ băng, Dương Giới (Sun World) giữa thân cây có làng mạc – lâu đài – thư viện, và Thiên Giới (Heaven World) trên đỉnh mây.",
+      rooms: [
+        "Tầng 1 — Minh Giới (Underworld): Hang động băng giá của các quái thú cổ đại và nơi giam giữ Hoàng tử Loki.",
+        "Tầng 2 — Dương Giới (Sun World): Nơi tọa lạc Làng Phía Tây, Thư Viện Cú, Trường Học Hải Mã và Lâu Đài Aurust.",
+        "Tầng 3 — Thiên Giới (Heaven World): Vùng mây thánh nơi lưu giữ những truyền thuyết cổ xưa nhất về Thần Mặt Trời Nika."
+      ],
+      artifacts: ["Gỗ Bảo Thụ Adam bất hoại (loại gỗ đóng tàu Oro Jackson & Thousand Sunny)", "Cầu vồng ánh sáng nối các tầng cây"],
+      events: "Băng Mũ Rơm chính thức đặt chân đến hòn đảo ước mơ suốt 25 năm của Usopp và khám phá mắt xích cuối cùng của lịch sử Thế Kỷ Trống."
+    },
+    walrus_school: {
+      image: "assets/indoors/elbaf_owl_library.png",
+      indoorTitle: "Bên Trong Trường Học Hải Mã (Walrus School — Cô Giáo Ripley)",
+      atmosphere: "Tươi sáng trong trẻo · Bàn ghế gỗ khổng lồ & bảng viết lịch sử",
+      summary: "Ngôi trường tiên tiến do Vua Harald sáng lập nhằm giáo dục thế hệ trẻ Người Khổng Lồ sống hòa bình thay vì chỉ biết chiến tranh. Cô giáo sinh học Ripley và Thầy Hiệu trưởng Kiba giảng dạy tại đây.",
+      rooms: [
+        "Phòng Học Khổng Lồ: Dãy bàn ghế gỗ Bắc Âu khổng lồ cho các bé Người Khổng Lồ như Colon, đầy tranh vẽ thiên nhiên và mô hình biển cả.",
+        "Khu Vườn Sinh Vật Học Của Ripley: Nơi nuôi dưỡng thực vật quý hiếm mọc trên thân cây Yggdrasil."
+      ],
+      artifacts: ["Tập sách giáo khoa hòa bình do Vua Harald biên soạn", "Bản vẽ bản đồ 3 tầng Yggdrasil"],
+      events: "Kỵ Sĩ Thánh gây hỗn loạn và bắt cóc học sinh Trường Hải Mã nhằm ép các chiến binh Elbaf đầu hàng, mở màn đại chiến Elbaf."
+    },
+
+    // --- ARC #33 (GIẢ TƯỞNG SAU ELBAF): LODESTAR ISLAND ---
+    lodestar_magnet_temple: {
+      image: "assets/indoors/lodestar_magnet_temple.png",
+      indoorTitle: "Bên Trong Đền Từ Trường & Tháp Thiên Văn Cổ Lodestar",
+      atmosphere: "Huyền bí điện từ · Vòng thiên cầu đồng bay lơ lửng & tia cực quang",
+      summary: "Tòa tháp thiên văn vĩ đại xây từ thời Vương Quốc Cổ Đại tại trung tâm Đảo Từ Trường Lodestar. Bên trong chứa hệ thống vòng đồng thiên cầu tự xoay nhờ cực từ mạnh nhất hành tinh — nơi 39 năm trước Vua Hải Tặc Gol D. Roger nhận ra kim Log Pose dừng hẳn để chỉ dẫn đi tìm 4 Phiến Road Poneglyph!",
+      rooms: [
+        "Đại Sảnh Thiên Cầu Từ Trường: Các vòng đồng khổng lồ lơ lửng giữa không trung tóe tia sét cực quang vàng-xanh chỉ ra 4 phương hướng của Tân Thế Giới.",
+        "Bản Đồ Sàn Khảm Sao Cổ Đại: Nền đá khảm bản đồ 4 đại dương trước khi Red Line bị dựng lên.",
+        "Đài Quan Sát Đỉnh Tháp: Nơi Monkey D. Dragon và Shanks dõi theo chuyển động của toàn bộ 4 hạm đội Tứ Hoàng tiến vào vịnh."
+      ],
+      artifacts: ["Lời khắc cổ của Vương Quốc Cổ Đại giải thích cơ chế 4 Road Poneglyph", "Mảnh nhật ký còn sót lại của Gol D. Roger"],
+      events: "Băng Mũ Rơm hội ngộ Băng Tóc Đỏ của Shanks và đối đầu tổng lực với Tổng Tư Lệnh Kỵ Sĩ Thánh Figarland Shamrock cùng Băng Râu Đen!"
+    },
+    lodestar_blackship: {
+      image: "assets/indoors/lodestar_blackship.png",
+      indoorTitle: "Bên Trong Khoang Thuyền Trưởng Con Tàu Đen Của Hinokizu",
+      atmosphere: "Tăm tối huyền bí · Gỗ cháy xém, ánh đèn cam-xanh & tiếng xoáy nước gầm",
+      summary: "Khoang bí mật bên trong chiến hạm đen tuyền huyền thoại của 'Người Đàn Ông Có Vết Bỏng Lửa' (Hinokizu) — con tàu chưa từng để bất kỳ kẻ thù nào tiếp cận nhờ vòng xoáy biển khổng lồ bao quanh.",
+      rooms: [
+        "Khoang Bàn Hải Đồ Cháy Xém: Bàn gỗ đen đặt trang trọng Phiến Road Poneglyph Đỏ Thứ 4 (phiến từng biến mất khỏi Rừng Biển Đảo Người Cá hàng chục năm trước!).",
+        "Hầm Đá Biển & Hệ Thống Tạo Xoáy Nước: Cơ chế cổ đại kết hợp năng lực bí ẩn tạo nên vực xoáy đại dương nhấn chìm mọi chiến hạm Chính Phủ Thế Giới.",
+        "Cửa Sổ Đuôi Tàu Nhìn Ra Vực Xoáy: Chứng kiến ngọn lửa và cột nước đen xoay cuồng bảo vệ bí mật cuối cùng dẫn đến Laugh Tale."
+      ],
+      artifacts: ["Phiến Road Poneglyph Đỏ Thứ 4 (mảnh ghép cuối cùng mở đường tới Laugh Tale)", "Chiếc la bàn cổ Eternal Pose bị vỡ của 800 năm trước"],
+      events: "Hinokizu thử thách ý chí của Luffy, xác nhận tiếng trống giải phóng Nika và trao bản sao Road Poneglyph cuối cùng cho Nico Robin!"
+    },
+
+    // --- ARC #34 (ĐẠI KẾT CỤC GIẢ TƯỞNG): LAUGH TALE ---
+    laughtale_onepiece_hall: {
+      image: "assets/indoors/laughtale_onepiece_hall.png",
+      indoorTitle: "Bên Trong Sảnh Kho Báu ONE PIECE & Quảng Trường Tiếng Cười",
+      atmosphere: "Rực rỡ bình minh · Cẩm thạch trắng vàng, cánh hoa anh đào & ánh sáng tự do",
+      summary: "Thánh đường tráng lệ nhất thế giới ẩn giấu suốt 800 năm tại trung tâm Laugh Tale — nơi cất giữ kho báu vĩ đại nhất lịch sử ONE PIECE do Joy Boy để lại và khiến cả Băng Vua Hải Tặc Gol D. Roger phải bật cười nghiêng ngả!",
+      rooms: [
+        "Sảnh Vòm Ánh Sáng Bình Minh: Hàng cột cẩm thạch trắng-vàng mở ra bầu trời rạng đông bất tận với những bức phù điêu Thần Mặt Trời Nika nhảy múa cùng mọi chủng tộc.",
+        "Bệ Đá Kho Báu ONE PIECE & Bức Thư Joy Boy: Đặt câu chuyện hài hước, nhân văn và vĩ đại nhất 800 năm lịch sử — kết nối giấc mơ tự do của Luffy và cả thế giới.",
+        "Ban Công Toàn Cảnh All Blue: Nhìn xuống dòng hải lưu cầu vồng nơi cá từ cả 4 đại dương cùng bơi lội hòa làm một!"
+      ],
+      artifacts: ["Kho Báu Huyền Thoại ONE PIECE của Joy Boy", "Lời nhắn của Gol D. Roger dành cho thế hệ tiếp theo: 'Ta ước mình được sinh cùng thời với ngươi, Joy Boy!'"],
+      events: "Luffy và 9 đồng đội Băng Mũ Rơm đứng trước kho báu One Piece cùng bật cười vang trời trong nước mắt hạnh phúc — chính thức mở ra Bữa Tiệc Lớn Nhất Lịch Sử Thế Giới!"
+    },
+    laughtale_rio_poneglyph: {
+      image: "assets/indoors/laughtale_rio_poneglyph.png",
+      indoorTitle: "Bên Trong Thánh Đường Tháp Đá Rio Poneglyph (Sự Thật Thế Kỷ Trống)",
+      atmosphere: "Linh thiêng hùng vĩ · 9 phiến đá cổ đại xếp vòng tròn quanh cột nắng bình minh",
+      summary: "Thánh đường hình tròn cao vút nơi 9 phiến đá lịch sử hợp nhất tạo thành văn bản hoàn chỉnh mang tên RIO PONEGLYPH — ghi lại từng trang lịch sử thật sự của 100 năm Thế Kỷ Trống, tên thật của Vương Quốc Cổ Đại, nguồn gốc chữ D. và lý do Chính Phủ Thế Giới sợ hãi ánh sáng bình minh.",
+      rooms: [
+        "Vòng Tròn 9 Phiến Đá Cổ Ngữ: Cả 9 khối Poneglyph xanh-đen vây quanh cột ánh sáng mặt trời chiếu thẳng từ đỉnh tháp xuống trung tâm sàn đá.",
+        "Đài Giải Mã Của Nico Robin: Nơi nhà khảo cổ cuối cùng của Ohara ghép nối toàn bộ mảnh ghép từ Alabasta, Skypiea, Đảo Người Cá, Zou, Whole Cake, Wano và Elbaf thành sự thật trọn vẹn!"
+      ],
+      artifacts: ["Văn bản hoàn chỉnh Rio Poneglyph (100 năm Thế Kỷ Trống)", "Bí mật cuối cùng về tên thật Vương Quốc Cổ Đại & Ý Chí Của D."],
+      events: "Nico Robin hoàn thành trọn vẹn ước mơ của cả hòn đảo Ohara và công bố sự thật Thế Kỷ Trống tới toàn thế giới!"
+    }
+  };
+
+  // Smart arc-level & building-type fallback generator so ALL 129 landmarks have rich indoor artwork & room-by-room descriptions!
+  const ARC_DEFAULT_IMG = {
+    romance_dawn: "assets/indoors/partys_bar.png",
+    orange_town: "assets/indoors/partys_bar.png",
+    syrup_village: "assets/indoors/partys_bar.png",
+    baratie: "assets/indoors/baratie_hall.png",
+    arlong_park: "assets/indoors/arlong_map_room.png",
+    loguetown: "assets/indoors/partys_bar.png",
+    reverse_mountain: "assets/indoors/water7_dock1.png",
+    whisky_peak: "assets/indoors/partys_bar.png",
+    little_garden: "assets/indoors/shandora_temple.png",
+    drum_island: "assets/indoors/drum_clinic.png",
+    alabasta: "assets/indoors/alubarna_tomb.png",
+    jaya: "assets/indoors/shakkys_bar.png",
+    skypiea: "assets/indoors/shandora_temple.png",
+    long_ring: "assets/indoors/baratie_hall.png",
+    water_7: "assets/indoors/water7_dock1.png",
+    enies_lobby: "assets/indoors/enies_tower_law.png",
+    thriller_bark: "assets/indoors/thriller_hall.png",
+    sabaody: "assets/indoors/shakkys_bar.png",
+    amazon_lily: "assets/indoors/alubarna_tomb.png",
+    impel_down: "assets/indoors/newkama_land.png",
+    marineford: "assets/indoors/marineford_warroom.png",
+    return_sabaody: "assets/indoors/shakkys_bar.png",
+    fishman_island: "assets/indoors/ryugu_throne.png",
+    punk_hazard: "assets/indoors/punk_sad_lab.png",
+    dressrosa: "assets/indoors/corrida_colosseum.png",
+    zou: "assets/indoors/shandora_temple.png",
+    whole_cake: "assets/indoors/whole_cake_ballroom.png",
+    levely: "assets/indoors/mary_geoise_throne.png",
+    wano: "assets/indoors/wano_flower_castle.png",
+    egghead: "assets/indoors/egghead_labophase.png",
+    hachinosu_winner: "assets/indoors/onigashima_live_floor.png",
+    elbaf: "assets/indoors/elbaf_viking_hall.png",
+    lodestar: "assets/indoors/lodestar_magnet_temple.png",
+    laugh_tale: "assets/indoors/laughtale_onepiece_hall.png",
+  };
+
+  const TYPE_TEMPLATES = {
+    bar: {
+      img: "assets/indoors/partys_bar.png",
+      atmosphere: "Ấm áp sôi động · Mùi rượu rum, tiếng chạm cốc & tin đồn Đại Hải Trình",
+      rooms: (b) => [
+        `Quầy bar gỗ cổ điển của ${b.name}: Chất đầy thùng rượu đặc sản vùng biển và bảng thông báo lệnh truy nã mới nhất.`,
+        "Khu bàn tiệc trung tâm: Nơi các hải tặc, thương nhân và cư dân địa phương tụ tập ăn uống, trao đổi tin tức về Tân Thế Giới.",
+        "Góc nghỉ & Kho rượu phía sau: Lưu trữ thực phẩm đường biển, hải đồ cũ và các món đồ kỷ niệm của chủ quán."
+      ]
+    },
+    palace: {
+      img: "assets/indoors/alubarna_tomb.png",
+      atmosphere: "Uy nghiêm lộng lẫy · Kiến trúc hoàng gia & hành lang đá cẩm thạch",
+      rooms: (b) => [
+        `Đại Sảnh Ngai Vàng ${b.name}: Không gian trần cao tráng lệ với hàng cột điêu khắc, thảm đỏ hoàng gia và đèn chùm lấp lánh.`,
+        "Phòng Hội Đồng & Tiếp Kiến: Nơi quốc vương, thủ lĩnh cùng các cận vệ bàn bạc vận mệnh toàn vương quốc.",
+        "Phòng Tiệc & Khu Vườn Nội Cung: Sảnh ban công rộng mở nhìn bao quát toàn cảnh hòn đảo 3D bên dưới."
+      ]
+    },
+    castle: {
+      img: "assets/indoors/marineford_warroom.png",
+      atmosphere: "Kiên cố hùng tráng · Tường thành đá dày & cờ hiệu bay phấp phới",
+      rooms: (b) => [
+        `Phòng Chỉ Huy Trung Tâm ${b.name}: Bản đồ chiến thuật khổ lớn trải trên bàn gỗ cùng giá vũ khí biểu tượng phe phái.`,
+        "Hành Lang Phòng Thủ & Kho Trang Bị: Nơi tập kết tinh binh, đạn dược và hệ thống Ốc Sên Truyền Tin báo động.",
+        "Tháp Canh Đỉnh Thành: Đài quan sát toàn cảnh vùng biển xung quanh và lối đi dẫn thẳng xuống khu làng chính."
+      ]
+    },
+    ship: {
+      img: "assets/indoors/baratie_hall.png",
+      atmosphere: "Hào sảng gió biển · Sàn gỗ sồi chắc chắn & tiếng sóng vỗ mạn tàu",
+      rooms: (b) => [
+        `Khoang Thuyền Trưởng & Phòng Hải Đồ (${b.name}): Trải rộng tấm bản đồ Grand Line, La Bàn Từ (Log Pose) và bàn họp thủy thủ đoàn.`,
+        "Nhà Ăn & Căn Bếp Trên Tàu: Không gian ấm cúng với bàn ăn dài, tủ thực phẩm khóa chặt và tiếng cười náo nhiệt mỗi tối.",
+        "Khoang Ngủ & Kho Vũ Khí Tầng Dưới: Chứa võng ngủ thủy thủ, thùng thuốc súng, đại bác mạn tàu và kho báu cất giữ."
+      ]
+    },
+    lab: {
+      img: "assets/indoors/egghead_labophase.png",
+      atmosphere: "Khoa học tối tân · Đèn neon sáng rực, ống nghiệm & màn hình phân tích",
+      rooms: (b) => [
+        `Phòng Thí Nghiệm Trung Tâm (${b.name}): Trang bị hàng loạt bồn kính hóa chất, bảng mạch điện tử và cánh tay cơ khí tự động.`,
+        "Kho Dữ Liệu & Bản Thiết Kế Mật: Lưu giữ hồ sơ nghiên cứu công nghệ, vũ khí và công thức sinh học tối mật.",
+        "Hành Lang Cách Ly & Buồng Kiểm Nghiệm: Cửa thép tự động bảo vệ các phát minh quan trọng nhất của hòn đảo."
+      ]
+    },
+    colosseum: {
+      img: "assets/indoors/corrida_colosseum.png",
+      atmosphere: "Nảy lửa kịch tính · Tiếng hò reo vang dội & sàn đấu cát nhuốm nắng",
+      rooms: (b) => [
+        `Hành Lang Võ Sĩ & Phòng Trang Bị (${b.name}): Giá treo kiếm, khiên, giáo mác cùng cổng sắt mở thẳng ra đấu trường chính.`,
+        "Khán Đài Vòng Cung Đa Tầng: Sức chứa hàng chục nghìn khán giả vây quanh sàn đấu trung tâm.",
+        "Khu Y Tế & Phòng Trao Giải Đấu Sĩ: Nơi ghi danh các chiến binh mạnh nhất hội tụ tranh tài."
+      ]
+    },
+    prison: {
+      img: "assets/indoors/newkama_land.png",
+      atmosphere: "U ám kiên cố · Song sắt Đá Biển & hành lang đá sâu hun hút",
+      rooms: (b) => [
+        `Khu Giam Giữ & Song Sắt Đá Biển (${b.name}): Những dãy xà lim kiên cố canh phòng nghiêm ngặt bằng Ốc Sên Giám Sát.`,
+        "Trạm Gác & Phòng Kiểm Soát Cai Ngục: Lưu giữ chùm chìa khóa, hồ sơ tù nhân và lệnh điều động canh gác.",
+        "Lối Thoát Bí Mật & Tầng Hầm Sâu: Đường hầm ẩn dẫn ra bên ngoài dành cho những cuộc vượt ngục ngoạn mục."
+      ]
+    },
+    pagoda: {
+      img: "assets/indoors/wano_flower_castle.png",
+      atmosphere: "Cổ kính trang nghiêm · Gỗ sơn son thếp vàng & ánh đèn lồng ấm",
+      rooms: (b) => [
+        `Đại Sảnh Chiếu Tatami (${b.name}): Cửa trượt gỗ tinh xảo, hương trầm thoang thoảng và ánh đèn lồng đỏ rực.`,
+        "Tầng Tháp Quan Sát & Võ Đường: Nơi các kiếm sĩ, thủ lĩnh rèn luyện kiếm đạo và phóng tầm mắt ra toàn đảo.",
+        "Gian Phòng Bí Mật Tầng Đáy: Cất giữ cổ vật, thư tịch lịch sử và bảo vật truyền đời."
+      ]
+    },
+    village_cluster: {
+      img: "assets/indoors/partys_bar.png",
+      atmosphere: "Gần gũi bình dị · Mùi cơm nhà ấm cúng & tiếng trò chuyện dân làng",
+      rooms: (b) => [
+        `Phòng Khách Gia Đình Trong ${b.name}: Không gian sinh hoạt mộc mạc với bàn gỗ, cửa sổ mở đón gió biển và ảnh gia đình.`,
+        "Khu Bếp & Xưởng Nghề Địa Phương: Nơi dân làng chế biến đặc sản truyền thống và sửa chữa nông cụ, lưới cá.",
+        "Sân Chung & Quán Nước Đầu Làng: Điểm tụ họp mỗi chiều nghe tin tức báo Hải Âu đưa về từ khắp Đại Hải Trình."
+      ]
+    },
+    house: {
+      img: "assets/indoors/drum_clinic.png",
+      atmosphere: "Ấm cúng riêng tư · Đồ đạc đặc trưng gắn liền kỷ niệm nhân vật",
+      rooms: (b) => [
+        `Không Gian Sinh Hoạt Chính (${b.name}): Căn phòng gọn gàng lưu giữ nhiều kỷ vật gắn liền với tuổi thơ và hành trình của chủ nhân.`,
+        "Góc Làm Việc & Tủ Đồ Cá Nhân: Sách vở, bản đồ, dụng cụ chuyên môn và những món đồ thân thuộc hàng ngày.",
+        "Hiên Nhà & Cửa Sổ Nhìn Ra Làng: Góc yên bình ngắm toàn cảnh khu dân cư và bến cảng hòn đảo."
+      ]
+    }
+  };
+
+  const SUBMAP_BY_ID = {
+    // Arc 1: Romance Dawn (7/7 completely different!)
+    windmill_foosha: "assets/submaps/submap_windmill.png",
+    partys_bar: "assets/submaps/submap_tavern.png",
+    mayor_house: "assets/submaps/submap_mayor_house.png",
+    dadan_hut: "assets/submaps/submap_bandit_hut.png",
+    foosha_dock: "assets/submaps/submap_harbor_dock.png",
+    marine_base_153: "assets/submaps/submap_marine_hq.png",
+    rika_house: "assets/submaps/submap_shop_forge.png",
+
+    // Arc 2-6: East Blue
+    buggy_tent: "assets/submaps/submap_circus_tent.png",
+    pet_shop: "assets/submaps/submap_shop_forge.png",
+    boodle_house: "assets/submaps/submap_mayor_house.png",
+    orange_houses: "assets/submaps/submap_tavern.png",
+    big_top_ship: "assets/submaps/submap_shipyard_ship.png",
+    kaya_mansion: "assets/submaps/submap_mansion_villa.png",
+    usopp_house: "assets/submaps/submap_mayor_house.png",
+    syrup_houses: "assets/submaps/submap_bandit_hut.png",
+    going_merry_dock: "assets/submaps/submap_harbor_dock.png",
+    bezan_black: "assets/submaps/submap_shipyard_ship.png",
+    baratie_ship: "assets/submaps/submap_shipyard_ship.png",
+    arlong_tower: "assets/submaps/submap_tower_prison.png",
+    bellmere_house: "assets/submaps/submap_mayor_house.png",
+    cocoyasi_houses: "assets/submaps/submap_shop_forge.png",
+    gosa_ruins: "assets/submaps/submap_bandit_hut.png",
+    execution_platform: "assets/submaps/submap_execution_plaza.png",
+    sword_shop: "assets/submaps/submap_shop_forge.png",
+    marine_hq_logue: "assets/submaps/submap_marine_hq.png",
+    gold_roger_bar: "assets/submaps/submap_tavern.png",
+
+    // Arc 7-13: Grand Line -> Skypiea
+    twin_lighthouse: "assets/submaps/submap_lighthouse_cape.png",
+    laboon_bay: "assets/submaps/submap_harbor_dock.png",
+    red_line_peak: "assets/submaps/submap_temple_ruins.png",
+    banquet_hall: "assets/submaps/submap_tavern.png",
+    cactus_rock: "assets/submaps/submap_temple_ruins.png",
+    drum_castle: "assets/submaps/submap_clinic_library.png",
+    bighorn_village: "assets/submaps/submap_mayor_house.png",
+    cocoa_weed: "assets/submaps/submap_shop_forge.png",
+    alubarna_palace: "assets/submaps/submap_palace.png",
+    clock_tower: "assets/submaps/submap_clock_tower.png",
+    rain_dinners: "assets/submaps/submap_desert_casino.png",
+    yuba_oasis: "assets/submaps/submap_bandit_hut.png",
+    nanohana_port: "assets/submaps/submap_harbor_dock.png",
+    tropical_hotel: "assets/submaps/submap_tavern.png",
+    cricket_house: "assets/submaps/submap_mayor_house.png",
+    giant_jack: "assets/submaps/submap_yggdrasil_canopy.png",
+    shandora_ruins: "assets/submaps/submap_temple_ruins.png",
+    angel_village: "assets/submaps/submap_sky_village.png",
+    shandia_huts: "assets/submaps/submap_bandit_hut.png",
+    ark_maxim: "assets/submaps/submap_shipyard_ship.png",
+
+    // Arc 15-23: Water 7 -> Fish-Man Island
+    water7_fountain: "assets/submaps/submap_mansion_villa.png",
+    dock_one: "assets/submaps/submap_shipyard_ship.png",
+    franky_house: "assets/submaps/submap_bandit_hut.png",
+    canal_houses: "assets/submaps/submap_shop_forge.png",
+    blue_station_b: "assets/submaps/submap_train_station.png",
+    tower_justice: "assets/submaps/submap_tower_prison.png",
+    courthouse: "assets/submaps/submap_palace.png",
+    gates_of_justice: "assets/submaps/submap_marine_hq.png",
+    bridge_hesitation: "assets/submaps/submap_execution_plaza.png",
+    mast_castle: "assets/submaps/submap_gothic_castle.png",
+    perona_garden: "assets/submaps/submap_mansion_villa.png",
+    ryuma_tower: "assets/submaps/submap_clock_tower.png",
+    graveyard_huts: "assets/submaps/submap_temple_ruins.png",
+    yarukiman_1: "assets/submaps/submap_circus_tent.png",
+    shakkys_bar: "assets/submaps/submap_tavern.png",
+    sabaody_park: "assets/submaps/submap_bubble_park.png",
+    grove_12: "assets/submaps/submap_yggdrasil_canopy.png",
+    kuja_palace: "assets/submaps/submap_palace.png",
+    kuja_arena: "assets/submaps/submap_colosseum_arena.png",
+    kuja_houses: "assets/submaps/submap_wano_village.png",
+    impel_tower: "assets/submaps/submap_tower_prison.png",
+    newkama_hall: "assets/submaps/submap_circus_tent.png",
+    impel_gate: "assets/submaps/submap_marine_hq.png",
+    marine_hq_mf: "assets/submaps/submap_marine_hq.png",
+    ace_scaffold: "assets/submaps/submap_execution_plaza.png",
+    moby_dick: "assets/submaps/submap_shipyard_ship.png",
+    ox_bell: "assets/submaps/submap_clock_tower.png",
+    ryugu_palace: "assets/submaps/submap_underwater_palace.png",
+    noah_ark: "assets/submaps/submap_shipyard_ship.png",
+    coral_village: "assets/submaps/submap_bubble_park.png",
+    sea_forest: "assets/submaps/submap_temple_ruins.png",
+
+    // Arc 24-31: New World -> Egghead -> Hachinosu
+    caesar_lab: "assets/submaps/submap_scifi_lab.png",
+    fire_volcano: "assets/submaps/submap_udon_prison.png",
+    biscuits_room: "assets/submaps/submap_candy_chateau.png",
+    royal_palace_dr: "assets/submaps/submap_palace.png",
+    corrida_colosseum: "assets/submaps/submap_colosseum_arena.png",
+    smile_factory: "assets/submaps/submap_scifi_lab.png",
+    tontatta_village: "assets/submaps/submap_yggdrasil_canopy.png",
+    acacia_houses: "assets/submaps/submap_mansion_villa.png",
+    whale_tree: "assets/submaps/submap_yggdrasil_canopy.png",
+    kurau_city: "assets/submaps/submap_wano_village.png",
+    rightbelly_fort: "assets/submaps/submap_elbaf_hall.png",
+    whole_cake_chateau: "assets/submaps/submap_candy_chateau.png",
+    sweet_houses: "assets/submaps/submap_mirror_realm.png",
+    mirror_world: "assets/submaps/submap_gothic_castle.png",
+    cacao_town: "assets/submaps/submap_shop_forge.png",
+    pangaea_castle: "assets/submaps/submap_palace.png",
+    room_of_flowers: "assets/submaps/submap_mansion_villa.png",
+    social_plaza: "assets/submaps/submap_execution_plaza.png",
+    onigashima_skull: "assets/submaps/submap_gothic_castle.png",
+    flower_castle: "assets/submaps/submap_wano_edo.png",
+    okobore_village: "assets/submaps/submap_wano_village.png",
+    udon_mine: "assets/submaps/submap_udon_prison.png",
+    mt_fuji_wano: "assets/submaps/submap_temple_ruins.png",
+    punk_records: "assets/submaps/submap_scifi_lab.png",
+    labophase_ring: "assets/submaps/submap_train_station.png",
+    fabirio_city: "assets/submaps/submap_bubble_park.png",
+    emet_giant: "assets/submaps/submap_clock_tower.png",
+    hachinosu_skull: "assets/submaps/submap_gothic_castle.png",
+    pirate_slums: "assets/submaps/submap_tavern.png",
+    sword_ship: "assets/submaps/submap_shipyard_ship.png",
+
+    // Arc 32: Elbaf (7/7 completely different!)
+    yggdrasil_tree: "assets/submaps/submap_yggdrasil_canopy.png",
+    aurust_castle: "assets/submaps/submap_elbaf_hall.png",
+    owl_library: "assets/submaps/submap_clinic_library.png",
+    walrus_school: "assets/submaps/submap_mayor_house.png",
+    western_village_b: "assets/submaps/submap_elbaf_lego_village.png",
+    land_of_gods: "assets/submaps/submap_circus_tent.png",
+    loki_chains: "assets/submaps/submap_elbaf_underworld.png",
+
+    // Arc 33-34: Post-Elbaf Lodestar & Laugh Tale (10/10 completely different!)
+    lodestar_magnet_temple: "assets/submaps/submap_temple_ruins.png",
+    lodestar_blackship: "assets/submaps/submap_shipyard_ship.png",
+    lodestar_fortress: "assets/submaps/submap_marine_hq.png",
+    lodestar_north_port: "assets/submaps/submap_harbor_dock.png",
+    lodestar_crystal_ruins: "assets/submaps/submap_elbaf_underworld.png",
+    laughtale_onepiece_hall: "assets/submaps/submap_laughtale_sanctuary.png",
+    laughtale_rio_poneglyph: "assets/submaps/submap_temple_ruins.png",
+    laughtale_dawn_arena: "assets/submaps/submap_colosseum_arena.png",
+    laughtale_all_blue: "assets/submaps/submap_laughtale_allblue.png",
+    laughtale_sanctuary_east: "assets/submaps/submap_wano_village.png",
+  };
+
+  const SUBMAP_BY_TYPE = {
+    bar: "assets/submaps/submap_tavern.png",
+    windmill: "assets/submaps/submap_windmill.png",
+    house: "assets/submaps/submap_mayor_house.png",
+    village_cluster: "assets/submaps/submap_wano_village.png",
+    palace: "assets/submaps/submap_palace.png",
+    castle: "assets/submaps/submap_marine_hq.png",
+    prison: "assets/submaps/submap_udon_prison.png",
+    tower: "assets/submaps/submap_clock_tower.png",
+    ship: "assets/submaps/submap_shipyard_ship.png",
+    dock: "assets/submaps/submap_harbor_dock.png",
+    library: "assets/submaps/submap_clinic_library.png",
+    school: "assets/submaps/submap_mayor_house.png",
+    lab: "assets/submaps/submap_scifi_lab.png",
+    dome: "assets/submaps/submap_bubble_park.png",
+    pagoda: "assets/submaps/submap_wano_edo.png",
+    skull_dome: "assets/submaps/submap_gothic_castle.png",
+    shrine: "assets/submaps/submap_temple_ruins.png",
+    bell: "assets/submaps/submap_clock_tower.png",
+    colosseum: "assets/submaps/submap_colosseum_arena.png",
+    gate: "assets/submaps/submap_train_station.png",
+    yggdrasil: "assets/submaps/submap_yggdrasil_canopy.png",
+    iceberg: "assets/submaps/submap_elbaf_underworld.png",
+    tree: "assets/submaps/submap_yggdrasil_canopy.png",
+  };
+
+  const ALL_SUBMAP_POOL = [
+    "assets/submaps/submap_tavern.png",
+    "assets/submaps/submap_windmill.png",
+    "assets/submaps/submap_mayor_house.png",
+    "assets/submaps/submap_bandit_hut.png",
+    "assets/submaps/submap_harbor_dock.png",
+    "assets/submaps/submap_shop_forge.png",
+    "assets/submaps/submap_mansion_villa.png",
+    "assets/submaps/submap_circus_tent.png",
+    "assets/submaps/submap_execution_plaza.png",
+    "assets/submaps/submap_lighthouse_cape.png",
+    "assets/submaps/submap_desert_casino.png",
+    "assets/submaps/submap_sky_village.png",
+    "assets/submaps/submap_clock_tower.png",
+    "assets/submaps/submap_train_station.png",
+    "assets/submaps/submap_bubble_park.png",
+    "assets/submaps/submap_colosseum_arena.png",
+    "assets/submaps/submap_underwater_palace.png",
+    "assets/submaps/submap_candy_chateau.png",
+    "assets/submaps/submap_mirror_realm.png",
+    "assets/submaps/submap_wano_village.png",
+    "assets/submaps/submap_udon_prison.png",
+    "assets/submaps/submap_yggdrasil_canopy.png",
+    "assets/submaps/submap_elbaf_underworld.png",
+    "assets/submaps/submap_elbaf_lego_village.png",
+    "assets/submaps/submap_laughtale_allblue.png",
+    "assets/submaps/submap_palace.png",
+    "assets/submaps/submap_tower_prison.png",
+    "assets/submaps/submap_shipyard_ship.png",
+    "assets/submaps/submap_clinic_library.png",
+    "assets/submaps/submap_temple_ruins.png",
+    "assets/submaps/submap_gothic_castle.png",
+    "assets/submaps/submap_marine_hq.png",
+    "assets/submaps/submap_wano_edo.png",
+    "assets/submaps/submap_scifi_lab.png",
+    "assets/submaps/submap_elbaf_hall.png",
+    "assets/submaps/submap_laughtale_sanctuary.png",
+  ];
+
+  // Guarantees ZERO duplicate cutaway submaps within the SAME island across ALL 34 islands!
+  function resolveSubmapImage(building, arc) {
+    const preferred = (b) => SUBMAP_BY_ID[b.id] || SUBMAP_BY_TYPE[b.type] || "assets/submaps/submap_tavern.png";
+    if (!arc || !Array.isArray(arc.buildings)) return preferred(building);
+
+    const used = new Set();
+    let seed = (arc.order || 1) * 7;
+    for (const b of arc.buildings) {
+      let chosen = preferred(b);
+      if (used.has(chosen)) {
+        // Pick a unique unused cutaway submap so NO two landmarks on this island ever repeat!
+        for (let tries = 0; tries < ALL_SUBMAP_POOL.length; tries++) {
+          const cand = ALL_SUBMAP_POOL[(seed + tries) % ALL_SUBMAP_POOL.length];
+          if (!used.has(cand)) {
+            chosen = cand;
+            seed += tries + 1;
+            break;
+          }
+        }
+      }
+      used.add(chosen);
+      if (b.id === building.id) return chosen;
+    }
+    return preferred(building);
+  }
+
+  function getIndoorProfile(building, arc) {
+    if (!building) return null;
+    const submapImage = resolveSubmapImage(building, arc);
+    const exact = BY_BUILDING_ID[building.id];
+    if (exact) return { ...exact, submapImage };
+
+    const tmpl = TYPE_TEMPLATES[building.type] || TYPE_TEMPLATES.house;
+    const img = ARC_DEFAULT_IMG[arc?.id] || tmpl.img || "assets/indoors/partys_bar.png";
+    return {
+      image: img,
+      submapImage,
+      indoorTitle: `Bản Đồ 2.5D Bên Trong ${building.name}`,
+      atmosphere: tmpl.atmosphere,
+      summary: `${building.desc} Đây là một trong những công trình trọng điểm thuộc khu vực ${building.village || arc?.nameVi}, mang đậm dấu ấn kiến trúc và câu chuyện lịch sử của Arc ${arc?.name || "One Piece"}.`,
+      rooms: tmpl.rooms(building),
+      artifacts: [
+        `Di vật & dấu ấn đặc trưng của khu vực ${building.village || arc?.nameVi}`,
+        `Hồ sơ sự kiện cột mốc ${arc?.chapters || ""} (${arc?.sea || "Grand Line"})`
+      ],
+      events: arc?.summary || building.desc
+    };
+  }
+
+  return { BY_BUILDING_ID, getIndoorProfile };
+})();

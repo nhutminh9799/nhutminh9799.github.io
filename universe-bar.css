@@ -1,0 +1,149 @@
+/* Shared Global Universe Switcher Bar (Modern Web Guidance compliant) */
+:root {
+  --universe-bar-h: 44px;
+}
+
+.universe-bar {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1300;
+  min-block-size: var(--universe-bar-h);
+  background: linear-gradient(90deg, rgba(6, 11, 24, 0.96), rgba(11, 19, 38, 0.96), rgba(6, 11, 24, 0.96));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-block-end: 1px solid rgba(148, 163, 184, 0.22);
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+}
+
+.universe-bar-inner {
+  max-inline-size: 1480px;
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 2vw, 1.5rem);
+  min-block-size: var(--universe-bar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.universe-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #f8fafc;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding-block: 0.35rem;
+}
+
+.universe-brand-dot {
+  inline-size: 8px;
+  block-size: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fbbf24, #38bdf8);
+  box-shadow: 0 0 10px rgba(251, 191, 36, 0.75);
+}
+
+.universe-links {
+  list-style: none;
+  margin: 0;
+  padding: 0.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.universe-links a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.universe-links a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.universe-links a:focus-visible,
+.universe-brand:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* Non-color + high-contrast current-page indicator */
+.universe-links a[aria-current="page"] {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.65);
+  box-shadow: inset 0 -2px 0 #38bdf8;
+}
+
+.universe-links a[data-universe="onepiece"][aria-current="page"] {
+  color: #fef3c7;
+  background: rgba(245, 158, 11, 0.2);
+  border-color: rgba(251, 191, 36, 0.75);
+  box-shadow: inset 0 -2px 0 #fbbf24;
+}
+
+.universe-links a[data-universe="conan"][aria-current="page"] {
+  color: #e0f2fe;
+  background: rgba(59, 130, 246, 0.24);
+  border-color: rgba(96, 165, 250, 0.8);
+  box-shadow: inset 0 -2px 0 #ef4444;
+}
+
+.universe-pill {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.08rem 0.42rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+
+/* Keep sub-app sticky header neatly below the universe bar */
+body.has-universe-bar .site-header {
+  top: var(--universe-bar-h);
+}
+
+@media (max-width: 640px) {
+  .universe-brand-sub {
+    display: none;
+  }
+  .universe-pill {
+    display: none;
+  }
+  .universe-links a {
+    padding: 0.34rem 0.62rem;
+    font-size: 0.76rem;
+  }
+}
+
+@media (forced-colors: active) {
+  .universe-bar {
+    border-block-end: 2px solid CanvasText;
+  }
+  .universe-links a[aria-current="page"] {
+    outline: 2px solid Highlight;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
