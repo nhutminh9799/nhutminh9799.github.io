@@ -645,7 +645,6 @@
   document.getElementById("btnJumpPostElbaf")?.addEventListener("click", () => {
     activeSagaFilter = "final_horizon";
     sagaSelect.value = activeSagaFilter;
-    renderArcRail();
     selectArc("lodestar");
   });
 
@@ -835,7 +834,7 @@
     powerSurgeOn = !powerSurgeOn;
     document.body.classList.toggle("power-surge-on", powerSurgeOn);
     btnPowerSurge.setAttribute("aria-pressed", String(powerSurgeOn));
-    btnPowerSurge.textContent = powerSurgeOn ? "⚡ Hiệu Ứng Haki: BẬT" : "⚡ Hiệu Ứng Haki: TẮT";
+    btnPowerSurge.textContent = powerSurgeOn ? "⚡ Haki bật" : "⚡ Haki tắt";
   });
 
   function applyCharFilters(resetLimit = true) {
@@ -865,7 +864,7 @@
     });
 
     const full = filteredChars.filter(c => c.fullBody).length;
-    charStatus.textContent = `${filteredChars.length.toLocaleString("vi-VN")} nhân vật · ${full} hồ sơ có PNG toàn thân riêng`;
+    charStatus.textContent = `${filteredChars.length.toLocaleString("vi-VN")} hồ sơ · ${full} toàn thân`;
     renderCharGrid();
   }
 
@@ -1042,6 +1041,7 @@
   }
 
   function setModalStage(ch, stageIdx) {
+    const look = stageIdx === ch.evolutions.length ? ch.earlyLook : null;
     const st = ch.evolutions[stageIdx] || ch.evolutions[0];
     const stRank = st.rank || ch.rank;
     const stGroup = stRank.replace(/[+-]$/, "");
@@ -1054,12 +1054,19 @@
     modalPngFrame.style.setProperty("--aura", tm.color);
     charModal.style.setProperty("--fac", tm.color);
 
-    modalCharImg.src = `${ch.portrait || st.png}?v=5`;
-    modalCharImg.alt = `${ch.name} — ${st.stage}`;
+    modalFactionPill.textContent = look ? look.home : `${ch.factionVi} · Hạng ${stRank}`;
+    modalHomePlace.textContent = look?.home || ch.homePlace || ch.debutLabel;
+    modalEpithet.textContent = look?.label || ch.epithet;
+    modalFruit.textContent = look ? "—" : ch.devilFruit;
+    modalHaki.textContent = look ? "—" : ch.haki;
+    modalRankBadge.hidden = modalOvrPill.closest(".hex-radar-card").hidden = !!look;
+    modalBounty.closest(".wanted-strip").hidden = modalStagePower.hidden = !!look;
+    modalCharImg.src = `${look?.png || ch.portrait || st.png}?v=5`;
+    modalCharImg.alt = look?.label || `${ch.name} — ${st.stage}`;
     modalRankBadge.textContent = stRank;
     modalRankBadge.className = `rank-badge-lg rank-${stGroup}`;
     modalRankBadge.style.setProperty("--rc", tm.color);
-    modalFxBadge.textContent = ch.fullBody ? FX_LABELS[ch.fx] || "Toàn thân" : artLabel(ch);
+    modalFxBadge.textContent = look ? "Hồi ức" : ch.fullBody ? FX_LABELS[ch.fx] || "Toàn thân" : artLabel(ch);
 
     modalOvrPill.textContent = `OVR ${stOvr} · ${stRank}`;
     modalOvrPill.style.setProperty("--rc", tm.color);
@@ -1067,9 +1074,9 @@
     modalRankNote.textContent = rankModText(stRank);
 
     modalBounty.textContent = st.bounty || ch.bounty;
-    modalStageName.textContent = ch.fullBody ? st.stage : artLabel(ch);
+    modalStageName.textContent = look?.label || (ch.fullBody ? st.stage : artLabel(ch));
     modalStagePower.textContent = `⚡ ${st.power}`;
-    modalStageDesc.textContent = st.desc || ch.bio;
+    modalStageDesc.textContent = look?.desc || st.desc || ch.bio;
 
     modalEvoTabs.querySelectorAll("button").forEach((b, i) => {
       b.classList.toggle("is-active", i === stageIdx);
@@ -1083,14 +1090,8 @@
       typeof initialStageIdx === "number" && initialStageIdx >= 0 && initialStageIdx < ch.evolutions.length
         ? initialStageIdx
         : ch.evolutions.length - 1;
-    const initSt = ch.evolutions[targetStageIdx] || ch.evolutions[0];
-    modalFactionPill.textContent = `${ch.factionVi} · Hạng ${(initSt && initSt.rank) || ch.rank}`;
     modalCharName.textContent = ch.name;
-    modalEpithet.textContent = ch.epithet;
-    modalHomePlace.textContent = ch.homePlace || ch.debutLabel;
     modalDebut.textContent = ch.debutLabel;
-    modalFruit.textContent = ch.devilFruit;
-    modalHaki.textContent = ch.haki;
 
     modalEvoTabs.innerHTML = "";
     ch.evolutions.forEach((st, idx) => {
@@ -1103,12 +1104,15 @@
       modalEvoTabs.appendChild(btn);
     });
 
-    setModalStage(ch, targetStageIdx);
-    if (costume) {
-      modalCharImg.src = costume + "?v=5";
-      modalCharImg.alt = ch.name + " · Foosha & Shells Town";
-      modalStageName.textContent = "Foosha & Shells Town";
+    if (ch.earlyLook) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "modal-evo-btn";
+      btn.textContent = ch.earlyLook.label;
+      btn.addEventListener("click", () => setModalStage(ch, ch.evolutions.length));
+      modalEvoTabs.appendChild(btn);
     }
+    setModalStage(ch, costume && costume === ch.earlyLook?.png ? ch.evolutions.length : targetStageIdx);
     if (!charModal.open) charModal.showModal();
   }
 
@@ -1266,16 +1270,18 @@
       const eraRank = (era && era.rank) || ch.rank;
       const eraGroup = (era && era.rankGroup) || ch.rankGroup;
       const costume = info.costumes?.[ch.key] || (activeSubmapArc.id === "romance_dawn" && ch.key === "koby"
-        ? "assets/fullbody/child_koby.png" : null);
+        ? ch.earlyLook.png : null);
       const eraPng = costume || era?.png || ch.png;
       const eraIdx = era ? era.stageIdx : undefined;
       const tm = TIER_META[eraGroup] || TIER_META.S;
 
       const positions = later ? info.laterPositions : info.positions;
       const [gx, gy, room] = positions?.[submapActors.length] || [];
+      const displayName = ch.key === "makino_s_child_c614_882" ? "Con Makino"
+        : ch.key === "luffy" ? "Luffy" : ch.originalName || ch.name.split("(")[0].trim();
       submapActors.push({
         gx, gy, room, costume,
-        shortName: ch.originalName,
+        shortName: displayName,
         key: ch.key,
         name: ch.name,
         png: eraPng,
@@ -1292,7 +1298,7 @@
       wrap.innerHTML = `
         <button type="button" class="lm-res-btn" data-act="profile">
           <img src="${ch.portrait || eraPng}?v=5" alt="${ch.name}" width="58" height="68" loading="lazy">
-          <strong>${ch.originalName || ch.name.split("(")[0].trim()}</strong>
+          <strong>${displayName}</strong>
         </button>
         <button type="button" class="lm-res-locate" data-act="focus" title="Phóng bản đồ con tới nhân vật này">⌖ Định vị</button>
       `;

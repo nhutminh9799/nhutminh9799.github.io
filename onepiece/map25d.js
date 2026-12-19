@@ -40,13 +40,18 @@
   // Keep drawing and hit testing in CSS pixels. Use the actual backing-store
   // ratios after rounding, including fractional desktop zoom and 3x phones.
   function fitCanvas(view) {
+    if (!view.resizeObserver && window.ResizeObserver) {
+      view.resizeObserver = new ResizeObserver(() => view.resize());
+      view.resizeObserver.observe(view.canvas);
+    }
     const { width, height } = view.canvas.getBoundingClientRect();
     view.w = width;
     view.h = height;
     if (!width || !height) return;
     const scale = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(5000000 / (width * height)));
-    view.canvas.width = Math.round(width * scale);
-    view.canvas.height = Math.round(height * scale);
+    const w = Math.round(width * scale), h = Math.round(height * scale);
+    if (view.canvas.width !== w) view.canvas.width = w;
+    if (view.canvas.height !== h) view.canvas.height = h;
     view.ctx.setTransform(view.canvas.width / width, 0, 0, view.canvas.height / height, 0, 0);
     view.ctx.imageSmoothingQuality = "high";
   }
@@ -77,6 +82,28 @@
     ctx.putImageData(frame, 0, 0);
     view.detailImage = surface;
     return surface;
+  }
+
+  // Apply the same transform as the illustration, including its aspect ratio.
+  function projectOnMap(rect, x, y, rotation) {
+    const dx = (x - 0.5) * rect.w;
+    const dy = (y - 0.5) * rect.h;
+    const angle = rotation === 2 ? 0.05 : rotation === 3 ? -0.05 : 0;
+    return {
+      x: rect.x + rect.w / 2 + (rotation === 1 ? -dx : dx * Math.cos(angle) - dy * Math.sin(angle)),
+      y: rect.y + rect.h / 2 + dy * Math.cos(angle) + dx * Math.sin(angle),
+    };
+  }
+
+  function centerCamera(view, gx, gy, zoom) {
+    const point = view.projectPoint(gx, gy);
+    const ratio = zoom / view.zoom;
+    const pan = view._clampPan((view.w / 2 + view.panX - point.x) * ratio,
+      (view.h / 2 + view.panY - point.y) * ratio, zoom);
+    view.targetZoom = zoom;
+    view.targetPanX = pan.x;
+    view.targetPanY = pan.y;
+    view.cb.onZoomChange?.(zoom);
   }
 
   const imgCache = new Map();
@@ -528,7 +555,13 @@
       if (this.arc) this._buildSpaciousResidents();
     }
 
-    // Place 18 / 48 / ALL (up to 285+ on Wano, 135+ on Whole Cake!) FULL-BODY PNG residents anchored around their actual villages & homes!
+    _placeFor(key) {
+      if (key === "makino_c1_881" && this.arc.id === "romance_dawn") {
+        return this.arc.buildings.find(b => b.id === "partys_bar");
+      }
+      return this.arc.buildings.find(b => b.cast.includes(key) || b.laterCast?.includes(key));
+    }
+
     _buildSpaciousResidents() {
       const arc = this.arc;
       const buildings = arc.buildings || [];
@@ -578,7 +611,8 @@
       }
 
       // 2. Populate Canon Residents across ALL villages & districts!
-      const extraCandidates = (this.allIslandResidents || []).filter((c) => !usedKeys.has(c.key));
+      const extraCandidates = this.allIslandResidents.filter(c => !usedKeys.has(c.key) &&
+        (this.crowdMode === "all" || c.fullBody));
       extraCandidates.sort((a, b) => Number(b.fullBody) - Number(a.fullBody) || a.rankOrder - b.rankOrder);
 
       const targetTotal =
@@ -592,7 +626,7 @@
       let idx = 0;
       for (const ch of extraCandidates) {
         if (result.length >= targetTotal) break;
-        const anchor = buildings.find(b => b.cast.includes(ch.key)) || anchors[idx % anchors.length];
+        const anchor = this._placeFor(ch.key) || anchors[idx % anchors.length];
         const ring = Math.floor(idx / anchors.length);
         const angle = idx * 2.39996 + 0.4;
         const radius = 0.65 + (ring % 6) * 0.44 + ((idx % 3) * 0.18);
@@ -653,7 +687,7 @@
         const ch = this.charLookup[charKey];
         if (!ch || !this.arc) return;
         const era = resolveCharStageForArc(ch, this.arc.order || 1);
-        const b = this.arc.buildings.find(place => place.cast.includes(ch.key)) || this.arc.buildings[0] || { gx: 5.5, gy: 5.5, name: this.arc.nameVi };
+        const b = this._placeFor(ch.key) || this.arc.buildings[0] || { gx: 5.5, gy: 5.5, name: this.arc.nameVi };
         const eraPng = (era && era.png) || ch.png;
         target = {
           key: ch.key,
@@ -679,14 +713,7 @@
       }
 
       this.highlightedCharKey = charKey;
-      this.targetZoom = 2.05;
-      this.cb.onZoomChange?.(this.targetZoom);
-      // Compute pan offset to center (target.gx, target.gy)
-      const nx = (target.gx - 0.5) / this.gridSize;
-      const ny = (target.gy - 0.5) / this.gridSize;
-      const baseSize = this.w * this.targetZoom;
-      this.targetPanX = -(nx - 0.5) * baseSize * 0.8;
-      this.targetPanY = -(ny - 0.5) * baseSize / 1.777 * 0.76;
+      centerCamera(this, target.gx, target.gy, 2.05);
     }
 
     rotateCamera(delta = 1) {
@@ -750,16 +777,9 @@
     }
 
     projectPoint(gx, gy) {
-      const rect = this._getIslandRect();
-      let nx = (gx - 0.5) / this.gridSize;
-      let ny = (gy - 0.5) / this.gridSize;
-      if (this.rotation === 1) { const t = nx; nx = 1 - ny; ny = t; }
-      else if (this.rotation === 2) { nx = 1 - nx; ny = 1 - ny; }
-      else if (this.rotation === 3) { const t = nx; nx = ny; ny = 1 - t; }
-
-      const sx = rect.x + rect.w * (0.1 + nx * 0.8);
-      const sy = rect.y + rect.h * (0.12 + ny * 0.76);
-      return { x: sx, y: sy };
+      const nx = (gx - 0.5) / this.gridSize;
+      const ny = (gy - 0.5) / this.gridSize;
+      return projectOnMap(this._getIslandRect(), 0.1 + nx * 0.8, 0.12 + ny * 0.76, this.rotation);
     }
 
     _hitTest(mx, my, allowProximityFallback = false) {
@@ -1017,7 +1037,6 @@
     drawResidentToken(p) {
       const ctx = this.ctx;
       const base = this.projectPoint(p.gx, p.gy);
-      const bob = 0;
       const col = FACTION_COLORS[p.faction] || "#fbbf24";
       const isHovered = this.hoveredItem && this.hoveredItem.kind === "pirate" && this.hoveredItem.data.key === p.key;
       const isHighlighted = this.highlightedCharKey === p.key;
@@ -1086,7 +1105,7 @@
         const rh = img.naturalHeight * ratio;
         ctx.shadowColor = isHighlighted ? "#fde047" : rankGrp === "EX" ? "#fde047" : "rgba(0, 0, 0, 0.85)";
         ctx.shadowBlur = isHovered || isHighlighted || rankGrp === "EX" ? 16 : 6;
-        ctx.drawImage(img, base.x - rw / 2, base.y - rh + 4 + bob, rw, rh);
+        ctx.drawImage(img, base.x - rw / 2, base.y - rh + 4, rw, rh);
         ctx.shadowBlur = 0;
       }
 
@@ -1535,15 +1554,7 @@
     }
 
     focusOnPoint(gx, gy, zoomLevel = 2.05) {
-      this.targetZoom = zoomLevel;
-      const nx = (gx - 0.5) / this.gridSize;
-      const ny = (gy - 0.5) / this.gridSize;
-      const rw = (this.w || 900) * 0.96 * this.targetZoom;
-      const rh = rw / 1.777;
-      const cp = this._clampPan(-(nx - 0.5) * rw * 0.78, -(ny - 0.5) * rh * 0.72, zoomLevel);
-      this.targetPanX = cp.x;
-      this.targetPanY = cp.y;
-      if (this.cb.onZoomChange) this.cb.onZoomChange(this.targetZoom);
+      centerCamera(this, gx, gy, zoomLevel);
     }
 
     focusOnRoom(idx) {
@@ -1578,16 +1589,9 @@
     }
 
     projectPoint(gx, gy) {
-      const rect = this._getMapRect();
-      let nx = (gx - 0.5) / this.gridSize;
-      let ny = (gy - 0.5) / this.gridSize;
-      if (this.rotation === 1) { const t = nx; nx = 1 - ny; ny = t; }
-      else if (this.rotation === 2) { nx = 1 - nx; ny = 1 - ny; }
-      else if (this.rotation === 3) { const t = nx; nx = ny; ny = 1 - t; }
-      return {
-        x: rect.x + rect.w * (0.08 + nx * 0.84),
-        y: rect.y + rect.h * (0.12 + ny * 0.78),
-      };
+      const nx = (gx - 0.5) / this.gridSize;
+      const ny = (gy - 0.5) / this.gridSize;
+      return projectOnMap(this._getMapRect(), 0.08 + nx * 0.84, 0.12 + ny * 0.78, this.rotation);
     }
 
     _hitTest(mx, my) {
@@ -1882,7 +1886,6 @@
           const homeP = this.projectPoint(a.homeGx, a.homeGy);
           const isHov = this.hoveredItem && this.hoveredItem.kind === "actor" && this.hoveredItem.data.key === a.key;
           const isHi = this.highlightedKey === a.key;
-          const bob = 0;
           const col = a.color || "#fbbf24";
           const scale = Math.min(1.55, this.zoom * Math.min(1, w / 960));
           const spriteSize = (isHov || isHi ? 104 : 84) * scale;
@@ -1927,7 +1930,7 @@
             const rh = img.naturalHeight * ratio;
             ctx.shadowColor = isHov || isHi ? "#fde047" : "rgba(0,0,0,0.85)";
             ctx.shadowBlur = isHov || isHi ? 16 : 8;
-            ctx.drawImage(img, p.x - rw / 2, p.y - rh + 5 + bob, rw, rh);
+            ctx.drawImage(img, p.x - rw / 2, p.y - rh + 5, rw, rh);
             ctx.shadowBlur = 0;
           }
 
@@ -1950,23 +1953,22 @@
           }
 
           if (isHov || isHi || w * this.zoom > 780) {
-          // Show names only when there is room below the figures.
-          const shortN = a.shortName || a.name.split("(")[0].trim();
-          const tag = shortN.length > 15 ? shortN.slice(0, 13) + "…" : shortN;
-          ctx.font = "800 9.5px 'Be Vietnam Pro', sans-serif";
-          const tw = ctx.measureText(tag).width;
-          const bw = tw + 12;
-          const bx = p.x - bw / 2;
-          const by = p.y + 6;
-          ctx.fillStyle = isHov || isHi ? col : "rgba(6, 14, 31, 0.94)";
-          roundedRectPath(ctx, bx, by, bw, 17, 8);
-          ctx.fill();
-          ctx.strokeStyle = isHi ? "#fde047" : col;
-          ctx.lineWidth = 1.3;
-          ctx.stroke();
-          ctx.fillStyle = isHov || isHi ? "#0f172a" : "#ffffff";
-          ctx.textAlign = "center";
-          ctx.fillText(tag, p.x, by + 12);
+            const shortN = a.shortName || a.name.split("(")[0].trim();
+            const tag = shortN.length > 15 ? shortN.slice(0, 13) + "…" : shortN;
+            ctx.font = "800 9.5px 'Be Vietnam Pro', sans-serif";
+            const tw = ctx.measureText(tag).width;
+            const bw = tw + 12;
+            const bx = p.x - bw / 2;
+            const by = p.y + 6;
+            ctx.fillStyle = isHov || isHi ? col : "rgba(6, 14, 31, 0.94)";
+            roundedRectPath(ctx, bx, by, bw, 17, 8);
+            ctx.fill();
+            ctx.strokeStyle = isHi ? "#fde047" : col;
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+            ctx.fillStyle = isHov || isHi ? "#0f172a" : "#ffffff";
+            ctx.textAlign = "center";
+            ctx.fillText(tag, p.x, by + 12);
           }
           ctx.restore();
 

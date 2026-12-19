@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@600;700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../universe-bar.css?v=20261219b">
-  <link rel="stylesheet" href="styles.css?v=20261219b">
+  <link rel="stylesheet" href="../universe-bar.css?v=20261219c">
+  <link rel="stylesheet" href="styles.css?v=20261219c">
 </head>
 <body class="has-universe-bar">
   <a href="#main-content" class="skip-link visually-hidden">Chuyển đến nội dung chính</a>
@@ -221,7 +221,7 @@
     </section>
 
     <!-- ===================================================================
-         VIEW 3: ALL 466 ONE PIECE CHARACTERS (MAIN + SUPPORTING PNG)
+         VIEW 3: CHARACTER DIRECTORY
          =================================================================== -->
     <section id="view-characters" class="view-section" aria-labelledby="charsHeading" hidden>
       <div class="hero-strip">
@@ -231,7 +231,7 @@
       <search class="filter-bar">
         <div class="search-field">
           <label for="charSearchInput">Tìm nhân vật</label>
-          <input type="search" id="charSearchInput" placeholder="VD: Luffy, Zoro, Loki, Shanks, Vegapunk, Elbaf, Gear 5...">
+          <input type="search" id="charSearchInput" placeholder="Luffy, Zoro, Shanks, Makino…">
         </div>
         <div class="filter-selects">
           <div class="select-wrap">
@@ -254,9 +254,9 @@
             </select>
           </div>
           <div class="select-wrap">
-            <label for="tierFilter">Hạng sức mạnh (EX → F)</label>
+            <label for="tierFilter">Hạng sức mạnh</label>
             <select id="tierFilter">
-              <option value="all">Tất cả hạng (EX+ → F-)</option>
+              <option value="all">Tất cả hạng</option>
               <option value="EX">Hạng EX (EX+ / EX / EX-)</option>
               <option value="SSS">Hạng SSS (SSS+ / SSS / SSS-)</option>
               <option value="SS">Hạng SS (SS+ / SS / SS-)</option>
@@ -272,10 +272,10 @@
           <div class="select-wrap">
             <label for="evoOnlyFilter">Phân loại</label>
             <select id="evoOnlyFilter">
-              <option value="all">Toàn bộ (1.600+ Chính + Phụ)</option>
-              <option value="portrait">Có ảnh chân dung</option>
-              <option value="common">Đang dùng hình chung</option>
-              <option value="fullbody">Có PNG toàn thân riêng</option>
+              <option value="all">Tất cả</option>
+              <option value="portrait">Chân dung</option>
+              <option value="common">Hình chung</option>
+              <option value="fullbody">PNG toàn thân</option>
               <option value="evo">Chỉ nhân vật có nhiều cấp Tiến hóa</option>
               <option value="featured">Nhân vật Chính &amp; Chủ chốt</option>
               <option value="elbaf">Nhân vật Arc Elbaf mới nhất</option>
@@ -284,7 +284,7 @@
         </div>
         <div class="filter-actions-row">
           <div class="filter-status" aria-live="polite" id="charFilterStatus">Đang tải…</div>
-          <button type="button" class="btn-surge" id="btnPowerSurge" aria-pressed="true">⚡ Hiệu Ứng Haki: BẬT</button>
+          <button type="button" class="btn-surge" id="btnPowerSurge" aria-pressed="true">⚡ Haki bật</button>
         </div>
       </search>
 
@@ -546,8 +546,10 @@
           <div class="lm-badges"><span id="lmVillageBadge"></span> · <span id="lmArcBadge"></span></div>
         </div>
         <div class="submap-top-controls" role="toolbar" aria-label="Điều khiển bản đồ con 2.5D">
-          <button type="button" class="ctrl-btn" id="btnSubmapPrev" aria-label="Địa điểm trước">← Trước</button>
-          <button type="button" class="ctrl-btn" id="btnSubmapNext" aria-label="Địa điểm tiếp">Sau →</button>
+          <div class="place-nav">
+            <button type="button" class="ctrl-btn" id="btnSubmapPrev" aria-label="Địa điểm trước">← Trước</button>
+            <button type="button" class="ctrl-btn" id="btnSubmapNext" aria-label="Địa điểm tiếp">Sau →</button>
+          </div>
           <button type="button" class="ctrl-btn is-on" id="btnSubmapViewMode" aria-pressed="true">Xem phối cảnh</button>
           <div class="zoom-control-group" aria-label="Thu phóng bản đồ con 2.5D">
             <button type="button" class="ctrl-btn ctrl-btn-sq" id="btnSubmapZoomOut" aria-label="Thu nhỏ">−</button>
@@ -616,14 +618,14 @@
     </div>
   </dialog>
 
-  <script src="data/voyage_arcs.js?v=20261219b"></script>
-  <script src="data/characters_db.js?v=20261219b"></script>
-  <script src="data/cast_art.js?v=20261219b"></script>
-  <script src="data/cast.js?v=20261219b"></script>
-  <script src="data/indoor_scenes.js?v=20261219b"></script>
-  <script src="data/devil_fruits.js?v=20261219b"></script>
-  <script src="data/thousand_sunny.js?v=20261219b"></script>
-  <script src="map25d.js?v=20261219b"></script>
-  <script src="app.js?v=20261219b"></script>
+  <script src="data/voyage_arcs.js?v=20261219c"></script>
+  <script src="data/characters_db.js?v=20261219c"></script>
+  <script src="data/cast_art.js?v=20261219c"></script>
+  <script src="data/cast.js?v=20261219c"></script>
+  <script src="data/indoor_scenes.js?v=20261219c"></script>
+  <script src="data/devil_fruits.js?v=20261219c"></script>
+  <script src="data/thousand_sunny.js?v=20261219c"></script>
+  <script src="map25d.js?v=20261219c"></script>
+  <script src="app.js?v=20261219c"></script>
 </body>
 </html>

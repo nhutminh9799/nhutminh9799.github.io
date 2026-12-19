@@ -28,16 +28,40 @@ for (const c of byId.values()) {
   assert.ok(c.arcs.length, c.key);
   for (const id of c.arcs) assert.ok(islands.has(id), c.key + " " + id);
   artwork(c.png);
+  if (c.earlyLook) artwork(c.earlyLook.png);
   if (c.portrait) artwork(c.portrait);
   for (const stage of c.evolutions) artwork(stage.png);
 }
 const rows = [];
+const missing = [];
+const previews = new Set();
+function checkPreview(id) {
+  const file = "assets/previews/" + id + ".webp";
+  if (previews.has(file)) return;
+  assert.equal(fs.readFileSync(file).toString("ascii", 8, 12), "WEBP", file);
+  previews.add(file);
+}
 for (const saga of ONEPIECE_SAGAS) {
   const arcs = ONEPIECE_ARCS.filter(arc => arc.sagaId === saga.id);
   assert.ok(arcs.length, saga.id);
   for (const arc of arcs) {
     artwork("assets/islands/" + arc.id + ".png");
+    checkPreview(arc.id);
     const residents = ONEPIECE_CHARACTERS.filter(c => c.arcs.includes(arc.id));
+    const pending = residents.filter(c => !c.fullBody);
+    if (pending.length) {
+      missing.push("<details>", `<summary>${arc.nameVi} · ${pending.length} hồ sơ</summary>`, "");
+      for (const [label, group] of [
+        ["Đã có chân dung", pending.filter(c => c.portrait)],
+        ["Còn dùng hình chung", pending.filter(c => !c.portrait)],
+      ]) {
+        const names = group.filter(c => !c.key.startsWith("px_iii_")).map(c => c.originalName || c.name).sort();
+        const units = group.length - names.length;
+        if (units) names.push(`Pacifista Mark III (${units} đơn vị)`);
+        if (names.length) missing.push(`**${label}** · ${names.join(", ")}`, "");
+      }
+      missing.push("</details>", "");
+    }
     function checkPerson(key) {
       const c = byId.get(key);
       assert.ok(residents.includes(c), arc.id + " " + key);
@@ -52,9 +76,19 @@ for (const saga of ONEPIECE_SAGAS) {
       assert.equal(new Set(building.cast).size, building.cast.length, building.id);
       building.cast.forEach(checkPerson);
       const profile = ONEPIECE_INDOORS.getIndoorProfile(building, arc);
+      if (building.laterCast) {
+        assert.equal(new Set(building.laterCast).size, building.laterCast.length, building.id);
+        building.laterCast.forEach(checkPerson);
+        assert.equal(building.laterCast.length, profile.laterPositions.length);
+      }
       artwork(profile.image);
       artwork(profile.submapImage);
-      for (const file of Object.values(profile.costumes || {})) artwork(file);
+      checkPreview(path.basename(profile.submapImage, ".png"));
+      for (const [key, file] of Object.entries(profile.costumes || {})) {
+        assert.ok(building.cast.includes(key), key);
+        assert.equal(byId.get(key).earlyLook.png, file);
+        artwork(file);
+      }
       if (profile.positions) assert.equal(building.cast.length, profile.positions.length);
     }
     rows.push([saga.nameVi, arc.nameVi, arc.buildings.length, residents.length,
@@ -66,16 +100,20 @@ const count = test => ONEPIECE_CHARACTERS.filter(test).length;
 const stats = {
   sagas: ONEPIECE_SAGAS.length, maps: islands.size, places: scenes.size, featured: cast.size,
   profiles: byId.size, full: count(c => c.fullBody), portraits: count(c => c.portrait),
-  common: count(c => !c.portrait && !c.fullBody), checked: checked.size,
+  distinct: new Set(ONEPIECE_CHARACTERS.filter(c => c.fullBody).map(c => c.png)).size,
+  common: count(c => !c.portrait && !c.fullBody), checked: checked.size, previews: previews.size,
 };
 console.log(stats);
 if (process.argv.includes("--report")) {
   fs.writeFileSync("cast-audit.md", [
     "# Ảnh nhân vật theo bản đồ", "",
     `Đã kiểm tra ${stats.places} địa điểm trên ${stats.maps} bản đồ thuộc ${stats.sagas} saga. Cả ${stats.featured} hồ sơ được chọn cho các địa điểm và các vị trí chính trên đảo đều dùng PNG toàn thân.`, "",
-    `Trong ${stats.profiles} hồ sơ có ${stats.full} hồ sơ với ảnh toàn thân riêng, ${stats.portraits} hồ sơ có chân dung và ${stats.common} hồ sơ còn dùng hình chung. Nhóm cuối gồm 50 đơn vị Pacifista Mark III cùng mẫu. Một hồ sơ có thể xuất hiện trên nhiều đảo. Ảnh mới là tranh minh họa tạo bằng AI, có thể khác nguyên tác.`, "",
+    `Trong ${stats.profiles} hồ sơ có ${stats.full} hồ sơ với ảnh toàn thân, ${stats.portraits} hồ sơ có chân dung và ${stats.common} hồ sơ còn dùng hình chung. Nhóm cuối gồm 50 đơn vị Pacifista Mark III cùng mẫu. Một hồ sơ có thể xuất hiện trên nhiều đảo.`, "",
+    `Có ${stats.distinct} tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng chung một ảnh. Số này không tính trang phục bổ sung và các giai đoạn khác. Ảnh mới là tranh minh họa tạo bằng AI, có thể khác nguyên tác. Kiểm tra tự động xác nhận liên kết và định dạng tệp, chưa xác minh ngoại hình từng nhân vật.`, "",
     "| Saga | Đảo | Địa điểm | Cư dân | Toàn thân | Chân dung | Hình chung |", "|---|---|---:|---:|---:|---:|---:|",
     ...rows.map(row => "| " + row.join(" | ") + " |"), "",
+    "## Hồ sơ còn thiếu ảnh toàn thân theo đảo", "",
+    ...missing,
     "Chạy `node onepiece/tools/cast-index.cjs` rồi `node onepiece/tools/audit-cast.cjs --report` để cập nhật sau khi thêm PNG vào `onepiece/assets/fullbody`.", "",
   ].join("\n"));
 }

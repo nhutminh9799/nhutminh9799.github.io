@@ -3233,6 +3233,7 @@ dialog.landmark-modal {
   align-items: center;
   gap: 8px;
 }
+.place-nav { display: flex; gap: 4px; }
 
 .submap-back-btn {
   border-color: rgba(251, 191, 36, 0.65);
@@ -3795,3 +3796,23 @@ dialog.landmark-modal { inline-size: min(1300px,96dvw); }
 .cast-heading h2 { margin: 0; }
 #castEra { padding: 5px; color: #ffcf67; background: #10233b; border: 1px solid #365274; border-radius: 7px; font-family: inherit; font-size: .75rem; }
 #charArc { max-width: 215px; }
+@media (max-width: 680px) {
+  #view-characters .filter-bar { padding: 10px; gap: 8px; margin-bottom: 10px; }
+  #view-characters .filter-selects {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+  #view-characters .select-wrap, #view-characters .search-field { min-width: 0; gap: 2px; }
+  #view-characters select { width: 100%; max-width: none; padding: 5px; font-size: .78rem; }
+  #view-characters .filter-status { font-size: .74rem; }
+  #view-characters .btn-surge { padding-inline: 8px; }
+  .char-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .char-img-box { block-size: 192px; padding: 32px 6px 6px; }
+  .char-img-box img { max-block-size: 154px; }
+  .char-card-body { padding: 8px; overflow-wrap: anywhere; }
+  .char-card-body h3 { font-size: .84rem; }
+  .char-body-top svg, .char-home-line, .char-foot { display: none; }
+  .char-fac-tag { font-size: .6rem; }
+}
