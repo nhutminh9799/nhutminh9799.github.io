@@ -226,6 +226,17 @@
     if (!src) return null;
     if (imgCache.has(src)) return imgCache.get(src);
     const img = new Image();
+    img.decoding = "async";
+    img._retries = 0;
+    img.onerror = () => {
+      if (img._retries < 2) {
+        img._retries++;
+        const sep = src.includes("?") ? "&" : "?";
+        setTimeout(() => { img.src = `${src}${sep}retry=${img._retries}`; }, 350 * img._retries);
+      } else {
+        imgCache.delete(src);
+      }
+    };
     img.src = src;
     imgCache.set(src, img);
     return img;
@@ -1353,7 +1364,13 @@
       ctx.fillRect(0, 0, w, h);
 
       const rect = this._getIslandRect();
-      if (rect.img && rect.img.complete && rect.img.naturalWidth > 0) {
+      const readyImg =
+        rect.img && rect.img.complete && rect.img.naturalWidth > 0
+          ? rect.img
+          : this.arc
+          ? getImg(`assets/previews/${this.arc.id}.webp`)
+          : null;
+      if (readyImg && readyImg.complete && readyImg.naturalWidth > 0) {
         ctx.save();
         roundedRectPath(ctx, rect.x, rect.y, rect.w, rect.h, 24);
         ctx.shadowColor = "rgba(2, 6, 23, 0.65)";
@@ -1370,7 +1387,7 @@
 
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(detailedMap(this, rect.img), -rect.w / 2, -rect.h / 2, rect.w, rect.h);
+        ctx.drawImage(detailedMap(this, readyImg), -rect.w / 2, -rect.h / 2, rect.w, rect.h);
         if (this.nightMode) {
           ctx.fillStyle = "rgba(7, 16, 40, 0.45)";
           ctx.fillRect(-rect.w / 2, -rect.h / 2, rect.w, rect.h);
