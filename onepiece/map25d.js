@@ -27,6 +27,143 @@
     supernova: "#22d3ee",
   };
 
+  // Power Tier Aura & Badge Styles (EX -> F)
+  const TIER_AURA_STYLE = {
+    EX:  { color: "#fde047", sec: "#ef4444", intensity: 1.0,  sparks: 7, ring: true,  shadow: 18 },
+    SSS: { color: "#f43f5e", sec: "#fb7185", intensity: 0.9,  sparks: 6, ring: true,  shadow: 15 },
+    SS:  { color: "#c084fc", sec: "#e879f9", intensity: 0.8,  sparks: 5, ring: true,  shadow: 13 },
+    S:   { color: "#38bdf8", sec: "#7dd3fc", intensity: 0.72, sparks: 4, ring: true,  shadow: 11 },
+    A:   { color: "#34d399", sec: "#6ee7b7", intensity: 0.62, sparks: 3, ring: true,  shadow: 9  },
+    B:   { color: "#fbbf24", sec: "#fde68a", intensity: 0.52, sparks: 2, ring: false, shadow: 8  },
+    C:   { color: "#60a5fa", sec: "#93c5fd", intensity: 0.42, sparks: 1, ring: false, shadow: 6  },
+    D:   { color: "#2dd4bf", sec: "#99f6e4", intensity: 0.34, sparks: 0, ring: false, shadow: 5  },
+    E:   { color: "#94a3b8", sec: "#cbd5e1", intensity: 0.25, sparks: 0, ring: false, shadow: 4  },
+    F:   { color: "#cbd5e1", sec: "#e2e8f0", intensity: 0.2,  sparks: 0, ring: false, shadow: 3  },
+  };
+
+  function getTierStyle(rankGrp) {
+    return TIER_AURA_STYLE[rankGrp] || TIER_AURA_STYLE.C;
+  }
+
+  // Draws tiered glowing ground pedestal, radial energy aura, rotating Haki ring & rising sparks!
+  function drawTierAura(ctx, x, y, spriteSize, rankGrp, time, scale, seed, isActive) {
+    const ts = getTierStyle(rankGrp);
+    const pulse = 1 + Math.sin(time * 4.2 + seed) * (0.08 + ts.intensity * 0.08);
+    const boost = isActive ? 1.25 : 1.0;
+
+    // 1. Pedestal RPG Ring colored strictly by Power Tier
+    const rx = (18 + ts.intensity * 8) * scale * boost;
+    const ry = (7 + ts.intensity * 3) * scale * boost;
+    ctx.beginPath();
+    ctx.ellipse(x, y + 3, rx, ry, 0, 0, Math.PI * 2);
+    ctx.fillStyle = "rgba(2, 6, 23, 0.62)";
+    ctx.fill();
+    ctx.strokeStyle = isActive ? "#ffffff" : ts.color;
+    ctx.lineWidth = (1.5 + ts.intensity * 1.4) * (isActive ? 1.35 : 1);
+    ctx.stroke();
+
+    // 2. Outer rotating Haki / Tier Halo Ring (for A -> EX!)
+    if (ts.ring || isActive) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(x, y + 3, rx * 1.34 * pulse, ry * 1.38 * pulse, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = ts.sec + (ts.intensity >= 0.8 ? "cc" : "88");
+      ctx.lineWidth = 1.4 + ts.intensity * 1.1;
+      ctx.setLineDash(rankGrp === "EX" ? [7, 4] : [4, 4]);
+      ctx.lineDashOffset = -time * (rankGrp === "EX" ? 26 : 16);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    // 3. Vertical Glowing Body Aura behind Full-Body PNG (scales cleanly from F -> EX!)
+    const auraR = spriteSize * (0.42 + ts.intensity * 0.34) * pulse * boost;
+    const ay = y - spriteSize * 0.48;
+    const alphaHex = Math.round(Math.min(0.75, 0.16 + ts.intensity * 0.42) * 255).toString(16).padStart(2, "0");
+    const midHex = Math.round(Math.min(0.45, 0.08 + ts.intensity * 0.24) * 255).toString(16).padStart(2, "0");
+    const ag = ctx.createRadialGradient(x, ay, 2, x, ay, auraR);
+    ag.addColorStop(0, ts.sec + alphaHex);
+    ag.addColorStop(0.5, ts.color + midHex);
+    ag.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = ag;
+    ctx.beginPath();
+    ctx.arc(x, ay, auraR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 4. Rising Energy Sparks / Conqueror Lightning Motes for C -> EX!
+    if (ts.sparks > 0) {
+      ctx.save();
+      for (let i = 0; i < ts.sparks; i++) {
+        const prog = ((time * (0.55 + ts.intensity * 0.4) + i / ts.sparks + seed * 0.13) % 1);
+        const sx = x + Math.sin(time * 3 + i * 2.1 + seed) * (spriteSize * 0.36);
+        const sy = y - prog * spriteSize * 1.15;
+        const sr = (1.5 + ts.intensity * 2.0) * (1 - prog * 0.65);
+        ctx.globalAlpha = Math.sin(prog * Math.PI) * 0.92;
+        ctx.fillStyle = i % 2 === 0 ? ts.sec : ts.color;
+        ctx.beginPath();
+        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Extra Conqueror lightning crackling arcs for EX / SSS!
+      if (rankGrp === "EX" || rankGrp === "SSS") {
+        ctx.globalAlpha = 0.72;
+        ctx.strokeStyle = rankGrp === "EX" ? "#ef4444" : "#f43f5e";
+        ctx.lineWidth = 1.6;
+        for (let b = 0; b < 2; b++) {
+          const side = b === 0 ? -1 : 1;
+          const bx0 = x + side * spriteSize * 0.24;
+          const by0 = y - spriteSize * (0.25 + ((time * 1.2 + b * 0.5) % 0.55));
+          ctx.beginPath();
+          ctx.moveTo(bx0, by0);
+          ctx.lineTo(bx0 + side * 8, by0 - 9 + Math.sin(time * 18 + b) * 4);
+          ctx.lineTo(bx0 + side * 4, by0 - 19);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+    return ts;
+  }
+
+  // Draws crisp two-tone [RANK] + Name pill badge below character boots!
+  function drawRankNameplate(ctx, x, y, rank, rankGrp, shortName, isActive) {
+    const ts = getTierStyle(rankGrp);
+    const rkTxt = rank || rankGrp || "C";
+    ctx.font = "900 8.5px 'Chakra Petch', sans-serif";
+    const rkW = Math.max(22, ctx.measureText(rkTxt).width + 8);
+    ctx.font = isActive ? "800 9.8px 'Be Vietnam Pro', sans-serif" : "700 9px 'Be Vietnam Pro', sans-serif";
+    const nmW = ctx.measureText(shortName).width + 10;
+    const totalW = rkW + nmW + 2;
+    const bh = 18;
+    const bx = x - totalW / 2;
+    const by = y + 6;
+
+    // Outer pill background
+    ctx.fillStyle = isActive ? "rgba(15, 23, 42, 0.98)" : "rgba(6, 14, 31, 0.93)";
+    roundedRectPath(ctx, bx, by, totalW, bh, 9);
+    ctx.fill();
+    ctx.strokeStyle = isActive ? "#ffffff" : ts.color;
+    ctx.lineWidth = isActive ? 1.8 : 1.3;
+    ctx.stroke();
+
+    // Left solid tier-colored rank chip
+    ctx.fillStyle = ts.color;
+    roundedRectPath(ctx, bx + 1.5, by + 1.5, rkW - 1, bh - 3, 7.5);
+    ctx.fill();
+    ctx.fillStyle = "#090d16";
+    ctx.font = "900 8.5px 'Chakra Petch', sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(rkTxt, bx + 1 + rkW / 2, by + bh / 2 + 0.5);
+
+    // Right character name
+    ctx.fillStyle = isActive ? "#fde047" : "#f8fafc";
+    ctx.font = isActive ? "800 9.6px 'Be Vietnam Pro', sans-serif" : "700 8.8px 'Be Vietnam Pro', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(shortName, bx + rkW + nmW / 2, by + bh / 2 + 0.5);
+    ctx.textBaseline = "alphabetic";
+  }
+
   function roundedRectPath(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -486,7 +623,7 @@
       this.targetPanY = 0;
       this.rotation = 0;
       this.nightMode = false;
-      this.showPirates = false;
+      this.showPirates = true;
       this.showPins = true;
       this.showVillages = false;
       this.showHomes = false;
@@ -619,36 +756,23 @@
         this.crowdMode === "all"
           ? result.length + extraCandidates.length
           : this.crowdMode === "medium"
-          ? Math.max(result.length + 22, 48)
-          : Math.max(result.length + 6, 20);
+          ? Math.max(result.length + 18, 42)
+          : Math.min(Math.max(result.length, 22), result.length + 12);
 
-      const anchors = buildings.length ? buildings : villages.length ? villages : [{ gx: 5.5, gy: 5.5, name: arc.nameVi, village: arc.nameVi }];
+      const anchors = [
+        ...buildings,
+        ...villages.map((v) => ({ gx: v.gx, gy: v.gy, name: v.name, village: v.name })),
+      ];
+      if (!anchors.length) anchors.push({ gx: 5.5, gy: 5.5, name: arc.nameVi, village: arc.nameVi });
       let idx = 0;
       for (const ch of extraCandidates) {
         if (result.length >= targetTotal) break;
         const anchor = this._placeFor(ch.key) || anchors[idx % anchors.length];
         const ring = Math.floor(idx / anchors.length);
-        const angle = idx * 2.39996 + 0.4;
-        const radius = 0.65 + (ring % 6) * 0.44 + ((idx % 3) * 0.18);
-        let gx = Math.max(0.45, Math.min(10.55, anchor.gx + Math.cos(angle) * radius));
-        let gy = Math.max(0.45, Math.min(10.55, anchor.gy + Math.sin(angle) * radius));
-
-        // Fast repulsion only when count is moderate so 280+ ALL mode stays instant 60fps
-        if (result.length < 70) {
-          for (let pass = 0; pass < 2; pass++) {
-            for (const other of result) {
-              const dx = gx - other.gx;
-              const dy = gy - other.gy;
-              const dist = Math.hypot(dx, dy);
-              if (dist < 0.88) {
-                const push = (0.88 - dist) * 0.55;
-                const ang = dist > 0.01 ? Math.atan2(dy, dx) : angle;
-                gx = Math.max(0.45, Math.min(10.55, gx + Math.cos(ang) * push));
-                gy = Math.max(0.45, Math.min(10.55, gy + Math.sin(ang) * push));
-              }
-            }
-          }
-        }
+        const angle = idx * 2.39996 + 0.55;
+        const radius = 1.05 + (ring % 5) * 0.62 + ((idx % 3) * 0.28);
+        let gx = Math.max(0.65, Math.min(10.35, anchor.gx + Math.cos(angle) * radius));
+        let gy = Math.max(0.75, Math.min(10.15, anchor.gy + Math.sin(angle) * radius));
 
         usedKeys.add(ch.key);
         const era = resolveCharStageForArc(ch, arcOrder);
@@ -674,6 +798,45 @@
           isStoryLead: false,
         });
         idx++;
+      }
+
+      // Gentle multi-pass relaxation so scattered residents breathe across the entire island
+      // without overlapping each other or covering golden landmark number pins
+      if (result.length <= 70) {
+        const minSep = result.length > 26 ? 1.18 : 1.38;
+        const pinClear = 0.78;
+        for (let pass = 0; pass < 5; pass++) {
+          for (let i = 0; i < result.length; i++) {
+            const a = result[i];
+            // Repel from landmark pins so pins stay crisp & clickable
+            for (const b of buildings) {
+              const dx = a.gx - b.gx;
+              const dy = a.gy - b.gy;
+              const d = Math.hypot(dx, dy);
+              if (d < pinClear) {
+                const ang = d > 0.01 ? Math.atan2(dy, dx) : (i * 2.39996);
+                const push = (pinClear - d) * 0.65;
+                a.gx = Math.max(0.65, Math.min(10.35, a.gx + Math.cos(ang) * push));
+                a.gy = Math.max(0.75, Math.min(10.15, a.gy + Math.sin(ang) * push));
+              }
+            }
+            // Repel from nearby characters
+            for (let j = i + 1; j < result.length; j++) {
+              const b = result[j];
+              const dx = a.gx - b.gx;
+              const dy = a.gy - b.gy;
+              const d = Math.hypot(dx, dy);
+              if (d < minSep) {
+                const ang = d > 0.01 ? Math.atan2(dy, dx) : ((i + j) * 2.39996);
+                const push = (minSep - d) * 0.42;
+                a.gx = Math.max(0.65, Math.min(10.35, a.gx + Math.cos(ang) * push));
+                a.gy = Math.max(0.75, Math.min(10.15, a.gy + Math.sin(ang) * push));
+                b.gx = Math.max(0.65, Math.min(10.35, b.gx - Math.cos(ang) * push));
+                b.gy = Math.max(0.75, Math.min(10.15, b.gy - Math.sin(ang) * push));
+              }
+            }
+          }
+        }
       }
 
       this.placedResidents = result;
@@ -1060,75 +1223,43 @@
 
       // Smart responsive sprite sizing (auto-adjusts neatly when 100–280+ residents are on screen!)
       const isUltraCrowd = this.placedResidents.length > 65;
-      const scaleFactor = Math.min(1.6, Math.max(0.72, this.zoom * (isUltraCrowd ? 0.62 : 0.82)));
-      const size = (isHovered || isHighlighted ? 96 : p.isStoryLead ? 72 : isUltraCrowd ? 46 : 56) * scaleFactor;
+      const scaleFactor = Math.min(1.6, Math.max(0.72, this.zoom * (isUltraCrowd ? 0.62 : 0.80)));
+      const size = (isHovered || isHighlighted ? 92 : p.isStoryLead ? 64 : isUltraCrowd ? 44 : 52) * scaleFactor;
 
       ctx.save();
-      // Ground glowing RPG pedestal ring
-      ctx.beginPath();
-      ctx.ellipse(base.x, base.y + 2, (p.isStoryLead ? 21 : 15) * scaleFactor, (p.isStoryLead ? 8.5 : 6.5) * scaleFactor, 0, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(2, 6, 23, 0.56)";
-      ctx.fill();
-      ctx.strokeStyle = isHighlighted ? "#fde047" : col;
-      ctx.lineWidth = isHovered || isHighlighted ? 3 : 1.8;
-      ctx.stroke();
+      // Full-body transparent PNG sprite with ERA-ACCURATE Tier-Scaled Aura (EX -> F)!
+      const chData = this.charLookup[p.key];
+      const rank = p.rank || (chData ? chData.rank : "C");
+      const rankGrp = p.rankGroup || (chData ? chData.rankGroup : rank.replace(/[+-]$/, ""));
+      const ts = drawTierAura(ctx, base.x, base.y, size, rankGrp, this.time, scaleFactor, p.gx * 1.7 + p.gy, isHovered || isHighlighted);
 
       // Highlight spotlight ring when focused via "Chỉ đường tới nhà"
       if (isHighlighted) {
         const pulse = 1 + Math.sin(this.time * 4) * 0.2;
         ctx.beginPath();
-        ctx.ellipse(base.x, base.y + 2, 32 * scaleFactor * pulse, 14 * scaleFactor * pulse, 0, 0, Math.PI * 2);
+        ctx.ellipse(base.x, base.y + 2, 34 * scaleFactor * pulse, 15 * scaleFactor * pulse, 0, 0, Math.PI * 2);
         ctx.strokeStyle = "#fde047";
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 2.6;
         ctx.stroke();
       }
 
-      // Full-body transparent PNG sprite with ERA-ACCURATE Power Tier Aura!
-      const chData = this.charLookup[p.key];
-      const rank = p.rank || (chData ? chData.rank : "");
-      const rankGrp = p.rankGroup || (chData ? chData.rankGroup : "");
-      if (rankGrp === "EX" || rankGrp === "SSS" || rankGrp === "SS") {
-        const auraCol = rankGrp === "EX" ? "#fde047" : rankGrp === "SSS" ? "#f43f5e" : "#c084fc";
-        const pulse = 1 + Math.sin(this.time * 4.5 + p.gx) * 0.14;
-        const g = ctx.createRadialGradient(base.x, base.y - size * 0.45, 2, base.x, base.y - size * 0.45, size * 0.68 * pulse);
-        g.addColorStop(0, auraCol + "66");
-        g.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(base.x, base.y - size * 0.45, size * 0.68 * pulse, 0, Math.PI * 2);
-        ctx.fill();
-      }
       const img = p.png ? getImg(`${p.png}?v=5`) : null;
       if (img && img.complete && img.naturalWidth > 0) {
         const ratio = Math.min(size / img.naturalWidth, (size * 1.25) / img.naturalHeight);
         const rw = img.naturalWidth * ratio;
         const rh = img.naturalHeight * ratio;
-        ctx.shadowColor = isHighlighted ? "#fde047" : rankGrp === "EX" ? "#fde047" : "rgba(0, 0, 0, 0.85)";
-        ctx.shadowBlur = isHovered || isHighlighted || rankGrp === "EX" ? 16 : 6;
+        ctx.shadowColor = isHighlighted ? "#fde047" : ts.color;
+        ctx.shadowBlur = isHovered || isHighlighted ? 18 : ts.shadow;
         ctx.drawImage(img, base.x - rw / 2, base.y - rh + 4, rw, rh);
         ctx.shadowBlur = 0;
       }
 
-      // Clean nameplate + Rank badge below feet (show for leads, hovered/highlighted, or when zoomed >= 1.45 in ultra-crowd mode)
-      const showLabel = isHovered || isHighlighted || (p.isStoryLead && this.w > 650) || (!isUltraCrowd && this.zoom > 1.45);
+      // Crisp Tier Rank + Name pill badge below boots (visible across scattered island residents!)
+      const showLabel = isHovered || isHighlighted || !isUltraCrowd || p.isStoryLead || this.zoom >= 1.35;
       if (showLabel) {
-        const rawShort = p.name.split("(")[0].replace(/^(Hoàng Tử|Thánh|Đô Đốc|Phó Đô Đốc|Đại Tá|Thuyền Trưởng|Tứ Hoàng|Thị Trưởng|Tiểu Thư|Công Chúa|Bác Sĩ|Lão Trưởng)\s+/i, "").trim();
-        const shortName = rawShort.length > 13 ? rawShort.slice(0, 11) + "…" : rawShort;
-        const fullLabel = rank ? `[${rank}] ${shortName}` : shortName;
-        ctx.font = p.isStoryLead || isHovered ? "800 9.5px 'Be Vietnam Pro', sans-serif" : "700 8.5px 'Be Vietnam Pro', sans-serif";
-        const tw = ctx.measureText(fullLabel).width;
-        const bw = tw + 12;
-        const bx = base.x - bw / 2;
-        const by = base.y + 5;
-        ctx.fillStyle = isHovered || isHighlighted ? col : "rgba(9, 17, 34, 0.94)";
-        roundedRectPath(ctx, bx, by, bw, 16, 8);
-        ctx.fill();
-        ctx.strokeStyle = isHighlighted || rankGrp === "EX" ? "#fde047" : col;
-        ctx.lineWidth = 1.2;
-        ctx.stroke();
-        ctx.fillStyle = isHovered || isHighlighted ? "#0f172a" : "#ffffff";
-        ctx.textAlign = "center";
-        ctx.fillText(fullLabel, base.x, by + 11.5);
+        const rawShort = p.name.split("(")[0].replace(/^(Hoàng Tử|Thánh|Đô Đốc|Phó Đô Đốc|Đại Tá|Thuyền Trưởng|Tứ Hoàng|Thị Trưởng|Tiểu Thư|Công Chúa|Bác Sĩ|Lão Trưởng|Chị|Ông Lão|Bà Trùm Sơn Tặc|Trưởng Làng|Sơn Tặc|Cô Bé)\s+/i, "").trim();
+        const shortName = rawShort.length > 12 ? rawShort.slice(0, 10) + "…" : rawShort;
+        drawRankNameplate(ctx, base.x, base.y, rank, rankGrp, shortName, isHovered || isHighlighted);
       }
       ctx.restore();
 
@@ -1903,33 +2034,18 @@
             ctx.setLineDash([]);
           }
 
-          // Floor glowing RPG ring
-          ctx.beginPath();
-          ctx.ellipse(p.x, p.y + 3, 24 * scale, 9 * scale, 0, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(2, 6, 23, 0.62)";
-          ctx.fill();
-          ctx.strokeStyle = isHi ? "#fde047" : col;
-          ctx.lineWidth = isHov || isHi ? 2.8 : 1.8;
-          ctx.stroke();
-
-          // Aura glow for high tiers
-          if (a.rankGroup === "EX" || a.rankGroup === "SSS" || a.rankGroup === "SS") {
-            const ag = ctx.createRadialGradient(p.x, p.y - spriteSize * 0.45, 2, p.x, p.y - spriteSize * 0.45, spriteSize * 0.62);
-            ag.addColorStop(0, col + "55");
-            ag.addColorStop(1, "rgba(0,0,0,0)");
-            ctx.fillStyle = ag;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y - spriteSize * 0.45, spriteSize * 0.62, 0, Math.PI * 2);
-            ctx.fill();
-          }
+          // Tier-scaled glowing pedestal, Haki ring, aura halo & rising sparks!
+          const aRank = a.rank || "C";
+          const aGrp = a.rankGroup || aRank.replace(/[+-]$/, "");
+          const ts = drawTierAura(ctx, p.x, p.y, spriteSize, aGrp, this.time, scale, a.gx * 2.1 + a.gy, isHov || isHi);
 
           const img = a.png ? getImg(`${a.png}?v=5`) : null;
           if (img && img.complete && img.naturalWidth > 0) {
             const ratio = Math.min(spriteSize / img.naturalWidth, (spriteSize * 1.25) / img.naturalHeight);
             const rw = img.naturalWidth * ratio;
             const rh = img.naturalHeight * ratio;
-            ctx.shadowColor = isHov || isHi ? "#fde047" : "rgba(0,0,0,0.85)";
-            ctx.shadowBlur = isHov || isHi ? 16 : 8;
+            ctx.shadowColor = isHov || isHi ? "#fde047" : ts.color;
+            ctx.shadowBlur = isHov || isHi ? 18 : ts.shadow;
             ctx.drawImage(img, p.x - rw / 2, p.y - rh + 5, rw, rh);
             ctx.shadowBlur = 0;
           }
@@ -1952,24 +2068,10 @@
             ctx.fillText(qTxt, qx + qw / 2, qy + 13.5);
           }
 
-          if (isHov || isHi || w * this.zoom > 780) {
-            const shortN = a.shortName || a.name.split("(")[0].trim();
-            const tag = shortN.length > 15 ? shortN.slice(0, 13) + "…" : shortN;
-            ctx.font = "800 9.5px 'Be Vietnam Pro', sans-serif";
-            const tw = ctx.measureText(tag).width;
-            const bw = tw + 12;
-            const bx = p.x - bw / 2;
-            const by = p.y + 6;
-            ctx.fillStyle = isHov || isHi ? col : "rgba(6, 14, 31, 0.94)";
-            roundedRectPath(ctx, bx, by, bw, 17, 8);
-            ctx.fill();
-            ctx.strokeStyle = isHi ? "#fde047" : col;
-            ctx.lineWidth = 1.3;
-            ctx.stroke();
-            ctx.fillStyle = isHov || isHi ? "#0f172a" : "#ffffff";
-            ctx.textAlign = "center";
-            ctx.fillText(tag, p.x, by + 12);
-          }
+          // Always show crisp colored [RANK] + Nameplate inside Submaps!
+          const shortN = a.shortName || a.name.split("(")[0].trim();
+          const dispName = shortN.length > 13 ? shortN.slice(0, 11) + "…" : shortN;
+          drawRankNameplate(ctx, p.x, p.y, aRank, aGrp, dispName, isHov || isHi);
           ctx.restore();
 
           this.hitRegions.push({

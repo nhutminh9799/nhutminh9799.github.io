@@ -3951,3 +3951,24 @@ dialog.landmark-modal { inline-size: min(1300px,96dvw); }
     animation: none;
   }
 }
+
+/* Submap Sidebar Rank Badge + Tier Aura Glow on Resident Cards */
+.lm-res-card {
+  position: relative;
+  border-color: color-mix(in srgb, var(--rc, #fbbf24) 48%, rgba(148, 163, 184, 0.2));
+  box-shadow: inset 0 0 18px -10px var(--rc, #fbbf24);
+}
+.lm-res-rank {
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-start: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  font-family: "Chakra Petch", sans-serif;
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: #090d16;
+  background: var(--rc, #fbbf24);
+  box-shadow: 0 0 10px var(--rc, rgba(251, 191, 36, 0.65));
+  z-index: 2;
+}

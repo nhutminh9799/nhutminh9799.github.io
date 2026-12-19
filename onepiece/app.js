@@ -1368,10 +1368,11 @@
       });
 
       const wrap = document.createElement("div");
-      wrap.className = "lm-res-card";
+      wrap.className = `lm-res-card tier-${eraGroup}`;
       wrap.style.setProperty("--rc", tm.color);
       wrap.innerHTML = `
         <button type="button" class="lm-res-btn" data-act="profile">
+          <span class="lm-res-rank rank-${eraGroup}" style="--rc:${tm.color}">${eraRank}</span>
           <img src="${ch.portrait || eraPng}?v=5" alt="${ch.name}" width="58" height="68" loading="lazy">
           <strong>${displayName}</strong>
         </button>
