@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@600;700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../universe-bar.css?v=20261219c">
-  <link rel="stylesheet" href="styles.css?v=20261219c">
+  <link rel="stylesheet" href="../universe-bar.css?v=20261219d">
+  <link rel="stylesheet" href="styles.css?v=20261219d">
 </head>
 <body class="has-universe-bar">
   <a href="#main-content" class="skip-link visually-hidden">Chuyển đến nội dung chính</a>
@@ -490,10 +490,19 @@
             <div class="png-checker" aria-hidden="true"></div>
             <div class="aura-layer aura-ring" aria-hidden="true"></div>
             <div class="aura-layer aura-sparks" aria-hidden="true"></div>
+            <canvas id="modalSkillCanvas" class="skill-vfx-canvas" aria-hidden="true"></canvas>
             <img id="modalCharImg" src="" alt="" width="320" height="360">
             <span class="rank-badge-lg" id="modalRankBadge">EX</span>
             <span class="png-badge" id="modalFxBadge">HAKI BÁ VƯƠNG</span>
+            <div class="skill-cutin-banner" id="modalSkillBanner" hidden>
+              <span class="skill-cutin-kicker">TUYỆT KỸ ĐẶC TRƯNG</span>
+              <strong id="modalSkillBannerText">Gomu Gomu no Bajrang Gun</strong>
+            </div>
           </div>
+          <button type="button" class="skill-cast-btn" id="btnCastUltimate">
+            <span aria-hidden="true">⚡</span>
+            <span id="btnCastUltimateText">Kích Hoạt Hiệu Ứng Tuyệt Kỹ</span>
+          </button>
           <div class="modal-evo-tabs" id="modalEvoTabs" role="group" aria-label="Chọn giai đoạn tiến hóa"></div>
           <!-- 6-Axis Hexagonal Power Radar Chart -->
           <div class="hex-radar-card">
@@ -618,14 +627,15 @@
     </div>
   </dialog>
 
-  <script src="data/voyage_arcs.js?v=20261219c"></script>
-  <script src="data/characters_db.js?v=20261219c"></script>
-  <script src="data/cast_art.js?v=20261219c"></script>
-  <script src="data/cast.js?v=20261219c"></script>
-  <script src="data/indoor_scenes.js?v=20261219c"></script>
-  <script src="data/devil_fruits.js?v=20261219c"></script>
-  <script src="data/thousand_sunny.js?v=20261219c"></script>
-  <script src="map25d.js?v=20261219c"></script>
-  <script src="app.js?v=20261219c"></script>
+  <script src="data/voyage_arcs.js?v=20261219d"></script>
+  <script src="data/characters_db.js?v=20261219d"></script>
+  <script src="data/cast_art.js?v=20261219d"></script>
+  <script src="data/cast.js?v=20261219d"></script>
+  <script src="data/indoor_scenes.js?v=20261219d"></script>
+  <script src="data/devil_fruits.js?v=20261219d"></script>
+  <script src="data/thousand_sunny.js?v=20261219d"></script>
+  <script src="skill_vfx.js?v=20261219d"></script>
+  <script src="map25d.js?v=20261219d"></script>
+  <script src="app.js?v=20261219d"></script>
 </body>
 </html>

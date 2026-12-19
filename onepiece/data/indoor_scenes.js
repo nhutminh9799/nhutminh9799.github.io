@@ -20,7 +20,7 @@ window.ONEPIECE_INDOORS = (function () {
         [7.5, 5.2, 1], [6.6, 7.7, 1], [5.1, 8.9, 1], [2.1, 7.6, 0],
         [4.2, 3.0, 2], [5.7, 2.8, 3], [7.2, 2.6, 3], [8.5, 3.0, 3],
       ],
-      image: "assets/indoors/partys_bar.png",
+      image: "assets/indoors/partys_bar.webp",
       indoorTitle: "Không Gian Bên Trong Quán Rượu Partys Bar",
       atmosphere: "Ấm cúng · Mùi gỗ sồi, rượu rum & tiếng cười hải tặc",
       summary: "Quán rượu gỗ mộc mạc nhưng ấm áp nhất Làng Foosha do chị Makino làm chủ — nơi Băng Tóc Đỏ đóng quân suốt một năm và cũng là căn phòng định mệnh nơi cậu bé Luffy 7 tuổi ăn nhầm Trái Gomu Gomu no Mi (Hito Hito no Mi, Model: Nika) trong chiếc rương gỗ đặt ngay trên quầy bar.",
@@ -38,7 +38,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Luffy tự rạch vết sẹo dưới mắt trái để chứng minh lòng dũng cảm, ăn Trái Ác Quỷ huyền thoại và nghe Shanks kể chuyện Đại Hải Trình."
     },
     windmill_foosha: {
-      image: "assets/indoors/partys_bar.png",
+      image: "assets/indoors/partys_bar.webp",
       indoorTitle: "Bên Trong Tháp Cối Xay Gió Làng Foosha",
       atmosphere: "Gió biển lồng lộng · Mùi bột mì & bánh răng gỗ cổ",
       summary: "Biểu tượng cao nhất của Làng Foosha. Bên trong tháp là hệ thống trục bánh răng gỗ khổng lồ quay nhịp nhàng nhờ gió biển East Blue, đồng thời là đài quan sát cao nhất nơi Luffy thuở nhỏ thường trèo lên ngóng tàu hải tặc ngoài khơi.",
@@ -51,7 +51,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Điểm ngắm hoàng hôn quen thuộc của Luffy và nơi dân làng chạy lên reo hò mỗi khi báo hải âu đưa tin về chiến công mới của Băng Mũ Rơm."
     },
     dadan_hut: {
-      image: "assets/indoors/elbaf_viking_hall.png",
+      image: "assets/indoors/elbaf_viking_hall.webp",
       indoorTitle: "Bên Trong Căn Cứ Sơn Tặc Gia Đình Dadan (Núi Colubo)",
       atmosphere: "Ồn ào · Khói bếp thịt thú rừng & đậm tình huynh đệ ASL",
       summary: "Ngôi nhà gỗ rộng lớn nằm sâu giữa rừng già Núi Colubo do bà trùm sơn tặc Curly Dadan cai quản. Dù mang tiếng ổ sơn tặc, đây thực chất là mái ấm tuổi thơ rộn rã tiếng cãi vã và tiếng cười của ba anh em kết nghĩa Ace – Sabo – Luffy.",
@@ -64,7 +64,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Phó Đô Đốc Garp gửi gắm Ace và Luffy tại đây; ba anh em lớn lên, rèn luyện sinh tồn trước khi lần lượt dong buồm ra khơi."
     },
     marine_base_153: {
-      image: "assets/indoors/marineford_warroom.png",
+      image: "assets/indoors/marineford_warroom.webp",
       indoorTitle: "Bên Trong Căn Cứ Hải Quân Chi Nhánh 153 (Shells Town)",
       atmosphere: "Nghiêm nghị · Tường đá trắng & cờ Hải Quân",
       summary: "Pháo đài Hải Quân nằm trên ngọn đồi cao nhất Shells Town, từng bị Đại Tá Morgan Tay Rìu cai trị bằng thiết quân luật trước khi bị Luffy và Zoro lật đổ.",
@@ -79,7 +79,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- BARATIE ---
     baratie_ship: {
-      image: "assets/indoors/baratie_hall.png",
+      image: "assets/indoors/baratie_hall.webp",
       indoorTitle: "Bên Trong Nhà Hàng Biển Baratie (Đại Sảnh & Căn Bếp Chiến Trường)",
       atmosphere: "Náo nhiệt · Hương thơm ẩm thực biển thượng hạng & mùi thuốc súng",
       summary: "Nhà hàng nổi khổng lồ hình cá khổng lồ neo giữa biển East Blue do 'Chân Đỏ' Zeff sáng lập. Không gian bên trong lộng lẫy như nhà hàng 5 sao nhưng các đầu bếp lại là những gã giang hồ sẵn sàng tung cước dạy dỗ thực khách quỵt tiền.",
@@ -95,7 +95,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- ARLONG PARK ---
     arlong_tower: {
-      image: "assets/indoors/arlong_map_room.png",
+      image: "assets/indoors/arlong_map_room.webp",
       indoorTitle: "Bên Trong Tháp Arlong Park & Phòng Bản Đồ Tầng Thượng Của Nami",
       atmosphere: "Ngột ngạt u tối · Mùi giấy mực cũ & dấu ấn 8 năm nước mắt",
       summary: "Tòa tháp bê tông 5 tầng kiểu chùa cá mập thống trị đảo Conomi. Tầng trệt là hồ bơi nối thẳng ra biển của băng Người Cá, còn căn phòng đỉnh tháp là 'nhà tù không song sắt' nơi Nami bị ép vẽ hải đồ suốt 8 năm ròng để chuộc lại Làng Cocoyasi.",
@@ -110,7 +110,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- DRUM ISLAND ---
     drum_castle: {
-      image: "assets/indoors/drum_clinic.png",
+      image: "assets/indoors/drum_clinic.webp",
       indoorTitle: "Bên Trong Lâu Đài Drum & Phòng Y Khoa Bác Sĩ Kureha",
       atmosphere: "Ấm áp giữa bão tuyết · Mùi thảo dược & ánh lửa lò sưởi",
       summary: "Tòa lâu đài đá cổ nằm chót vót trên đỉnh núi Drum Rockies cao 5.000m. Sau khi Wapol bỏ chạy, Bác sĩ Kureha biến nơi đây thành trung tâm nghiên cứu y học và phòng điều trị ấm áp, đồng thời là nơi Tony Tony Chopper học trọn bộ y thuật cứu người.",
@@ -125,7 +125,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- ALABASTA ---
     alubarna_palace: {
-      image: "assets/indoors/alubarna_tomb.png",
+      image: "assets/indoors/alubarna_tomb.webp",
       indoorTitle: "Bên Trong Hoàng Cung Alubarna & Lăng Mộ Hoàng Gia (Hầm Poneglyph)",
       atmosphere: "Uy nghiêm cổ kính · Ánh nắng sa mạc & bí mật 800 năm dưới lòng đất",
       summary: "Hoàng cung tráng lệ mang kiến trúc Ả Rập trắng-vàng mái vòm ngọc lam của gia tộc Nefertari nằm trên cao nguyên kinh đô Alubarna. Ẩn sâu bên dưới sàn đá là Lăng Mộ Hoàng Gia cất giữ phiến Poneglyph khắc bí mật về Vũ Khí Cổ Đại Pluton.",
@@ -138,7 +138,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Trận quyết chiến sinh tử giữa Luffy và Thất Vũ Hải Crocodile làm sụp đổ tầng hầm lăng mộ; Nico Robin đọc Poneglyph và quyết định gia nhập Băng Mũ Rơm."
     },
     rain_dinners: {
-      image: "assets/indoors/rain_dinners_scene.png",
+      image: "assets/indoors/rain_dinners_scene.webp",
       indoorTitle: "Bên Trong Sòng Bạc Rain Dinners (Kim Tự Tháp Cá Sấu & Tầng Hầm VIP)",
       atmosphere: "Xa hoa lộng lẫy tầng trên · Lạnh lẽo chết chóc dưới hầm cá sấu chuối tầng dưới",
       summary: "Đại bản doanh sòng bạc kim tự tháp cá sấu vàng khổng lồ của Thất Vũ Hải Sir Crocodile tại Rainbase. Phía sau sảnh đánh bạc lấp lánh vàng bạc là cánh cửa sập bí mật dẫn thẳng xuống phòng VIP ngầm với hồ cá sấu khổng lồ Bananawani và chiếc lồng Đá Biển không thể phá vỡ.",
@@ -152,7 +152,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Sanji cải trang 'Mr. Prince' đánh lừa Crocodile, giải cứu toàn bộ nhóm Luffy và Smoker khỏi hầm nước ngập cá sấu Bananawani."
     },
     clock_tower: {
-      image: "assets/indoors/alubarna_clocktower_scene.png",
+      image: "assets/indoors/alubarna_clocktower_scene.webp",
       indoorTitle: "Bên Trong Tháp Đồng Hồ Quảng Trường Alubarna",
       atmosphere: "Căng thẳng nghẹt thở · Tiếng bánh răng đồng hồ & đồng hồ đếm ngược quả bom",
       summary: "Tòa tháp đồng hồ bằng đá sa thạch cao nhất quảng trường trung tâm kinh đô Alubarna — nơi Mr. 7 và Miss Father's Day ẩn nấp cùng khẩu đại bác chứa quả bom hẹn giờ đủ sức san phẳng cả quân Hoàng Gia lẫn Quân Nổi Dậy.",
@@ -165,7 +165,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Cả Băng Mũ Rơm tung Vivi lên đỉnh tháp phá pháo, và Hộ Vệ Thần Chim Ưng Pell đã gắp quả bom bay vút lên tầng mây cao, hy sinh thân mình cứu sống hàng vạn người dân Alabasta."
     },
     yuba_oasis: {
-      image: "assets/indoors/yuba_oasis_scene.png",
+      image: "assets/indoors/yuba_oasis_scene.webp",
       indoorTitle: "Bên Trong Ốc Đảo Yuba & Giếng Đào Giữa Bão Cát Của Ông Toto",
       atmosphere: "Khô cằn gió cát · Ấm áp nghị lực kiên cường của người dân Alabasta",
       summary: "Từng là ốc đảo trù phú nhất phía Tây Alabasta trước khi bị bão cát liên miên do âm mưu Dance Powder của Crocodile vùi lấp. Chỉ còn lại lão ông Toto ngày đêm đào giếng tìm lại mạch nước ngầm cho quê hương.",
@@ -178,7 +178,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Ông Toto trao bình nước Yuba cho Luffy — chính bình nước đó đã giúp Luffy nghĩ ra chiến thuật 'Water Luffy' đánh trúng thân thể cát Logia của Crocodile!"
     },
     nanohana_port: {
-      image: "assets/indoors/nanohana_bazaar_scene.png",
+      image: "assets/indoors/nanohana_bazaar_scene.webp",
       indoorTitle: "Bên Trong Phố Cảng Nanohana · Quán Ăn Sa Mạc & Chợ Hương Liệu",
       atmosphere: "Náo nhiệt thơm nồng · Mùi nước hoa, gia vị sa mạc & khói lửa quán ăn",
       summary: "Thành phố cảng phồn hoa nổi tiếng với nước hoa và gia vị ở cửa sông Sandora — nơi Băng Mũ Rơm đặt chân đầu tiên lên Alabasta và cũng là nơi diễn ra cuộc hội ngộ kinh điển giữa Luffy, anh trai Portgas D. Ace và Đại Tá Smoker.",
@@ -193,7 +193,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- SKYPIEA ---
     shandora_ruins: {
-      image: "assets/indoors/shandora_temple.png",
+      image: "assets/indoors/shandora_temple.webp",
       indoorTitle: "Bên Trong Đền Vàng Cổ Đại Shandora & Bệ Chuông Vàng",
       atmosphere: "Huyền bí chói lọi · Ánh vàng 1.100 năm & dây leo rừng rậm",
       summary: "Thành phố Vàng huyền thoại từng nằm ở Jaya trước khi bị cột nước Knock Up Stream hất văng lên trời 400 năm trước. Bên trong những ngôi đền bằng vàng nguyên khối là di tích của nền văn minh cổ đại đã chiến đấu bảo vệ Poneglyph.",
@@ -206,7 +206,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Luffy dùng đòn 'Gomu Gomu no Ogon Rifle' đánh bay Enel vào Chuông Vàng, gióng lên hồi chuông vang vọng khắp Biển Xanh minh oan cho lời hứa 400 năm của Mont Blanc Noland."
     },
     giant_jack: {
-      image: "assets/indoors/shandora_temple.png",
+      image: "assets/indoors/shandora_temple.webp",
       indoorTitle: "Bên Trong Vòm Đỉnh Cây Đậu Giant Jack & Tháp Chuông Vàng",
       atmosphere: "Lộng gió trên tầng mây 10.000m · Tiếng chuông vàng vang dội",
       summary: "Thân cây đậu khổng lồ vươn xuyên qua tầng mây Upper Yard, ôm trọn di tích tháp Chuông Vàng Shandora trên đỉnh cao nhất Skypiea.",
@@ -220,7 +220,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- WATER 7 ---
     dock_one: {
-      image: "assets/indoors/water7_dock1.png",
+      image: "assets/indoors/water7_dock1.webp",
       indoorTitle: "Bên Trong Xưởng Đóng Tàu Dock 1 — Công Ty Galley-La",
       atmosphere: "Năng động rộn ràng · Mùi gỗ quý, tiếng búa cưa & hơi nước kênh đào",
       summary: "Xưởng đóng tàu vĩ đại nhất thế giới tại Thủ Đô Nước Water 7. Không gian mái vòm thép-gỗ khổng lồ chứa cùng lúc nhiều con tàu chiến khổng lồ trên hệ thống ụ tàu kênh đào hiện đại.",
@@ -235,7 +235,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- ENIES LOBBY ---
     tower_justice: {
-      image: "assets/indoors/enies_tower_law.png",
+      image: "assets/indoors/enies_tower_law.webp",
       indoorTitle: "Bên Trong Tháp Tư Pháp (Tower of Law) — Căn Cứ Bí Mật CP9",
       atmosphere: "Lạnh lẽo uy nghiêm · Cẩm thạch trắng, thảm đỏ & tiếng sóng gầm",
       summary: "Tòa pháo đài đồ sộ nằm ngay phía sau Tòa Án Enies Lobby, là đại bản doanh của cơ quan tình báo tuyệt mật CP9 với hàng loạt căn phòng đối đầu sinh tử trước lối dẫn ra Cầu Do Dự.",
@@ -248,7 +248,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Băng Mũ Rơm đứng ngang hàng trên nóc Tòa Án tuyên chiến với Chính Phủ Thế Giới; Robin bật khóc hét lên: 'Tôi muốn sống!'."
     },
     courthouse: {
-      image: "assets/indoors/enies_tower_law.png",
+      image: "assets/indoors/enies_tower_law.webp",
       indoorTitle: "Bên Trong Tòa Án Tối Cao Enies Lobby",
       atmosphere: "Trang nghiêm đáng sợ · Búa phán quyết & tiếng hô 'Có Tội!'",
       summary: "Phòng xử án khổng lồ với hàng trăm ghế bồi thẩm đoàn (vốn là các tử tù) và ghế Chánh án 3 đầu Baskerville, nơi chưa từng tuyên một bản án vô tội nào trong 800 năm.",
@@ -262,7 +262,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- THRILLER BARK ---
     mast_castle: {
-      image: "assets/indoors/thriller_hall.png",
+      image: "assets/indoors/thriller_hall.webp",
       indoorTitle: "Bên Trong Lâu Đài Cột Buồm Gothic (Thriller Bark Mansion)",
       atmosphere: "Rùng rợn huyền bí · Nến tím lập lòe, mạng nhện & tiếng cười 'Kishishishi'",
       summary: "Tòa lâu đài Gothic khổng lồ dựng ngay trên cột buồm chính của con tàu-hòn đảo lớn nhất thế giới Thriller Bark. Bên trong đầy rẫy những bức tranh biết cử động, hành lang tối tăm và phòng thí nghiệm zombie của Tiến sĩ Hogback.",
@@ -277,7 +277,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- SABAODY ---
     shakkys_bar: {
-      image: "assets/indoors/shakkys_bar.png",
+      image: "assets/indoors/shakkys_bar.webp",
       indoorTitle: "Bên Trong Quán Rượu Shakky's Rip-Off Bar (Khu Đước Số 13)",
       atmosphere: "Sành điệu trầm ấm · Tiếng nhạc jazz nhẹ & bong bóng nhựa cây bay ngoài cửa",
       summary: "Quán bar ẩn mình yên tĩnh trên sườn đồi rễ cây đước Khu 13 do cựu Nữ hoàng băng Kuja Shakuyaku mở, đồng thời là nơi ở quen thuộc của 'Vua Bóng Tối' Silvers Rayleigh — Thuyền phó Băng Vua Hải Tặc.",
@@ -292,7 +292,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- IMPEL DOWN ---
     newkama_hall: {
-      image: "assets/indoors/newkama_land.png",
+      image: "assets/indoors/newkama_land.webp",
       indoorTitle: "Bên Trong Tầng 5.5 Bí Mật — Thiên Đường Newkama Land",
       atmosphere: "Rực rỡ sôi động · Đèn sân khấu lấp lánh giữa lòng địa ngục đá",
       summary: "Khu vườn bí mật nằm kẹt giữa Tầng 5 (Địa Ngục Băng Giá) và Tầng 6 (Địa Ngục Vĩnh Hằng) do một tù nhân có năng lực đào hầm tạo ra và Nữ Hoàng Emporio Ivankov biến thành đại sảnh tiệc tùng bất tận ngoài tầm kiểm soát của cai ngục.",
@@ -307,7 +307,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- MARINEFORD ---
     marine_hq_mf: {
-      image: "assets/indoors/marineford_warroom.png",
+      image: "assets/indoors/marineford_warroom.webp",
       indoorTitle: "Bên Trong Pháo Đài Tổng Bộ Hải Quân Marineford (Đại Sảnh Công Lý)",
       atmosphere: "Uy nghiêm tối thượng · Bức thư pháp 'CHÍNH NGHĨA' & bản đồ chiến lược",
       summary: "Trái tim quyền lực của Hải Quân trước Timeskip, thiết kế theo kiến trúc thành quách Nhật Bản hùng vĩ. Bên trong chứa phòng họp chiến lược của Thủy Sư Đô Đốc Sengoku, 3 Đô Đốc và nơi tập hợp Thất Vũ Hải trước trận Thượng Đỉnh.",
@@ -322,7 +322,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- FISH-MAN ISLAND ---
     ryugu_palace: {
-      image: "assets/indoors/ryugu_throne.png",
+      image: "assets/indoors/ryugu_throne.webp",
       indoorTitle: "Bên Trong Long Cung Ryugu & Tháp Vỏ Cứng Công Chúa Shirahoshi",
       atmosphere: "Lung linh huyền ảo · Ánh sáng dưới đáy biển 10.000m & san hô phát sáng",
       summary: "Cung điện dưới đáy đại dương bọc trong bong bóng khí khổng lồ của Vua Neptune. Nội thất được xây hoàn toàn từ san hô hồng ngọc, ngọc trai khổng lồ và các dòng nước lưu thông nối liền từng căn phòng lộng lẫy.",
@@ -337,7 +337,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- PUNK HAZARD ---
     caesar_lab: {
-      image: "assets/indoors/punk_sad_lab.png",
+      image: "assets/indoors/punk_sad_lab.webp",
       indoorTitle: "Bên Trong Tổ Hợp Phòng Thí Nghiệm Caesar Clown (Nhà Máy SAD)",
       atmosphere: "Hóa học lạnh lẽo · Ánh đèn xanh lục neon, ống khí độc & bồn SAD",
       summary: "Khu phức hợp nghiên cứu khổng lồ từng thuộc về Tiến sĩ Vegapunk nay bị nhà khoa học điên Caesar Clown chiếm dụng để chế tạo khí độc Shinokuni và dung dịch SAD sản xuất Trái Ác Quỷ Nhân Tạo SMILE cho Doflamingo và Kaido.",
@@ -352,7 +352,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- DRESSROSA ---
     corrida_colosseum: {
-      image: "assets/indoors/corrida_colosseum.png",
+      image: "assets/indoors/corrida_colosseum.webp",
       indoorTitle: "Bên Trong Đấu Trường La Mã Corrida Colosseum (Hành Lang Võ Sĩ)",
       atmosphere: "Hừng hực khí thế · Tiếng hò reo 50.000 khán giả & mùi thép kiếm",
       summary: "Đấu trường cổ đại vĩ đại lấy cảm hứng từ Đấu trường La Mã — nơi Doflamingo tổ chức giải đấu sinh tử với phần thưởng gây chấn động thế giới: Trái Ác Quỷ Hệ Logia Mera Mera no Mi của Portgas D. Ace.",
@@ -367,7 +367,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- WHOLE CAKE ISLAND ---
     whole_cake_chateau: {
-      image: "assets/indoors/whole_cake_ballroom.png",
+      image: "assets/indoors/whole_cake_ballroom.webp",
       indoorTitle: "Bên Trong Lâu Đài Bánh Kem Whole Cake Chateau",
       atmosphere: "Ngọt ngào ma mị · Kem tươi khổng lồ, đèn pha lê & gương thần kỳ",
       summary: "Tòa lâu đài bánh gato cao ngất trời làm từ bánh ngọt, sô-cô-la và kẹo cứng của Tứ Hoàng Big Mom. Bên trong là mê cung của những căn phòng hoàng gia hoa lệ, thư viện sinh vật sống và kho báu cất giữ Road Poneglyph.",
@@ -383,7 +383,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- MARY GEOISE (LEVELY) ---
     pangaea_castle: {
-      image: "assets/indoors/mary_geoise_throne.png",
+      image: "assets/indoors/mary_geoise_throne.webp",
       indoorTitle: "Bên Trong Lâu Đài Pangaea — Đại Sảnh Ngai Vàng Trống",
       atmosphere: "Thánh thiện rợn người · Cẩm thạch trắng tinh khiết & bí mật thống trị thế giới",
       summary: "Trái tim quyền lực tối cao của Chính Phủ Thế Giới trên đỉnh Red Line. Tại trung tâm lâu đài là Đại Sảnh Ngai Vàng Trống — biểu tượng giả tạo của sự bình đẳng giữa 20 vương quốc, nhưng thực tế lại có một vị vua bí ẩn ngự trị: Imu.",
@@ -396,7 +396,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Vua Cobra chất vấn về chữ D. và Nữ Hoàng Lili rồi hy sinh; Sabo chứng kiến sự tồn tại của Imu và thoát thân trong gang tấc."
     },
     room_of_flowers: {
-      image: "assets/indoors/mary_geoise_throne.png",
+      image: "assets/indoors/mary_geoise_throne.webp",
       indoorTitle: "Bên Trong Vườn Hoa Cấm Của Imu (Room of Flowers)",
       atmosphere: "Tĩnh lặng siêu thực · Hoa bướm nở rộ trong tòa lâu đài kín bưng",
       summary: "Khu vườn trong nhà tuyệt mật ẩn sâu trong Lâu Đài Pangaea, nơi Imu bước đi giữa những khóm hoa rực rỡ và cánh bướm trong khi tay cầm ảnh truy nã bị cắt nát của Luffy, Râu Đen, Shirahoshi và Công chúa Vivi.",
@@ -409,7 +409,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- WANO COUNTRY & ONIGASHIMA ---
     flower_castle: {
-      image: "assets/indoors/wano_flower_castle.png",
+      image: "assets/indoors/wano_flower_castle.webp",
       indoorTitle: "Bên Trong Lâu Đài Shogun Hoa Đô (Lâu Đài Kozuki / Hoa Đô)",
       atmosphere: "Cổ điển tráng lệ · Cửa trượt dát vàng, chiếu tatami & hương hoa anh đào",
       summary: "Biểu tượng quyền uy của Wano Quốc tọa lạc giữa Hoa Đô rực rỡ sắc anh đào. Bên trong là hệ thống đại sảnh phong cách Edo dát vàng lộng lẫy và đường hầm bí mật dẫn xuống đáy núi Phú Sĩ Wano cổ đại.",
@@ -422,7 +422,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Sau 20 năm đen tối dưới ách Orochi & Kaido, Kozuki Momonosuke bước lên làm Tướng Quân vĩ đại nhất lịch sử Wano; Nico Robin và Kozuki Sukiyaki xuống đáy lâu đài khám phá sự thật về Pluton."
     },
     onigashima_skull: {
-      image: "assets/indoors/onigashima_live_floor.png",
+      image: "assets/indoors/onigashima_live_floor.webp",
       indoorTitle: "Bên Trong Vòm Đầu Lâu Onigashima — Sân Khấu Sống (Live Floor)",
       atmosphere: "Rực lửa chiến trận · Đèn lồng đỏ khổng lồ, trống trận & sấm sét Haki",
       summary: "Không gian bên trong hộp sọ đá khổng lồ của hòn đảo Onigashima — căn cứ địa của Băng Bách Thú Kaido với cấu trúc 5 tầng gỗ khổng lồ ôm quanh đại sảnh tiệc tùng khổng lồ mang tên Live Floor.",
@@ -437,7 +437,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- EGGHEAD ISLAND ---
     punk_records: {
-      image: "assets/indoors/egghead_labophase.png",
+      image: "assets/indoors/egghead_labophase.webp",
       indoorTitle: "Bên Trong Punk Records & Phòng Thí Nghiệm Labophase (Egghead)",
       atmosphere: "Tương lai 500 năm · Ánh sáng hologram xanh lam & công nghệ cổ đại",
       summary: "Đỉnh quả trứng khổng lồ chứa bộ não vĩ đại nhất nhân loại của Tiến sĩ Vegapunk, kết nối trực tiếp với toàn bộ 6 phân thân Satellite và mạng lưới dữ liệu toàn cầu. Bên trong là phòng thí nghiệm tối tân đi trước thế giới 500 năm.",
@@ -450,7 +450,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Vegapunk phát sóng sự thật chấn động toàn thế giới; 5 Ngũ Lão Tinh cùng giáng lâm Egghead; Người Máy Cổ Đại Emet giải phóng nút thắt Haki Bá Vương 800 năm của Joy Boy."
     },
     labophase_ring: {
-      image: "assets/indoors/egghead_labophase.png",
+      image: "assets/indoors/egghead_labophase.webp",
       indoorTitle: "Bên Trong Khu Nghiên Cứu Trên Mây Labophase & Frontier Dome",
       atmosphere: "Công nghệ tối tân · Màn chắn laser & hành lang kính trắng tinh",
       summary: "Tổ hợp phòng nghiên cứu bao quanh phần trên của đảo mây Egghead, được bảo vệ bởi khiên laser Frontier Dome 100% và nối liền các phòng chế tạo của 6 Vegapunk Satellite.",
@@ -465,7 +465,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- ELBAF (ELBAPH — WARLAND, CHAPTER HIỆN TẠI!) ---
     aurust_castle: {
-      image: "assets/indoors/elbaf_aurust_hall.png",
+      image: "assets/indoors/elbaf_aurust_hall.webp",
       indoorTitle: "Bên Trong Lâu Đài Hoàng Gia Aurust & Bức Bích Họa Cổ Harley (Elbaf)",
       atmosphere: "Hùng vĩ thần thoại · Gỗ cổ đại Viking, lửa đuốc & ánh sáng tiên tri 3 Thế Giới",
       summary: "Lâu đài hoàng gia khổng lồ của Vua Harald tọa lạc tại Tầng Mặt Trời (Sun World) trên thân Cây Thế Giới Yggdrasil. Nơi đây lưu giữ dấu tích bi kịch năm xưa của Vua Harald và những bí mật cổ xưa nhất về Ba Thế Giới trong văn bản thiêng Harley.",
@@ -478,7 +478,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Vòng ma thuật Abyss kích hoạt ngay trong lâu đài; Kỵ Sĩ Thánh xâm nhập Elbaf nhằm thu phục Hoàng tử Loki và khuất phục Vương Quốc Người Khổng Lồ."
     },
     owl_library: {
-      image: "assets/indoors/elbaf_owl_library.png",
+      image: "assets/indoors/elbaf_owl_library.webp",
       indoorTitle: "Bên Trong Thư Viện Cú Khổng Lồ (Owl Library — Kho Sách Ohara)",
       atmosphere: "Huyền diệu ấm áp · Mùi giấy cổ, đèn đồng vàng & phép thuật phóng đại sách",
       summary: "Thư viện kỳ diệu nằm ẩn trong nhánh cây khổng lồ của Yggdrasil tại Elbaf, do Chú Cú Khổng Lồ Biblo (ăn Trái Iku Iku no Mi giúp phóng to mọi vật vô tri) canh giữ. Đây là nơi lưu giữ toàn bộ kho tàng sách lịch sử Ohara mà Jaguar D. Saul và đội quân Elbaf đã trục vớt 22 năm trước!",
@@ -491,7 +491,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Cuộc hội ngộ đẫm nước mắt giữa Nico Robin và Jaguar D. Saul; Franky và Ripley cùng Băng Mũ Rơm khám phá di sản tri thức vĩ đại của Ohara."
     },
     loki_chains: {
-      image: "assets/indoors/elbaf_underworld_cavern.png",
+      image: "assets/indoors/elbaf_underworld_cavern.webp",
       indoorTitle: "Bên Trong Hang Động Băng Minh Giới (Underworld) & Xiềng Xích Hoàng Tử Loki",
       atmosphere: "Lạnh thấu xương · Băng tuyết vĩnh cửu, ánh cực quang & xích Đá Biển khổng lồ",
       summary: "Tầng thấp nhất và nguy hiểm nhất của Elbaf — vùng đất băng giá tối tăm bao quanh bộ rễ khổng lồ của Cây Thế Giới Yggdrasil. Giữa lòng hang băng sương mù, 'Hoàng Tử Bị Nguyền Rủa' Loki bị trói chặt suốt 6 năm bằng xiềng xích Đá Biển khổng lồ sau khi bị Tứ Hoàng Shanks đánh bại.",
@@ -504,7 +504,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Luffy tình cờ gặp gỡ Loki, nghe lời đề nghị trao đổi thông tin về Shanks; Scopper Gaban xuất hiện thử thách Luffy để trao chìa khóa mở xiềng xích Loki."
     },
     western_village_b: {
-      image: "assets/indoors/elbaf_viking_hall.png",
+      image: "assets/indoors/elbaf_viking_hall.webp",
       indoorTitle: "Bên Trong Nhà Dài Viking & Quán Rượu Mật Ong Làng Phía Tây (Elbaf)",
       atmosphere: "Rộn rã hào sảng · Lửa trại rừng rực, rượu mật ong khổng lồ & tiệc thịt nướng",
       summary: "Ngôi làng ấm cúng và náo nhiệt nhất Tầng Mặt Trời Elbaf, nơi Dorry, Brogy, Hajrudin và các chiến binh Người Khổng Lồ mở đại tiệc đón chào 'Thần Mặt Trời' Luffy cùng Băng Mũ Rơm bằng những cốc rượu mật ong cao hơn cả người thường!",
@@ -517,7 +517,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Băng Mũ Rơm tái ngộ trọn vẹn 10 thành viên trong trang phục Viking Elbaf, nâng ly ăn mừng cùng toàn thể Vương Quốc Người Khổng Lồ và gặp gỡ 'Cánh Tay Trái Vua Hải Tặc' Scopper Gaban!"
     },
     yggdrasil_tree: {
-      image: "assets/indoors/elbaf_aurust_hall.png",
+      image: "assets/indoors/elbaf_aurust_hall.webp",
       indoorTitle: "Bên Trong Thân Cây Thế Giới Yggdrasil (Bảo Thụ Adam 3 Tầng)",
       atmosphere: "Thần bí vĩ đại · Rừng mây tầng trời & gỗ bất diệt nghìn năm",
       summary: "Cây Bảo Thụ Adam khổng lồ nhất thế giới chia vương quốc Elbaf thành 3 tầng không gian riêng biệt: Minh Giới (Underworld) dưới rễ băng, Dương Giới (Sun World) giữa thân cây có làng mạc – lâu đài – thư viện, và Thiên Giới (Heaven World) trên đỉnh mây.",
@@ -530,7 +530,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Băng Mũ Rơm chính thức đặt chân đến hòn đảo ước mơ suốt 25 năm của Usopp và khám phá mắt xích cuối cùng của lịch sử Thế Kỷ Trống."
     },
     walrus_school: {
-      image: "assets/indoors/elbaf_owl_library.png",
+      image: "assets/indoors/elbaf_owl_library.webp",
       indoorTitle: "Bên Trong Trường Học Hải Mã (Walrus School — Cô Giáo Ripley)",
       atmosphere: "Tươi sáng trong trẻo · Bàn ghế gỗ khổng lồ & bảng viết lịch sử",
       summary: "Ngôi trường tiên tiến do Vua Harald sáng lập nhằm giáo dục thế hệ trẻ Người Khổng Lồ sống hòa bình thay vì chỉ biết chiến tranh. Cô giáo sinh học Ripley và Thầy Hiệu trưởng Kiba giảng dạy tại đây.",
@@ -544,7 +544,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- ARC #33 (GIẢ TƯỞNG SAU ELBAF): LODESTAR ISLAND ---
     lodestar_magnet_temple: {
-      image: "assets/indoors/lodestar_magnet_temple.png",
+      image: "assets/indoors/lodestar_magnet_temple.webp",
       indoorTitle: "Bên Trong Đền Từ Trường & Tháp Thiên Văn Cổ Lodestar",
       atmosphere: "Huyền bí điện từ · Vòng thiên cầu đồng bay lơ lửng & tia cực quang",
       summary: "Tòa tháp thiên văn vĩ đại xây từ thời Vương Quốc Cổ Đại tại trung tâm Đảo Từ Trường Lodestar. Bên trong chứa hệ thống vòng đồng thiên cầu tự xoay nhờ cực từ mạnh nhất hành tinh — nơi 39 năm trước Vua Hải Tặc Gol D. Roger nhận ra kim Log Pose dừng hẳn để chỉ dẫn đi tìm 4 Phiến Road Poneglyph!",
@@ -557,7 +557,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Băng Mũ Rơm hội ngộ Băng Tóc Đỏ của Shanks và đối đầu tổng lực với Tổng Tư Lệnh Kỵ Sĩ Thánh Figarland Shamrock cùng Băng Râu Đen!"
     },
     lodestar_blackship: {
-      image: "assets/indoors/lodestar_blackship.png",
+      image: "assets/indoors/lodestar_blackship.webp",
       indoorTitle: "Bên Trong Khoang Thuyền Trưởng Con Tàu Đen Của Hinokizu",
       atmosphere: "Tăm tối huyền bí · Gỗ cháy xém, ánh đèn cam-xanh & tiếng xoáy nước gầm",
       summary: "Khoang bí mật bên trong chiến hạm đen tuyền huyền thoại của 'Người Đàn Ông Có Vết Bỏng Lửa' (Hinokizu) — con tàu chưa từng để bất kỳ kẻ thù nào tiếp cận nhờ vòng xoáy biển khổng lồ bao quanh.",
@@ -572,7 +572,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- ARC #34 (ĐẠI KẾT CỤC GIẢ TƯỞNG): LAUGH TALE ---
     laughtale_onepiece_hall: {
-      image: "assets/indoors/laughtale_onepiece_hall.png",
+      image: "assets/indoors/laughtale_onepiece_hall.webp",
       indoorTitle: "Bên Trong Sảnh Kho Báu ONE PIECE & Quảng Trường Tiếng Cười",
       atmosphere: "Rực rỡ bình minh · Cẩm thạch trắng vàng, cánh hoa anh đào & ánh sáng tự do",
       summary: "Thánh đường tráng lệ nhất thế giới ẩn giấu suốt 800 năm tại trung tâm Laugh Tale — nơi cất giữ kho báu vĩ đại nhất lịch sử ONE PIECE do Joy Boy để lại và khiến cả Băng Vua Hải Tặc Gol D. Roger phải bật cười nghiêng ngả!",
@@ -585,7 +585,7 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Luffy và 9 đồng đội Băng Mũ Rơm đứng trước kho báu One Piece cùng bật cười vang trời trong nước mắt hạnh phúc — chính thức mở ra Bữa Tiệc Lớn Nhất Lịch Sử Thế Giới!"
     },
     laughtale_rio_poneglyph: {
-      image: "assets/indoors/laughtale_rio_poneglyph.png",
+      image: "assets/indoors/laughtale_rio_poneglyph.webp",
       indoorTitle: "Bên Trong Thánh Đường Tháp Đá Rio Poneglyph (Sự Thật Thế Kỷ Trống)",
       atmosphere: "Linh thiêng hùng vĩ · 9 phiến đá cổ đại xếp vòng tròn quanh cột nắng bình minh",
       summary: "Thánh đường hình tròn cao vút nơi 9 phiến đá lịch sử hợp nhất tạo thành văn bản hoàn chỉnh mang tên RIO PONEGLYPH — ghi lại từng trang lịch sử thật sự của 100 năm Thế Kỷ Trống, tên thật của Vương Quốc Cổ Đại, nguồn gốc chữ D. và lý do Chính Phủ Thế Giới sợ hãi ánh sáng bình minh.",
@@ -600,45 +600,45 @@ window.ONEPIECE_INDOORS = (function () {
 
   // Smart arc-level & building-type fallback generator so ALL 129 landmarks have rich indoor artwork & room-by-room descriptions!
   const ARC_DEFAULT_IMG = {
-    romance_dawn: "assets/indoors/partys_bar.png",
-    orange_town: "assets/indoors/partys_bar.png",
-    syrup_village: "assets/indoors/partys_bar.png",
-    baratie: "assets/indoors/baratie_hall.png",
-    arlong_park: "assets/indoors/arlong_map_room.png",
-    loguetown: "assets/indoors/partys_bar.png",
-    reverse_mountain: "assets/indoors/water7_dock1.png",
-    whisky_peak: "assets/indoors/partys_bar.png",
-    little_garden: "assets/indoors/shandora_temple.png",
-    drum_island: "assets/indoors/drum_clinic.png",
-    alabasta: "assets/indoors/alubarna_tomb.png",
-    jaya: "assets/indoors/shakkys_bar.png",
-    skypiea: "assets/indoors/shandora_temple.png",
-    long_ring: "assets/indoors/baratie_hall.png",
-    water_7: "assets/indoors/water7_dock1.png",
-    enies_lobby: "assets/indoors/enies_tower_law.png",
-    thriller_bark: "assets/indoors/thriller_hall.png",
-    sabaody: "assets/indoors/shakkys_bar.png",
-    amazon_lily: "assets/indoors/alubarna_tomb.png",
-    impel_down: "assets/indoors/newkama_land.png",
-    marineford: "assets/indoors/marineford_warroom.png",
-    return_sabaody: "assets/indoors/shakkys_bar.png",
-    fishman_island: "assets/indoors/ryugu_throne.png",
-    punk_hazard: "assets/indoors/punk_sad_lab.png",
-    dressrosa: "assets/indoors/corrida_colosseum.png",
-    zou: "assets/indoors/shandora_temple.png",
-    whole_cake: "assets/indoors/whole_cake_ballroom.png",
-    levely: "assets/indoors/mary_geoise_throne.png",
-    wano: "assets/indoors/wano_flower_castle.png",
-    egghead: "assets/indoors/egghead_labophase.png",
-    hachinosu_winner: "assets/indoors/onigashima_live_floor.png",
-    elbaf: "assets/indoors/elbaf_viking_hall.png",
-    lodestar: "assets/indoors/lodestar_magnet_temple.png",
-    laugh_tale: "assets/indoors/laughtale_onepiece_hall.png",
+    romance_dawn: "assets/indoors/partys_bar.webp",
+    orange_town: "assets/indoors/partys_bar.webp",
+    syrup_village: "assets/indoors/partys_bar.webp",
+    baratie: "assets/indoors/baratie_hall.webp",
+    arlong_park: "assets/indoors/arlong_map_room.webp",
+    loguetown: "assets/indoors/partys_bar.webp",
+    reverse_mountain: "assets/indoors/water7_dock1.webp",
+    whisky_peak: "assets/indoors/partys_bar.webp",
+    little_garden: "assets/indoors/shandora_temple.webp",
+    drum_island: "assets/indoors/drum_clinic.webp",
+    alabasta: "assets/indoors/alubarna_tomb.webp",
+    jaya: "assets/indoors/shakkys_bar.webp",
+    skypiea: "assets/indoors/shandora_temple.webp",
+    long_ring: "assets/indoors/baratie_hall.webp",
+    water_7: "assets/indoors/water7_dock1.webp",
+    enies_lobby: "assets/indoors/enies_tower_law.webp",
+    thriller_bark: "assets/indoors/thriller_hall.webp",
+    sabaody: "assets/indoors/shakkys_bar.webp",
+    amazon_lily: "assets/indoors/alubarna_tomb.webp",
+    impel_down: "assets/indoors/newkama_land.webp",
+    marineford: "assets/indoors/marineford_warroom.webp",
+    return_sabaody: "assets/indoors/shakkys_bar.webp",
+    fishman_island: "assets/indoors/ryugu_throne.webp",
+    punk_hazard: "assets/indoors/punk_sad_lab.webp",
+    dressrosa: "assets/indoors/corrida_colosseum.webp",
+    zou: "assets/indoors/shandora_temple.webp",
+    whole_cake: "assets/indoors/whole_cake_ballroom.webp",
+    levely: "assets/indoors/mary_geoise_throne.webp",
+    wano: "assets/indoors/wano_flower_castle.webp",
+    egghead: "assets/indoors/egghead_labophase.webp",
+    hachinosu_winner: "assets/indoors/onigashima_live_floor.webp",
+    elbaf: "assets/indoors/elbaf_viking_hall.webp",
+    lodestar: "assets/indoors/lodestar_magnet_temple.webp",
+    laugh_tale: "assets/indoors/laughtale_onepiece_hall.webp",
   };
 
   const TYPE_TEMPLATES = {
     bar: {
-      img: "assets/indoors/partys_bar.png",
+      img: "assets/indoors/partys_bar.webp",
       atmosphere: "Ấm áp sôi động · Mùi rượu rum, tiếng chạm cốc & tin đồn Đại Hải Trình",
       rooms: (b) => [
         `Quầy bar gỗ cổ điển của ${b.name}: Chất đầy thùng rượu đặc sản vùng biển và bảng thông báo lệnh truy nã mới nhất.`,
@@ -647,7 +647,7 @@ window.ONEPIECE_INDOORS = (function () {
       ]
     },
     palace: {
-      img: "assets/indoors/alubarna_tomb.png",
+      img: "assets/indoors/alubarna_tomb.webp",
       atmosphere: "Uy nghiêm lộng lẫy · Kiến trúc hoàng gia & hành lang đá cẩm thạch",
       rooms: (b) => [
         `Đại Sảnh Ngai Vàng ${b.name}: Không gian trần cao tráng lệ với hàng cột điêu khắc, thảm đỏ hoàng gia và đèn chùm lấp lánh.`,
@@ -656,7 +656,7 @@ window.ONEPIECE_INDOORS = (function () {
       ]
     },
     castle: {
-      img: "assets/indoors/marineford_warroom.png",
+      img: "assets/indoors/marineford_warroom.webp",
       atmosphere: "Kiên cố hùng tráng · Tường thành đá dày & cờ hiệu bay phấp phới",
       rooms: (b) => [
         `Phòng Chỉ Huy Trung Tâm ${b.name}: Bản đồ chiến thuật khổ lớn trải trên bàn gỗ cùng giá vũ khí biểu tượng phe phái.`,
@@ -665,7 +665,7 @@ window.ONEPIECE_INDOORS = (function () {
       ]
     },
     ship: {
-      img: "assets/indoors/baratie_hall.png",
+      img: "assets/indoors/baratie_hall.webp",
       atmosphere: "Hào sảng gió biển · Sàn gỗ sồi chắc chắn & tiếng sóng vỗ mạn tàu",
       rooms: (b) => [
         `Khoang Thuyền Trưởng & Phòng Hải Đồ (${b.name}): Trải rộng tấm bản đồ Grand Line, La Bàn Từ (Log Pose) và bàn họp thủy thủ đoàn.`,
@@ -674,7 +674,7 @@ window.ONEPIECE_INDOORS = (function () {
       ]
     },
     lab: {
-      img: "assets/indoors/egghead_labophase.png",
+      img: "assets/indoors/egghead_labophase.webp",
       atmosphere: "Khoa học tối tân · Đèn neon sáng rực, ống nghiệm & màn hình phân tích",
       rooms: (b) => [
         `Phòng Thí Nghiệm Trung Tâm (${b.name}): Trang bị hàng loạt bồn kính hóa chất, bảng mạch điện tử và cánh tay cơ khí tự động.`,
@@ -683,7 +683,7 @@ window.ONEPIECE_INDOORS = (function () {
       ]
     },
     colosseum: {
-      img: "assets/indoors/corrida_colosseum.png",
+      img: "assets/indoors/corrida_colosseum.webp",
       atmosphere: "Nảy lửa kịch tính · Tiếng hò reo vang dội & sàn đấu cát nhuốm nắng",
       rooms: (b) => [
         `Hành Lang Võ Sĩ & Phòng Trang Bị (${b.name}): Giá treo kiếm, khiên, giáo mác cùng cổng sắt mở thẳng ra đấu trường chính.`,
@@ -692,7 +692,7 @@ window.ONEPIECE_INDOORS = (function () {
       ]
     },
     prison: {
-      img: "assets/indoors/newkama_land.png",
+      img: "assets/indoors/newkama_land.webp",
       atmosphere: "U ám kiên cố · Song sắt Đá Biển & hành lang đá sâu hun hút",
       rooms: (b) => [
         `Khu Giam Giữ & Song Sắt Đá Biển (${b.name}): Những dãy xà lim kiên cố canh phòng nghiêm ngặt bằng Ốc Sên Giám Sát.`,
@@ -701,7 +701,7 @@ window.ONEPIECE_INDOORS = (function () {
       ]
     },
     pagoda: {
-      img: "assets/indoors/wano_flower_castle.png",
+      img: "assets/indoors/wano_flower_castle.webp",
       atmosphere: "Cổ kính trang nghiêm · Gỗ sơn son thếp vàng & ánh đèn lồng ấm",
       rooms: (b) => [
         `Đại Sảnh Chiếu Tatami (${b.name}): Cửa trượt gỗ tinh xảo, hương trầm thoang thoảng và ánh đèn lồng đỏ rực.`,
@@ -710,7 +710,7 @@ window.ONEPIECE_INDOORS = (function () {
       ]
     },
     village_cluster: {
-      img: "assets/indoors/partys_bar.png",
+      img: "assets/indoors/partys_bar.webp",
       atmosphere: "Gần gũi bình dị · Mùi cơm nhà ấm cúng & tiếng trò chuyện dân làng",
       rooms: (b) => [
         `Phòng Khách Gia Đình Trong ${b.name}: Không gian sinh hoạt mộc mạc với bàn gỗ, cửa sổ mở đón gió biển và ảnh gia đình.`,
@@ -719,7 +719,7 @@ window.ONEPIECE_INDOORS = (function () {
       ]
     },
     house: {
-      img: "assets/indoors/drum_clinic.png",
+      img: "assets/indoors/drum_clinic.webp",
       atmosphere: "Ấm cúng riêng tư · Đồ đạc đặc trưng gắn liền kỷ niệm nhân vật",
       rooms: (b) => [
         `Không Gian Sinh Hoạt Chính (${b.name}): Căn phòng gọn gàng lưu giữ nhiều kỷ vật gắn liền với tuổi thơ và hành trình của chủ nhân.`,
@@ -731,221 +731,221 @@ window.ONEPIECE_INDOORS = (function () {
 
   const SUBMAP_BY_ID = {
     // Arc 1: Romance Dawn (7/7 completely different!)
-    windmill_foosha: "assets/submaps/submap_windmill.png",
-    partys_bar: "assets/submaps/submap_tavern.png",
-    mayor_house: "assets/submaps/submap_mayor_house.png",
-    dadan_hut: "assets/submaps/submap_bandit_hut.png",
-    foosha_dock: "assets/submaps/submap_harbor_dock.png",
-    marine_base_153: "assets/submaps/submap_marine_hq.png",
-    rika_house: "assets/submaps/submap_shop_forge.png",
+    windmill_foosha: "assets/submaps/submap_windmill.webp",
+    partys_bar: "assets/submaps/submap_tavern.webp",
+    mayor_house: "assets/submaps/submap_mayor_house.webp",
+    dadan_hut: "assets/submaps/submap_bandit_hut.webp",
+    foosha_dock: "assets/submaps/submap_harbor_dock.webp",
+    marine_base_153: "assets/submaps/submap_marine_hq.webp",
+    rika_house: "assets/submaps/submap_shop_forge.webp",
 
     // Arc 2-6: East Blue
-    buggy_tent: "assets/submaps/submap_circus_tent.png",
-    pet_shop: "assets/submaps/submap_shop_forge.png",
-    boodle_house: "assets/submaps/submap_mayor_house.png",
-    orange_houses: "assets/submaps/submap_tavern.png",
-    big_top_ship: "assets/submaps/submap_shipyard_ship.png",
-    kaya_mansion: "assets/submaps/submap_mansion_villa.png",
-    usopp_house: "assets/submaps/submap_mayor_house.png",
-    syrup_houses: "assets/submaps/submap_bandit_hut.png",
-    going_merry_dock: "assets/submaps/submap_harbor_dock.png",
-    bezan_black: "assets/submaps/submap_shipyard_ship.png",
-    baratie_ship: "assets/submaps/submap_restaurant_ship.png",
-    arlong_tower: "assets/submaps/submap_arlong_maproom.png",
-    bellmere_house: "assets/submaps/submap_mayor_house.png",
-    cocoyasi_houses: "assets/submaps/submap_shop_forge.png",
-    gosa_ruins: "assets/submaps/submap_bandit_hut.png",
-    execution_platform: "assets/submaps/submap_execution_plaza.png",
-    sword_shop: "assets/submaps/submap_shop_forge.png",
-    marine_hq_logue: "assets/submaps/submap_marine_hq.png",
-    gold_roger_bar: "assets/submaps/submap_tavern.png",
+    buggy_tent: "assets/submaps/submap_circus_tent.webp",
+    pet_shop: "assets/submaps/submap_shop_forge.webp",
+    boodle_house: "assets/submaps/submap_mayor_house.webp",
+    orange_houses: "assets/submaps/submap_tavern.webp",
+    big_top_ship: "assets/submaps/submap_shipyard_ship.webp",
+    kaya_mansion: "assets/submaps/submap_mansion_villa.webp",
+    usopp_house: "assets/submaps/submap_mayor_house.webp",
+    syrup_houses: "assets/submaps/submap_bandit_hut.webp",
+    going_merry_dock: "assets/submaps/submap_harbor_dock.webp",
+    bezan_black: "assets/submaps/submap_shipyard_ship.webp",
+    baratie_ship: "assets/submaps/submap_restaurant_ship.webp",
+    arlong_tower: "assets/submaps/submap_arlong_maproom.webp",
+    bellmere_house: "assets/submaps/submap_mayor_house.webp",
+    cocoyasi_houses: "assets/submaps/submap_shop_forge.webp",
+    gosa_ruins: "assets/submaps/submap_bandit_hut.webp",
+    execution_platform: "assets/submaps/submap_execution_plaza.webp",
+    sword_shop: "assets/submaps/submap_shop_forge.webp",
+    marine_hq_logue: "assets/submaps/submap_marine_hq.webp",
+    gold_roger_bar: "assets/submaps/submap_tavern.webp",
 
     // Arc 7-13: Grand Line -> Skypiea
-    twin_lighthouse: "assets/submaps/submap_lighthouse_cape.png",
-    laboon_bay: "assets/submaps/submap_harbor_dock.png",
-    red_line_peak: "assets/submaps/submap_temple_ruins.png",
-    banquet_hall: "assets/submaps/submap_tavern.png",
-    cactus_rock: "assets/submaps/submap_temple_ruins.png",
-    drum_castle: "assets/submaps/submap_clinic_library.png",
-    bighorn_village: "assets/submaps/submap_mayor_house.png",
-    cocoa_weed: "assets/submaps/submap_shop_forge.png",
-    alubarna_palace: "assets/submaps/submap_alubarna_palace.png",
-    clock_tower: "assets/submaps/submap_clock_tower.png",
-    rain_dinners: "assets/submaps/submap_rain_dinners.png",
-    yuba_oasis: "assets/submaps/submap_yuba_oasis.png",
-    nanohana_port: "assets/submaps/submap_nanohana_bazaar.png",
-    tropical_hotel: "assets/submaps/submap_tavern.png",
-    cricket_house: "assets/submaps/submap_mayor_house.png",
-    giant_jack: "assets/submaps/submap_yggdrasil_canopy.png",
-    shandora_ruins: "assets/submaps/submap_temple_ruins.png",
-    angel_village: "assets/submaps/submap_sky_village.png",
-    shandia_huts: "assets/submaps/submap_bandit_hut.png",
-    ark_maxim: "assets/submaps/submap_shipyard_ship.png",
+    twin_lighthouse: "assets/submaps/submap_lighthouse_cape.webp",
+    laboon_bay: "assets/submaps/submap_harbor_dock.webp",
+    red_line_peak: "assets/submaps/submap_temple_ruins.webp",
+    banquet_hall: "assets/submaps/submap_tavern.webp",
+    cactus_rock: "assets/submaps/submap_temple_ruins.webp",
+    drum_castle: "assets/submaps/submap_clinic_library.webp",
+    bighorn_village: "assets/submaps/submap_mayor_house.webp",
+    cocoa_weed: "assets/submaps/submap_shop_forge.webp",
+    alubarna_palace: "assets/submaps/submap_alubarna_palace.webp",
+    clock_tower: "assets/submaps/submap_clock_tower.webp",
+    rain_dinners: "assets/submaps/submap_rain_dinners.webp",
+    yuba_oasis: "assets/submaps/submap_yuba_oasis.webp",
+    nanohana_port: "assets/submaps/submap_nanohana_bazaar.webp",
+    tropical_hotel: "assets/submaps/submap_tavern.webp",
+    cricket_house: "assets/submaps/submap_mayor_house.webp",
+    giant_jack: "assets/submaps/submap_yggdrasil_canopy.webp",
+    shandora_ruins: "assets/submaps/submap_temple_ruins.webp",
+    angel_village: "assets/submaps/submap_sky_village.webp",
+    shandia_huts: "assets/submaps/submap_bandit_hut.webp",
+    ark_maxim: "assets/submaps/submap_shipyard_ship.webp",
 
     // Arc 15-23: Water 7 -> Fish-Man Island
-    water7_fountain: "assets/submaps/submap_mansion_villa.png",
-    dock_one: "assets/submaps/submap_shipyard.png",
-    franky_house: "assets/submaps/submap_bandit_hut.png",
-    canal_houses: "assets/submaps/submap_shop_forge.png",
-    blue_station_b: "assets/submaps/submap_train_station.png",
-    tower_justice: "assets/submaps/submap_tower_prison.png",
-    courthouse: "assets/submaps/submap_palace.png",
-    gates_of_justice: "assets/submaps/submap_marine_hq.png",
-    bridge_hesitation: "assets/submaps/submap_execution_plaza.png",
-    mast_castle: "assets/submaps/submap_gothic_castle.png",
-    perona_garden: "assets/submaps/submap_mansion_villa.png",
-    ryuma_tower: "assets/submaps/submap_clock_tower.png",
-    graveyard_huts: "assets/submaps/submap_temple_ruins.png",
-    yarukiman_1: "assets/submaps/submap_circus_tent.png",
-    shakkys_bar: "assets/submaps/submap_tavern.png",
-    sabaody_park: "assets/submaps/submap_bubble_park.png",
-    grove_12: "assets/submaps/submap_yggdrasil_canopy.png",
-    kuja_palace: "assets/submaps/submap_palace.png",
-    kuja_arena: "assets/submaps/submap_colosseum_arena.png",
-    kuja_houses: "assets/submaps/submap_wano_village.png",
-    impel_tower: "assets/submaps/submap_tower_prison.png",
-    newkama_hall: "assets/submaps/submap_circus_tent.png",
-    impel_gate: "assets/submaps/submap_marine_hq.png",
-    marine_hq_mf: "assets/submaps/submap_marine_hq.png",
-    ace_scaffold: "assets/submaps/submap_execution_plaza.png",
-    moby_dick: "assets/submaps/submap_shipyard_ship.png",
-    ox_bell: "assets/submaps/submap_clock_tower.png",
-    ryugu_palace: "assets/submaps/submap_underwater_palace.png",
-    noah_ark: "assets/submaps/submap_shipyard_ship.png",
-    coral_village: "assets/submaps/submap_bubble_park.png",
-    sea_forest: "assets/submaps/submap_temple_ruins.png",
+    water7_fountain: "assets/submaps/submap_mansion_villa.webp",
+    dock_one: "assets/submaps/submap_shipyard.webp",
+    franky_house: "assets/submaps/submap_bandit_hut.webp",
+    canal_houses: "assets/submaps/submap_shop_forge.webp",
+    blue_station_b: "assets/submaps/submap_train_station.webp",
+    tower_justice: "assets/submaps/submap_tower_prison.webp",
+    courthouse: "assets/submaps/submap_palace.webp",
+    gates_of_justice: "assets/submaps/submap_marine_hq.webp",
+    bridge_hesitation: "assets/submaps/submap_execution_plaza.webp",
+    mast_castle: "assets/submaps/submap_gothic_castle.webp",
+    perona_garden: "assets/submaps/submap_mansion_villa.webp",
+    ryuma_tower: "assets/submaps/submap_clock_tower.webp",
+    graveyard_huts: "assets/submaps/submap_temple_ruins.webp",
+    yarukiman_1: "assets/submaps/submap_circus_tent.webp",
+    shakkys_bar: "assets/submaps/submap_tavern.webp",
+    sabaody_park: "assets/submaps/submap_bubble_park.webp",
+    grove_12: "assets/submaps/submap_yggdrasil_canopy.webp",
+    kuja_palace: "assets/submaps/submap_palace.webp",
+    kuja_arena: "assets/submaps/submap_colosseum_arena.webp",
+    kuja_houses: "assets/submaps/submap_wano_village.webp",
+    impel_tower: "assets/submaps/submap_tower_prison.webp",
+    newkama_hall: "assets/submaps/submap_circus_tent.webp",
+    impel_gate: "assets/submaps/submap_marine_hq.webp",
+    marine_hq_mf: "assets/submaps/submap_marine_hq.webp",
+    ace_scaffold: "assets/submaps/submap_execution_plaza.webp",
+    moby_dick: "assets/submaps/submap_shipyard_ship.webp",
+    ox_bell: "assets/submaps/submap_clock_tower.webp",
+    ryugu_palace: "assets/submaps/submap_underwater_palace.webp",
+    noah_ark: "assets/submaps/submap_shipyard_ship.webp",
+    coral_village: "assets/submaps/submap_bubble_park.webp",
+    sea_forest: "assets/submaps/submap_temple_ruins.webp",
 
     // Arc 24-31: New World -> Egghead -> Hachinosu
-    caesar_lab: "assets/submaps/submap_scifi_lab.png",
-    fire_volcano: "assets/submaps/submap_udon_prison.png",
-    biscuits_room: "assets/submaps/submap_candy_chateau.png",
-    royal_palace_dr: "assets/submaps/submap_palace.png",
-    corrida_colosseum: "assets/submaps/submap_colosseum.png",
-    smile_factory: "assets/submaps/submap_scifi_lab.png",
-    tontatta_village: "assets/submaps/submap_yggdrasil_canopy.png",
-    acacia_houses: "assets/submaps/submap_mansion_villa.png",
-    whale_tree: "assets/submaps/submap_yggdrasil_canopy.png",
-    kurau_city: "assets/submaps/submap_wano_village.png",
-    rightbelly_fort: "assets/submaps/submap_elbaf_hall.png",
-    whole_cake_chateau: "assets/submaps/submap_candy_chateau.png",
-    sweet_houses: "assets/submaps/submap_mirror_realm.png",
-    mirror_world: "assets/submaps/submap_gothic_castle.png",
-    cacao_town: "assets/submaps/submap_shop_forge.png",
-    pangaea_castle: "assets/submaps/submap_palace.png",
-    room_of_flowers: "assets/submaps/submap_mansion_villa.png",
-    social_plaza: "assets/submaps/submap_execution_plaza.png",
-    onigashima_skull: "assets/submaps/submap_onigashima_livefloor.png",
-    flower_castle: "assets/submaps/submap_wano_edo.png",
-    okobore_village: "assets/submaps/submap_wano_village.png",
-    udon_mine: "assets/submaps/submap_udon_prison.png",
-    mt_fuji_wano: "assets/submaps/submap_temple_ruins.png",
-    punk_records: "assets/submaps/submap_scifi_lab.png",
-    labophase_ring: "assets/submaps/submap_train_station.png",
-    fabirio_city: "assets/submaps/submap_bubble_park.png",
-    emet_giant: "assets/submaps/submap_clock_tower.png",
-    hachinosu_skull: "assets/submaps/submap_gothic_castle.png",
-    pirate_slums: "assets/submaps/submap_tavern.png",
-    sword_ship: "assets/submaps/submap_shipyard_ship.png",
+    caesar_lab: "assets/submaps/submap_scifi_lab.webp",
+    fire_volcano: "assets/submaps/submap_udon_prison.webp",
+    biscuits_room: "assets/submaps/submap_candy_chateau.webp",
+    royal_palace_dr: "assets/submaps/submap_palace.webp",
+    corrida_colosseum: "assets/submaps/submap_colosseum.webp",
+    smile_factory: "assets/submaps/submap_scifi_lab.webp",
+    tontatta_village: "assets/submaps/submap_yggdrasil_canopy.webp",
+    acacia_houses: "assets/submaps/submap_mansion_villa.webp",
+    whale_tree: "assets/submaps/submap_yggdrasil_canopy.webp",
+    kurau_city: "assets/submaps/submap_wano_village.webp",
+    rightbelly_fort: "assets/submaps/submap_elbaf_hall.webp",
+    whole_cake_chateau: "assets/submaps/submap_candy_chateau.webp",
+    sweet_houses: "assets/submaps/submap_mirror_realm.webp",
+    mirror_world: "assets/submaps/submap_gothic_castle.webp",
+    cacao_town: "assets/submaps/submap_shop_forge.webp",
+    pangaea_castle: "assets/submaps/submap_palace.webp",
+    room_of_flowers: "assets/submaps/submap_mansion_villa.webp",
+    social_plaza: "assets/submaps/submap_execution_plaza.webp",
+    onigashima_skull: "assets/submaps/submap_onigashima_livefloor.webp",
+    flower_castle: "assets/submaps/submap_wano_edo.webp",
+    okobore_village: "assets/submaps/submap_wano_village.webp",
+    udon_mine: "assets/submaps/submap_udon_prison.webp",
+    mt_fuji_wano: "assets/submaps/submap_temple_ruins.webp",
+    punk_records: "assets/submaps/submap_scifi_lab.webp",
+    labophase_ring: "assets/submaps/submap_train_station.webp",
+    fabirio_city: "assets/submaps/submap_bubble_park.webp",
+    emet_giant: "assets/submaps/submap_clock_tower.webp",
+    hachinosu_skull: "assets/submaps/submap_gothic_castle.webp",
+    pirate_slums: "assets/submaps/submap_tavern.webp",
+    sword_ship: "assets/submaps/submap_shipyard_ship.webp",
 
     // Arc 32: Elbaf (7/7 completely different!)
-    yggdrasil_tree: "assets/submaps/submap_yggdrasil_canopy.png",
-    aurust_castle: "assets/submaps/submap_elbaf_hall.png",
-    owl_library: "assets/submaps/submap_clinic_library.png",
-    walrus_school: "assets/submaps/submap_mayor_house.png",
-    western_village_b: "assets/submaps/submap_elbaf_lego_village.png",
-    land_of_gods: "assets/submaps/submap_circus_tent.png",
-    loki_chains: "assets/submaps/submap_elbaf_underworld.png",
+    yggdrasil_tree: "assets/submaps/submap_yggdrasil_canopy.webp",
+    aurust_castle: "assets/submaps/submap_elbaf_hall.webp",
+    owl_library: "assets/submaps/submap_clinic_library.webp",
+    walrus_school: "assets/submaps/submap_mayor_house.webp",
+    western_village_b: "assets/submaps/submap_elbaf_lego_village.webp",
+    land_of_gods: "assets/submaps/submap_circus_tent.webp",
+    loki_chains: "assets/submaps/submap_elbaf_underworld.webp",
 
     // Arc 33-34: Post-Elbaf Lodestar & Laugh Tale (10/10 completely different!)
-    lodestar_magnet_temple: "assets/submaps/submap_temple_ruins.png",
-    lodestar_blackship: "assets/submaps/submap_shipyard_ship.png",
-    lodestar_fortress: "assets/submaps/submap_marine_hq.png",
-    lodestar_north_port: "assets/submaps/submap_harbor_dock.png",
-    lodestar_crystal_ruins: "assets/submaps/submap_elbaf_underworld.png",
-    laughtale_onepiece_hall: "assets/submaps/submap_laughtale_sanctuary.png",
-    laughtale_rio_poneglyph: "assets/submaps/submap_temple_ruins.png",
-    laughtale_dawn_arena: "assets/submaps/submap_colosseum_arena.png",
-    laughtale_all_blue: "assets/submaps/submap_laughtale_allblue.png",
-    laughtale_sanctuary_east: "assets/submaps/submap_wano_village.png",
+    lodestar_magnet_temple: "assets/submaps/submap_temple_ruins.webp",
+    lodestar_blackship: "assets/submaps/submap_shipyard_ship.webp",
+    lodestar_fortress: "assets/submaps/submap_marine_hq.webp",
+    lodestar_north_port: "assets/submaps/submap_harbor_dock.webp",
+    lodestar_crystal_ruins: "assets/submaps/submap_elbaf_underworld.webp",
+    laughtale_onepiece_hall: "assets/submaps/submap_laughtale_sanctuary.webp",
+    laughtale_rio_poneglyph: "assets/submaps/submap_temple_ruins.webp",
+    laughtale_dawn_arena: "assets/submaps/submap_colosseum_arena.webp",
+    laughtale_all_blue: "assets/submaps/submap_laughtale_allblue.webp",
+    laughtale_sanctuary_east: "assets/submaps/submap_wano_village.webp",
   };
 
   const SUBMAP_BY_TYPE = {
-    bar: "assets/submaps/submap_tavern.png",
-    windmill: "assets/submaps/submap_windmill.png",
-    house: "assets/submaps/submap_mayor_house.png",
-    village_cluster: "assets/submaps/submap_wano_village.png",
-    palace: "assets/submaps/submap_palace.png",
-    castle: "assets/submaps/submap_marine_hq.png",
-    prison: "assets/submaps/submap_udon_prison.png",
-    tower: "assets/submaps/submap_clock_tower.png",
-    ship: "assets/submaps/submap_shipyard_ship.png",
-    dock: "assets/submaps/submap_harbor_dock.png",
-    library: "assets/submaps/submap_clinic_library.png",
-    school: "assets/submaps/submap_mayor_house.png",
-    lab: "assets/submaps/submap_scifi_lab.png",
-    dome: "assets/submaps/submap_bubble_park.png",
-    pagoda: "assets/submaps/submap_wano_edo.png",
-    skull_dome: "assets/submaps/submap_gothic_castle.png",
-    shrine: "assets/submaps/submap_temple_ruins.png",
-    bell: "assets/submaps/submap_clock_tower.png",
-    colosseum: "assets/submaps/submap_colosseum_arena.png",
-    gate: "assets/submaps/submap_train_station.png",
-    yggdrasil: "assets/submaps/submap_yggdrasil_canopy.png",
-    iceberg: "assets/submaps/submap_elbaf_underworld.png",
-    tree: "assets/submaps/submap_yggdrasil_canopy.png",
+    bar: "assets/submaps/submap_tavern.webp",
+    windmill: "assets/submaps/submap_windmill.webp",
+    house: "assets/submaps/submap_mayor_house.webp",
+    village_cluster: "assets/submaps/submap_wano_village.webp",
+    palace: "assets/submaps/submap_palace.webp",
+    castle: "assets/submaps/submap_marine_hq.webp",
+    prison: "assets/submaps/submap_udon_prison.webp",
+    tower: "assets/submaps/submap_clock_tower.webp",
+    ship: "assets/submaps/submap_shipyard_ship.webp",
+    dock: "assets/submaps/submap_harbor_dock.webp",
+    library: "assets/submaps/submap_clinic_library.webp",
+    school: "assets/submaps/submap_mayor_house.webp",
+    lab: "assets/submaps/submap_scifi_lab.webp",
+    dome: "assets/submaps/submap_bubble_park.webp",
+    pagoda: "assets/submaps/submap_wano_edo.webp",
+    skull_dome: "assets/submaps/submap_gothic_castle.webp",
+    shrine: "assets/submaps/submap_temple_ruins.webp",
+    bell: "assets/submaps/submap_clock_tower.webp",
+    colosseum: "assets/submaps/submap_colosseum_arena.webp",
+    gate: "assets/submaps/submap_train_station.webp",
+    yggdrasil: "assets/submaps/submap_yggdrasil_canopy.webp",
+    iceberg: "assets/submaps/submap_elbaf_underworld.webp",
+    tree: "assets/submaps/submap_yggdrasil_canopy.webp",
   };
 
   const ALL_SUBMAP_POOL = [
-    "assets/submaps/submap_tavern.png",
-    "assets/submaps/submap_restaurant_ship.png",
-    "assets/submaps/submap_arlong_maproom.png",
-    "assets/submaps/submap_rain_dinners.png",
-    "assets/submaps/submap_alubarna_palace.png",
-    "assets/submaps/submap_yuba_oasis.png",
-    "assets/submaps/submap_nanohana_bazaar.png",
-    "assets/submaps/submap_shipyard.png",
-    "assets/submaps/submap_colosseum.png",
-    "assets/submaps/submap_onigashima_livefloor.png",
-    "assets/submaps/submap_windmill.png",
-    "assets/submaps/submap_mayor_house.png",
-    "assets/submaps/submap_bandit_hut.png",
-    "assets/submaps/submap_harbor_dock.png",
-    "assets/submaps/submap_shop_forge.png",
-    "assets/submaps/submap_mansion_villa.png",
-    "assets/submaps/submap_circus_tent.png",
-    "assets/submaps/submap_execution_plaza.png",
-    "assets/submaps/submap_lighthouse_cape.png",
-    "assets/submaps/submap_desert_casino.png",
-    "assets/submaps/submap_sky_village.png",
-    "assets/submaps/submap_clock_tower.png",
-    "assets/submaps/submap_train_station.png",
-    "assets/submaps/submap_bubble_park.png",
-    "assets/submaps/submap_colosseum_arena.png",
-    "assets/submaps/submap_underwater_palace.png",
-    "assets/submaps/submap_candy_chateau.png",
-    "assets/submaps/submap_mirror_realm.png",
-    "assets/submaps/submap_wano_village.png",
-    "assets/submaps/submap_udon_prison.png",
-    "assets/submaps/submap_yggdrasil_canopy.png",
-    "assets/submaps/submap_elbaf_underworld.png",
-    "assets/submaps/submap_elbaf_lego_village.png",
-    "assets/submaps/submap_laughtale_allblue.png",
-    "assets/submaps/submap_palace.png",
-    "assets/submaps/submap_tower_prison.png",
-    "assets/submaps/submap_shipyard_ship.png",
-    "assets/submaps/submap_clinic_library.png",
-    "assets/submaps/submap_temple_ruins.png",
-    "assets/submaps/submap_gothic_castle.png",
-    "assets/submaps/submap_marine_hq.png",
-    "assets/submaps/submap_wano_edo.png",
-    "assets/submaps/submap_scifi_lab.png",
-    "assets/submaps/submap_elbaf_hall.png",
-    "assets/submaps/submap_laughtale_sanctuary.png",
+    "assets/submaps/submap_tavern.webp",
+    "assets/submaps/submap_restaurant_ship.webp",
+    "assets/submaps/submap_arlong_maproom.webp",
+    "assets/submaps/submap_rain_dinners.webp",
+    "assets/submaps/submap_alubarna_palace.webp",
+    "assets/submaps/submap_yuba_oasis.webp",
+    "assets/submaps/submap_nanohana_bazaar.webp",
+    "assets/submaps/submap_shipyard.webp",
+    "assets/submaps/submap_colosseum.webp",
+    "assets/submaps/submap_onigashima_livefloor.webp",
+    "assets/submaps/submap_windmill.webp",
+    "assets/submaps/submap_mayor_house.webp",
+    "assets/submaps/submap_bandit_hut.webp",
+    "assets/submaps/submap_harbor_dock.webp",
+    "assets/submaps/submap_shop_forge.webp",
+    "assets/submaps/submap_mansion_villa.webp",
+    "assets/submaps/submap_circus_tent.webp",
+    "assets/submaps/submap_execution_plaza.webp",
+    "assets/submaps/submap_lighthouse_cape.webp",
+    "assets/submaps/submap_desert_casino.webp",
+    "assets/submaps/submap_sky_village.webp",
+    "assets/submaps/submap_clock_tower.webp",
+    "assets/submaps/submap_train_station.webp",
+    "assets/submaps/submap_bubble_park.webp",
+    "assets/submaps/submap_colosseum_arena.webp",
+    "assets/submaps/submap_underwater_palace.webp",
+    "assets/submaps/submap_candy_chateau.webp",
+    "assets/submaps/submap_mirror_realm.webp",
+    "assets/submaps/submap_wano_village.webp",
+    "assets/submaps/submap_udon_prison.webp",
+    "assets/submaps/submap_yggdrasil_canopy.webp",
+    "assets/submaps/submap_elbaf_underworld.webp",
+    "assets/submaps/submap_elbaf_lego_village.webp",
+    "assets/submaps/submap_laughtale_allblue.webp",
+    "assets/submaps/submap_palace.webp",
+    "assets/submaps/submap_tower_prison.webp",
+    "assets/submaps/submap_shipyard_ship.webp",
+    "assets/submaps/submap_clinic_library.webp",
+    "assets/submaps/submap_temple_ruins.webp",
+    "assets/submaps/submap_gothic_castle.webp",
+    "assets/submaps/submap_marine_hq.webp",
+    "assets/submaps/submap_wano_edo.webp",
+    "assets/submaps/submap_scifi_lab.webp",
+    "assets/submaps/submap_elbaf_hall.webp",
+    "assets/submaps/submap_laughtale_sanctuary.webp",
   ];
 
   // Guarantees ZERO duplicate cutaway submaps within the SAME island across ALL 34 islands!
   function resolveSubmapImage(building, arc) {
-    const preferred = (b) => SUBMAP_BY_ID[b.id] || SUBMAP_BY_TYPE[b.type] || "assets/submaps/submap_tavern.png";
+    const preferred = (b) => SUBMAP_BY_ID[b.id] || SUBMAP_BY_TYPE[b.type] || "assets/submaps/submap_tavern.webp";
     if (!arc || !Array.isArray(arc.buildings)) return preferred(building);
 
     const used = new Set();
@@ -981,7 +981,7 @@ window.ONEPIECE_INDOORS = (function () {
     if (exact) return { costumes, ...exact, submapImage };
 
     const tmpl = TYPE_TEMPLATES[building.type] || TYPE_TEMPLATES.house;
-    const img = ARC_DEFAULT_IMG[arc?.id] || tmpl.img || "assets/indoors/partys_bar.png";
+    const img = ARC_DEFAULT_IMG[arc?.id] || tmpl.img || "assets/indoors/partys_bar.webp";
     return {
       image: img,
       costumes,

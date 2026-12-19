@@ -15,11 +15,16 @@ const checked = new Set();
 const artwork = file => {
   if (checked.has(file)) return;
   assert.ok(fs.existsSync(file), file);
-  const png = fs.readFileSync(file);
-  assert.equal(png.toString("ascii", 1, 4), "PNG", file);
-  if (file.includes("fullbody/")) {
-    assert.equal(png[25], 6, file);
-    assert.ok(png.readUInt32BE(20) > 100, file);
+  const buf = fs.readFileSync(file);
+  if (file.endsWith(".webp")) {
+    assert.equal(buf.toString("ascii", 0, 4), "RIFF", file);
+    assert.equal(buf.toString("ascii", 8, 12), "WEBP", file);
+  } else {
+    assert.equal(buf.toString("ascii", 1, 4), "PNG", file);
+    if (file.includes("fullbody/")) {
+      assert.equal(buf[25], 6, file);
+      assert.ok(buf.readUInt32BE(20) > 100, file);
+    }
   }
   checked.add(file);
 };
@@ -83,7 +88,7 @@ for (const saga of ONEPIECE_SAGAS) {
       }
       artwork(profile.image);
       artwork(profile.submapImage);
-      checkPreview(path.basename(profile.submapImage, ".png"));
+      checkPreview(path.basename(profile.submapImage, path.extname(profile.submapImage)));
       for (const [key, file] of Object.entries(profile.costumes || {})) {
         assert.ok(building.cast.includes(key), key);
         assert.equal(byId.get(key).earlyLook.png, file);

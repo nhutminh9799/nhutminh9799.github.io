@@ -595,7 +595,7 @@
       btn.type = "button";
       btn.className = "building-btn";
       const preview = INDOORS.getIndoorProfile(b, arc).submapImage
-        .replace("assets/submaps/", "assets/previews/").replace(".png", ".webp");
+        .replace("assets/submaps/", "assets/previews/").replace(/\.(png|webp)$/, ".webp");
       btn.innerHTML = `
         <img src="${preview}" alt="" loading="lazy" width="80" height="54">
         <span class="place-index">${bList.childElementCount + 1}</span>
@@ -709,14 +709,17 @@
     const tMeta = TIER_META[stageGroup] || TIER_META.S;
 
     const body = document.getElementById("evoStageBody");
+    const evoUlt = window.OnePieceSkillVFX ? window.OnePieceSkillVFX.getUltimateSkill(ch, activeStage) : null;
     body.innerHTML = `
-      <div class="evo-hero-visual aura-box" data-fx="${ch.fx}" data-rank="${stageGroup}" style="--aura:${tMeta.color}">
+      <div class="evo-hero-visual aura-box" id="evoHeroVisual" data-fx="${ch.fx}" data-rank="${stageGroup}" style="--aura:${evoUlt ? evoUlt.palette.primary : tMeta.color}">
         <div class="png-checker" aria-hidden="true"></div>
         <div class="aura-layer aura-ring" aria-hidden="true"></div>
         <div class="aura-layer aura-sparks" aria-hidden="true"></div>
+        <canvas id="evoSkillCanvas" class="skill-vfx-canvas" aria-hidden="true"></canvas>
         <img src="${activeStage.png}?v=5" alt="${ch.name} - ${activeStage.stage}" width="360" height="400" class="evo-hero-img">
         <span class="rank-badge-lg rank-${stageGroup}" style="--rc:${tMeta.color}">${stageRank}</span>
-        <span class="png-badge">${FX_LABELS[ch.fx] || "FULL-BODY PNG"}</span>
+        <span class="png-badge">${evoUlt ? evoUlt.palette.label : (FX_LABELS[ch.fx] || "FULL-BODY PNG")}</span>
+        ${evoUlt ? `<div class="skill-cutin-banner" id="evoSkillBanner"><span class="skill-cutin-kicker">TUYỆT KỸ</span><strong>${evoUlt.name}</strong></div>` : ""}
       </div>
       <div class="evo-hero-details">
         <div class="evo-top-split">
@@ -729,6 +732,7 @@
               <span><strong>Truy nã:</strong> ${activeStage.bounty}</span>
             </div>
             <p class="evo-power-pill">⚡ ${activeStage.power}</p>
+            ${evoUlt ? `<button type="button" class="skill-cast-btn skill-cast-btn--inline" id="btnEvoCastSkill">⚡ Tung Tuyệt Kỹ: ${evoUlt.name}</button>` : ""}
             <p class="evo-stage-desc">${activeStage.desc}</p>
           </div>
           <div class="evo-radar-box">
@@ -769,6 +773,30 @@
         renderEvolutionView();
       });
     });
+
+    if (evoVfxStage) {
+      evoVfxStage.stop();
+      evoVfxStage = null;
+    }
+    const evoCanvas = document.getElementById("evoSkillCanvas");
+    const evoVisual = document.getElementById("evoHeroVisual");
+    if (window.OnePieceSkillVFX && evoCanvas && evoUlt) {
+      evoVfxStage = new window.OnePieceSkillVFX.SkillVFXStage(evoCanvas, evoVisual);
+      evoVfxStage.setConfig({ style: evoUlt.style, palette: evoUlt.palette, rankGroup: stageGroup });
+      requestAnimationFrame(() => {
+        evoVfxStage?.start();
+        evoVfxStage?.triggerBurst();
+      });
+      document.getElementById("btnEvoCastSkill")?.addEventListener("click", () => {
+        evoVfxStage?.triggerBurst();
+        const bn = document.getElementById("evoSkillBanner");
+        if (bn) {
+          bn.classList.remove("is-flash");
+          void bn.offsetWidth;
+          bn.classList.add("is-flash");
+        }
+      });
+    }
 
     const grid = document.getElementById("evoCardsGrid");
     grid.innerHTML = "";
@@ -875,10 +903,11 @@
 
     for (const c of slice) {
       const tMeta = TIER_META[c.rankGroup] || TIER_META.C;
+      const cardUlt = window.OnePieceSkillVFX ? window.OnePieceSkillVFX.getUltimateSkill(c) : null;
       const card = document.createElement("article");
       card.className = `char-card rank-card-${c.rankGroup}`;
       card.style.setProperty("--fac", tMeta.color);
-      card.style.setProperty("--aura", tMeta.color);
+      card.style.setProperty("--aura", cardUlt ? cardUlt.palette.primary : tMeta.color);
       card.innerHTML = `
         <button type="button" class="char-card-btn">
           <div class="char-img-box aura-box" data-fx="${c.fx}" data-rank="${c.rankGroup}">
@@ -895,12 +924,13 @@
                 <span class="char-fac-tag">${c.factionVi}</span>
                 <h3>${c.name}</h3>
                 <p class="char-home-line">🏠 ${c.homePlace || c.debutLabel}</p>
+                ${cardUlt ? `<p class="char-skill-pill">⚡ ${cardUlt.name}</p>` : ""}
               </div>
               ${buildMiniHexSVG(c.stats, c.rankGroup)}
             </div>
             <div class="char-foot">
               <span class="char-bounty">${c.bounty}</span>
-              <span class="fx-mini-tag">${(FX_LABELS[c.fx] || "⚡").split(" ")[0]}</span>
+              <span class="fx-mini-tag">${cardUlt ? cardUlt.palette.label : (FX_LABELS[c.fx] || "⚡").split(" ")[0]}</span>
             </div>
           </div>
         </button>
@@ -1034,6 +1064,29 @@
   const modalStageDesc = document.getElementById("modalStageDesc");
   const btnJumpCharArc = document.getElementById("btnJumpCharArc");
 
+  const modalSkillCanvas = document.getElementById("modalSkillCanvas");
+  const modalSkillBanner = document.getElementById("modalSkillBanner");
+  const modalSkillBannerText = document.getElementById("modalSkillBannerText");
+  const btnCastUltimate = document.getElementById("btnCastUltimate");
+  const btnCastUltimateText = document.getElementById("btnCastUltimateText");
+  const modalVfxStage =
+    window.OnePieceSkillVFX && modalSkillCanvas
+      ? new window.OnePieceSkillVFX.SkillVFXStage(modalSkillCanvas, modalPngFrame)
+      : null;
+  let evoVfxStage = null;
+
+  function fireModalSkillEffect() {
+    if (!modalVfxStage) return;
+    modalVfxStage.triggerBurst();
+    if (modalSkillBanner) {
+      modalSkillBanner.hidden = false;
+      modalSkillBanner.classList.remove("is-flash");
+      void modalSkillBanner.offsetWidth;
+      modalSkillBanner.classList.add("is-flash");
+    }
+  }
+  btnCastUltimate?.addEventListener("click", fireModalSkillEffect);
+
   function artLabel(ch) {
     if (ch.fullBody) return "Toàn thân";
     if (ch.portrait) return "Chân dung";
@@ -1082,6 +1135,19 @@
       b.classList.toggle("is-active", i === stageIdx);
       b.setAttribute("aria-pressed", String(i === stageIdx));
     });
+
+    if (window.OnePieceSkillVFX && modalVfxStage) {
+      const ult = window.OnePieceSkillVFX.getUltimateSkill(ch, st);
+      modalPngFrame.style.setProperty("--aura", ult.palette.primary);
+      modalVfxStage.setConfig({ style: ult.style, palette: ult.palette, rankGroup: stGroup });
+      if (btnCastUltimateText) btnCastUltimateText.textContent = `Tung Tuyệt Kỹ: ${ult.name}`;
+      if (modalSkillBannerText) modalSkillBannerText.textContent = ult.name;
+      if (modalSkillBanner) modalSkillBanner.hidden = false;
+      if (charModal.open) {
+        modalVfxStage.start();
+        fireModalSkillEffect();
+      }
+    }
   }
 
   function openCharModal(ch, initialStageIdx, costume) {
@@ -1114,6 +1180,12 @@
     }
     setModalStage(ch, costume && costume === ch.earlyLook?.png ? ch.evolutions.length : targetStageIdx);
     if (!charModal.open) charModal.showModal();
+    if (modalVfxStage) {
+      requestAnimationFrame(() => {
+        modalVfxStage.start();
+        fireModalSkillEffect();
+      });
+    }
   }
 
   btnJumpCharArc.addEventListener("click", () => {
@@ -1127,7 +1199,10 @@
     requestAnimationFrame(() => locateResident(key));
   });
 
-  charModal.addEventListener("close", () => { charModal.returnValue = ""; });
+  charModal.addEventListener("close", () => {
+    charModal.returnValue = "";
+    modalVfxStage?.stop();
+  });
 
   // =========================================================================
   // 8. TRUE INTERACTIVE 2.5D/3D INDOOR CUTAWAY SUBMAP (<DIALOG> + <CANVAS>)

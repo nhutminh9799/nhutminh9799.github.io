@@ -1432,8 +1432,8 @@
 
     loadSubmap({ buildingName, submapImage, sceneImage, rooms, artifacts, actors }) {
       this.buildingName = buildingName || "";
-      this.submapImageUrl = submapImage ? `${submapImage}?v=5` : "";
-      this.sceneImageUrl = sceneImage ? `${sceneImage}?v=5` : "";
+      this.submapImageUrl = submapImage ? `${submapImage}?v=7` : "";
+      this.sceneImageUrl = sceneImage ? `${sceneImage}?v=7` : "";
       if (this.submapImageUrl) getImg(this.submapImageUrl);
       if (this.sceneImageUrl) getImg(this.sceneImageUrl);
 

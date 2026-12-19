@@ -3816,3 +3816,138 @@ dialog.landmark-modal { inline-size: min(1300px,96dvw); }
   .char-body-top svg, .char-home-line, .char-foot { display: none; }
   .char-fac-tag { font-size: .6rem; }
 }
+
+/* ============================================================================
+   ULTIMATE TECHNIQUE VFX LAYER (Canvas + Cut-in Banner + Cast Button)
+   ============================================================================ */
+.skill-vfx-canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.png-stage-frame img,
+.evo-hero-visual .evo-hero-img {
+  position: relative;
+  z-index: 3;
+}
+
+.png-stage-frame .rank-badge-lg,
+.png-stage-frame .png-badge,
+.evo-hero-visual .rank-badge-lg,
+.evo-hero-visual .png-badge {
+  z-index: 4;
+}
+
+.skill-cutin-banner {
+  position: absolute;
+  inset-inline: 10px;
+  inset-block-end: 10px;
+  z-index: 5;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(6, 11, 24, 0.92), rgba(15, 23, 42, 0.88));
+  border: 1.5px solid var(--aura, #fbbf24);
+  box-shadow: 0 8px 24px -6px var(--aura, rgba(251, 191, 36, 0.55));
+  text-align: center;
+  pointer-events: none;
+}
+
+.skill-cutin-kicker {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--aura, #fde047);
+}
+
+.skill-cutin-banner strong {
+  display: block;
+  font-family: "Chakra Petch", "Be Vietnam Pro", sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 0 12px var(--aura, #fbbf24);
+}
+
+.skill-cutin-banner.is-flash {
+  animation: skillCutinPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes skillCutinPop {
+  0% { transform: translateY(14px) scale(0.92); opacity: 0; }
+  60% { transform: translateY(-2px) scale(1.03); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.is-casting-skill {
+  animation: skillStageShake 0.42s ease-out;
+}
+
+@keyframes skillStageShake {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4px, 2px, 0); }
+  40% { transform: translate3d(4px, -3px, 0); }
+  60% { transform: translate3d(-3px, -2px, 0); }
+  80% { transform: translate3d(3px, 2px, 0); }
+}
+
+.skill-cast-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  inline-size: 100%;
+  margin-block-start: 0.65rem;
+  padding: 0.68rem 1rem;
+  border-radius: 12px;
+  border: 1.5px solid var(--aura, #fbbf24);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.2), rgba(239, 68, 68, 0.2));
+  color: #fefce8;
+  font-family: "Be Vietnam Pro", sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px -10px var(--aura, rgba(251, 191, 36, 0.7));
+  transition: transform 0.16s ease, filter 0.16s ease, background-color 0.16s ease;
+}
+
+.skill-cast-btn--inline {
+  inline-size: auto;
+  margin-block: 0.5rem 0.75rem;
+}
+
+.skill-cast-btn:hover {
+  filter: brightness(1.16);
+  transform: translateY(-1px);
+}
+
+.skill-cast-btn:focus-visible {
+  outline: 2px solid #fde047;
+  outline-offset: 2px;
+}
+
+.char-skill-pill {
+  margin: 4px 0 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--aura, #fde047);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.char-card:hover .char-img-box {
+  box-shadow: inset 0 0 28px -6px var(--aura, rgba(251, 191, 36, 0.55));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-casting-skill,
+  .skill-cutin-banner.is-flash {
+    animation: none;
+  }
+}
