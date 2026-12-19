@@ -185,7 +185,7 @@
     view.w = width;
     view.h = height;
     if (!width || !height) return;
-    const scale = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(5000000 / (width * height)));
+    const scale = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(9000000 / (width * height)));
     const w = Math.round(width * scale), h = Math.round(height * scale);
     if (view.canvas.width !== w) view.canvas.width = w;
     if (view.canvas.height !== h) view.canvas.height = h;
@@ -193,32 +193,10 @@
     view.ctx.imageSmoothingQuality = "high";
   }
 
-  // Apply a small, bounded high-pass correction once per source, before scaling.
-  // Keep only the current island and interior. file:// may block pixel reads.
+  // All island and indoor maps are pre-upscaled with Real-ESRGAN anime neural SR
+  // (2560x1440 QHD islands, 2048px 2K interiors), so render the crisp native art directly.
   function detailedMap(view, img) {
-    if (view.detailSource === img) return view.detailImage;
-    view.detailSource = img;
-    view.detailImage = img;
-    if (location.protocol === "file:") return img;
-    const surface = document.createElement("canvas");
-    const width = surface.width = img.naturalWidth;
-    const height = surface.height = img.naturalHeight;
-    const ctx = surface.getContext("2d", { willReadFrequently: true });
-    ctx.drawImage(img, 0, 0);
-    const frame = ctx.getImageData(0, 0, width, height);
-    const src = frame.data.slice();
-    const stride = width * 4;
-    for (let y = 1; y < height - 1; y++) {
-      for (let i = y * stride + 4; i < (y + 1) * stride - 4; i += 4) {
-        for (let c = i; c < i + 3; c++) {
-          const edge = 4 * src[c] - src[c-4] - src[c+4] - src[c-stride] - src[c+stride];
-          frame.data[c] += Math.max(-12, Math.min(12, edge * 0.14));
-        }
-      }
-    }
-    ctx.putImageData(frame, 0, 0);
-    view.detailImage = surface;
-    return surface;
+    return img;
   }
 
   // Apply the same transform as the illustration, including its aspect ratio.
@@ -683,7 +661,7 @@
       this.zoom = 1.0;
       this.targetZoom = 1.0;
       this.rotation = 0;
-      getImg(`assets/islands/${arc.id}.png?v=6`);
+      getImg(`assets/islands/${arc.id}.webp?v=9`);
       this._buildSpaciousResidents();
     }
 
@@ -925,7 +903,7 @@
     }
 
     _getIslandRect() {
-      const img = this.arc ? getImg(`assets/islands/${this.arc.id}.png?v=6`) : null;
+      const img = this.arc ? getImg(`assets/islands/${this.arc.id}.webp?v=9`) : null;
       const aspect = img && img.complete && img.naturalWidth > 0 ? img.naturalWidth / img.naturalHeight : 1.777;
       // Full-bleed crisp widescreen fit (fills entire wide panoramic viewport cleanly at 1.0x!)
       let rw = this.w * this.zoom;
@@ -1563,8 +1541,8 @@
 
     loadSubmap({ buildingName, submapImage, sceneImage, rooms, artifacts, actors }) {
       this.buildingName = buildingName || "";
-      this.submapImageUrl = submapImage ? `${submapImage}?v=8` : "";
-      this.sceneImageUrl = sceneImage ? `${sceneImage}?v=8` : "";
+      this.submapImageUrl = submapImage ? `${submapImage}?v=9` : "";
+      this.sceneImageUrl = sceneImage ? `${sceneImage}?v=9` : "";
       if (this.submapImageUrl) getImg(this.submapImageUrl);
       if (this.sceneImageUrl) getImg(this.sceneImageUrl);
 

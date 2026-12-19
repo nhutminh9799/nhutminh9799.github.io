@@ -595,7 +595,7 @@
       btn.type = "button";
       btn.className = "building-btn";
       const preview = INDOORS.getIndoorProfile(b, arc).submapImage
-        .replace("assets/submaps/", "assets/previews/").replace(/\.(png|webp)$/, ".webp");
+        .replace(/^assets\/(submaps|indoors|sunny)\//, "assets/previews/").replace(/\.(png|webp)$/, ".webp") + "?v=9";
       btn.innerHTML = `
         <img src="${preview}" alt="" loading="lazy" width="80" height="54">
         <span class="place-index">${bList.childElementCount + 1}</span>

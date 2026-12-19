@@ -50,7 +50,7 @@ for (const saga of ONEPIECE_SAGAS) {
   const arcs = ONEPIECE_ARCS.filter(arc => arc.sagaId === saga.id);
   assert.ok(arcs.length, saga.id);
   for (const arc of arcs) {
-    artwork("assets/islands/" + arc.id + ".png");
+    artwork("assets/islands/" + arc.id + ".webp");
     checkPreview(arc.id);
     const residents = ONEPIECE_CHARACTERS.filter(c => c.arcs.includes(arc.id));
     const pending = residents.filter(c => !c.fullBody);
