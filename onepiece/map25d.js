@@ -37,6 +37,48 @@
     ctx.closePath();
   }
 
+  // Keep drawing and hit testing in CSS pixels. Use the actual backing-store
+  // ratios after rounding, including fractional desktop zoom and 3x phones.
+  function fitCanvas(view) {
+    const { width, height } = view.canvas.getBoundingClientRect();
+    view.w = width;
+    view.h = height;
+    if (!width || !height) return;
+    const scale = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(5000000 / (width * height)));
+    view.canvas.width = Math.round(width * scale);
+    view.canvas.height = Math.round(height * scale);
+    view.ctx.setTransform(view.canvas.width / width, 0, 0, view.canvas.height / height, 0, 0);
+    view.ctx.imageSmoothingQuality = "high";
+  }
+
+  // Apply a small, bounded high-pass correction once per source, before scaling.
+  // Keep only the current island and interior. file:// may block pixel reads.
+  function detailedMap(view, img) {
+    if (view.detailSource === img) return view.detailImage;
+    view.detailSource = img;
+    view.detailImage = img;
+    if (location.protocol === "file:") return img;
+    const surface = document.createElement("canvas");
+    const width = surface.width = img.naturalWidth;
+    const height = surface.height = img.naturalHeight;
+    const ctx = surface.getContext("2d", { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0);
+    const frame = ctx.getImageData(0, 0, width, height);
+    const src = frame.data.slice();
+    const stride = width * 4;
+    for (let y = 1; y < height - 1; y++) {
+      for (let i = y * stride + 4; i < (y + 1) * stride - 4; i += 4) {
+        for (let c = i; c < i + 3; c++) {
+          const edge = 4 * src[c] - src[c-4] - src[c+4] - src[c-stride] - src[c+stride];
+          frame.data[c] += Math.max(-12, Math.min(12, edge * 0.14));
+        }
+      }
+    }
+    ctx.putImageData(frame, 0, 0);
+    view.detailImage = surface;
+    return surface;
+  }
+
   const imgCache = new Map();
   function getImg(src) {
     if (!src) return null;
@@ -65,20 +107,18 @@
       this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       this.hitNodes = [];
 
-      for (const a of arcs) getImg(`assets/islands/${a.id}.png?v=6`);
+
+      canvas.addEventListener("pointerleave", () => {
+        this.hoveredItem = null;
+        this.cb.onHover?.(null);
+      });
       this._bindEvents();
       this.resize();
       this._loop();
     }
 
     resize() {
-      const rect = this.canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.w = Math.max(320, rect.width);
-      this.h = Math.max(260, rect.height);
-      this.canvas.width = Math.floor(this.w * dpr);
-      this.canvas.height = Math.floor(this.h * dpr);
-      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fitCanvas(this);
     }
 
     setSelectedArc(arcId) {
@@ -140,7 +180,7 @@
       if (!this.reducedMotion) this.time += 0.025;
       this.shipPos.x += (this.targetShipPos.x - this.shipPos.x) * 0.08;
       this.shipPos.y += (this.targetShipPos.y - this.shipPos.y) * 0.08;
-      this.render();
+      if (this.w && this.h && this.canvas.offsetWidth) this.render();
       requestAnimationFrame(() => this._loop());
     }
 
@@ -264,7 +304,7 @@
           ctx.restore();
         }
 
-        const thumb = getImg(`assets/islands/${arc.id}.png?v=6`);
+        const thumb = getImg(`assets/previews/${arc.id}.webp`);
         ctx.save();
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
@@ -419,11 +459,12 @@
       this.targetPanY = 0;
       this.rotation = 0;
       this.nightMode = false;
-      this.showPirates = true;
-      this.showVillages = true;
-      this.showHomes = true; // Shows golden Residence Links ("🏠 Chỗ sinh sống")!
+      this.showPirates = false;
+      this.showPins = true;
+      this.showVillages = false;
+      this.showHomes = false;
       this.showWeather = true;
-      this.crowdMode = "medium"; // "normal" (18) | "medium" (48) | "all" (UNLIMITED: ALL residents on island, e.g. 285+ Wano!)
+      this.crowdMode = "normal";
 
       this.time = 0;
       this.hoveredItem = null;
@@ -439,6 +480,10 @@
       this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       this._initParticles();
+      canvas.addEventListener("pointerleave", () => {
+        this.hoveredItem = null;
+        this.cb.onHover?.(null);
+      });
       this._bindEvents();
       this.resize();
       this._loop();
@@ -456,17 +501,13 @@
     }
 
     resize() {
-      const rect = this.canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.w = Math.max(360, rect.width);
-      this.h = Math.max(460, rect.height);
-      this.canvas.width = Math.floor(this.w * dpr);
-      this.canvas.height = Math.floor(this.h * dpr);
-      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fitCanvas(this);
     }
 
     loadArc(arc, islandResidents) {
       this.arc = arc;
+      this.previewId = null;
+      this.cb.onZoomChange?.(1);
       this.allIslandResidents = islandResidents || [];
       this.selectedItem = null;
       this.hoveredItem = null;
@@ -514,7 +555,7 @@
         usedKeys.add(p.key);
         const homeB = nearestBuilding(p.gx, p.gy);
         const eraPng = (era && era.png) || (ch ? ch.png : "");
-        if (eraPng) getImg(`${eraPng}?v=5`);
+        if (this.showPirates && eraPng) getImg(`${eraPng}?v=5`);
         result.push({
           key: p.key,
           name: p.name,
@@ -538,7 +579,7 @@
 
       // 2. Populate Canon Residents across ALL villages & districts!
       const extraCandidates = (this.allIslandResidents || []).filter((c) => !usedKeys.has(c.key));
-      extraCandidates.sort((a, b) => (a.rankOrder || 99) - (b.rankOrder || 99));
+      extraCandidates.sort((a, b) => Number(b.fullBody) - Number(a.fullBody) || a.rankOrder - b.rankOrder);
 
       const targetTotal =
         this.crowdMode === "all"
@@ -551,7 +592,7 @@
       let idx = 0;
       for (const ch of extraCandidates) {
         if (result.length >= targetTotal) break;
-        const anchor = anchors[idx % anchors.length];
+        const anchor = buildings.find(b => b.cast.includes(ch.key)) || anchors[idx % anchors.length];
         const ring = Math.floor(idx / anchors.length);
         const angle = idx * 2.39996 + 0.4;
         const radius = 0.65 + (ring % 6) * 0.44 + ((idx % 3) * 0.18);
@@ -578,7 +619,7 @@
         usedKeys.add(ch.key);
         const era = resolveCharStageForArc(ch, arcOrder);
         const eraPng = (era && era.png) || ch.png;
-        if (eraPng) getImg(`${eraPng}?v=5`);
+        if (this.showPirates && eraPng) getImg(`${eraPng}?v=5`);
         result.push({
           key: ch.key,
           name: ch.name,
@@ -612,7 +653,7 @@
         const ch = this.charLookup[charKey];
         if (!ch || !this.arc) return;
         const era = resolveCharStageForArc(ch, this.arc.order || 1);
-        const b = (this.arc.buildings && this.arc.buildings[0]) || { gx: 5.5, gy: 5.5, name: this.arc.nameVi };
+        const b = this.arc.buildings.find(place => place.cast.includes(ch.key)) || this.arc.buildings[0] || { gx: 5.5, gy: 5.5, name: this.arc.nameVi };
         const eraPng = (era && era.png) || ch.png;
         target = {
           key: ch.key,
@@ -634,17 +675,18 @@
           isStoryLead: true,
         };
         this.placedResidents.push(target);
-        if (eraPng) getImg(`${eraPng}?v=5`);
+        if (this.showPirates && eraPng) getImg(`${eraPng}?v=5`);
       }
 
       this.highlightedCharKey = charKey;
       this.targetZoom = 2.05;
+      this.cb.onZoomChange?.(this.targetZoom);
       // Compute pan offset to center (target.gx, target.gy)
       const nx = (target.gx - 0.5) / this.gridSize;
       const ny = (target.gy - 0.5) / this.gridSize;
-      const baseSize = Math.min(this.w * 0.94, this.h * 0.94) * this.targetZoom;
-      this.targetPanX = -(nx - 0.5) * baseSize * 0.78;
-      this.targetPanY = -(ny - 0.5) * baseSize * 0.74;
+      const baseSize = this.w * this.targetZoom;
+      this.targetPanX = -(nx - 0.5) * baseSize * 0.8;
+      this.targetPanY = -(ny - 0.5) * baseSize / 1.777 * 0.76;
     }
 
     rotateCamera(delta = 1) {
@@ -673,7 +715,7 @@
     }
 
     _clampPan(px, py, z = this.targetZoom) {
-      const rw = (this.w || 900) * 0.98 * z;
+      const rw = this.w * z;
       const rh = rw / 1.777;
       const maxX = Math.max(60, (rw - (this.w || 900)) * 0.5 + (this.w || 900) * 0.24);
       const maxY = Math.max(60, (rh - (this.h || 560)) * 0.5 + (this.h || 560) * 0.24);
@@ -696,7 +738,7 @@
       const img = this.arc ? getImg(`assets/islands/${this.arc.id}.png?v=6`) : null;
       const aspect = img && img.complete && img.naturalWidth > 0 ? img.naturalWidth / img.naturalHeight : 1.777;
       // Full-bleed crisp widescreen fit (fills entire wide panoramic viewport cleanly at 1.0x!)
-      let rw = this.w * 0.98 * this.zoom;
+      let rw = this.w * this.zoom;
       let rh = rw / aspect;
       if (rh > this.h * 0.96 * this.zoom && aspect < 1.3) {
         rh = this.h * 0.96 * this.zoom;
@@ -729,9 +771,9 @@
         }
       }
       // 1b. Also prioritize direct proximity to a landmark crystal/beacon center (36px) before residents
-      if (allowProximityFallback && this.arc && (this.arc.buildings || []).length) {
+      if (allowProximityFallback && this.showPins && this.arc && (this.arc.buildings || []).length) {
         let nearB = null;
-        let nearD = 36 * Math.min(1.5, Math.max(0.85, this.zoom));
+        let nearD = 21 * Math.min(1.5, Math.max(0.85, this.zoom));
         for (const b of this.arc.buildings) {
           const pt = this.projectPoint(b.gx, b.gy);
           const d = Math.hypot(mx - pt.x, my - pt.y);
@@ -750,9 +792,9 @@
         }
       }
       // 3. On click: if user clicked directly on a painted building/house near a landmark beacon (within 110px), enter that landmark's Submap!
-      if (allowProximityFallback && this.arc && (this.arc.buildings || []).length) {
+      if (allowProximityFallback && this.showPins && this.arc && (this.arc.buildings || []).length) {
         let bestB = null;
-        let bestD = 110 * Math.min(1.5, Math.max(0.85, this.zoom));
+        let bestD = 32 * Math.min(1.5, Math.max(0.85, this.zoom));
         for (const b of this.arc.buildings) {
           const pt = this.projectPoint(b.gx, b.gy);
           const d = Math.hypot(mx - pt.x, my - pt.y);
@@ -777,11 +819,11 @@
         const mw = 112, mh = 112;
         const mmX = this.w - mw - 14;
         const mmY = this.h - mh - 46;
-        if (mx >= mmX && mx <= mmX + mw && my >= mmY && my <= mmY + mh) {
+        if (this.zoom > 1.2 && this.w > 540 && mx >= mmX && mx <= mmX + mw && my >= mmY && my <= mmY + mh) {
           const nx = Math.max(0, Math.min(1, (mx - mmX) / mw));
           const ny = Math.max(0, Math.min(1, (my - mmY) / mh));
           const z = Math.max(1.45, this.targetZoom);
-          const rw = this.w * 0.98 * z;
+          const rw = this.w * z;
           const rh = rw / 1.777;
           const p = this._clampPan(-(nx - 0.5) * rw, -(ny - 0.5) * rh, z);
           this.targetZoom = z;
@@ -876,7 +918,7 @@
         const rect = this.canvas.getBoundingClientRect();
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
-        const hit = this._hitTest(mx, my, true) || this.hoveredItem;
+        const hit = this._hitTest(mx, my, true);
         if (hit) {
           this.selectedItem = hit;
           if (hit.kind === "pirate" && this.cb.onSelectPirate) {
@@ -936,104 +978,46 @@
       this.zoom += (this.targetZoom - this.zoom) * 0.14;
       this.panX += (this.targetPanX - this.panX) * 0.14;
       this.panY += (this.targetPanY - this.panY) * 0.14;
-      if (this.arc) this.render();
+      if (this.arc && this.w && this.h && this.canvas.offsetWidth) this.render();
       requestAnimationFrame(() => this._loop());
     }
 
-    drawLandmarkBeacon(b) {
+    drawLandmarkBeacon(b, index) {
+      const { x, y } = this.projectPoint(b.gx, b.gy);
+      const active = this.previewId === b.id || this.hoveredItem?.data.id === b.id ||
+        this.selectedItem?.data.id === b.id;
+      const r = (this.w < 540 ? 11 : 15) + (active ? 3 : 0);
       const ctx = this.ctx;
-      const pt = this.projectPoint(b.gx, b.gy);
-      const isHovered = this.hoveredItem && this.hoveredItem.kind === "building" && this.hoveredItem.data.id === b.id;
-      const isSelected = this.selectedItem && this.selectedItem.kind === "building" && this.selectedItem.data.id === b.id;
-
-      const pulse = 1 + Math.sin(this.time * 3 + b.gx) * 0.12;
-      const rad = (isHovered || isSelected ? 22 : 12) * Math.min(1.5, this.zoom) * pulse;
-
       ctx.save();
-      if (isHovered || isSelected) {
-        const g = ctx.createRadialGradient(pt.x, pt.y, 2, pt.x, pt.y, rad * 1.8);
-        g.addColorStop(0, "rgba(253, 224, 71, 0.75)");
-        g.addColorStop(1, "rgba(245, 158, 11, 0)");
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.ellipse(pt.x, pt.y, rad * 1.8, rad * 1.05, 0, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
+      ctx.translate(x, y);
+      ctx.shadowColor = "#06101f";
+      ctx.shadowBlur = 7;
+      ctx.shadowOffsetY = 3;
       ctx.beginPath();
-      ctx.ellipse(pt.x, pt.y, rad, rad * 0.52, 0, 0, Math.PI * 2);
-      ctx.strokeStyle = isSelected ? "#fef08a" : isHovered ? "#38bdf8" : "rgba(253, 224, 71, 0.85)";
-      ctx.lineWidth = isHovered || isSelected ? 2.6 : 1.6;
-      ctx.fillStyle = isSelected ? "rgba(251, 191, 36, 0.32)" : "rgba(15, 23, 42, 0.35)";
-      ctx.fill();
-      ctx.stroke();
-
-      // Little glowing house icon crystal
-      const py = pt.y - 9 * Math.min(1.4, this.zoom);
-      ctx.fillStyle = isSelected ? "#fef08a" : b.roofColor || "#fbbf24";
-      ctx.beginPath();
-      ctx.moveTo(pt.x, py - 7);
-      ctx.lineTo(pt.x + 6, py);
-      ctx.lineTo(pt.x + 4, py + 6);
-      ctx.lineTo(pt.x - 4, py + 6);
-      ctx.lineTo(pt.x - 6, py);
+      ctx.moveTo(0, 4);
+      ctx.lineTo(-r * 0.79, -r * 0.89);
+      ctx.arc(0, -r * 1.5, r, 2.48, Math.PI * 2 + 0.66);
       ctx.closePath();
+      ctx.fillStyle = active ? "#fff6cf" : "#ffce56";
       ctx.fill();
-      ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 1.1;
+      ctx.shadowBlur = ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = "#311d0a";
+      ctx.lineWidth = 1.5;
       ctx.stroke();
-
-      // Submap Portal Label Badge (always legible & clickable ON TOP of residents!)
-      const shortName = b.name.split("(")[0].trim();
-      const label = isHovered || isSelected ? `🚪 Vào Submap: ${shortName}` : `🚪 ${shortName.length > 18 ? shortName.slice(0, 16) + "…" : shortName}`;
-      ctx.font = isHovered || isSelected ? "800 11px 'Be Vietnam Pro', sans-serif" : "800 9.5px 'Be Vietnam Pro', sans-serif";
-      const tw = ctx.measureText(label).width;
-      const bw = tw + 16;
-      const bh = isHovered || isSelected ? 23 : 20;
-      const bx = Math.max(8, Math.min(this.w - bw - 8, pt.x - bw / 2));
-      let by = py - (isHovered || isSelected ? 30 : 26);
-
-      if (!isHovered && !isSelected) {
-        for (let tries = 0; tries < 6; tries++) {
-          const hit = this.placedLabels.some((r) => bx < r.x + r.w + 4 && bx + bw + 4 > r.x && by < r.y + r.h + 3 && by + bh + 3 > r.y);
-          if (!hit) break;
-          by -= 22;
-        }
-      }
-      this.placedLabels.push({ x: bx, y: by, w: bw, h: bh });
-
-      ctx.shadowColor = isHovered ? "rgba(56, 189, 248, 0.75)" : "rgba(2, 6, 23, 0.85)";
-      ctx.shadowBlur = isHovered || isSelected ? 14 : 6;
-      ctx.fillStyle = isSelected ? "rgba(217, 119, 6, 0.98)" : isHovered ? "rgba(2, 132, 199, 0.98)" : "rgba(8, 20, 44, 0.94)";
-      roundedRectPath(ctx, bx, by, bw, bh, 9);
-      ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = isSelected ? "#fef08a" : isHovered ? "#7dd3fc" : "#fbbf24";
-      ctx.lineWidth = isHovered || isSelected ? 2 : 1.4;
-      ctx.stroke();
-      ctx.fillStyle = "#fefce8";
+      ctx.fillStyle = "#14213a";
+      ctx.font = `900 ${r}px system-ui`;
       ctx.textAlign = "center";
-      ctx.fillText(label, bx + bw / 2, by + (bh === 23 ? 15 : 13.5));
+      ctx.textBaseline = "middle";
+      ctx.fillText(index, 0, -r * 1.5);
       ctx.restore();
-
-      const hitX = Math.min(bx - 12, pt.x - 44);
-      const hitY = Math.min(by - 10, py - 20);
-      const hitRight = Math.max(bx + bw + 12, pt.x + 44);
-      const hitBottom = Math.max(by + bh + 10, pt.y + 26);
-      this.hitRegions.push({
-        kind: "building",
-        data: b,
-        x: hitX,
-        y: hitY,
-        w: hitRight - hitX,
-        h: hitBottom - hitY,
-      });
+      const hit = Math.max(15, r + 4);
+      this.hitRegions.push({ kind: "building", data: b, x: x-hit, y: y-2*r-10, w: 2*hit, h: 2*r+17 });
     }
 
     drawResidentToken(p) {
       const ctx = this.ctx;
       const base = this.projectPoint(p.gx, p.gy);
-      const bob = Math.sin(this.time * 3 + p.gx * 1.6 + p.gy) * 2.6;
+      const bob = 0;
       const col = FACTION_COLORS[p.faction] || "#fbbf24";
       const isHovered = this.hoveredItem && this.hoveredItem.kind === "pirate" && this.hoveredItem.data.key === p.key;
       const isHighlighted = this.highlightedCharKey === p.key;
@@ -1107,7 +1091,7 @@
       }
 
       // Clean nameplate + Rank badge below feet (show for leads, hovered/highlighted, or when zoomed >= 1.45 in ultra-crowd mode)
-      const showLabel = p.isStoryLead || isHovered || isHighlighted || !isUltraCrowd || this.zoom >= 1.45;
+      const showLabel = isHovered || isHighlighted || (p.isStoryLead && this.w > 650) || (!isUltraCrowd && this.zoom > 1.45);
       if (showLabel) {
         const rawShort = p.name.split("(")[0].replace(/^(Hoàng Tử|Thánh|Đô Đốc|Phó Đô Đốc|Đại Tá|Thuyền Trưởng|Tứ Hoàng|Thị Trưởng|Tiểu Thư|Công Chúa|Bác Sĩ|Lão Trưởng)\s+/i, "").trim();
         const shortName = rawShort.length > 13 ? rawShort.slice(0, 11) + "…" : rawShort;
@@ -1258,7 +1242,7 @@
 
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(rect.img, -rect.w / 2, -rect.h / 2, rect.w, rect.h);
+        ctx.drawImage(detailedMap(this, rect.img), -rect.w / 2, -rect.h / 2, rect.w, rect.h);
         if (this.nightMode) {
           ctx.fillStyle = "rgba(7, 16, 40, 0.45)";
           ctx.fillRect(-rect.w / 2, -rect.h / 2, rect.w, rect.h);
@@ -1324,13 +1308,11 @@
       }
 
       // Draw Landmark Submap Portal Pins ON TOP so every landmark is 100% visible & clickable!
-      for (const b of this.arc.buildings || []) {
-        this.drawLandmarkBeacon(b);
-      }
+      if (this.showPins) this.arc.buildings.forEach((b, i) => this.drawLandmarkBeacon(b, i + 1));
 
       this.drawWeather();
-      this.drawMinimap(rect);
-      this._drawCompass(w - 38, 38);
+      if (this.zoom > 1.2 && w > 540) this.drawMinimap(rect);
+      if (w > 540) this._drawCompass(w - 38, 38);
     }
 
     _drawCompass(cx, cy) {
@@ -1396,7 +1378,7 @@
       this.rotation = 0;
       this.torchMode = false;
       this.showActors = true;
-      this.showRooms = true;
+      this.showRooms = false;
 
       this.time = 0;
       this.active = false;
@@ -1410,6 +1392,10 @@
       this.panStart = { x: 0, y: 0 };
       this.reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+      canvas.addEventListener("pointerleave", () => {
+        this.hoveredItem = null;
+        this.cb.onHover?.(null);
+      });
       this._bindEvents();
       this._loop();
     }
@@ -1422,14 +1408,7 @@
     }
 
     resize() {
-      const rect = this.canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      this.w = Math.max(360, rect.width);
-      this.h = Math.max(340, rect.height);
-      this.canvas.width = Math.floor(this.w * dpr);
-      this.canvas.height = Math.floor(this.h * dpr);
-      this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      fitCanvas(this);
     }
 
     loadSubmap({ buildingName, submapImage, sceneImage, rooms, artifacts, actors }) {
@@ -1485,29 +1464,21 @@
       });
 
       // Place full-body PNG characters inside distinct rooms on the floorplan!
-      const ACTOR_OFFSETS = [
-        { dx: -0.7, dy: 0.4 },
-        { dx: 0.75, dy: 0.55 },
-        { dx: 0.0, dy: 0.95 },
-        { dx: -0.85, dy: -0.2 },
-        { dx: 0.85, dy: -0.15 },
-        { dx: -0.2, dy: 0.1 },
-        { dx: 0.4, dy: 0.8 },
-        { dx: -0.5, dy: 0.8 },
-      ];
+      // Space the people sharing a room across its width, even on small screens.
       const anchors = this.rooms.length ? this.rooms : [{ gx: 5.0, gy: 5.2, title: buildingName }];
-      this.actors = (actors || []).slice(0, 8).map((a, i) => {
-        const room = anchors[i % anchors.length];
-        const off = ACTOR_OFFSETS[i % ACTOR_OFFSETS.length];
+      this.actors = (actors || []).map((a, i) => {
+        const room = anchors[a.room ?? (i % anchors.length)];
+        const count = Math.ceil((actors.length - i % anchors.length) / anchors.length);
+        const offset = Math.floor(i / anchors.length) - (count - 1) / 2;
         if (a.png) getImg(`${a.png}?v=5`);
         return {
           ...a,
-          roomIdx: i % anchors.length,
+          roomIdx: a.room ?? (i % anchors.length),
           roomTitle: room.title,
           homeGx: room.gx,
           homeGy: room.gy,
-          gx: Math.max(0.8, Math.min(9.2, room.gx + off.dx)),
-          gy: Math.max(1.2, Math.min(9.0, room.gy + off.dy)),
+          gx: a.gx ?? Math.max(0.8, Math.min(9.2, room.gx + offset * Math.min(1.65, 3.6 / count))),
+          gy: a.gy ?? Math.max(1.2, Math.min(9.0, room.gy + 0.6)),
         };
       });
 
@@ -1690,7 +1661,7 @@
         // Click minimap to teleport camera inside submap
         const mw = 104, mh = 68;
         const mmX = this.w - mw - 12, mmY = this.h - mh - 36;
-        if (mx >= mmX && mx <= mmX + mw && my >= mmY && my <= mmY + mh) {
+        if (this.zoom > 1.2 && this.w > 540 && mx >= mmX && mx <= mmX + mw && my >= mmY && my <= mmY + mh) {
           const nx = Math.max(0, Math.min(1, (mx - mmX) / mw));
           const ny = Math.max(0, Math.min(1, (my - mmY) / mh));
           const z = Math.max(1.5, this.targetZoom);
@@ -1703,7 +1674,7 @@
           if (this.cb.onZoomChange) this.cb.onZoomChange(this.targetZoom);
           return;
         }
-        const hit = this._hitTest(mx, my) || this.hoveredItem;
+        const hit = this._hitTest(mx, my);
         if (hit) {
           this.selectedItem = hit;
           if (hit.kind === "actor" && this.cb.onSelectActor) {
@@ -1800,7 +1771,7 @@
 
         ctx.imageSmoothingEnabled = true;
         ctx.imageSmoothingQuality = "high";
-        ctx.drawImage(rect.img, -rect.w / 2, -rect.h / 2, rect.w, rect.h);
+        ctx.drawImage(detailedMap(this, rect.img), -rect.w / 2, -rect.h / 2, rect.w, rect.h);
 
         if (this.torchMode) {
           ctx.fillStyle = "rgba(10, 6, 2, 0.44)";
@@ -1911,9 +1882,9 @@
           const homeP = this.projectPoint(a.homeGx, a.homeGy);
           const isHov = this.hoveredItem && this.hoveredItem.kind === "actor" && this.hoveredItem.data.key === a.key;
           const isHi = this.highlightedKey === a.key;
-          const bob = Math.sin(this.time * 3 + a.gx * 2) * 2.5;
+          const bob = 0;
           const col = a.color || "#fbbf24";
-          const scale = Math.min(1.55, Math.max(0.82, this.zoom * 0.92));
+          const scale = Math.min(1.55, this.zoom * Math.min(1, w / 960));
           const spriteSize = (isHov || isHi ? 104 : 84) * scale;
 
           ctx.save();
@@ -1978,9 +1949,10 @@
             ctx.fillText(qTxt, qx + qw / 2, qy + 13.5);
           }
 
-          // Rank + Nameplate below boots
-          const shortN = a.name.split("(")[0].trim();
-          const tag = `[${a.rank}] ${shortN.length > 14 ? shortN.slice(0, 12) + "…" : shortN}`;
+          if (isHov || isHi || w * this.zoom > 780) {
+          // Show names only when there is room below the figures.
+          const shortN = a.shortName || a.name.split("(")[0].trim();
+          const tag = shortN.length > 15 ? shortN.slice(0, 13) + "…" : shortN;
           ctx.font = "800 9.5px 'Be Vietnam Pro', sans-serif";
           const tw = ctx.measureText(tag).width;
           const bw = tw + 12;
@@ -1995,6 +1967,7 @@
           ctx.fillStyle = isHov || isHi ? "#0f172a" : "#ffffff";
           ctx.textAlign = "center";
           ctx.fillText(tag, p.x, by + 12);
+          }
           ctx.restore();
 
           this.hitRegions.push({
@@ -2009,7 +1982,7 @@
       }
 
       // 4. Minimap Radar inside Submap bottom-right corner
-      this._drawSubmapMinimap(rect);
+      if (this.zoom > 1.2 && w > 540) this._drawSubmapMinimap(rect);
     }
 
     _drawSubmapMinimap(rect) {

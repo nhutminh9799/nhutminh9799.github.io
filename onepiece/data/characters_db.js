@@ -5282,7 +5282,7 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "shirahoshi",
-    "name": "Công Chúa Shirahoshi (Poseidon)",
+    "name": "Công Chúa Nhân Ngư Shirahoshi (Poseidon)",
     "originalName": "Shirahoshi",
     "epithet": "Vũ Khí Cổ Đại Poseidon · Vương Quốc Ryugu",
     "role": "FEATURED",
@@ -5293,7 +5293,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "Không",
     "debutArc": "fishman_island",
     "debutLabel": "Chap 612 · Đảo Người Cá",
-    "homePlace": "Tháp Vỏ Cứng · Long Cung Ryugu (Đảo Người Cá)",
+    "homePlace": "Long Cung Ryugu (Đảo Người Cá)",
     "arcs": [
       "fishman_island",
       "levely"
@@ -6232,7 +6232,7 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "crocus",
-    "name": "Bác Sĩ Crocus (Mũi Sinh Đôi)",
+    "name": "Bác Sĩ Crocus (Cựu Băng Vua Hải Tặc Roger)",
     "originalName": "Crocus",
     "epithet": "Cựu Bác Sĩ Băng Vua Hải Tặc Roger",
     "role": "FEATURED",
@@ -6243,7 +6243,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "Quan Sát",
     "debutArc": "reverse_mountain",
     "debutLabel": "Chap 102 · Mũi Sinh Đôi",
-    "homePlace": "Khu vực chính · Chap 102 · Mũi Sinh Đôi",
+    "homePlace": "Hải Đăng Mũi Sinh Đôi (Reverse Mountain)",
     "arcs": [
       "reverse_mountain"
     ],
@@ -6342,7 +6342,7 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "otama",
-    "name": "O-Tama (Làng Amigasa · Kuri)",
+    "name": "Cô Bé O-Tama (Kibi Dango · Làng Amigasa)",
     "originalName": "Tama",
     "epithet": "Kunoichi Kibi Dango · Đảo Ngược Chiến Trường Onigashima",
     "role": "FEATURED",
@@ -6353,7 +6353,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "Đang tập nhẫn thuật",
     "debutArc": "wano",
     "debutLabel": "Chap 911 · Bãi Biển Kuri & Làng Amigasa (Wano)",
-    "homePlace": "Làng Amigasa (Vùng Kuri · Nhà Thợ Rèn Hitetsu · Wano)",
+    "homePlace": "Làng Okobore & Làng Amigasa (Kuri · Wano)",
     "arcs": [
       "wano"
     ],
@@ -6568,7 +6568,7 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "kureha",
-    "name": "Bác Sĩ Kureha (141 Tuổi)",
+    "name": "Bác Sĩ Kureha (141 Tuổi · Lâu Đài Drum)",
     "originalName": "Kureha",
     "epithet": "Bí Quyết Trẻ Đẹp · Sư Phụ Chopper",
     "role": "FEATURED",
@@ -6579,7 +6579,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "Y thuật tối thượng",
     "debutArc": "drum_island",
     "debutLabel": "Chap 134 · Đảo Drum",
-    "homePlace": "Khu vực chính · Chap 134 · Đảo Drum",
+    "homePlace": "Lâu Đài Drum (Đảo Drum)",
     "arcs": [
       "drum_island"
     ],
@@ -6623,7 +6623,7 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "iceburg",
-    "name": "Thị Trưởng Iceburg (Water 7)",
+    "name": "Thị Trưởng Iceburg (Chủ Tịch Galley-La)",
     "originalName": "Iceburg",
     "epithet": "Chủ Tịch Galley-La · Đệ Tử Ông Tom",
     "role": "FEATURED",
@@ -6634,7 +6634,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "Không",
     "debutArc": "water_7",
     "debutLabel": "Chap 323 · Water 7",
-    "homePlace": "Khu vực chính · Chap 323 · Water 7",
+    "homePlace": "Đài Phun Nước & Dinh Thị Trưởng Iceburg (Water 7)",
     "arcs": [
       "water_7"
     ],
@@ -6796,7 +6796,7 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "kaya",
-    "name": "Tiểu Thư Kaya (Làng Syrup)",
+    "name": "Tiểu Thư Kaya (Chủ Nhân Going Merry)",
     "originalName": "Kaya",
     "epithet": "Chủ Nhân Biệt Thự · Tặng Tàu Going Merry",
     "role": "FEATURED",
@@ -6807,7 +6807,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "Không",
     "debutArc": "syrup_village",
     "debutLabel": "Chap 24 · Làng Syrup",
-    "homePlace": "Khu vực chính · Chap 24 · Làng Syrup",
+    "homePlace": "Biệt Thự Tiểu Thư Kaya (Làng Syrup)",
     "arcs": [
       "syrup_village"
     ],
@@ -10869,10 +10869,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "shinobu_c921_1367",
-    "name": "Shinobu",
+    "name": "Nữ Nhẫn Giả Shinobu (Juku Juku no Mi)",
     "originalName": "Shinobu",
     "epithet": "Nhân vật Canon (Chap 921 · Tập 911 (2018))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Wano Quốc & Onigashima",
@@ -10880,7 +10880,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "wano",
     "debutLabel": "Chap 921 · Tập 911 (2018) · Wano Quốc & Onigashima",
-    "homePlace": "Mỏ Tù Udon (Wano Quốc & Onigashima)",
+    "homePlace": "Hoa Đô & Làng Okobore (Wano)",
     "arcs": [
       "wano"
     ],
@@ -14004,10 +14004,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "mansherry_c717_889",
-    "name": "Mansherry",
+    "name": "Công Chúa Tí Hon Mansherry (Chiyu Chiyu)",
     "originalName": "Mansherry",
     "epithet": "Nhân vật Canon (Chap 717 · Tập 647 (2013))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Vương Quốc Dressrosa",
@@ -14015,9 +14015,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "dressrosa",
     "debutLabel": "Chap 717 · Tập 647 (2013) · Vương Quốc Dressrosa",
-    "homePlace": "Đấu Trường La Mã Corrida (Vương Quốc Dressrosa)",
+    "homePlace": "Làng Người Tí Hon Tontatta & Hoàng Cung",
     "arcs": [
-      "dressrosa"
+      "dressrosa",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_noble_v1.png",
@@ -14554,10 +14555,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "york_c1065_1599",
-    "name": "York",
+    "name": "Vegapunk York (Punk-06 · Dục)",
     "originalName": "York",
     "epithet": "Nhân vật Canon (Chap 1065 · Tập 1095 (2022))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Tương Lai Egghead",
@@ -14565,7 +14566,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "egghead",
     "debutLabel": "Chap 1065 · Tập 1095 (2022) · Đảo Tương Lai Egghead",
-    "homePlace": "Thành Phố Tương Lai Fabiriophase (Đảo Tương Lai Egghead)",
+    "homePlace": "Đỉnh Quả Trứng Punk Records (Egghead)",
     "arcs": [
       "egghead"
     ],
@@ -17144,10 +17145,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "kawamatsu_c920_752",
-    "name": "Kawamatsu",
+    "name": "Kappa Kawamatsu (Cửu Hồng Bao)",
     "originalName": "Kawamatsu",
     "epithet": "Nhân vật Canon (Chap 920 · Tập 910 (2018))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Wano Quốc & Onigashima",
@@ -17155,7 +17156,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "wano",
     "debutLabel": "Chap 920 · Tập 910 (2018) · Wano Quốc & Onigashima",
-    "homePlace": "Mỏ Tù Udon (Wano Quốc & Onigashima)",
+    "homePlace": "Nhà Tù Khai Thác Udon & Onigashima (Wano)",
     "arcs": [
       "wano"
     ],
@@ -18301,10 +18302,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "curly_dadan_c582_335",
-    "name": "Curly Dadan",
+    "name": "Bà Trùm Sơn Tặc Curly Dadan",
     "originalName": "Curly Dadan",
     "epithet": "Nhân vật Canon (Chap 582 (2010))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "marine",
     "factionVi": "Hải Quân & Chính Phủ",
     "bounty": "Nhân vật Canon · Tổng Bộ Hải Quân Marineford",
@@ -18312,9 +18313,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "marineford",
     "debutLabel": "Chap 582 (2010) · Tổng Bộ Hải Quân Marineford",
-    "homePlace": "Pháo Đài Tổng Bộ Hải Quân (Tổng Bộ Hải Quân Marineford)",
+    "homePlace": "Căn Cứ Sơn Tặc Dadan (Núi Colubo)",
     "arcs": [
-      "marineford"
+      "marineford",
+      "romance_dawn"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine_v2.png",
@@ -21053,10 +21055,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "dogra_c582_378",
-    "name": "Dogra",
+    "name": "Dogra (Sơn Tặc Gia Đình Dadan)",
     "originalName": "Dogra",
     "epithet": "Nhân vật Canon (Chap 582 · Tập 493 (2010))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "marine",
     "factionVi": "Hải Quân & Chính Phủ",
     "bounty": "Nhân vật Canon · Tổng Bộ Hải Quân Marineford",
@@ -21064,9 +21066,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "marineford",
     "debutLabel": "Chap 582 · Tập 493 (2010) · Tổng Bộ Hải Quân Marineford",
-    "homePlace": "Quảng Trường Oris Marineford (Tổng Bộ Hải Quân Marineford)",
+    "homePlace": "Căn Cứ Sơn Tặc Dadan (Núi Colubo)",
     "arcs": [
-      "marineford"
+      "marineford",
+      "romance_dawn"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine.png",
@@ -21658,10 +21661,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "wanda_c804_1562",
-    "name": "Wanda",
+    "name": "Nữ Chiến Binh Chó Wanda (Tộc Mink)",
     "originalName": "Wanda",
     "epithet": "Nhân vật Canon (Chap 804 · Tập 753 (2015))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Đảo Voi Khổng Lồ Zou",
@@ -21669,9 +21672,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "zou",
     "debutLabel": "Chap 804 · Tập 753 (2015) · Đảo Voi Khổng Lồ Zou",
-    "homePlace": "Pháo Đài Công Quốc Mokomo (Đảo Voi Khổng Lồ Zou)",
+    "homePlace": "Thành Phố Claw (Zou)",
     "arcs": [
-      "zou"
+      "zou",
+      "wano"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_mink_v2.png",
@@ -21878,10 +21882,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "edison_c1065_409",
-    "name": "Edison",
+    "name": "Vegapunk Edison (Punk-03 · Tưởng)",
     "originalName": "Edison",
     "epithet": "Nhân vật Canon (Chap 1065 · Tập 1095 (2022))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Tương Lai Egghead",
@@ -21889,7 +21893,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "egghead",
     "debutLabel": "Chap 1065 · Tập 1095 (2022) · Đảo Tương Lai Egghead",
-    "homePlace": "Tầng Mây Labophase & Punk Records (Đảo Tương Lai Egghead)",
+    "homePlace": "Vòng Tầng Mây Labophase (Egghead)",
     "arcs": [
       "egghead"
     ],
@@ -22978,10 +22982,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "shaka_c1062_1344",
-    "name": "Shaka",
+    "name": "Vegapunk Shaka (Punk-01 · Chính)",
     "originalName": "Shaka",
     "epithet": "Nhân vật Canon (Chap 1062 · Tập 1091 (2022))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Tương Lai Egghead",
@@ -22989,7 +22993,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "egghead",
     "debutLabel": "Chap 1062 · Tập 1091 (2022) · Đảo Tương Lai Egghead",
-    "homePlace": "Thành Phố Tương Lai Fabiriophase (Đảo Tương Lai Egghead)",
+    "homePlace": "Đỉnh Quả Trứng Punk Records (Egghead)",
     "arcs": [
       "egghead"
     ],
@@ -25563,10 +25567,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "aisa_c249_15",
-    "name": "Aisa",
+    "name": "Cô Bé Aisa (Tộc Shandia · Mantra Bẩm Sinh)",
     "originalName": "Aisa",
     "epithet": "Nhân vật Canon (Chap 249 · Tập 161 (2002))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Trên Trời Skypiea",
@@ -25574,7 +25578,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "skypiea",
     "debutLabel": "Chap 249 · Tập 161 (2002) · Đảo Trên Trời Skypiea",
-    "homePlace": "Đảo Thiên Thần (Angel Island) (Đảo Trên Trời Skypiea)",
+    "homePlace": "Làng Chiến Binh Shandia (Skypiea)",
     "arcs": [
       "skypiea"
     ],
@@ -28768,10 +28772,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "marguerite_c514_892",
-    "name": "Marguerite",
+    "name": "Nữ Chiến Binh Marguerite (Tộc Kuja)",
     "originalName": "Marguerite",
     "epithet": "Nhân vật Canon (Chap 514 · Tập 408 (2008))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "warlord",
     "factionVi": "Thất Vũ Hải & Cross Guild",
     "bounty": "Nhân vật Canon · Đảo Nữ Nhi Amazon Lily",
@@ -28779,7 +28783,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "amazon_lily",
     "debutLabel": "Chap 514 · Tập 408 (2008) · Đảo Nữ Nhi Amazon Lily",
-    "homePlace": "Thành Phố Bộ Tộc Kuja (Đảo Nữ Nhi Amazon Lily)",
+    "homePlace": "Làng Nữ Chiến Binh Kuja (Amazon Lily)",
     "arcs": [
       "amazon_lily"
     ],
@@ -28878,10 +28882,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "pythagoras_c1065_1214",
-    "name": "Pythagoras",
+    "name": "Vegapunk Pythagoras (Punk-04 · Trí)",
     "originalName": "Pythagoras",
     "epithet": "Nhân vật Canon (Chap 1065 · Tập 1095 (2022))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Tương Lai Egghead",
@@ -28889,7 +28893,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "egghead",
     "debutLabel": "Chap 1065 · Tập 1095 (2022) · Đảo Tương Lai Egghead",
-    "homePlace": "Hạm Đội Bao Vây Egghead (Đảo Tương Lai Egghead)",
+    "homePlace": "Đỉnh Quả Trứng Punk Records (Egghead)",
     "arcs": [
       "egghead"
     ],
@@ -30748,10 +30752,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "charlotte_chiffon_c825_214",
-    "name": "Charlotte Chiffon",
+    "name": "Charlotte Chiffon (Vợ Capone Bege)",
     "originalName": "Charlotte Chiffon",
     "epithet": "Nhân vật Canon (Chap 825 · Tập 783 (2016))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "yonko",
     "factionVi": "Các Băng Tứ Hoàng",
     "bounty": "Nhân vật Canon · Đảo Bánh Ngọt Totto Land",
@@ -30759,7 +30763,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "whole_cake",
     "debutLabel": "Chap 825 · Tập 783 (2016) · Đảo Bánh Ngọt Totto Land",
-    "homePlace": "Thị Trấn Sô-cô-la Đảo Cacao (Đảo Bánh Ngọt Totto Land)",
+    "homePlace": "Thị Trấn Sô-cô-la Cacao (Whole Cake)",
     "arcs": [
       "whole_cake"
     ],
@@ -33888,10 +33892,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "kokoro_c322_793",
-    "name": "Kokoro",
+    "name": "Bà Lão Nhân Ngư Kokoro (Ga Shift Station)",
     "originalName": "Kokoro",
     "epithet": "Nhân vật Canon (Chap 322 · Tập 229 (2004))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Thủy Đô Water 7",
@@ -33899,9 +33903,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "water_7",
     "debutLabel": "Chap 322 · Tập 229 (2004) · Thủy Đô Water 7",
-    "homePlace": "Xưởng Đóng Tàu Galley-La Dock 1 (Thủy Đô Water 7)",
+    "homePlace": "Ga Tàu Hỏa Biển Blue Station (Water 7)",
     "arcs": [
-      "water_7"
+      "water_7",
+      "enies_lobby"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_female_pirate_v1.png",
@@ -34883,10 +34888,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "magra_c582_877",
-    "name": "Magra",
+    "name": "Magra (Sơn Tặc Gia Đình Dadan)",
     "originalName": "Magra",
     "epithet": "Nhân vật Canon (Chap 582 · Tập 493 (2010))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "marine",
     "factionVi": "Hải Quân & Chính Phủ",
     "bounty": "Nhân vật Canon · Tổng Bộ Hải Quân Marineford",
@@ -34894,9 +34899,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "marineford",
     "debutLabel": "Chap 582 · Tập 493 (2010) · Tổng Bộ Hải Quân Marineford",
-    "homePlace": "Vịnh Trăng Khuyết & Hạm Đội (Tổng Bộ Hải Quân Marineford)",
+    "homePlace": "Căn Cứ Sơn Tặc Dadan (Núi Colubo)",
     "arcs": [
-      "marineford"
+      "marineford",
+      "romance_dawn"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine_v1.png",
@@ -35161,10 +35167,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "terracotta_c213_1459",
-    "name": "Terracotta",
+    "name": "Bà Terracotta (Bếp Trưởng Hoàng Cung · Vợ Igaram)",
     "originalName": "Terracotta",
     "epithet": "Nhân vật Canon (Chap 213 · Tập 128 (2001))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
@@ -35172,7 +35178,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "alabasta",
     "debutLabel": "Chap 213 · Tập 128 (2001) · Vương Quốc Alabasta",
-    "homePlace": "Thành Phố Cảng Nanohana (Vương Quốc Alabasta)",
+    "homePlace": "Hoàng Cung Alubarna (Vương Quốc Alabasta)",
     "arcs": [
       "alabasta"
     ],
@@ -36151,10 +36157,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "leo_c710_850",
-    "name": "Leo",
+    "name": "Đội Trưởng Tí Hon Leo (Tộc Tontatta)",
     "originalName": "Leo",
     "epithet": "Nhân vật Canon (Chap 710 · Tập 640 (2013))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Vương Quốc Dressrosa",
@@ -36162,9 +36168,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "dressrosa",
     "debutLabel": "Chap 710 · Tập 640 (2013) · Vương Quốc Dressrosa",
-    "homePlace": "Cao Nguyên Hoàng Gia (Vương Quốc Dressrosa)",
+    "homePlace": "Làng Người Tí Hon Tontatta (Green Bit)",
     "arcs": [
-      "dressrosa"
+      "dressrosa",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_noble_v1.png",
@@ -37802,10 +37809,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "riku_doldo_iii_c706_1248",
-    "name": "Riku Doldo III",
+    "name": "Quốc Vương Riku Doldo III",
     "originalName": "Riku Doldo III",
     "epithet": "Nhân vật Canon (Chap 706 · Tập 636 (2013))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "warlord",
     "factionVi": "Thất Vũ Hải & Cross Guild",
     "bounty": "Nhân vật Canon · Vương Quốc Dressrosa",
@@ -37813,9 +37820,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "dressrosa",
     "debutLabel": "Chap 706 · Tập 636 (2013) · Vương Quốc Dressrosa",
-    "homePlace": "Thành Phố Cảng Acacia (Vương Quốc Dressrosa)",
+    "homePlace": "Hoàng Cung Cao Nguyên Vua (Dressrosa)",
     "arcs": [
-      "dressrosa"
+      "dressrosa",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_noble.png",
@@ -39013,10 +39021,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "hannyabal_c525_565",
-    "name": "Hannyabal",
+    "name": "Tân Cai Ngục Trưởng Hannyabal",
     "originalName": "Hannyabal",
     "epithet": "Nhân vật Canon (Chap 525 · Tập 422 (2008))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đại Ngục Impel Down",
@@ -39024,7 +39032,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "impel_down",
     "debutLabel": "Chap 525 · Tập 422 (2008) · Đại Ngục Impel Down",
-    "homePlace": "Tầng 5.5 Vương Quốc Newkama Land (Đại Ngục Impel Down)",
+    "homePlace": "Tháp Đại Ngục Impel Down",
     "arcs": [
       "impel_down"
     ],
@@ -39565,10 +39573,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "atlas_c1062_50",
-    "name": "Atlas",
+    "name": "Vegapunk Atlas (Punk-05 · Bạo)",
     "originalName": "Atlas",
     "epithet": "Nhân vật Canon (Chap 1062 · Tập 1091 (2022))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Tương Lai Egghead",
@@ -39576,7 +39584,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "egghead",
     "debutLabel": "Chap 1062 · Tập 1091 (2022) · Đảo Tương Lai Egghead",
-    "homePlace": "Hạm Đội Bao Vây Egghead (Đảo Tương Lai Egghead)",
+    "homePlace": "Đô Thị Tương Lai Fabiriophase (Egghead)",
     "arcs": [
       "egghead"
     ],
@@ -42486,10 +42494,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "kyros_c702_837",
-    "name": "Kyros",
+    "name": "Chiến Binh Huyền Thoại Kyros (Lính Chì Một Chân)",
     "originalName": "Kyros",
     "epithet": "Nhân vật Canon (Chap 702 · Tập 631 (2013))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Vương Quốc Dressrosa",
@@ -42497,7 +42505,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "dressrosa",
     "debutLabel": "Chap 702 · Tập 631 (2013) · Vương Quốc Dressrosa",
-    "homePlace": "Đấu Trường La Mã Corrida (Vương Quốc Dressrosa)",
+    "homePlace": "Đồi Hoa Hướng Dương & Đấu Trường Corrida",
     "arcs": [
       "dressrosa"
     ],
@@ -43697,10 +43705,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "lilith_c1061_852",
-    "name": "Lilith",
+    "name": "Vegapunk Lilith (Punk-02 · Ác)",
     "originalName": "Lilith",
     "epithet": "Nhân vật Canon (Chap 1061 · Tập 1090 (2022))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Tương Lai Egghead",
@@ -43708,9 +43716,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "egghead",
     "debutLabel": "Chap 1061 · Tập 1090 (2022) · Đảo Tương Lai Egghead",
-    "homePlace": "Thành Phố Tương Lai Fabiriophase (Đảo Tương Lai Egghead)",
+    "homePlace": "Vòng Tầng Mây Labophase & Elbaf",
     "arcs": [
-      "egghead"
+      "egghead",
+      "elbaf"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_cyber.png",
@@ -44965,10 +44974,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "neptune_c611_1046",
-    "name": "Neptune",
+    "name": "Long Vương Neptune (Vua Đảo Người Cá)",
     "originalName": "Neptune",
     "epithet": "Nhân vật Canon (Chap 611 · Tập 530 (2011))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Vương Quốc Ryugu · Đảo Người Cá",
     "bounty": "Nhân vật Canon · Đảo Người Cá (Ryugu)",
@@ -44976,9 +44985,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "fishman_island",
     "debutLabel": "Chap 611 · Tập 530 (2011) · Đảo Người Cá (Ryugu)",
-    "homePlace": "Long Cung Ryugu & Phố Người Cá (Đảo Người Cá (Ryugu))",
+    "homePlace": "Long Cung Ryugu (Đảo Người Cá)",
     "arcs": [
-      "fishman_island"
+      "fishman_island",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_fishman_v2.png",
@@ -47445,10 +47455,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "hatchan_c69_577",
-    "name": "Hatchan",
+    "name": "Bạch Tuộc Hatchan (Quán Takoyaki)",
     "originalName": "Hatchan",
     "epithet": "Nhân vật Canon (Chap 69 · Tập 31 (1998))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "marine",
     "factionVi": "Hải Quân & Chính Phủ",
     "bounty": "Nhân vật Canon · Đảo Conomi & Làng Cocoyasi",
@@ -47456,9 +47466,11 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "arlong_park",
     "debutLabel": "Chap 69 · Tập 31 (1998) · Đảo Conomi & Làng Cocoyasi",
-    "homePlace": "Thị Trấn Gosa (Đảo Conomi & Làng Cocoyasi)",
+    "homePlace": "Quán Rượu Shakky & Làng Cocoyasi",
     "arcs": [
-      "arlong_park"
+      "arlong_park",
+      "sabaody",
+      "fishman_island"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_fishman_v1.png",
@@ -47610,10 +47622,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "igaram_c106_645",
-    "name": "Igaram",
+    "name": "Đội Trưởng Cận Vệ Igaram (Mr. 8)",
     "originalName": "Igaram",
     "epithet": "Nhân vật Canon (Chap 106 · Tập 64 (1999))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "warlord",
     "factionVi": "Thất Vũ Hải & Cross Guild",
     "bounty": "Nhân vật Canon · Đảo Xương Rồng Whisky Peak",
@@ -47621,7 +47633,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "whisky_peak",
     "debutLabel": "Chap 106 · Tập 64 (1999) · Đảo Xương Rồng Whisky Peak",
-    "homePlace": "Hội Trường Tiệc Rượu Baroque Works (Đảo Xương Rồng Whisky Peak)",
+    "homePlace": "Hoàng Cung Alubarna (Vương Quốc Alabasta)",
     "arcs": [
       "whisky_peak",
       "alabasta",
@@ -47942,10 +47954,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "pappag_c195_1109",
-    "name": "Pappag",
+    "name": "Sao Biển Pappag (Nhà Thiết Kế Criminal)",
     "originalName": "Pappag",
     "epithet": "Nhân vật Canon (Chap 195 · Tập 385 (2001))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
@@ -47953,9 +47965,11 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "alabasta",
     "debutLabel": "Chap 195 · Tập 385 (2001) · Vương Quốc Alabasta",
-    "homePlace": "Thành Phố Sòng Bạc Rainbase (Vương Quốc Alabasta)",
+    "homePlace": "Quán Rượu Shakky & Đồi San Hô",
     "arcs": [
-      "alabasta"
+      "alabasta",
+      "sabaody",
+      "fishman_island"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_desert_v2.png",
@@ -50530,10 +50544,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "duval_c491_407",
-    "name": "Duval",
+    "name": "Duval (Băng Kỵ Sĩ Cá Bay · Bảo Vệ Sunny)",
     "originalName": "Duval",
     "epithet": "Nhân vật Canon (Chap 491 · Tập 386 (2008))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Quần Đảo Sabaody",
@@ -50541,9 +50555,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "sabaody",
     "debutLabel": "Chap 491 · Tập 386 (2008) · Quần Đảo Sabaody",
-    "homePlace": "Khu 30–49 (Công Viên & Cảng Tráng Nhựa) (Quần Đảo Sabaody)",
+    "homePlace": "Quán Rượu Shakky & Rừng Grove 46",
     "arcs": [
-      "sabaody"
+      "sabaody",
+      "return_sabaody"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_noble_v2.png",
@@ -52840,10 +52855,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "gan_fall_c237_481",
-    "name": "Gan Fall",
+    "name": "Kỵ Sĩ Bầu Trời Gan Fall (Thần Skypiea)",
     "originalName": "Gan Fall",
     "epithet": "Nhân vật Canon (Chap 237 · Tập 153 (2002))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Trên Trời Skypiea",
@@ -52851,7 +52866,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "skypiea",
     "debutLabel": "Chap 237 · Tập 153 (2002) · Đảo Trên Trời Skypiea",
-    "homePlace": "Làng Chiến Binh Shandia (Đảo Trên Trời Skypiea)",
+    "homePlace": "Làng Mây Đảo Thiên Thần & Upper Yard",
     "arcs": [
       "skypiea"
     ],
@@ -53225,10 +53240,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "zeff_c43_1615",
-    "name": "Zeff",
+    "name": "Chân Đỏ Zeff (Chủ Nhà Hàng Baratie)",
     "originalName": "Zeff",
     "epithet": "Nhân vật Canon (Chap 43 · Tập 20 (1998))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Nhà Hàng Biển Baratie",
@@ -53236,7 +53251,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "baratie",
     "debutLabel": "Chap 43 · Tập 20 (1998) · Nhà Hàng Biển Baratie",
-    "homePlace": "Khu Bếp Biển Đông (Nhà Hàng Biển Baratie)",
+    "homePlace": "Nhà Hàng Biển Baratie",
     "arcs": [
       "baratie"
     ],
@@ -53500,10 +53515,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "sentomaru_c497_1340",
-    "name": "Sentomaru",
+    "name": "Vệ Sĩ Sentomaru (Phòng Thủ Vững Chắc Nhất)",
     "originalName": "Sentomaru",
     "epithet": "Nhân vật Canon (Chap 497 · Tập 401 (2008))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Quần Đảo Sabaody",
@@ -53511,9 +53526,11 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "sabaody",
     "debutLabel": "Chap 497 · Tập 401 (2008) · Quần Đảo Sabaody",
-    "homePlace": "Khu 30–49 (Công Viên & Cảng Tráng Nhựa) (Quần Đảo Sabaody)",
+    "homePlace": "Đô Thị Tương Lai Fabiriophase (Egghead)",
     "arcs": [
-      "sabaody"
+      "sabaody",
+      "return_sabaody",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate_v2.png",
@@ -55865,10 +55882,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "ipponmatsu_c97_657",
-    "name": "Ipponmatsu",
+    "name": "Ông Chủ Tiệm Kiếm Ipponmatsu",
     "originalName": "Ipponmatsu",
     "epithet": "Nhân vật Canon (Chap 97 · Tập 49 (1999))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Thị Trấn Loguetown",
@@ -55876,7 +55893,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "loguetown",
     "debutLabel": "Chap 97 · Tập 49 (1999) · Thị Trấn Loguetown",
-    "homePlace": "Quảng Trường Hành Quyết Roger (Thị Trấn Loguetown)",
+    "homePlace": "Tiệm Vũ Khí Ipponmatsu (Loguetown)",
     "arcs": [
       "loguetown"
     ],
@@ -56745,10 +56762,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "chimney_c322_293",
-    "name": "Chimney",
+    "name": "Cô Bé Chimney & Thỏ Mèo Gonbe",
     "originalName": "Chimney",
     "epithet": "Nhân vật Canon (Chap 322 · Tập 229 (2004))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Thủy Đô Water 7",
@@ -56756,9 +56773,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "water_7",
     "debutLabel": "Chap 322 · Tập 229 (2004) · Thủy Đô Water 7",
-    "homePlace": "Khu Nhà Franky & Ga Blue Station (Thủy Đô Water 7)",
+    "homePlace": "Ga Tàu Hỏa Biển Blue Station (Water 7)",
     "arcs": [
-      "water_7"
+      "water_7",
+      "enies_lobby"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate_v2.png",
@@ -57959,10 +57977,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "camie_c195_171",
-    "name": "Camie",
+    "name": "Nàng Tiên Cá Camie (Bạn Thân Băng Mũ Rơm)",
     "originalName": "Camie",
     "epithet": "Nhân vật Canon (Chap 195 · Tập 385 (2001))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
@@ -57970,9 +57988,11 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "alabasta",
     "debutLabel": "Chap 195 · Tập 385 (2001) · Vương Quốc Alabasta",
-    "homePlace": "Thành Phố Cảng Nanohana (Vương Quốc Alabasta)",
+    "homePlace": "Công Viên Bong Bóng Sabaody & Đảo Người Cá",
     "arcs": [
-      "alabasta"
+      "alabasta",
+      "sabaody",
+      "fishman_island"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_desert.png",
@@ -58179,10 +58199,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "denjiro_c919_364",
-    "name": "Denjiro",
+    "name": "Denjiro (Kyoshiro · Cửu Hồng Bao)",
     "originalName": "Denjiro",
     "epithet": "Nhân vật Canon (Chap 919 · Tập 909 (2018))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Wano Quốc & Onigashima",
@@ -58190,7 +58210,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "wano",
     "debutLabel": "Chap 919 · Tập 909 (2018) · Wano Quốc & Onigashima",
-    "homePlace": "Đảo Quỷ Onigashima (Wano Quốc & Onigashima)",
+    "homePlace": "Hoa Đô & Lâu Đài Shogun (Wano)",
     "arcs": [
       "wano"
     ],
@@ -60711,10 +60731,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "raizo_c817_1224",
-    "name": "Raizo",
+    "name": "Nhẫn Giả Raizo Của Sương Mù (Cửu Hồng Bao)",
     "originalName": "Raizo",
     "epithet": "Nhân vật Canon (Chap 817 · Tập 768 (2016))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Tộc Mink · Công Quốc Mokomo",
     "bounty": "Nhân vật Canon · Đảo Voi Khổng Lồ Zou",
@@ -60722,9 +60742,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "zou",
     "debutLabel": "Chap 817 · Tập 768 (2016) · Đảo Voi Khổng Lồ Zou",
-    "homePlace": "Thành Phố Vuốt Claw (Tộc Mink) (Đảo Voi Khổng Lồ Zou)",
+    "homePlace": "Cây Cá Voi Zou & Nhà Tù Udon (Wano)",
     "arcs": [
-      "zou"
+      "zou",
+      "wano"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_mink.png",
@@ -62364,10 +62385,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "pound_c831_1153",
-    "name": "Pound",
+    "name": "Ông Lão Pound (Cha Của Lola & Chiffon)",
     "originalName": "Pound",
     "epithet": "Nhân vật Canon (Chap 831 · Tập 792 (2016))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "yonko",
     "factionVi": "Các Băng Tứ Hoàng",
     "bounty": "Nhân vật Canon · Đảo Bánh Ngọt Totto Land",
@@ -62375,7 +62396,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "whole_cake",
     "debutLabel": "Chap 831 · Tập 792 (2016) · Đảo Bánh Ngọt Totto Land",
-    "homePlace": "Lâu Đài Bánh Kem Whole Cake Chateau (Đảo Bánh Ngọt Totto Land)",
+    "homePlace": "Rừng Quyến Rũ (Whole Cake Island)",
     "arcs": [
       "whole_cake"
     ],
@@ -69144,10 +69165,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "rebecca_c704_1237",
-    "name": "Rebecca",
+    "name": "Công Chúa Kiếm Sĩ Rebecca",
     "originalName": "Rebecca",
     "epithet": "Nhân vật Canon (Chap 704 · Tập 633 (2013))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Vương Quốc Dressrosa",
@@ -69155,9 +69176,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "dressrosa",
     "debutLabel": "Chap 704 · Tập 633 (2013) · Vương Quốc Dressrosa",
-    "homePlace": "Đấu Trường La Mã Corrida (Vương Quốc Dressrosa)",
+    "homePlace": "Đấu Trường Corrida & Hoàng Cung Dressrosa",
     "arcs": [
-      "dressrosa"
+      "dressrosa",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_female_pirate_v1.png",
@@ -69364,10 +69386,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "ashura_doji_c920_46",
-    "name": "Ashura Doji",
+    "name": "Ashura Doji (Shutenmaru · Cửu Hồng Bao)",
     "originalName": "Ashura Doji",
     "epithet": "Nhân vật Canon (Chap 920 · Tập 910 (2018))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Wano Quốc & Onigashima",
@@ -69375,7 +69397,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "wano",
     "debutLabel": "Chap 920 · Tập 910 (2018) · Wano Quốc & Onigashima",
-    "homePlace": "Làng Okobore & Amigasa (Kuri) (Wano Quốc & Onigashima)",
+    "homePlace": "Làng Okobore & Onigashima (Wano)",
     "arcs": [
       "wano"
     ],
@@ -70025,10 +70047,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "viola_c703_1553",
-    "name": "Viola",
+    "name": "Công Chúa Viola (Giro Giro no Mi)",
     "originalName": "Viola",
     "epithet": "Nhân vật Canon (Chap 703 · Tập 632 (2013))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Vương Quốc Dressrosa",
@@ -70036,9 +70058,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "dressrosa",
     "debutLabel": "Chap 703 · Tập 632 (2013) · Vương Quốc Dressrosa",
-    "homePlace": "Đấu Trường La Mã Corrida (Vương Quốc Dressrosa)",
+    "homePlace": "Hoàng Cung Cao Nguyên Vua (Dressrosa)",
     "arcs": [
-      "dressrosa"
+      "dressrosa",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_female_pirate_v2.png",
@@ -70135,10 +70158,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "conis_c239_321",
-    "name": "Conis",
+    "name": "Cô Gái Thiên Thần Conis (Đảo Thiên Thần)",
     "originalName": "Conis",
     "epithet": "Nhân vật Canon (Chap 239 · Tập 154 (2002))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "strawhat",
     "factionVi": "Băng Mũ Rơm & Đồng Minh",
     "bounty": "Nhân vật Canon · Đảo Trên Trời Skypiea",
@@ -70146,7 +70169,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "skypiea",
     "debutLabel": "Chap 239 · Tập 154 (2002) · Đảo Trên Trời Skypiea",
-    "homePlace": "Đảo Thiên Thần (Angel Island) (Đảo Trên Trời Skypiea)",
+    "homePlace": "Làng Mây Đảo Thiên Thần (Skypiea)",
     "arcs": [
       "skypiea"
     ],
@@ -71070,10 +71093,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "otohime_c621_1095",
-    "name": "Otohime",
+    "name": "Hoàng Hậu Otohime (Lý Tưởng Hòa Bình)",
     "originalName": "Otohime",
     "epithet": "Nhân vật Canon (Chap 621 · Tập 540 (2011))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
     "bounty": "Nhân vật Canon · Đảo Người Cá (Ryugu)",
@@ -71081,7 +71104,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "fishman_island",
     "debutLabel": "Chap 621 · Tập 540 (2011) · Đảo Người Cá (Ryugu)",
-    "homePlace": "Đồi San Hô & Vịnh Nhân Ngư (Đảo Người Cá (Ryugu))",
+    "homePlace": "Long Cung Ryugu & Rừng Biển",
     "arcs": [
       "fishman_island"
     ],
@@ -71565,32 +71588,32 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "makino_s_child_c614_882",
-    "name": "Makino's Child",
+    "name": "Con Trai Của Makino (Partys Bar)",
     "originalName": "Makino's Child",
-    "epithet": "Nhân vật Canon (Chap 614 · Tập 878 (2011))",
-    "role": "SUPPORTING",
+    "epithet": "Em Bé Làng Foosha · Con Chị Makino",
+    "role": "FEATURED",
     "faction": "ally",
     "factionVi": "Vương Quốc Ryugu · Đảo Người Cá",
     "bounty": "Nhân vật Canon · Đảo Người Cá (Ryugu)",
     "devilFruit": "Xem hồ sơ Canon",
     "haki": "—",
-    "debutArc": "fishman_island",
+    "debutArc": "romance_dawn",
     "debutLabel": "Chap 614 · Tập 878 (2011) · Đảo Người Cá (Ryugu)",
-    "homePlace": "Đồi San Hô & Vịnh Nhân Ngư (Đảo Người Cá (Ryugu))",
+    "homePlace": "Quán Rượu Partys Bar (Làng Foosha)",
     "arcs": [
-      "fishman_island"
+      "romance_dawn"
     ],
     "fullBody": true,
-    "png": "assets/archetypes/arch_fishman.png",
+    "png": "assets/archetypes/arch_villager.png",
     "hasCustomEvo": false,
     "evolutions": [
       {
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 614 · Tập 878 (2011)",
         "arc": "Đảo Người Cá (Ryugu)",
         "bounty": "Nhân vật Canon · Đảo Người Cá (Ryugu)",
-        "power": "Vương Quốc Ryugu · Đảo Người Cá · Cư trú: Đồi San Hô & Vịnh Nhân Ngư",
-        "png": "assets/archetypes/arch_fishman.png",
-        "desc": "Their moniker was officialized in the Vivre Card databook.",
+        "power": "Em Bé Làng Foosha · Con Chị Makino · Cư trú: Quán Rượu Partys Bar (Làng Foosha)",
+        "png": "assets/archetypes/arch_villager.png",
+        "desc": "Cậu bé đáng yêu của chị Makino sinh ra tại Làng Foosha sau 2 năm Timeskip, luôn được chị Makino bế ngay sau quầy Partys Bar.",
         "rank": "D",
         "stats": [
           32,
@@ -71602,7 +71625,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Their moniker was officialized in the Vivre Card databook.",
+    "bio": "Cậu bé đáng yêu của chị Makino sinh ra tại Làng Foosha sau 2 năm Timeskip, luôn được chị Makino bế ngay sau quầy Partys Bar.",
     "rank": "D",
     "rankGroup": "D",
     "rankMod": "",
@@ -73992,10 +74015,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "victoria_cindry_c468_1544",
-    "name": "Victoria Cindry",
+    "name": "Victoria Cindry (Bác Sĩ Hogback)",
     "originalName": "Victoria Cindry",
     "epithet": "Nhân vật Canon (Chap 468 · Tập 363 (2007))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "warlord",
     "factionVi": "Thất Vũ Hải & Cross Guild",
     "bounty": "Nhân vật Canon · Con Tàu Ma Thriller Bark",
@@ -74003,7 +74026,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "thriller_bark",
     "debutLabel": "Chap 468 · Tập 363 (2007) · Con Tàu Ma Thriller Bark",
-    "homePlace": "Khu Vườn Ma Ám (Con Tàu Ma Thriller Bark)",
+    "homePlace": "Lâu Đài Cột Buồm Thriller Bark",
     "arcs": [
       "thriller_bark"
     ],
@@ -75315,10 +75338,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "dalton_c132_351",
-    "name": "Dalton",
+    "name": "Quốc Vương Dalton (Vương Quốc Sakura)",
     "originalName": "Dalton",
     "epithet": "Nhân vật Canon (Chap 132 · Tập 80 (2000))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Mùa Đông Drum",
@@ -75326,9 +75349,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "drum_island",
     "debutLabel": "Chap 132 · Tập 80 (2000) · Đảo Mùa Đông Drum",
-    "homePlace": "Làng Bighorn (Cảng Tuyết) (Đảo Mùa Đông Drum)",
+    "homePlace": "Làng Bighorn & Lâu Đài Drum",
     "arcs": [
-      "drum_island"
+      "drum_island",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_noble.png",
@@ -76752,10 +76776,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "charlotte_lola_c476_244",
-    "name": "Charlotte Lola",
+    "name": "Lola Cầu Hôn (Thuyền Trưởng Băng Rolling)",
     "originalName": "Charlotte Lola",
     "epithet": "Nhân vật Canon (Chap 476 · Tập 370 (2007))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "yonko",
     "factionVi": "Các Băng Tứ Hoàng",
     "bounty": "Nhân vật Canon · Con Tàu Ma Thriller Bark",
@@ -76763,7 +76787,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "thriller_bark",
     "debutLabel": "Chap 476 · Tập 370 (2007) · Con Tàu Ma Thriller Bark",
-    "homePlace": "Đại Dinh Thự Cột Buồm (Con Tàu Ma Thriller Bark)",
+    "homePlace": "Nghĩa Trang & Rừng Thriller Bark",
     "arcs": [
       "thriller_bark"
     ],
@@ -77365,10 +77389,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "pagaya_c239_1099",
-    "name": "Pagaya",
+    "name": "Ông Pagaya (Cha Conis · Thợ Chế Tạo Dial)",
     "originalName": "Pagaya",
     "epithet": "Nhân vật Canon (Chap 239 · Tập 154 (2002))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Trên Trời Skypiea",
@@ -77376,7 +77400,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "skypiea",
     "debutLabel": "Chap 239 · Tập 154 (2002) · Đảo Trên Trời Skypiea",
-    "homePlace": "Làng Chiến Binh Shandia (Đảo Trên Trời Skypiea)",
+    "homePlace": "Làng Mây Đảo Thiên Thần (Skypiea)",
     "arcs": [
       "skypiea"
     ],
@@ -77860,10 +77884,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "carne_c45_183",
-    "name": "Carne",
+    "name": "Đầu Bếp Carne (Nhà Hàng Baratie)",
     "originalName": "Carne",
     "epithet": "Nhân vật Canon (Chap 45 · Tập 21 (1998))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Nhà Hàng Biển Baratie",
@@ -77871,7 +77895,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "baratie",
     "debutLabel": "Chap 45 · Tập 21 (1998) · Nhà Hàng Biển Baratie",
-    "homePlace": "Sàn Chính Nhà Hàng Baratie (Nhà Hàng Biển Baratie)",
+    "homePlace": "Nhà Hàng Biển Baratie",
     "arcs": [
       "baratie"
     ],
@@ -80343,10 +80367,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "patty_c44_1112",
-    "name": "Patty",
+    "name": "Đầu Bếp Patty (Nhà Hàng Baratie)",
     "originalName": "Patty",
     "epithet": "Nhân vật Canon (Chap 44 · Tập 21 (1998))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Nhà Hàng Biển Baratie",
@@ -80354,7 +80378,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "baratie",
     "debutLabel": "Chap 44 · Tập 21 (1998) · Nhà Hàng Biển Baratie",
-    "homePlace": "Vùng Biển Neo Tàu Baratie (Nhà Hàng Biển Baratie)",
+    "homePlace": "Nhà Hàng Biển Baratie",
     "arcs": [
       "baratie"
     ],
@@ -80398,10 +80422,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "paulie_c323_1113",
-    "name": "Paulie",
+    "name": "Đốc Công Paulie (Dây Thừng Galley-La)",
     "originalName": "Paulie",
     "epithet": "Nhân vật Canon (Chap 323 · Tập 230 (2004))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "strawhat",
     "factionVi": "Băng Mũ Rơm & Đồng Minh",
     "bounty": "Nhân vật Canon · Thủy Đô Water 7",
@@ -80409,9 +80433,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "water_7",
     "debutLabel": "Chap 323 · Tập 230 (2004) · Thủy Đô Water 7",
-    "homePlace": "Khu Phố Kênh Đào Water 7 (Thủy Đô Water 7)",
+    "homePlace": "Xưởng Đóng Tàu Dock 1 (Water 7)",
     "arcs": [
-      "water_7"
+      "water_7",
+      "enies_lobby"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate.png",
@@ -81388,10 +81413,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "merry_c24_925",
-    "name": "Merry",
+    "name": "Quản Gia Merry (Tác Giả Going Merry)",
     "originalName": "Merry",
     "epithet": "Nhân vật Canon (Chap 24 · Tập 11 (1998))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "strawhat",
     "factionVi": "Băng Mũ Rơm & Đồng Minh",
     "bounty": "Nhân vật Canon · Làng Syrup",
@@ -81399,7 +81424,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "syrup_village",
     "debutLabel": "Chap 24 · Tập 11 (1998) · Làng Syrup",
-    "homePlace": "Sườn Đồi Biệt Thự Kaya (Làng Syrup)",
+    "homePlace": "Biệt Thự Tiểu Thư Kaya (Làng Syrup)",
     "arcs": [
       "syrup_village"
     ],
@@ -81883,10 +81908,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "rika_c3_1247",
-    "name": "Rika",
+    "name": "Cô Bé Rika (Nắm Cơm Cho Zoro)",
     "originalName": "Rika",
     "epithet": "Nhân vật Canon (Chap 3 · Tập 2 (1997))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Làng Foosha & Shells Town",
@@ -81894,7 +81919,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "romance_dawn",
     "debutLabel": "Chap 3 · Tập 2 (1997) · Làng Foosha & Shells Town",
-    "homePlace": "Thị Trấn Shells Town (Gần Căn Cứ 153) (Làng Foosha & Shells Town)",
+    "homePlace": "Nhà Hàng Ririka (Shells Town)",
     "arcs": [
       "romance_dawn"
     ],
@@ -82158,10 +82183,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "laboon_c102_841",
-    "name": "Laboon",
+    "name": "Cá Voi Khổng Lồ Laboon (50 Năm Chờ Brook)",
     "originalName": "Laboon",
     "epithet": "Nhân vật Canon (Chap 102 · Tập 62 (1999))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "strawhat",
     "factionVi": "Băng Mũ Rơm & Đồng Minh",
     "bounty": "Nhân vật Canon · Núi Đảo Ngược & Mũi Sinh Đôi",
@@ -82169,7 +82194,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "reverse_mountain",
     "debutLabel": "Chap 102 · Tập 62 (1999) · Núi Đảo Ngược & Mũi Sinh Đôi",
-    "homePlace": "Vịnh Cá Voi Laboon (Núi Đảo Ngược & Mũi Sinh Đôi)",
+    "homePlace": "Vịnh Cá Voi Laboon (Reverse Mountain)",
     "arcs": [
       "reverse_mountain"
     ],
@@ -84583,10 +84608,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "higuma_c1_592",
-    "name": "Higuma",
+    "name": "Sơn Tặc Higuma (8 Triệu Belly)",
     "originalName": "Higuma",
     "epithet": "Nhân vật Canon (Chap 1 · Tập 4 (1997))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Làng Foosha & Shells Town",
@@ -84594,7 +84619,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "romance_dawn",
     "debutLabel": "Chap 1 · Tập 4 (1997) · Làng Foosha & Shells Town",
-    "homePlace": "Núi Colubo (Khu Rừng Dadan) (Làng Foosha & Shells Town)",
+    "homePlace": "Quán Rượu Partys Bar & Núi Colubo (Làng Foosha)",
     "arcs": [
       "romance_dawn"
     ],
@@ -86461,10 +86486,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "chouchou_c12_305",
-    "name": "Chouchou",
+    "name": "Chú Chó Trung Thành Chouchou",
     "originalName": "Chouchou",
     "epithet": "Nhân vật Canon (Chap 12 · Tập 6 (1997))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "strawhat",
     "factionVi": "Băng Mũ Rơm & Đồng Minh",
     "bounty": "Nhân vật Canon · Thị Trấn Cam (Orange Town)",
@@ -86472,7 +86497,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "orange_town",
     "debutLabel": "Chap 12 · Tập 6 (1997) · Thị Trấn Cam (Orange Town)",
-    "homePlace": "Trại Rạp Xiếc Băng Buggy (Thị Trấn Cam (Orange Town))",
+    "homePlace": "Cửa Hàng Thú Cưng Pet Food (Orange Town)",
     "arcs": [
       "orange_town"
     ],
@@ -87561,10 +87586,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "nojiko_c70_1066",
-    "name": "Nojiko",
+    "name": "Chị Gái Nojiko (Vườn Quýt Cocoyasi)",
     "originalName": "Nojiko",
     "epithet": "Nhân vật Canon (Chap 70 · Tập 31 (1999))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Conomi & Làng Cocoyasi",
@@ -87572,7 +87597,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "arlong_park",
     "debutLabel": "Chap 70 · Tập 31 (1999) · Đảo Conomi & Làng Cocoyasi",
-    "homePlace": "Thị Trấn Gosa (Đảo Conomi & Làng Cocoyasi)",
+    "homePlace": "Nhà & Vườn Quýt Bell-mère (Làng Cocoyasi)",
     "arcs": [
       "arlong_park"
     ],
@@ -87616,10 +87641,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "genzo_c71_498",
-    "name": "Genzo",
+    "name": "Chú Cảnh Sát Chong Chóng Genzo",
     "originalName": "Genzo",
     "epithet": "Nhân vật Canon (Chap 71 · Tập 32 (1999))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Đảo Conomi & Làng Cocoyasi",
@@ -87627,7 +87652,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "arlong_park",
     "debutLabel": "Chap 71 · Tập 32 (1999) · Đảo Conomi & Làng Cocoyasi",
-    "homePlace": "Làng Cocoyasi (Gần Vườn Quýt) (Đảo Conomi & Làng Cocoyasi)",
+    "homePlace": "Làng Cocoyasi & Nhà Chú Genzo",
     "arcs": [
       "arlong_park"
     ],
@@ -88611,10 +88636,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "makino_c1_881",
-    "name": "Makino",
+    "name": "Chị Makino (Chủ Quán Rượu Partys Bar)",
     "originalName": "Makino",
-    "epithet": "Nhân vật Canon (Chap 1 · Tập 4 (1997))",
-    "role": "SUPPORTING",
+    "epithet": "Chủ Quán Rượu Partys Bar · Làng Foosha",
+    "role": "FEATURED",
     "faction": "yonko",
     "factionVi": "Các Băng Tứ Hoàng",
     "bounty": "Nhân vật Canon · Làng Foosha & Shells Town",
@@ -88622,7 +88647,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "romance_dawn",
     "debutLabel": "Chap 1 · Tập 4 (1997) · Làng Foosha & Shells Town",
-    "homePlace": "Thị Trấn Shells Town (Gần Căn Cứ 153) (Làng Foosha & Shells Town)",
+    "homePlace": "Quán Rượu Partys Bar (Làng Foosha)",
     "arcs": [
       "romance_dawn"
     ],
@@ -88634,9 +88659,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 1 · Tập 4 (1997)",
         "arc": "Làng Foosha & Shells Town",
         "bounty": "Nhân vật Canon · Làng Foosha & Shells Town",
-        "power": "Các Băng Tứ Hoàng · Cư trú: Thị Trấn Shells Town (Gần Căn Cứ 153)",
+        "power": "Chủ Quán Rượu Partys Bar · Làng Foosha · Cư trú: Quán Rượu Partys Bar (Làng Foosha)",
         "png": "assets/archetypes/arch_villager.png",
-        "desc": "Height: 166 cm Affiliation: Partys Bar Makino is the Bartender from the hometown of Monkey D. Luffy, Foosha Village. Makino is a very kind woman and she was a close friend of Shanks, his crew, and Luffy. Makino appears to be a very prominen",
+        "desc": "Chủ quán rượu Partys Bar hiền hậu tại Làng Foosha — người luôn chăm sóc cậu bé Luffy, tiếp đãi Băng Tóc Đỏ của Shanks và dạy phép lịch sự cho Ace – Sabo – Luffy.",
         "rank": "F",
         "stats": [
           11,
@@ -88648,7 +88673,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Height: 166 cm Affiliation: Partys Bar Makino is the Bartender from the hometown of Monkey D. Luffy, Foosha Village. Makino is a very kind woman and she was a close friend of Shanks, his crew, and Luffy. Makino appears to be a very prominen",
+    "bio": "Chủ quán rượu Partys Bar hiền hậu tại Làng Foosha — người luôn chăm sóc cậu bé Luffy, tiếp đãi Băng Tóc Đỏ của Shanks và dạy phép lịch sự cho Ace – Sabo – Luffy.",
     "rank": "F",
     "rankGroup": "F",
     "rankMod": "",
@@ -89441,10 +89466,10 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "woop_slap_c1_1579",
-    "name": "Woop Slap",
+    "name": "Trưởng Làng Woop Slap (Làng Foosha)",
     "originalName": "Woop Slap",
     "epithet": "Nhân vật Canon (Chap 1 · Tập 4 (1997))",
-    "role": "SUPPORTING",
+    "role": "FEATURED",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
     "bounty": "Nhân vật Canon · Làng Foosha & Shells Town",
@@ -89452,7 +89477,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "romance_dawn",
     "debutLabel": "Chap 1 · Tập 4 (1997) · Làng Foosha & Shells Town",
-    "homePlace": "Núi Colubo (Khu Rừng Dadan) (Làng Foosha & Shells Town)",
+    "homePlace": "Nhà Trưởng Làng Woop Slap (Làng Foosha)",
     "arcs": [
       "romance_dawn"
     ],

@@ -9,6 +9,17 @@ window.ONEPIECE_INDOORS = (function () {
   const BY_BUILDING_ID = {
     // --- ROMANCE DAWN ---
     partys_bar: {
+      costumes: {
+        luffy: "assets/fullbody/child_luffy.png",
+        shanks: "assets/fullbody/young_shanks.png",
+      },
+      // Positions in the cutaway, following the cast order in cast.js.
+      laterPositions: [[3.3, 5.7, 0], [4.8, 6.1, 0], [6.4, 7.6, 1]],
+      positions: [
+        [3.3, 5.5, 0], [4.6, 6.1, 0], [5.9, 5.5, 1], [8.9, 7.4, 1],
+        [7.5, 5.2, 1], [6.6, 7.7, 1], [5.1, 8.9, 1], [2.1, 7.6, 0],
+        [4.2, 3.0, 2], [5.7, 2.8, 3], [7.2, 2.6, 3], [8.5, 3.0, 3],
+      ],
       image: "assets/indoors/partys_bar.png",
       indoorTitle: "Không Gian Bên Trong Quán Rượu Partys Bar",
       atmosphere: "Ấm cúng · Mùi gỗ sồi, rượu rum & tiếng cười hải tặc",
@@ -962,12 +973,18 @@ window.ONEPIECE_INDOORS = (function () {
     if (!building) return null;
     const submapImage = resolveSubmapImage(building, arc);
     const exact = BY_BUILDING_ID[building.id];
-    if (exact) return { ...exact, submapImage };
+    const costumes = building.id === "dadan_hut" ? {
+      ace: "assets/fullbody/child_ace.png",
+      sabo: "assets/fullbody/child_sabo.png",
+      luffy: "assets/fullbody/child_luffy.png",
+    } : null;
+    if (exact) return { costumes, ...exact, submapImage };
 
     const tmpl = TYPE_TEMPLATES[building.type] || TYPE_TEMPLATES.house;
     const img = ARC_DEFAULT_IMG[arc?.id] || tmpl.img || "assets/indoors/partys_bar.png";
     return {
       image: img,
+      costumes,
       submapImage,
       indoorTitle: `Bản Đồ 2.5D Bên Trong ${building.name}`,
       atmosphere: tmpl.atmosphere,
