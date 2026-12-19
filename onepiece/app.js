@@ -290,14 +290,30 @@
         const ch = charByKey[p.key];
         if (ch) openCharModal(ch, typeof p.stageIdx === "number" ? p.stageIdx : undefined);
       },
+      onZoomChange: (z) => {
+        const pct = Math.round(z * 100);
+        const sl = document.getElementById("islandZoomSlider");
+        const bd = document.getElementById("islandZoomPct");
+        if (sl) sl.value = String(pct);
+        if (bd) bd.textContent = `${pct}%`;
+      },
     }
   );
 
   document.getElementById("btnRotLeft").addEventListener("click", () => islandMap.rotateCamera(-1));
   document.getElementById("btnRotRight").addEventListener("click", () => islandMap.rotateCamera(1));
-  document.getElementById("btnZoomIn").addEventListener("click", () => islandMap.setZoom(islandMap.targetZoom + 0.28));
-  document.getElementById("btnZoomOut").addEventListener("click", () => islandMap.setZoom(islandMap.targetZoom - 0.28));
+  document.getElementById("btnZoomIn").addEventListener("click", () => islandMap.setZoom(islandMap.targetZoom + 0.3));
+  document.getElementById("btnZoomOut").addEventListener("click", () => islandMap.setZoom(islandMap.targetZoom - 0.3));
   document.getElementById("btnResetCam").addEventListener("click", () => islandMap.resetCamera());
+  document.getElementById("islandZoomSlider")?.addEventListener("input", (e) => {
+    islandMap.setZoom(Number(e.target.value) / 100);
+  });
+  const btnWheelZoom = document.getElementById("btnToggleWheelZoom");
+  btnWheelZoom?.addEventListener("click", () => {
+    islandMap.wheelZoomEnabled = !islandMap.wheelZoomEnabled;
+    btnWheelZoom.classList.toggle("is-on", islandMap.wheelZoomEnabled);
+    btnWheelZoom.setAttribute("aria-pressed", String(islandMap.wheelZoomEnabled));
+  });
 
   const btnPirates = document.getElementById("btnTogglePirates");
   btnPirates.addEventListener("click", () => {
@@ -1120,6 +1136,13 @@
           const ch = charByKey[a.key];
           if (ch) openCharModal(ch, a.stageIdx);
         },
+        onZoomChange: (z) => {
+          const pct = Math.round(z * 100);
+          const sl = document.getElementById("submapZoomSlider");
+          const bd = document.getElementById("submapZoomPct");
+          if (sl) sl.value = String(pct);
+          if (bd) bd.textContent = `${pct}%`;
+        },
       })
     : null;
 
@@ -1284,6 +1307,9 @@
   document.getElementById("btnSubmapZoomIn")?.addEventListener("click", () => submap25D?.setZoom(submap25D.targetZoom + 0.35));
   document.getElementById("btnSubmapZoomOut")?.addEventListener("click", () => submap25D?.setZoom(submap25D.targetZoom - 0.35));
   document.getElementById("btnSubmapReset")?.addEventListener("click", () => submap25D?.resetCamera());
+  document.getElementById("submapZoomSlider")?.addEventListener("input", (e) => {
+    submap25D?.setZoom(Number(e.target.value) / 100);
+  });
   const btnSubmapChars = document.getElementById("btnSubmapChars");
   btnSubmapChars?.addEventListener("click", () => {
     if (!submap25D) return;

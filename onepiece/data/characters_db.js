@@ -17,7 +17,8 @@ window.ONEPIECE_CHARACTERS = [
     "homePlace": "Lâu Đài Aurust (Elbaf) · Đảo Lodestar",
     "arcs": [
       "elbaf",
-      "lodestar"
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/killingham_kirin.png",
@@ -92,7 +93,18 @@ window.ONEPIECE_CHARACTERS = [
       "egghead",
       "elbaf",
       "lodestar",
-      "laugh_tale"
+      "laugh_tale",
+      "reverse_mountain",
+      "whisky_peak",
+      "little_garden",
+      "drum_island",
+      "jaya",
+      "long_ring",
+      "amazon_lily",
+      "impel_down",
+      "return_sabaody",
+      "punk_hazard",
+      "zou"
     ],
     "fullBody": true,
     "png": "assets/evolutions/luffy_gear5.png",
@@ -242,7 +254,24 @@ window.ONEPIECE_CHARACTERS = [
       "egghead",
       "elbaf",
       "lodestar",
-      "laugh_tale"
+      "laugh_tale",
+      "orange_town",
+      "syrup_village",
+      "baratie",
+      "arlong_park",
+      "loguetown",
+      "reverse_mountain",
+      "little_garden",
+      "drum_island",
+      "alabasta",
+      "jaya",
+      "skypiea",
+      "long_ring",
+      "water_7",
+      "sabaody",
+      "fishman_island",
+      "punk_hazard",
+      "zou"
     ],
     "fullBody": true,
     "png": "assets/evolutions/zoro_elbaf.png",
@@ -340,7 +369,22 @@ window.ONEPIECE_CHARACTERS = [
       "egghead",
       "elbaf",
       "lodestar",
-      "laugh_tale"
+      "laugh_tale",
+      "arlong_park",
+      "loguetown",
+      "reverse_mountain",
+      "whisky_peak",
+      "little_garden",
+      "drum_island",
+      "alabasta",
+      "jaya",
+      "skypiea",
+      "long_ring",
+      "thriller_bark",
+      "sabaody",
+      "fishman_island",
+      "punk_hazard",
+      "dressrosa"
     ],
     "fullBody": true,
     "png": "assets/evolutions/sanji_ifrit.png",
@@ -501,7 +545,18 @@ window.ONEPIECE_CHARACTERS = [
       "egghead",
       "elbaf",
       "lodestar",
-      "laugh_tale"
+      "laugh_tale",
+      "little_garden",
+      "drum_island",
+      "jaya",
+      "long_ring",
+      "thriller_bark",
+      "sabaody",
+      "return_sabaody",
+      "fishman_island",
+      "punk_hazard",
+      "dressrosa",
+      "zou"
     ],
     "fullBody": true,
     "png": "assets/evolutions/robin_demonio.png",
@@ -580,7 +635,11 @@ window.ONEPIECE_CHARACTERS = [
       "egghead",
       "elbaf",
       "lodestar",
-      "laugh_tale"
+      "laugh_tale",
+      "sabaody",
+      "fishman_island",
+      "punk_hazard",
+      "zou"
     ],
     "fullBody": true,
     "png": "assets/evolutions/brook_soulking.png",
@@ -659,7 +718,13 @@ window.ONEPIECE_CHARACTERS = [
       "egghead",
       "elbaf",
       "lodestar",
-      "laugh_tale"
+      "laugh_tale",
+      "thriller_bark",
+      "sabaody",
+      "return_sabaody",
+      "fishman_island",
+      "punk_hazard",
+      "zou"
     ],
     "fullBody": true,
     "png": "assets/evolutions/franky_postts.png",
@@ -739,7 +804,18 @@ window.ONEPIECE_CHARACTERS = [
       "egghead",
       "elbaf",
       "lodestar",
-      "laugh_tale"
+      "laugh_tale",
+      "jaya",
+      "skypiea",
+      "long_ring",
+      "water_7",
+      "thriller_bark",
+      "sabaody",
+      "return_sabaody",
+      "fishman_island",
+      "dressrosa",
+      "zou",
+      "whole_cake"
     ],
     "fullBody": true,
     "png": "assets/evolutions/chopper_elbaf.png",
@@ -819,7 +895,24 @@ window.ONEPIECE_CHARACTERS = [
       "egghead",
       "elbaf",
       "lodestar",
-      "laugh_tale"
+      "laugh_tale",
+      "baratie",
+      "arlong_park",
+      "loguetown",
+      "reverse_mountain",
+      "whisky_peak",
+      "drum_island",
+      "alabasta",
+      "jaya",
+      "skypiea",
+      "long_ring",
+      "water_7",
+      "thriller_bark",
+      "sabaody",
+      "return_sabaody",
+      "fishman_island",
+      "punk_hazard",
+      "zou"
     ],
     "fullBody": true,
     "png": "assets/evolutions/usopp_elbaf.png",
@@ -900,7 +993,24 @@ window.ONEPIECE_CHARACTERS = [
       "egghead",
       "elbaf",
       "lodestar",
-      "laugh_tale"
+      "laugh_tale",
+      "syrup_village",
+      "baratie",
+      "loguetown",
+      "reverse_mountain",
+      "whisky_peak",
+      "little_garden",
+      "drum_island",
+      "alabasta",
+      "jaya",
+      "long_ring",
+      "enies_lobby",
+      "thriller_bark",
+      "sabaody",
+      "return_sabaody",
+      "fishman_island",
+      "punk_hazard",
+      "zou"
     ],
     "fullBody": true,
     "png": "assets/evolutions/nami_elbaf.png",
@@ -975,7 +1085,8 @@ window.ONEPIECE_CHARACTERS = [
       "levely",
       "egghead",
       "elbaf",
-      "laugh_tale"
+      "laugh_tale",
+      "lodestar"
     ],
     "fullBody": true,
     "png": "assets/evolutions/imu_king.png",
@@ -1165,7 +1276,8 @@ window.ONEPIECE_CHARACTERS = [
       "wano",
       "elbaf",
       "lodestar",
-      "laugh_tale"
+      "laugh_tale",
+      "jaya"
     ],
     "fullBody": true,
     "png": "assets/evolutions/shanks_yonko.png",
@@ -1311,7 +1423,10 @@ window.ONEPIECE_CHARACTERS = [
     "arcs": [
       "enies_lobby",
       "marineford",
-      "hachinosu_winner"
+      "hachinosu_winner",
+      "romance_dawn",
+      "water_7",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/evolutions/garp_marine.png",
@@ -1368,7 +1483,8 @@ window.ONEPIECE_CHARACTERS = [
     "arcs": [
       "baratie",
       "marineford",
-      "lodestar"
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/mihawk_warlord.png",
@@ -1425,7 +1541,8 @@ window.ONEPIECE_CHARACTERS = [
     "arcs": [
       "levely",
       "elbaf",
-      "lodestar"
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/shamrock_elbaf.png",
@@ -1539,7 +1656,8 @@ window.ONEPIECE_CHARACTERS = [
     "homePlace": "Tổng Bộ Hải Quân Tân Thế Giới (New Marineford)",
     "arcs": [
       "marineford",
-      "laugh_tale"
+      "laugh_tale",
+      "lodestar"
     ],
     "fullBody": true,
     "png": "assets/evolutions/akainu_admiral.png",
@@ -1859,7 +1977,9 @@ window.ONEPIECE_CHARACTERS = [
       "long_ring",
       "marineford",
       "hachinosu_winner",
-      "lodestar"
+      "lodestar",
+      "water_7",
+      "punk_hazard"
     ],
     "fullBody": true,
     "png": "assets/evolutions/kuzan_aokiji.png",
@@ -2027,7 +2147,9 @@ window.ONEPIECE_CHARACTERS = [
     "arcs": [
       "sabaody",
       "marineford",
-      "egghead"
+      "egghead",
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/kizaru_admiral.png",
@@ -2139,7 +2261,9 @@ window.ONEPIECE_CHARACTERS = [
     "homePlace": "Tổng Bộ Hải Quân · Phố Cảng Acacia (Dressrosa)",
     "arcs": [
       "dressrosa",
-      "levely"
+      "levely",
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/fujitora_admiral.png",
@@ -2200,7 +2324,8 @@ window.ONEPIECE_CHARACTERS = [
       "zou",
       "wano",
       "hachinosu_winner",
-      "laugh_tale"
+      "laugh_tale",
+      "marineford"
     ],
     "fullBody": true,
     "png": "assets/evolutions/law_wano.png",
@@ -2348,7 +2473,8 @@ window.ONEPIECE_CHARACTERS = [
     "homePlace": "Thánh Địa Mary Geoise (Kỵ Sĩ Thánh) · Lâu Đài Aurust & Trường Hải Mã (Elbaf)",
     "arcs": [
       "elbaf",
-      "lodestar"
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/gunko_holyknight.png",
@@ -2405,7 +2531,10 @@ window.ONEPIECE_CHARACTERS = [
     "arcs": [
       "dressrosa",
       "levely",
-      "laugh_tale"
+      "laugh_tale",
+      "romance_dawn",
+      "egghead",
+      "lodestar"
     ],
     "fullBody": true,
     "png": "assets/evolutions/sabo_flame.png",
@@ -2742,7 +2871,9 @@ window.ONEPIECE_CHARACTERS = [
       "alabasta",
       "impel_down",
       "marineford",
-      "lodestar"
+      "lodestar",
+      "egghead",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/crocodile_warlord.png",
@@ -2799,7 +2930,9 @@ window.ONEPIECE_CHARACTERS = [
     "arcs": [
       "thriller_bark",
       "sabaody",
-      "egghead"
+      "egghead",
+      "marineford",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/evolutions/kuma_warlord.png",
@@ -2855,7 +2988,11 @@ window.ONEPIECE_CHARACTERS = [
     "homePlace": "Núi Colubo (Làng Foosha) · Soái Hạm Moby Dick",
     "arcs": [
       "alabasta",
-      "marineford"
+      "marineford",
+      "impel_down",
+      "wano",
+      "romance_dawn",
+      "drum_island"
     ],
     "fullBody": true,
     "png": "assets/evolutions/ace_firefist.png",
@@ -3303,7 +3440,8 @@ window.ONEPIECE_CHARACTERS = [
     "arcs": [
       "water_7",
       "enies_lobby",
-      "egghead"
+      "egghead",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/evolutions/rob_lucci_cp0.png",
@@ -3529,7 +3667,9 @@ window.ONEPIECE_CHARACTERS = [
       "loguetown",
       "impel_down",
       "marineford",
-      "lodestar"
+      "lodestar",
+      "egghead",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/buggy_yonko.png",
@@ -3661,7 +3801,10 @@ window.ONEPIECE_CHARACTERS = [
       "enies_lobby",
       "marineford",
       "hachinosu_winner",
-      "laugh_tale"
+      "laugh_tale",
+      "water_7",
+      "amazon_lily",
+      "lodestar"
     ],
     "fullBody": true,
     "png": "assets/evolutions/koby_sword.png",
@@ -3980,7 +4123,9 @@ window.ONEPIECE_CHARACTERS = [
       "sabaody",
       "egghead",
       "elbaf",
-      "laugh_tale"
+      "laugh_tale",
+      "levely",
+      "lodestar"
     ],
     "fullBody": true,
     "png": "assets/evolutions/bonney_egghead.png",
@@ -4484,7 +4629,8 @@ window.ONEPIECE_CHARACTERS = [
     "arcs": [
       "loguetown",
       "alabasta",
-      "punk_hazard"
+      "punk_hazard",
+      "marineford"
     ],
     "fullBody": true,
     "png": "assets/evolutions/smoker_marine.png",
@@ -5093,7 +5239,8 @@ window.ONEPIECE_CHARACTERS = [
     "homePlace": "Lâu Đài Cột Buồm Thriller Bark (Tam Giác Ma Florian)",
     "arcs": [
       "thriller_bark",
-      "marineford"
+      "marineford",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/evolutions/moria_gecko.png",
@@ -5204,7 +5351,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 443 · Thriller Bark",
     "homePlace": "Khu Vườn Ma Ám Thriller Bark → Lâu Đài Đảo Kuraigana",
     "arcs": [
-      "thriller_bark"
+      "thriller_bark",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/evolutions/perona_ghost.png",
@@ -5369,7 +5517,11 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 96 · Loguetown / Punk Hazard / Hachinosu",
     "homePlace": "Khu vực chính · Chap 96 · Loguetown / Punk Hazard / Hachinosu",
     "arcs": [
-      "loguetown"
+      "loguetown",
+      "alabasta",
+      "marineford",
+      "punk_hazard",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/evolutions/tashigi_marine.png",
@@ -5977,7 +6129,13 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 12 · Thị Trấn Cam (Orange Town)",
     "homePlace": "Khu vực chính · Chap 12 · Thị Trấn Cam (Orange Town)",
     "arcs": [
-      "orange_town"
+      "orange_town",
+      "loguetown",
+      "impel_down",
+      "marineford",
+      "egghead",
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/cabaji_buggy.png",
@@ -6307,7 +6465,13 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 11 · Thị Trấn Cam (Orange Town)",
     "homePlace": "Khu vực chính · Chap 11 · Thị Trấn Cam (Orange Town)",
     "arcs": [
-      "orange_town"
+      "orange_town",
+      "loguetown",
+      "impel_down",
+      "marineford",
+      "egghead",
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/mohji_buggy.png",
@@ -6532,7 +6696,10 @@ window.ONEPIECE_CHARACTERS = [
       "drum_island",
       "alabasta",
       "levely",
-      "laugh_tale"
+      "laugh_tale",
+      "reverse_mountain",
+      "egghead",
+      "lodestar"
     ],
     "fullBody": true,
     "png": "assets/evolutions/vivi_alabasta.png",
@@ -9227,7 +9394,9 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 906 · Tập 885 (2018) · Thánh Địa Mary Geoise",
     "homePlace": "Quảng Trường 50 Quốc Vương (Thánh Địa Mary Geoise)",
     "arcs": [
-      "levely"
+      "levely",
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_noble_v2.png",
@@ -9392,7 +9561,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 575 · Tập 484 (2010) · Tổng Bộ Hải Quân Marineford",
     "homePlace": "Vịnh Trăng Khuyết & Hạm Đội (Tổng Bộ Hải Quân Marineford)",
     "arcs": [
-      "marineford"
+      "marineford",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine_v1.png",
@@ -14604,9 +14774,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "chinjao_c704_294",
-    "name": "Chinjao",
+    "name": "Don Chinjao (Chinjao Mũi Khoan)",
     "originalName": "Chinjao",
-    "epithet": "Nhân vật Canon (Chap 704 · Tập 632 (2013))",
+    "epithet": "Thủ Lĩnh Đời 12 Bát Bảo Thủy Quân · Kình Địch Garp",
     "role": "SUPPORTING",
     "faction": "marine",
     "factionVi": "Hải Quân & Chính Phủ",
@@ -14615,7 +14785,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "dressrosa",
     "debutLabel": "Chap 704 · Tập 632 (2013) · Vương Quốc Dressrosa",
-    "homePlace": "Cao Nguyên Hoàng Gia (Vương Quốc Dressrosa)",
+    "homePlace": "Đấu Trường Corrida (Dressrosa)",
     "arcs": [
       "dressrosa"
     ],
@@ -14627,9 +14797,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 704 · Tập 632 (2013)",
         "arc": "Vương Quốc Dressrosa",
         "bounty": "Nhân vật Canon · Vương Quốc Dressrosa",
-        "power": "Hải Quân & Chính Phủ · Cư trú: Cao Nguyên Hoàng Gia",
+        "power": "Thủ Lĩnh Đời 12 Bát Bảo Thủy Quân · Kình Địch Garp · Cư trú: Đấu Trường Corrida (Dressrosa)",
         "png": "assets/archetypes/arch_marine.png",
-        "desc": "Chinjao, formerly known as \"Don Chinjao\" and \"Chinjao the Drill\", is a former pirate, the leader of the Chinjao Family, and the former 12th leader of the Happo Navy. He also joined as a gladiator at the Corrida Colosseum to compete for the ",
+        "desc": "Huyền thoại hải tặc sở hữu Haki Bá Vương từng dùng đầu nhọn tách đôi lục địa băng, truyền lại ngôi thủ lĩnh cho cháu trai Sai.",
         "rank": "A-",
         "stats": [
           63,
@@ -14641,7 +14811,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Chinjao, formerly known as \"Don Chinjao\" and \"Chinjao the Drill\", is a former pirate, the leader of the Chinjao Family, and the former 12th leader of the Happo Navy. He also joined as a gladiator at the Corrida Colosseum to compete for the ",
+    "bio": "Huyền thoại hải tặc sở hữu Haki Bá Vương từng dùng đầu nhọn tách đôi lục địa băng, truyền lại ngôi thủ lĩnh cho cháu trai Sai.",
     "rank": "A-",
     "rankGroup": "A",
     "rankMod": "-",
@@ -14782,7 +14952,12 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 552 · Tập 461 (2009) · Tổng Bộ Hải Quân Marineford",
     "homePlace": "Quảng Trường Oris Marineford (Tổng Bộ Hải Quân Marineford)",
     "arcs": [
-      "marineford"
+      "marineford",
+      "romance_dawn",
+      "drum_island",
+      "alabasta",
+      "impel_down",
+      "wano"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine.png",
@@ -17037,7 +17212,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 498 · Tập 392 (2008) · Quần Đảo Sabaody",
     "homePlace": "Khu 13 (Quán Shakky) (Quần Đảo Sabaody)",
     "arcs": [
-      "sabaody"
+      "sabaody",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate_v1.png",
@@ -17739,9 +17915,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "shishilian_c808_1373",
-    "name": "Shishilian",
+    "name": "Sicilian (Shishilian · Thủ Lĩnh Ba Chàng Ngự Lâm)",
     "originalName": "Shishilian",
-    "epithet": "Nhân vật Canon (Chap 808 · Tập 758 (2015))",
+    "epithet": "Đội Trưởng Hộ Vệ Ngày · Tộc Sư Tử Mink",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Tộc Mink · Công Quốc Mokomo",
@@ -17750,9 +17926,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "zou",
     "debutLabel": "Chap 808 · Tập 758 (2015) · Đảo Voi Khổng Lồ Zou",
-    "homePlace": "Pháo Đài Công Quốc Mokomo (Đảo Voi Khổng Lồ Zou)",
+    "homePlace": "Thành Phố Claw (Zou) → Onigashima",
     "arcs": [
-      "zou"
+      "zou",
+      "wano"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_mink_v2.png",
@@ -17762,9 +17939,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 808 · Tập 758 (2015)",
         "arc": "Đảo Voi Khổng Lồ Zou",
         "bounty": "Nhân vật Canon · Đảo Voi Khổng Lồ Zou",
-        "power": "Tộc Mink · Công Quốc Mokomo · Cư trú: Pháo Đài Công Quốc Mokomo",
+        "power": "Đội Trưởng Hộ Vệ Ngày · Tộc Sư Tử Mink · Cư trú: Thành Phố Claw (Zou) → Onigashima",
         "png": "assets/archetypes/arch_mink_v2.png",
-        "desc": "Shishilian xuất hiện chính thức tại Đảo Voi Khổng Lồ Zou (Chap 808 · Tập 758 (2015)), sinh sống/hoạt động tại Pháo Đài Công Quốc Mokomo.",
+        "desc": "Chiến binh sư tử dũng mãnh đứng đầu Đội Ngự Lâm của Vua Ngày Inuarashi.",
         "rank": "A-",
         "stats": [
           69,
@@ -17776,7 +17953,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Shishilian là nhân vật chính truyện (Canon) xuất hiện lần đầu tại Chap 808 · Tập 758 (2015) ở Đảo Voi Khổng Lồ Zou, sinh sống tại Pháo Đài Công Quốc Mokomo.",
+    "bio": "Chiến binh sư tử dũng mãnh đứng đầu Đội Ngự Lâm của Vua Ngày Inuarashi.",
     "rank": "A-",
     "rankGroup": "A",
     "rankMod": "-",
@@ -18907,7 +19084,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 1061 · Tập 1090 (2022) · Đảo Tương Lai Egghead",
     "homePlace": "Hạm Đội Bao Vây Egghead (Đảo Tương Lai Egghead)",
     "arcs": [
-      "egghead"
+      "egghead",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_cyber_v2.png",
@@ -20392,7 +20570,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 966 · Tập 1090 (2019) · Wano Quốc & Onigashima",
     "homePlace": "Đảo Quỷ Onigashima (Wano Quốc & Onigashima)",
     "arcs": [
-      "wano"
+      "wano",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_samurai_v2.png",
@@ -25452,7 +25631,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 575 · Tập 484 (2010) · Tổng Bộ Hải Quân Marineford",
     "homePlace": "Pháo Đài Tổng Bộ Hải Quân (Tổng Bộ Hải Quân Marineford)",
     "arcs": [
-      "marineford"
+      "marineford",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine_v2.png",
@@ -25782,7 +25962,11 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 926 · Tập 918 (2018) · Wano Quốc & Onigashima",
     "homePlace": "Mỏ Tù Udon (Wano Quốc & Onigashima)",
     "arcs": [
-      "wano"
+      "wano",
+      "water_7",
+      "enies_lobby",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_samurai.png",
@@ -26885,7 +27069,8 @@ window.ONEPIECE_CHARACTERS = [
       "egghead",
       "laugh_tale",
       "levely",
-      "elbaf"
+      "elbaf",
+      "lodestar"
     ],
     "fullBody": true,
     "png": "assets/evolutions/garling_elder.png",
@@ -27325,7 +27510,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 498 · Tập 392 (2008) · Quần Đảo Sabaody",
     "homePlace": "Khu 30–49 (Công Viên & Cảng Tráng Nhựa) (Quần Đảo Sabaody)",
     "arcs": [
-      "sabaody"
+      "sabaody",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate_v2.png",
@@ -27655,7 +27841,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 498 · Tập 392 (2008) · Quần Đảo Sabaody",
     "homePlace": "Khu 1–29 (Vùng Vô Pháp) (Quần Đảo Sabaody)",
     "arcs": [
-      "sabaody"
+      "sabaody",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_mink.png",
@@ -28082,9 +28269,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "gloriosa_c514_519",
-    "name": "Gloriosa",
+    "name": "Bà Lão Nyon (Gloriosa · Cựu Hoàng Hậu Kuja)",
     "originalName": "Gloriosa",
-    "epithet": "Nhân vật Canon (Chap 514 · Tập 408 (2008))",
+    "epithet": "Cố Vấn Amazon Lily · Cựu Thành Viên Băng Rocks",
     "role": "SUPPORTING",
     "faction": "warlord",
     "factionVi": "Thất Vũ Hải & Cross Guild",
@@ -28093,7 +28280,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "amazon_lily",
     "debutLabel": "Chap 514 · Tập 408 (2008) · Đảo Nữ Nhi Amazon Lily",
-    "homePlace": "Đấu Trường & Hoàng Cung Kuja (Đảo Nữ Nhi Amazon Lily)",
+    "homePlace": "Hoàng Cung Kuja (Amazon Lily)",
     "arcs": [
       "amazon_lily"
     ],
@@ -28105,9 +28292,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 514 · Tập 408 (2008)",
         "arc": "Đảo Nữ Nhi Amazon Lily",
         "bounty": "Nhân vật Canon · Đảo Nữ Nhi Amazon Lily",
-        "power": "Thất Vũ Hải & Cross Guild · Cư trú: Đấu Trường & Hoàng Cung Kuja",
+        "power": "Cố Vấn Amazon Lily · Cựu Thành Viên Băng Rocks · Cư trú: Hoàng Cung Kuja (Amazon Lily)",
         "png": "assets/archetypes/arch_female_pirate.png",
-        "desc": "Affiliations: Kuja Elder Nyon is one of the former Empresses for the Kuja tribe before Hancock took over. Hancock refers to her as the former-former-former empress Gloriosa. She seems to be designed around the concept of a wise old woman, a",
+        "desc": "Cựu Nữ Hoàng Amazon Lily từng ra khơi cùng Băng Rocks huyền thoại, luôn cố vấn bảo vệ Boa Hancock và giúp Luffy tới Impel Down.",
         "rank": "B",
         "stats": [
           52,
@@ -28119,7 +28306,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Affiliations: Kuja Elder Nyon is one of the former Empresses for the Kuja tribe before Hancock took over. Hancock refers to her as the former-former-former empress Gloriosa. She seems to be designed around the concept of a wise old woman, a",
+    "bio": "Cựu Nữ Hoàng Amazon Lily từng ra khơi cùng Băng Rocks huyền thoại, luôn cố vấn bảo vệ Boa Hancock và giúp Luffy tới Impel Down.",
     "rank": "B",
     "rankGroup": "B",
     "rankMod": "",
@@ -28480,7 +28667,11 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 449 · Tập 343 (2007) · Con Tàu Ma Thriller Bark",
     "homePlace": "Đại Dinh Thự Cột Buồm (Con Tàu Ma Thriller Bark)",
     "arcs": [
-      "thriller_bark"
+      "thriller_bark",
+      "sabaody",
+      "marineford",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate_v1.png",
@@ -30337,9 +30528,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "shyarly_c610_1377",
-    "name": "Shyarly",
+    "name": "Nhà Tiên Tri Madame Shyarly",
     "originalName": "Shyarly",
-    "epithet": "Nhân vật Canon (Chap 610 · Tập 529 (2011))",
+    "epithet": "Chủ Quán Mermaid Café · Tiên Tri Đảo Người Cá",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -30348,7 +30539,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "fishman_island",
     "debutLabel": "Chap 610 · Tập 529 (2011) · Đảo Người Cá (Ryugu)",
-    "homePlace": "Đồi San Hô & Vịnh Nhân Ngư (Đảo Người Cá (Ryugu))",
+    "homePlace": "Vịnh Nàng Tiên Cá & Mermaid Café (Đảo Người Cá)",
     "arcs": [
       "fishman_island"
     ],
@@ -30360,9 +30551,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 610 · Tập 529 (2011)",
         "arc": "Đảo Người Cá (Ryugu)",
         "bounty": "Nhân vật Canon · Đảo Người Cá (Ryugu)",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Đồi San Hô & Vịnh Nhân Ngư",
+        "power": "Chủ Quán Mermaid Café · Tiên Tri Đảo Người Cá · Cư trú: Vịnh Nàng Tiên Cá & Mermaid Café (Đảo Người Cá)",
         "png": "assets/archetypes/arch_fishman.png",
-        "desc": "Madame Shyarly is a short fin mako shark mermaid and Arlong's little sister. She is a fortune teller living on Fishman Island and is also the proprietor of the Mermaid Cafe. Madame Shirley accurately predicted the dawning of the Great Age o",
+        "desc": "Chủ quán Mermaid Café có năng lực tiên tri chưa bao giờ sai về chàng trai đội Mũ Rơm.",
         "rank": "B",
         "stats": [
           56,
@@ -30374,7 +30565,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Madame Shyarly is a short fin mako shark mermaid and Arlong's little sister. She is a fortune teller living on Fishman Island and is also the proprietor of the Mermaid Cafe. Madame Shirley accurately predicted the dawning of the Great Age o",
+    "bio": "Chủ quán Mermaid Café có năng lực tiên tri chưa bao giờ sai về chàng trai đội Mũ Rơm.",
     "rank": "B",
     "rankGroup": "B",
     "rankMod": "",
@@ -31437,9 +31628,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "matsuge_c162_914",
-    "name": "Matsuge",
+    "name": "Lạc Đà Eyelashes (Matsuge)",
     "originalName": "Matsuge",
-    "epithet": "Nhân vật Canon (Chap 162 · Tập 93 (2000))",
+    "epithet": "Chú Lạc Đà Si Tình Sa Mạc Alabasta",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -31448,7 +31639,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "alabasta",
     "debutLabel": "Chap 162 · Tập 93 (2000) · Vương Quốc Alabasta",
-    "homePlace": "Ốc Đảo Yuba (Vương Quốc Alabasta)",
+    "homePlace": "Ốc Đảo Yuba → Alubarna",
     "arcs": [
       "alabasta"
     ],
@@ -31460,9 +31651,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 162 · Tập 93 (2000)",
         "arc": "Vương Quốc Alabasta",
         "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Ốc Đảo Yuba",
+        "power": "Chú Lạc Đà Si Tình Sa Mạc Alabasta · Cư trú: Ốc Đảo Yuba → Alubarna",
         "png": "assets/archetypes/arch_desert_v2.png",
-        "desc": "Matsuge xuất hiện chính thức tại Vương Quốc Alabasta (Chap 162 · Tập 93 (2000)), sinh sống/hoạt động tại Ốc Đảo Yuba.",
+        "desc": "Chú lạc đà hài hước chỉ chịu chở con gái (Nami & Vivi) nhưng vô cùng trung thành trên đường tiến về Alubarna.",
         "rank": "B-",
         "stats": [
           54,
@@ -31474,7 +31665,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Matsuge là nhân vật chính truyện (Canon) xuất hiện lần đầu tại Chap 162 · Tập 93 (2000) ở Vương Quốc Alabasta, sinh sống tại Ốc Đảo Yuba.",
+    "bio": "Chú lạc đà hài hước chỉ chịu chở con gái (Nami & Vivi) nhưng vô cùng trung thành trên đường tiến về Alubarna.",
     "rank": "B-",
     "rankGroup": "B",
     "rankMod": "-",
@@ -32385,7 +32576,11 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 810 · Tập 757 (2015) · Đảo Voi Khổng Lồ Zou",
     "homePlace": "Pháo Đài Công Quốc Mokomo (Đảo Voi Khổng Lồ Zou)",
     "arcs": [
-      "zou"
+      "zou",
+      "water_7",
+      "enies_lobby",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_mink_v2.png",
@@ -33362,9 +33557,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "giolla_c682_514",
-    "name": "Giolla",
+    "name": "Giolla (Jora · Ato Ato no Mi)",
     "originalName": "Giolla",
-    "epithet": "Nhân vật Canon (Chap 682 · Tập 608 (2012))",
+    "epithet": "Cán Bộ Gia Tộc Donquixote",
     "role": "SUPPORTING",
     "faction": "warlord",
     "factionVi": "Thất Vũ Hải & Cross Guild",
@@ -33373,9 +33568,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "punk_hazard",
     "debutLabel": "Chap 682 · Tập 608 (2012) · Đảo Băng Hỏa Punk Hazard",
-    "homePlace": "Vùng Đất Lửa (Đảo Băng Hỏa Punk Hazard)",
+    "homePlace": "Hoàng Cung Dressrosa",
     "arcs": [
-      "punk_hazard"
+      "punk_hazard",
+      "dressrosa"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_cyber_v1.png",
@@ -33385,9 +33581,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 682 · Tập 608 (2012)",
         "arc": "Đảo Băng Hỏa Punk Hazard",
         "bounty": "Nhân vật Canon · Đảo Băng Hỏa Punk Hazard",
-        "power": "Thất Vũ Hải & Cross Guild · Cư trú: Vùng Đất Lửa",
+        "power": "Cán Bộ Gia Tộc Donquixote · Cư trú: Hoàng Cung Dressrosa",
         "png": "assets/archetypes/arch_cyber_v1.png",
-        "desc": "Height: 221 cm (7'3\") Affiliations: Donquixote Pirates Devil Fruit: Ato Ato no Mi (Art-Art Fruit) Devil Fruit Type: Paramecia Giolla is an officer of the Donquixote Pirates' Trebol Army. Giolla is quite full of herself and has a habit of mi",
+        "desc": "Nữ cán bộ sở hữu Trái Nghệ Thuật từng biến Thousand Sunny và nhóm Nami thành tranh trừu tượng.",
         "rank": "B-",
         "stats": [
           49,
@@ -33399,7 +33595,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Height: 221 cm (7'3\") Affiliations: Donquixote Pirates Devil Fruit: Ato Ato no Mi (Art-Art Fruit) Devil Fruit Type: Paramecia Giolla is an officer of the Donquixote Pirates' Trebol Army. Giolla is quite full of herself and has a habit of mi",
+    "bio": "Nữ cán bộ sở hữu Trái Nghệ Thuật từng biến Thousand Sunny và nhóm Nami thành tranh trừu tượng.",
     "rank": "B-",
     "rankGroup": "B",
     "rankMod": "-",
@@ -33760,7 +33956,12 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 375 · Tập 264 (2005) · Đảo Tư Pháp Enies Lobby",
     "homePlace": "Cầu Do Dự (Đảo Tư Pháp Enies Lobby)",
     "arcs": [
-      "enies_lobby"
+      "enies_lobby",
+      "thriller_bark",
+      "sabaody",
+      "marineford",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_samurai_v2.png",
@@ -34847,9 +35048,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "rosward_charlos_c499_1275",
-    "name": "Rosward Charlos",
+    "name": "Thiên Long Nhân Thánh Charlos (Rosward Charlos)",
     "originalName": "Rosward Charlos",
-    "epithet": "Nhân vật Canon (Chap 499 · Tập 393 (2008))",
+    "epithet": "Quý Tộc Thế Giới · Kẻ Bị Luffy Đấm Bay Tại Sabaody",
     "role": "SUPPORTING",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
@@ -34858,9 +35059,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "sabaody",
     "debutLabel": "Chap 499 · Tập 393 (2008) · Quần Đảo Sabaody",
-    "homePlace": "Khu 1–29 (Vùng Vô Pháp) (Quần Đảo Sabaody)",
+    "homePlace": "Nhà Đấu Giá Grove 1 & Mary Geoise",
     "arcs": [
-      "sabaody"
+      "sabaody",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate.png",
@@ -34870,9 +35072,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 499 · Tập 393 (2008)",
         "arc": "Quần Đảo Sabaody",
         "bounty": "Nhân vật Canon · Quần Đảo Sabaody",
-        "power": "Hải Tặc & Nhân Vật Phụ · Cư trú: Khu 1–29 (Vùng Vô Pháp)",
+        "power": "Quý Tộc Thế Giới · Kẻ Bị Luffy Đấm Bay Tại Sabaody · Cư trú: Nhà Đấu Giá Grove 1 & Mary Geoise",
         "png": "assets/archetypes/arch_pirate.png",
-        "desc": "Rosward Charlos xuất hiện chính thức tại Quần Đảo Sabaody (Chap 499 · Tập 393 (2008)), sinh sống/hoạt động tại Khu 1–29 (Vùng Vô Pháp).",
+        "desc": "Tên Thiên Long Nhân ngạo mạn từng định mua nàng tiên cá Camie và bắn Hatchan, hứng trọn cú đấm kinh điển của Monkey D. Luffy.",
         "rank": "B-",
         "stats": [
           55,
@@ -34884,7 +35086,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Rosward Charlos là nhân vật chính truyện (Canon) xuất hiện lần đầu tại Chap 499 · Tập 393 (2008) ở Quần Đảo Sabaody, sinh sống tại Khu 1–29 (Vùng Vô Pháp).",
+    "bio": "Tên Thiên Long Nhân ngạo mạn từng định mua nàng tiên cá Camie và bắn Hatchan, hứng trọn cú đấm kinh điển của Monkey D. Luffy.",
     "rank": "B-",
     "rankGroup": "B",
     "rankMod": "-",
@@ -34902,9 +35104,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "shakuyaku_c498_1345",
-    "name": "Shakuyaku",
+    "name": "Shakky (Shakuyaku · Cựu Hoàng Hậu Kuja)",
     "originalName": "Shakuyaku",
-    "epithet": "Nhân vật Canon (Chap 498 · Tập 392 (2008))",
+    "epithet": "Chủ Quán Rượu Bóc Lột · Vợ Vua Bóng Tối Rayleigh",
     "role": "SUPPORTING",
     "faction": "marine",
     "factionVi": "Hải Quân & Chính Phủ",
@@ -34913,9 +35115,11 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "sabaody",
     "debutLabel": "Chap 498 · Tập 392 (2008) · Quần Đảo Sabaody",
-    "homePlace": "Khu 13 (Quán Shakky) (Quần Đảo Sabaody)",
+    "homePlace": "Quán Rượu Shakky (Grove 13 · Sabaody)",
     "arcs": [
-      "sabaody"
+      "sabaody",
+      "return_sabaody",
+      "amazon_lily"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine_v1.png",
@@ -34925,9 +35129,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 498 · Tập 392 (2008)",
         "arc": "Quần Đảo Sabaody",
         "bounty": "Nhân vật Canon · Quần Đảo Sabaody",
-        "power": "Hải Quân & Chính Phủ · Cư trú: Khu 13 (Quán Shakky)",
+        "power": "Chủ Quán Rượu Bóc Lột · Vợ Vua Bóng Tối Rayleigh · Cư trú: Quán Rượu Shakky (Grove 13 · Sabaody)",
         "png": "assets/archetypes/arch_marine_v1.png",
-        "desc": "Shakuyaku, also know by her nickname Shakky, is the Bartender of Shakky's Rip-off Bar on the Sabaody Archipelago. She is a former pirate alongside her companion Rayleigh and is also known for once being chased by notable marine Monkey D. Ga",
+        "desc": "Cựu Nữ Hoàng Đảo Phụ Nữ Amazon Lily và bạn đời của Silvers Rayleigh, chủ quán rượu nắm mọi tin tức tình báo Grand Line.",
         "rank": "B-",
         "stats": [
           47,
@@ -34939,7 +35143,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Shakuyaku, also know by her nickname Shakky, is the Bartender of Shakky's Rip-off Bar on the Sabaody Archipelago. She is a former pirate alongside her companion Rayleigh and is also known for once being chased by notable marine Monkey D. Ga",
+    "bio": "Cựu Nữ Hoàng Đảo Phụ Nữ Amazon Lily và bạn đời của Silvers Rayleigh, chủ quán rượu nắm mọi tin tức tình báo Grand Line.",
     "rank": "B-",
     "rankGroup": "B",
     "rankMod": "-",
@@ -36112,9 +36316,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "mikita_c110_931",
-    "name": "Mikita",
+    "name": "Miss Valentine (Mikita · Kilo Kilo no Mi)",
     "originalName": "Mikita",
-    "epithet": "Nhân vật Canon (Chap 110 · Tập 65 (1999))",
+    "epithet": "Cộng Sự Mr. 5 · Baroque Works",
     "role": "SUPPORTING",
     "faction": "warlord",
     "factionVi": "Thất Vũ Hải & Cross Guild",
@@ -36123,9 +36327,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "whisky_peak",
     "debutLabel": "Chap 110 · Tập 65 (1999) · Đảo Xương Rồng Whisky Peak",
-    "homePlace": "Hội Trường Tiệc Rượu Baroque Works (Đảo Xương Rồng Whisky Peak)",
+    "homePlace": "Whisky Peak → Little Garden",
     "arcs": [
-      "whisky_peak"
+      "whisky_peak",
+      "little_garden"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_female_pirate_v1.png",
@@ -36135,9 +36340,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 110 · Tập 65 (1999)",
         "arc": "Đảo Xương Rồng Whisky Peak",
         "bounty": "Nhân vật Canon · Đảo Xương Rồng Whisky Peak",
-        "power": "Thất Vũ Hải & Cross Guild · Cư trú: Hội Trường Tiệc Rượu Baroque Works",
+        "power": "Cộng Sự Mr. 5 · Baroque Works · Cư trú: Whisky Peak → Little Garden",
         "png": "assets/archetypes/arch_female_pirate_v1.png",
-        "desc": "Height: 177 cm (5'10\") Affiliation: Baroque Works Devil Fruit: Devil Fruit Type: Bounty: She is an officer agent for the Baroque Works who was partnered with Mr. 5, and she has the power of the Kilo Kilo Fruit, which allows her to change he",
+        "desc": "Nữ đặc vụ Baroque Works có thể thay đổi trọng lượng cơ thể từ 1 kg tới 10.000 kg.",
         "rank": "B-",
         "stats": [
           57,
@@ -36149,7 +36354,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Height: 177 cm (5'10\") Affiliation: Baroque Works Devil Fruit: Devil Fruit Type: Bounty: She is an officer agent for the Baroque Works who was partnered with Mr. 5, and she has the power of the Kilo Kilo Fruit, which allows her to change he",
+    "bio": "Nữ đặc vụ Baroque Works có thể thay đổi trọng lượng cơ thể từ 1 kg tới 10.000 kg.",
     "rank": "B-",
     "rankGroup": "B",
     "rankMod": "-",
@@ -38477,9 +38682,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "pell_c155_1121",
-    "name": "Pell",
+    "name": "Hộ Vệ Thần Chim Ưng Pell",
     "originalName": "Pell",
-    "epithet": "Nhân vật Canon (Chap 155 · Tập 91 (2000))",
+    "epithet": "Chiến Binh Mạnh Nhất Alabasta (Tori Tori: Chim Ưng)",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -38488,9 +38693,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "alabasta",
     "debutLabel": "Chap 155 · Tập 91 (2000) · Vương Quốc Alabasta",
-    "homePlace": "Thành Phố Sòng Bạc Rainbase (Vương Quốc Alabasta)",
+    "homePlace": "Hoàng Cung Alubarna & Tháp Đồng Hồ",
     "arcs": [
-      "alabasta"
+      "alabasta",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_desert_v2.png",
@@ -38500,9 +38706,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 155 · Tập 91 (2000)",
         "arc": "Vương Quốc Alabasta",
         "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Thành Phố Sòng Bạc Rainbase",
+        "power": "Chiến Binh Mạnh Nhất Alabasta (Tori Tori: Chim Ưng) · Cư trú: Hoàng Cung Alubarna & Tháp Đồng Hồ",
         "png": "assets/archetypes/arch_desert_v2.png",
-        "desc": "Height: 189 cm (6'2\") Affiliations: Alabasta Kingdom (Commander of Royal Guards) Devil Fruit: Tori Tori no Mi, Model: Falcon (Bird-Bird Fruit, Model: Falcon) Devil Fruit Type: Zoan Pell is one of the commanders of the Alabastan guard and th",
+        "desc": "Một trong hai Hộ Vệ Thần của Alabasta đã gắp quả bom hủy diệt từ đỉnh Tháp Đồng Hồ bay lên trời cao cứu cả kinh đô.",
         "rank": "B-",
         "stats": [
           43,
@@ -38514,7 +38720,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Height: 189 cm (6'2\") Affiliations: Alabasta Kingdom (Commander of Royal Guards) Devil Fruit: Tori Tori no Mi, Model: Falcon (Bird-Bird Fruit, Model: Falcon) Devil Fruit Type: Zoan Pell is one of the commanders of the Alabastan guard and th",
+    "bio": "Một trong hai Hộ Vệ Thần của Alabasta đã gắp quả bom hủy diệt từ đỉnh Tháp Đồng Hồ bay lên trời cao cứu cả kinh đô.",
     "rank": "B-",
     "rankGroup": "B",
     "rankMod": "-",
@@ -38985,7 +39191,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 966 · Tập 1090 (2019) · Wano Quốc & Onigashima",
     "homePlace": "Vùng Tuyết Ringo (Wano Quốc & Onigashima)",
     "arcs": [
-      "wano"
+      "wano",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_samurai.png",
@@ -39150,7 +39357,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 575 · Tập 484 (2010) · Tổng Bộ Hải Quân Marineford",
     "homePlace": "Quảng Trường Oris Marineford (Tổng Bộ Hải Quân Marineford)",
     "arcs": [
-      "marineford"
+      "marineford",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine.png",
@@ -39535,7 +39743,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 223 · Tập 146 (2002) · Đảo Jaya (Mock Town)",
     "homePlace": "Mũi Đất Mont Blanc Cricket (Đảo Jaya (Mock Town))",
     "arcs": [
-      "jaya"
+      "jaya",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine_v2.png",
@@ -40512,9 +40721,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "toto_c163_1486",
-    "name": "Toto",
+    "name": "Ông Lão Toto (Người Đào Giếng Ốc Đảo Yuba)",
     "originalName": "Toto",
-    "epithet": "Nhân vật Canon (Chap 163 · Tập 100 (2000))",
+    "epithet": "Cha Của Kohza · Trưởng Làng Ốc Đảo Yuba",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -40523,7 +40732,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "alabasta",
     "debutLabel": "Chap 163 · Tập 100 (2000) · Vương Quốc Alabasta",
-    "homePlace": "Ốc Đảo Yuba (Vương Quốc Alabasta)",
+    "homePlace": "Làng Ốc Đảo Yuba (Alabasta)",
     "arcs": [
       "alabasta"
     ],
@@ -40535,9 +40744,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 163 · Tập 100 (2000)",
         "arc": "Vương Quốc Alabasta",
         "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Ốc Đảo Yuba",
+        "power": "Cha Của Kohza · Trưởng Làng Ốc Đảo Yuba · Cư trú: Làng Ốc Đảo Yuba (Alabasta)",
         "png": "assets/archetypes/arch_desert_v1.png",
-        "desc": "Residence: Yuba, Alabasta First Appearance: Chapter 163; Episode 100 Toto is Kohza's father and the only man left living in the deserted city of Yuba. Originally, Toto was a relatively fat but healthy looking old man. However due to the thr",
+        "desc": "Người bạn cũ của Vua Cobra suốt nhiều năm kiên trì đào giếng giữa bão cát Yuba và trao bình nước cứu mạng cho Luffy.",
         "rank": "C+",
         "stats": [
           46,
@@ -40549,7 +40758,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Residence: Yuba, Alabasta First Appearance: Chapter 163; Episode 100 Toto is Kohza's father and the only man left living in the deserted city of Yuba. Originally, Toto was a relatively fat but healthy looking old man. However due to the thr",
+    "bio": "Người bạn cũ của Vua Cobra suốt nhiều năm kiên trì đào giếng giữa bão cát Yuba và trao bình nước cứu mạng cho Luffy.",
     "rank": "C+",
     "rankGroup": "C",
     "rankMod": "+",
@@ -40842,9 +41051,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "donquixote_rosinante_c761_391",
-    "name": "Donquixote Rosinante",
+    "name": "Donquixote Rosinante (Corazon)",
     "originalName": "Donquixote Rosinante",
-    "epithet": "Nhân vật Canon (Chap 761 · Tập 686 (2014))",
+    "epithet": "Thiếu Tá Hải Quân Nằm Vùng · Ơn Nhân Trafalgar Law",
     "role": "SUPPORTING",
     "faction": "warlord",
     "factionVi": "Thất Vũ Hải & Cross Guild",
@@ -40853,7 +41062,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "dressrosa",
     "debutLabel": "Chap 761 · Tập 686 (2014) · Vương Quốc Dressrosa",
-    "homePlace": "Rừng Tontatta (Green Bit) (Vương Quốc Dressrosa)",
+    "homePlace": "Hoàng Cung Dressrosa & Đảo Minion",
     "arcs": [
       "dressrosa"
     ],
@@ -40865,9 +41074,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 761 · Tập 686 (2014)",
         "arc": "Vương Quốc Dressrosa",
         "bounty": "Nhân vật Canon · Vương Quốc Dressrosa",
-        "power": "Thất Vũ Hải & Cross Guild · Cư trú: Rừng Tontatta (Green Bit)",
+        "power": "Thiếu Tá Hải Quân Nằm Vùng · Ơn Nhân Trafalgar Law · Cư trú: Hoàng Cung Dressrosa & Đảo Minion",
         "png": "assets/archetypes/arch_pirate_v1.png",
-        "desc": "Debut: Chapter 761; Episode 700 Height: 293 cm (115.35\") Residence: Mary Geoise (former); Spider Miles (former) Devil Fruit: Nagi Nagi no Mi (Calm-Calm Fruit) Devil Fruit Type: Paramecia Corazón was formerly an Elite Officer of the Donquixo",
+        "desc": "Em trai ruột Doflamingo nhưng chọn đứng về Công Lý, hy sinh thân mình cướp Trái Ope Ope no Mi cứu sống cậu bé Trafalgar Law.",
         "rank": "C+",
         "stats": [
           55,
@@ -40879,7 +41088,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Debut: Chapter 761; Episode 700 Height: 293 cm (115.35\") Residence: Mary Geoise (former); Spider Miles (former) Devil Fruit: Nagi Nagi no Mi (Calm-Calm Fruit) Devil Fruit Type: Paramecia Corazón was formerly an Elite Officer of the Donquixo",
+    "bio": "Em trai ruột Doflamingo nhưng chọn đứng về Công Lý, hy sinh thân mình cướp Trái Ope Ope no Mi cứu sống cậu bé Trafalgar Law.",
     "rank": "C+",
     "rankGroup": "C",
     "rankMod": "+",
@@ -41790,7 +41999,9 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 802 · Tập 752 (2015) · Đảo Voi Khổng Lồ Zou",
     "homePlace": "Thành Phố Vuốt Claw (Tộc Mink) (Đảo Voi Khổng Lồ Zou)",
     "arcs": [
-      "zou"
+      "zou",
+      "whole_cake",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_mink.png",
@@ -42230,7 +42441,10 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 684 · Tập 609 (2012) · Đảo Băng Hỏa Punk Hazard",
     "homePlace": "Vùng Đất Lửa (Đảo Băng Hỏa Punk Hazard)",
     "arcs": [
-      "punk_hazard"
+      "punk_hazard",
+      "dressrosa",
+      "zou",
+      "wano"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_samurai_v1.png",
@@ -42890,7 +43104,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 575 · Tập 484 (2010) · Tổng Bộ Hải Quân Marineford",
     "homePlace": "Quảng Trường Oris Marineford (Tổng Bộ Hải Quân Marineford)",
     "arcs": [
-      "marineford"
+      "marineford",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine.png",
@@ -44485,7 +44700,10 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 334 · Tập 237 (2004) · Thủy Đô Water 7",
     "homePlace": "Khu Nhà Franky & Ga Blue Station (Thủy Đô Water 7)",
     "arcs": [
-      "water_7"
+      "water_7",
+      "enies_lobby",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate_v2.png",
@@ -45187,9 +45405,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "babe_c160_58",
-    "name": "Babe",
+    "name": "Mr. 4 (Babe) & Chó Pháo Lassoo",
     "originalName": "Babe",
-    "epithet": "Nhân vật Canon (Chap 160 · Tập 103 (2000))",
+    "epithet": "Đặc Vụ Đánh Chày 4 Tấn · Baroque Works",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -45198,7 +45416,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "alabasta",
     "debutLabel": "Chap 160 · Tập 103 (2000) · Vương Quốc Alabasta",
-    "homePlace": "Ốc Đảo Yuba (Vương Quốc Alabasta)",
+    "homePlace": "Kinh Đô Alubarna (Vương Quốc Alabasta)",
     "arcs": [
       "alabasta"
     ],
@@ -45210,9 +45428,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 160 · Tập 103 (2000)",
         "arc": "Vương Quốc Alabasta",
         "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Ốc Đảo Yuba",
+        "power": "Đặc Vụ Đánh Chày 4 Tấn · Baroque Works · Cư trú: Kinh Đô Alubarna (Vương Quốc Alabasta)",
         "png": "assets/archetypes/arch_desert_v1.png",
-        "desc": "He was first mentioned by Nefertari Vivi in Chapter 155 as his alias \"Mr. 4\". His real name was revealed in the Vivre Card databook.",
+        "desc": "Gã khổng lồ vung chày bóng chày 4 tấn đánh bay đạn bom của chú chó pháo Lassoo tại Alubarna.",
         "rank": "C+",
         "stats": [
           53,
@@ -45224,7 +45442,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "He was first mentioned by Nefertari Vivi in Chapter 155 as his alias \"Mr. 4\". His real name was revealed in the Vivre Card databook.",
+    "bio": "Gã khổng lồ vung chày bóng chày 4 tấn đánh bay đạn bom của chú chó pháo Lassoo tại Alubarna.",
     "rank": "C+",
     "rankGroup": "C",
     "rankMod": "+",
@@ -46685,7 +46903,12 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 129 · Tập 78 (2000) · Đảo Tiền Sử Little Garden",
     "homePlace": "Thung Lũng Quyết Đấu 100 Năm (Đảo Tiền Sử Little Garden)",
     "arcs": [
-      "little_garden"
+      "little_garden",
+      "thriller_bark",
+      "sabaody",
+      "marineford",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate.png",
@@ -47400,7 +47623,9 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 106 · Tập 64 (1999) · Đảo Xương Rồng Whisky Peak",
     "homePlace": "Hội Trường Tiệc Rượu Baroque Works (Đảo Xương Rồng Whisky Peak)",
     "arcs": [
-      "whisky_peak"
+      "whisky_peak",
+      "alabasta",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine.png",
@@ -48872,9 +49097,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "tsurujo_c912_1503",
-    "name": "Tsurujo",
+    "name": "Bà Chủ Quán Trà O-Tsuru (Tsurujo · Vợ Kin'emon)",
     "originalName": "Tsurujo",
-    "epithet": "Nhân vật Canon (Chap 912 · Tập 897 (2018))",
+    "epithet": "Chủ Quán Trà Làng Okobore · Vợ Thủ Lĩnh Kin'emon",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -48883,7 +49108,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "wano",
     "debutLabel": "Chap 912 · Tập 897 (2018) · Wano Quốc & Onigashima",
-    "homePlace": "Vùng Tuyết Ringo (Wano Quốc & Onigashima)",
+    "homePlace": "Làng Okobore & Làng Amigasa (Wano)",
     "arcs": [
       "wano"
     ],
@@ -48895,9 +49120,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 912 · Tập 897 (2018)",
         "arc": "Wano Quốc & Onigashima",
         "bounty": "Nhân vật Canon · Wano Quốc & Onigashima",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Vùng Tuyết Ringo",
+        "power": "Chủ Quán Trà Làng Okobore · Vợ Thủ Lĩnh Kin'emon · Cư trú: Làng Okobore & Làng Amigasa (Wano)",
         "png": "assets/archetypes/arch_samurai.png",
-        "desc": "Her name was revealed in Chapter 913. Her full name was revealed in Chapter 960.",
+        "desc": "Người vợ thủy chung mở quán trà nhỏ ở Làng Okobore chờ Kin'emon suốt 20 năm và nấu cháo chữa bệnh cho O-Tama.",
         "rank": "C",
         "stats": [
           46,
@@ -48909,7 +49134,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Her name was revealed in Chapter 913. Her full name was revealed in Chapter 960.",
+    "bio": "Người vợ thủy chung mở quán trà nhỏ ở Làng Okobore chờ Kin'emon suốt 20 năm và nấu cháo chữa bệnh cho O-Tama.",
     "rank": "C",
     "rankGroup": "C",
     "rankMod": "",
@@ -49270,7 +49495,9 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 655 · Tập 579 (2012) · Đảo Băng Hỏa Punk Hazard",
     "homePlace": "Vùng Đất Lửa (Đảo Băng Hỏa Punk Hazard)",
     "arcs": [
-      "punk_hazard"
+      "punk_hazard",
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_cyber_v1.png",
@@ -49930,7 +50157,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 860 · Tập 828 (2017) · Đảo Bánh Ngọt Totto Land",
     "homePlace": "Lâu Đài Bánh Kem Whole Cake Chateau (Đảo Bánh Ngọt Totto Land)",
     "arcs": [
-      "whole_cake"
+      "whole_cake",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_noble_v2.png",
@@ -54702,9 +54930,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "marianne_c117_895",
-    "name": "Marianne",
+    "name": "Miss Goldenweek (Marianne)",
     "originalName": "Marianne",
-    "epithet": "Nhân vật Canon (Chap 117 · Tập 70 (1999))",
+    "epithet": "Họa Sĩ Thôi Miên Sắc Màu · Baroque Works",
     "role": "SUPPORTING",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
@@ -54713,7 +54941,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "little_garden",
     "debutLabel": "Chap 117 · Tập 70 (1999) · Đảo Tiền Sử Little Garden",
-    "homePlace": "Khu Rừng Tiền Sử Little Garden (Đảo Tiền Sử Little Garden)",
+    "homePlace": "Little Garden → Quán Cà Phê Nhện",
     "arcs": [
       "little_garden"
     ],
@@ -54725,9 +54953,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 117 · Tập 70 (1999)",
         "arc": "Đảo Tiền Sử Little Garden",
         "bounty": "Nhân vật Canon · Đảo Tiền Sử Little Garden",
-        "power": "Hải Tặc & Nhân Vật Phụ · Cư trú: Khu Rừng Tiền Sử Little Garden",
+        "power": "Họa Sĩ Thôi Miên Sắc Màu · Baroque Works · Cư trú: Little Garden → Quán Cà Phê Nhện",
         "png": "assets/archetypes/arch_female_pirate_v1.png",
-        "desc": "Miss Goldenweek (Miss April Fools Day in 4Kids&039; English dub) partnered with Mr. 3, a wax sculptor. She hates work, is a talented painter, and can be seen constantly eating her favorite snack: rice crackers. She also appears younger than",
+        "desc": "Cộng sự nhỏ tuổi của Mr. 3 có khả năng điều khiển cảm xúc đối thủ bằng bảng màu Colors Trap.",
         "rank": "C-",
         "stats": [
           44,
@@ -54739,7 +54967,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Miss Goldenweek (Miss April Fools Day in 4Kids&039; English dub) partnered with Mr. 3, a wax sculptor. She hates work, is a talented painter, and can be seen constantly eating her favorite snack: rice crackers. She also appears younger than",
+    "bio": "Cộng sự nhỏ tuổi của Mr. 3 có khả năng điều khiển cảm xúc đối thủ bằng bảng màu Colors Trap.",
     "rank": "C-",
     "rankGroup": "C",
     "rankMod": "-",
@@ -57300,7 +57528,11 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 4 · Tập 2 (1997) · Làng Foosha & Shells Town",
     "homePlace": "Làng Foosha (Gần Partys Bar) (Làng Foosha & Shells Town)",
     "arcs": [
-      "romance_dawn"
+      "romance_dawn",
+      "water_7",
+      "enies_lobby",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate.png",
@@ -58015,7 +58247,9 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 675 · Tập 601 (2012) · Đảo Băng Hỏa Punk Hazard",
     "homePlace": "Vùng Băng Giá (Đảo Băng Hỏa Punk Hazard)",
     "arcs": [
-      "punk_hazard"
+      "punk_hazard",
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_cyber_v2.png",
@@ -61137,9 +61371,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "nefertari_cobra_c142_1037",
-    "name": "Nefertari Cobra",
+    "name": "Quốc Vương Nefertari Cobra (Vua Alabasta)",
     "originalName": "Nefertari Cobra",
-    "epithet": "Nhân vật Canon (Chap 142 · Tập 91 (2000))",
+    "epithet": "Vua Vương Quốc Sa Mạc Alabasta · Dòng Dõi D.",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -61148,9 +61382,11 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "drum_island",
     "debutLabel": "Chap 142 · Tập 91 (2000) · Đảo Mùa Đông Drum",
-    "homePlace": "Sườn Núi & Lâu Đài Drum (Đảo Mùa Đông Drum)",
+    "homePlace": "Hoàng Cung Alubarna & Mary Geoise",
     "arcs": [
-      "drum_island"
+      "drum_island",
+      "alabasta",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_desert_v2.png",
@@ -61160,9 +61396,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 142 · Tập 91 (2000)",
         "arc": "Đảo Mùa Đông Drum",
         "bounty": "Nhân vật Canon · Đảo Mùa Đông Drum",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Sườn Núi & Lâu Đài Drum",
+        "power": "Vua Vương Quốc Sa Mạc Alabasta · Dòng Dõi D. · Cư trú: Hoàng Cung Alubarna & Mary Geoise",
         "png": "assets/archetypes/arch_desert_v2.png",
-        "desc": "Height: 182 cm (6'0\") Affiliation: Arabasta Kingdom The King of Alabasta and Nefertari Vivi's father. He is very wise and fair, and cares deeply for his kingdom and people.",
+        "desc": "Vị vua anh minh thương dân của Alabasta, người đã dũng cảm chất vấn Ngũ Lão Tinh về Nữ Hoàng Lili và Chữ D. ngay tại Phòng Ngai Vàng Trống.",
         "rank": "C-",
         "stats": [
           38,
@@ -61174,7 +61410,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Height: 182 cm (6'0\") Affiliation: Arabasta Kingdom The King of Alabasta and Nefertari Vivi's father. He is very wise and fair, and cares deeply for his kingdom and people.",
+    "bio": "Vị vua anh minh thương dân của Alabasta, người đã dũng cảm chất vấn Ngũ Lão Tinh về Nữ Hoàng Lili và Chữ D. ngay tại Phòng Ngai Vàng Trống.",
     "rank": "C-",
     "rankGroup": "C",
     "rankMod": "-",
@@ -61590,7 +61826,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 538 · Tập 440 (2009) · Đại Ngục Impel Down",
     "homePlace": "Tầng 5.5 Vương Quốc Newkama Land (Đại Ngục Impel Down)",
     "arcs": [
-      "impel_down"
+      "impel_down",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate_v1.png",
@@ -64107,9 +64344,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "kouzuki_sukiyaki_c911_807",
-    "name": "Kouzuki Sukiyaki",
+    "name": "Kozuki Sukiyaki (Tenguyama Hitetsu)",
     "originalName": "Kouzuki Sukiyaki",
-    "epithet": "Nhân vật Canon (Chap 911 · Tập 894 (2018))",
+    "epithet": "Cựu Shogun Wano · Nghệ Nhân Rèn Kiếm Huyền Thoại",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -64118,7 +64355,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "wano",
     "debutLabel": "Chap 911 · Tập 894 (2018) · Wano Quốc & Onigashima",
-    "homePlace": "Mỏ Tù Udon (Wano Quốc & Onigashima)",
+    "homePlace": "Làng Okobore & Làng Amigasa (Kuri · Wano)",
     "arcs": [
       "wano"
     ],
@@ -64130,9 +64367,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 911 · Tập 894 (2018)",
         "arc": "Wano Quốc & Onigashima",
         "bounty": "Nhân vật Canon · Wano Quốc & Onigashima",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Mỏ Tù Udon",
+        "power": "Cựu Shogun Wano · Nghệ Nhân Rèn Kiếm Huyền Thoại · Cư trú: Làng Okobore & Làng Amigasa (Kuri · Wano)",
         "png": "assets/archetypes/arch_samurai.png",
-        "desc": "He was introduced as Tenguyama Hitetsu in Chapter 912. His real name was first mentioned by Kin'emon in Chapter 920. They were revealed to be the same person in Chapter 1053.",
+        "desc": "Cựu Shogun Wano ẩn danh 20 năm dưới chiếc mặt nạ Tengu nuôi dưỡng O-Tama và cất giữ thanh bảo kiếm Ame no Habakiri cùng bí mật Pluton.",
         "rank": "D+",
         "stats": [
           41,
@@ -64144,7 +64381,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "He was introduced as Tenguyama Hitetsu in Chapter 912. His real name was first mentioned by Kin'emon in Chapter 920. They were revealed to be the same person in Chapter 1053.",
+    "bio": "Cựu Shogun Wano ẩn danh 20 năm dưới chiếc mặt nạ Tengu nuôi dưỡng O-Tama và cất giữ thanh bảo kiếm Ame no Habakiri cùng bí mật Pluton.",
     "rank": "D+",
     "rankGroup": "D",
     "rankMod": "+",
@@ -64877,9 +65114,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "chaka_c155_195",
-    "name": "Chaka",
+    "name": "Hộ Vệ Thần Chó Rừng Chaka",
     "originalName": "Chaka",
-    "epithet": "Nhân vật Canon (Chap 155 · Tập 91 (2000))",
+    "epithet": "Đội Trưởng Cận Vệ Alabasta (Inu Inu: Chó Rừng)",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -64888,9 +65125,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "alabasta",
     "debutLabel": "Chap 155 · Tập 91 (2000) · Vương Quốc Alabasta",
-    "homePlace": "Thành Phố Cảng Nanohana (Vương Quốc Alabasta)",
+    "homePlace": "Hoàng Cung Alubarna (Vương Quốc Alabasta)",
     "arcs": [
-      "alabasta"
+      "alabasta",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_desert.png",
@@ -64900,9 +65138,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 155 · Tập 91 (2000)",
         "arc": "Vương Quốc Alabasta",
         "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Thành Phố Cảng Nanohana",
+        "power": "Đội Trưởng Cận Vệ Alabasta (Inu Inu: Chó Rừng) · Cư trú: Hoàng Cung Alubarna (Vương Quốc Alabasta)",
         "png": "assets/archetypes/arch_desert.png",
-        "desc": "His name was revealed in Chapter 167.",
+        "desc": "Vị Hộ Vệ Thần trung kiên của gia tộc Nefertari luôn chiến đấu bảo vệ Vua Cobra và Công chúa Vivi.",
         "rank": "D+",
         "stats": [
           42,
@@ -64914,7 +65152,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "His name was revealed in Chapter 167.",
+    "bio": "Vị Hộ Vệ Thần trung kiên của gia tộc Nefertari luôn chiến đấu bảo vệ Vua Cobra và Công chúa Vivi.",
     "rank": "D+",
     "rankGroup": "D",
     "rankMod": "+",
@@ -65605,7 +65843,12 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 133 · Tập 80 (2000) · Đảo Mùa Đông Drum",
     "homePlace": "Thị Trấn Cocoa Weed & Gyasta (Đảo Mùa Đông Drum)",
     "arcs": [
-      "drum_island"
+      "drum_island",
+      "thriller_bark",
+      "sabaody",
+      "marineford",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_female_pirate_v1.png",
@@ -65936,7 +66179,8 @@ window.ONEPIECE_CHARACTERS = [
     "homePlace": "Lâu Đài Aurust (Elbaf) · Lodestar",
     "arcs": [
       "elbaf",
-      "lodestar"
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/sommers_briar.png",
@@ -67091,7 +67335,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 222 · Tập 146 (2002) · Đảo Jaya (Mock Town)",
     "homePlace": "Mũi Đất Mont Blanc Cricket (Đảo Jaya (Mock Town))",
     "arcs": [
-      "jaya"
+      "jaya",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine.png",
@@ -68136,7 +68381,13 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 762 · Tập 701 (2014) · Vương Quốc Dressrosa",
     "homePlace": "Cao Nguyên Hoàng Gia (Vương Quốc Dressrosa)",
     "arcs": [
-      "dressrosa"
+      "dressrosa",
+      "sabaody",
+      "marineford",
+      "punk_hazard",
+      "zou",
+      "wano",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_female_pirate_v2.png",
@@ -69168,9 +69419,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "gem_c110_495",
-    "name": "Gem",
+    "name": "Mr. 5 (Gem · Bomu Bomu no Mi)",
     "originalName": "Gem",
-    "epithet": "Nhân vật Canon (Chap 110 · Tập 65 (1999))",
+    "epithet": "Đặc Vụ Cao Cấp Baroque Works",
     "role": "SUPPORTING",
     "faction": "warlord",
     "factionVi": "Thất Vũ Hải & Cross Guild",
@@ -69179,9 +69430,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "whisky_peak",
     "debutLabel": "Chap 110 · Tập 65 (1999) · Đảo Xương Rồng Whisky Peak",
-    "homePlace": "Hội Trường Tiệc Rượu Baroque Works (Đảo Xương Rồng Whisky Peak)",
+    "homePlace": "Whisky Peak → Little Garden",
     "arcs": [
-      "whisky_peak"
+      "whisky_peak",
+      "little_garden"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_female_pirate.png",
@@ -69191,9 +69443,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 110 · Tập 65 (1999)",
         "arc": "Đảo Xương Rồng Whisky Peak",
         "bounty": "Nhân vật Canon · Đảo Xương Rồng Whisky Peak",
-        "power": "Thất Vũ Hải & Cross Guild · Cư trú: Hội Trường Tiệc Rượu Baroque Works",
+        "power": "Đặc Vụ Cao Cấp Baroque Works · Cư trú: Whisky Peak → Little Garden",
         "png": "assets/archetypes/arch_female_pirate.png",
-        "desc": "Height: 197 cm (6'5\") Affiliations: Baroque Works Bounty: Mr. 5 is the lowest-ranked Officer Agent in the Baroque Works along with his partner, [Miss Valentines Day](https://anilist.co/character/5417/Mikita). Like most of the Baroque Works ",
+        "desc": "Đặc vụ số 5 của Baroque Works sở hữu Trái Bom biến mọi bộ phận cơ thể thành thuốc nổ.",
         "rank": "D+",
         "stats": [
           36,
@@ -69205,7 +69457,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Height: 197 cm (6'5\") Affiliations: Baroque Works Bounty: Mr. 5 is the lowest-ranked Officer Agent in the Baroque Works along with his partner, [Miss Valentines Day](https://anilist.co/character/5417/Mikita). Like most of the Baroque Works ",
+    "bio": "Đặc vụ số 5 của Baroque Works sở hữu Trái Bom biến mọi bộ phận cơ thể thành thuốc nổ.",
     "rank": "D+",
     "rankGroup": "D",
     "rankMod": "+",
@@ -72083,9 +72335,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "drophy_c160_404",
-    "name": "Drophy",
+    "name": "Miss Merry Christmas (Drophy)",
     "originalName": "Drophy",
-    "epithet": "Nhân vật Canon (Chap 160 · Tập 103 (2000))",
+    "epithet": "Đặc Vụ Chuột Chũi · Baroque Works",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -72106,9 +72358,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 160 · Tập 103 (2000)",
         "arc": "Vương Quốc Alabasta",
         "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Kinh Đô Alubarna",
+        "power": "Đặc Vụ Chuột Chũi · Baroque Works · Cư trú: Kinh Đô Alubarna (Vương Quốc Alabasta)",
         "png": "assets/archetypes/arch_desert_v2.png",
-        "desc": "Her real name was revealed in Vivre Card.",
+        "desc": "Nữ đặc vụ ăn Trái Zoan Chuột Chũi đào địa đạo dưới lòng đất Alubarna phối hợp cùng Mr. 4.",
         "rank": "D",
         "stats": [
           37,
@@ -72120,7 +72372,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Her real name was revealed in Vivre Card.",
+    "bio": "Nữ đặc vụ ăn Trái Zoan Chuột Chũi đào địa đạo dưới lòng đất Alubarna phối hợp cùng Mr. 4.",
     "rank": "D",
     "rankGroup": "D",
     "rankMod": "",
@@ -72591,7 +72843,11 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 98 · Tập 48 (1999) · Thị Trấn Loguetown",
     "homePlace": "Phố Mua Sắm & Tiệm Vũ Khí (Thị Trấn Loguetown)",
     "arcs": [
-      "loguetown"
+      "loguetown",
+      "water_7",
+      "enies_lobby",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine_v1.png",
@@ -73196,7 +73452,9 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 951 · Tập 951 (2019) · Wano Quốc & Onigashima",
     "homePlace": "Vùng Tuyết Ringo (Wano Quốc & Onigashima)",
     "arcs": [
-      "wano"
+      "wano",
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_samurai_v1.png",
@@ -73306,7 +73564,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 234 · Tập 151 (2002) · Đảo Jaya (Mock Town)",
     "homePlace": "Mũi Đất Mont Blanc Cricket (Đảo Jaya (Mock Town))",
     "arcs": [
-      "jaya"
+      "jaya",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate_v2.png",
@@ -74242,7 +74501,8 @@ window.ONEPIECE_CHARACTERS = [
     "homePlace": "Sảnh Kho Báu ONE PIECE · Laugh Tale",
     "arcs": [
       "fishman_island",
-      "laugh_tale"
+      "laugh_tale",
+      "lodestar"
     ],
     "fullBody": true,
     "png": "assets/evolutions/joy_boy_dawn.png",
@@ -74957,7 +75217,8 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 222 · Tập 146 (2002) · Đảo Jaya (Mock Town)",
     "homePlace": "Thị Trấn Hải Tặc Mock Town (Đảo Jaya (Mock Town))",
     "arcs": [
-      "jaya"
+      "jaya",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate.png",
@@ -75287,7 +75548,13 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 433 (2006) · Đảo Tư Pháp Enies Lobby",
     "homePlace": "Tháp Tư Pháp (Tower of Law) (Đảo Tư Pháp Enies Lobby)",
     "arcs": [
-      "enies_lobby"
+      "enies_lobby",
+      "romance_dawn",
+      "drum_island",
+      "alabasta",
+      "impel_down",
+      "marineford",
+      "wano"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate_v1.png",
@@ -75494,9 +75761,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "tamago_c651_1444",
-    "name": "Tamago",
+    "name": "Nam Tước Tamago (Baron Tamago · Bá Tước Gà Trống)",
     "originalName": "Tamago",
-    "epithet": "Nhân vật Canon (Chap 651 · Tập 570 (2012))",
+    "epithet": "Kỵ Sĩ Chiến Đấu Băng Big Mom",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Vương Quốc Ryugu · Đảo Người Cá",
@@ -75505,9 +75772,10 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "fishman_island",
     "debutLabel": "Chap 651 · Tập 570 (2012) · Đảo Người Cá (Ryugu)",
-    "homePlace": "Quảng Trường Gyoncorde (Đảo Người Cá (Ryugu))",
+    "homePlace": "Lâu Đài Bánh Kem Whole Cake Chateau",
     "arcs": [
-      "fishman_island"
+      "fishman_island",
+      "whole_cake"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_fishman_v1.png",
@@ -75517,9 +75785,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 651 · Tập 570 (2012)",
         "arc": "Đảo Người Cá (Ryugu)",
         "bounty": "Nhân vật Canon · Đảo Người Cá (Ryugu)",
-        "power": "Vương Quốc Ryugu · Đảo Người Cá · Cư trú: Quảng Trường Gyoncorde",
+        "power": "Kỵ Sĩ Chiến Đấu Băng Big Mom · Cư trú: Lâu Đài Bánh Kem Whole Cake Chateau",
         "png": "assets/archetypes/arch_fishman_v1.png",
-        "desc": "Tamago xuất hiện chính thức tại Đảo Người Cá (Ryugu) (Chap 651 · Tập 570 (2012)), sinh sống/hoạt động tại Quảng Trường Gyoncorde.",
+        "desc": "Quý ông chân dài của Băng Big Mom sở hữu Trái Trứng tiến hóa qua 3 hình thái mỗi khi bị chém đôi.",
         "rank": "D-",
         "stats": [
           32,
@@ -75531,7 +75799,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Tamago là nhân vật chính truyện (Canon) xuất hiện lần đầu tại Chap 651 · Tập 570 (2012) ở Đảo Người Cá (Ryugu), sinh sống tại Quảng Trường Gyoncorde.",
+    "bio": "Quý ông chân dài của Băng Big Mom sở hữu Trái Trứng tiến hóa qua 3 hình thái mỗi khi bị chém đôi.",
     "rank": "D-",
     "rankGroup": "D",
     "rankMod": "-",
@@ -75934,9 +76202,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "boodle_c12_140",
-    "name": "Boodle",
+    "name": "Thị Trưởng Boodle (Làng Orange Town)",
     "originalName": "Boodle",
-    "epithet": "Nhân vật Canon (Chap 12 · Tập 6 (1997))",
+    "epithet": "Thị Trưởng Làng Orange Town",
     "role": "SUPPORTING",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
@@ -75945,7 +76213,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "orange_town",
     "debutLabel": "Chap 12 · Tập 6 (1997) · Thị Trấn Cam (Orange Town)",
-    "homePlace": "Trại Rạp Xiếc Băng Buggy (Thị Trấn Cam (Orange Town))",
+    "homePlace": "Nhà Thị Trưởng Boodle (Orange Town)",
     "arcs": [
       "orange_town"
     ],
@@ -75957,9 +76225,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 12 · Tập 6 (1997)",
         "arc": "Thị Trấn Cam (Orange Town)",
         "bounty": "Nhân vật Canon · Thị Trấn Cam (Orange Town)",
-        "power": "Hải Tặc & Nhân Vật Phụ · Cư trú: Trại Rạp Xiếc Băng Buggy",
+        "power": "Thị Trưởng Làng Orange Town · Cư trú: Nhà Thị Trưởng Boodle (Orange Town)",
         "png": "assets/archetypes/arch_pirate_v2.png",
-        "desc": "Boodle xuất hiện chính thức tại Thị Trấn Cam (Orange Town) (Chap 12 · Tập 6 (1997)), sinh sống/hoạt động tại Trại Rạp Xiếc Băng Buggy.",
+        "desc": "Vị thị trưởng già quả cảm đã xây dựng Orange Town suốt 40 năm và dám một mình đứng lên chống lại băng Buggy.",
         "rank": "D-",
         "stats": [
           28,
@@ -75971,7 +76239,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Boodle là nhân vật chính truyện (Canon) xuất hiện lần đầu tại Chap 12 · Tập 6 (1997) ở Thị Trấn Cam (Orange Town), sinh sống tại Trại Rạp Xiếc Băng Buggy.",
+    "bio": "Vị thị trưởng già quả cảm đã xây dựng Orange Town suốt 40 năm và dám một mình đứng lên chống lại băng Buggy.",
     "rank": "D-",
     "rankGroup": "D",
     "rankMod": "-",
@@ -76429,9 +76697,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "zala_c160_1610",
-    "name": "Zala",
+    "name": "Miss Doublefinger (Zala · Toge Toge no Mi)",
     "originalName": "Zala",
-    "epithet": "Nhân vật Canon (Chap 160 · Tập 103 (2000))",
+    "epithet": "Chủ Quán Cà Phê Nhện · Cộng Sự Mr. 1",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -76440,7 +76708,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "alabasta",
     "debutLabel": "Chap 160 · Tập 103 (2000) · Vương Quốc Alabasta",
-    "homePlace": "Ốc Đảo Yuba (Vương Quốc Alabasta)",
+    "homePlace": "Kinh Đô Alubarna (Vương Quốc Alabasta)",
     "arcs": [
       "alabasta"
     ],
@@ -76452,9 +76720,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 160 · Tập 103 (2000)",
         "arc": "Vương Quốc Alabasta",
         "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Ốc Đảo Yuba",
+        "power": "Chủ Quán Cà Phê Nhện · Cộng Sự Mr. 1 · Cư trú: Kinh Đô Alubarna (Vương Quốc Alabasta)",
         "png": "assets/archetypes/arch_desert_v2.png",
-        "desc": "She was first mentioned by Nefertari Vivi in Chapter 155 as her alias \"Miss Doublefinger\". Her real name was revealed in the Vivre Card databook.",
+        "desc": "Nữ sát thủ mạnh nhất Baroque Works và đối thủ đầu tiên bị Nami đánh bại bằng Clima-Tact.",
         "rank": "D-",
         "stats": [
           26,
@@ -76466,7 +76734,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "She was first mentioned by Nefertari Vivi in Chapter 155 as her alias \"Miss Doublefinger\". Her real name was revealed in the Vivre Card databook.",
+    "bio": "Nữ sát thủ mạnh nhất Baroque Works và đối thủ đầu tiên bị Nami đánh bại bằng Clima-Tact.",
     "rank": "D-",
     "rankGroup": "D",
     "rankMod": "-",
@@ -76772,7 +77040,10 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 323 · Tập 230 (2004) · Thủy Đô Water 7",
     "homePlace": "Khu Phố Kênh Đào Water 7 (Thủy Đô Water 7)",
     "arcs": [
-      "water_7"
+      "water_7",
+      "enies_lobby",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate.png",
@@ -76827,7 +77098,12 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 1 (2006) · Làng Foosha & Shells Town",
     "homePlace": "Làng Foosha (Gần Partys Bar) (Làng Foosha & Shells Town)",
     "arcs": [
-      "romance_dawn"
+      "romance_dawn",
+      "thriller_bark",
+      "sabaody",
+      "marineford",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_female_pirate.png",
@@ -77763,7 +78039,8 @@ window.ONEPIECE_CHARACTERS = [
     "homePlace": "Chiến Hạm Đen Tuyền · Vực Xoáy Lodestar",
     "arcs": [
       "wano",
-      "lodestar"
+      "lodestar",
+      "laugh_tale"
     ],
     "fullBody": true,
     "png": "assets/evolutions/hinokizu_flame.png",
@@ -78863,7 +79140,11 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 109 · Tập 65 (1999) · Đảo Xương Rồng Whisky Peak",
     "homePlace": "Hội Trường Tiệc Rượu Baroque Works (Đảo Xương Rồng Whisky Peak)",
     "arcs": [
-      "whisky_peak"
+      "whisky_peak",
+      "little_garden",
+      "drum_island",
+      "alabasta",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_cyber_v1.png",
@@ -78905,9 +79186,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "toko_c927_1472",
-    "name": "Toko",
+    "name": "Cô Bé O-Toko (Con Gái Lãnh Chúa Yasuie)",
     "originalName": "Toko",
-    "epithet": "Nhân vật Canon (Chap 927 · Tập 920 (2018))",
+    "epithet": "Thị Nữ Nhí Hoa Đô · Cư Dân Làng Ebisu",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -78916,7 +79197,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "wano",
     "debutLabel": "Chap 927 · Tập 920 (2018) · Wano Quốc & Onigashima",
-    "homePlace": "Mỏ Tù Udon (Wano Quốc & Onigashima)",
+    "homePlace": "Hoa Đô & Làng Okobore (Wano)",
     "arcs": [
       "wano"
     ],
@@ -78928,9 +79209,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 927 · Tập 920 (2018)",
         "arc": "Wano Quốc & Onigashima",
         "bounty": "Nhân vật Canon · Wano Quốc & Onigashima",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Mỏ Tù Udon",
+        "power": "Thị Nữ Nhí Hoa Đô · Cư Dân Làng Ebisu · Cư trú: Hoa Đô & Làng Okobore (Wano)",
         "png": "assets/archetypes/arch_samurai_v2.png",
-        "desc": "Height: 89 cm (2'11\") Affiliations: Occupations: Kamuro Toko is a little girl who lives in the Flower Capital of Wano Country and works as a kamuro for the courtesan [Komurasaki](https://anilist.co/character/131435/Komurasaki).",
+        "desc": "Cô bé luôn mỉm cười vì ăn nhầm Trái SMILE lỗi ở Làng Ebisu, con gái yêu thương của Lãnh chúa Yasuie.",
         "rank": "D-",
         "stats": [
           21,
@@ -78942,7 +79223,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Height: 89 cm (2'11\") Affiliations: Occupations: Kamuro Toko is a little girl who lives in the Flower Capital of Wano Country and works as a kamuro for the courtesan [Komurasaki](https://anilist.co/character/131435/Komurasaki).",
+    "bio": "Cô bé luôn mỉm cười vì ăn nhầm Trái SMILE lỗi ở Làng Ebisu, con gái yêu thương của Lãnh chúa Yasuie.",
     "rank": "D-",
     "rankGroup": "D",
     "rankMod": "-",
@@ -79743,7 +80024,9 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 711 · Tập 641 (2013) · Vương Quốc Dressrosa",
     "homePlace": "Cao Nguyên Hoàng Gia (Vương Quốc Dressrosa)",
     "arcs": [
-      "dressrosa"
+      "dressrosa",
+      "alabasta",
+      "levely"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate.png",
@@ -82590,9 +82873,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "koza_c163_810",
-    "name": "Koza",
+    "name": "Kohza (Koza · Thủ Lĩnh Quân Nổi Dậy Alabasta)",
     "originalName": "Koza",
-    "epithet": "Nhân vật Canon (Chap 163 · Tập 93 (2000))",
+    "epithet": "Thủ Lĩnh Quân Nổi Dậy · Bộ Trưởng Môi Trường Alabasta",
     "role": "SUPPORTING",
     "faction": "ally",
     "factionVi": "Đồng Minh & Vương Quốc",
@@ -82601,7 +82884,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "alabasta",
     "debutLabel": "Chap 163 · Tập 93 (2000) · Vương Quốc Alabasta",
-    "homePlace": "Ốc Đảo Yuba (Vương Quốc Alabasta)",
+    "homePlace": "Kinh Đô Alubarna & Ốc Đảo Yuba",
     "arcs": [
       "alabasta"
     ],
@@ -82613,9 +82896,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 163 · Tập 93 (2000)",
         "arc": "Vương Quốc Alabasta",
         "bounty": "Nhân vật Canon · Vương Quốc Alabasta",
-        "power": "Đồng Minh & Vương Quốc · Cư trú: Ốc Đảo Yuba",
+        "power": "Thủ Lĩnh Quân Nổi Dậy · Bộ Trưởng Môi Trường Alabasta · Cư trú: Kinh Đô Alubarna & Ốc Đảo Yuba",
         "png": "assets/archetypes/arch_desert.png",
-        "desc": "Koza xuất hiện chính thức tại Vương Quốc Alabasta (Chap 163 · Tập 93 (2000)), sinh sống/hoạt động tại Ốc Đảo Yuba.",
+        "desc": "Bạn thuở nhỏ của Công chúa Vivi và con trai ông Toto, người đã liều mình giương cờ trắng giữa chiến trường Alubarna để chấm dứt nội chiến.",
         "rank": "E",
         "stats": [
           22,
@@ -82627,7 +82910,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Koza là nhân vật chính truyện (Canon) xuất hiện lần đầu tại Chap 163 · Tập 93 (2000) ở Vương Quốc Alabasta, sinh sống tại Ốc Đảo Yuba.",
+    "bio": "Bạn thuở nhỏ của Công chúa Vivi và con trai ông Toto, người đã liều mình giương cờ trắng giữa chiến trường Alubarna để chấm dứt nội chiến.",
     "rank": "E",
     "rankGroup": "E",
     "rankMod": "",
@@ -82755,9 +83038,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "hiriluk_c140_606",
-    "name": "Hiriluk",
+    "name": "Bác Sĩ Hiriluk (Dr. Hiriluk · Hoa Anh Đào Drum)",
     "originalName": "Hiriluk",
-    "epithet": "Nhân vật Canon (Chap 140 · Tập 85 (2000))",
+    "epithet": "Người Cha Tinh Thần Của Chopper",
     "role": "SUPPORTING",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
@@ -82766,7 +83049,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "drum_island",
     "debutLabel": "Chap 140 · Tập 85 (2000) · Đảo Mùa Đông Drum",
-    "homePlace": "Làng Bighorn (Cảng Tuyết) (Đảo Mùa Đông Drum)",
+    "homePlace": "Lâu Đài Drum & Làng Bighorn",
     "arcs": [
       "drum_island"
     ],
@@ -82778,9 +83061,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 140 · Tập 85 (2000)",
         "arc": "Đảo Mùa Đông Drum",
         "bounty": "Nhân vật Canon · Đảo Mùa Đông Drum",
-        "power": "Hải Tặc & Nhân Vật Phụ · Cư trú: Làng Bighorn (Cảng Tuyết)",
+        "power": "Người Cha Tinh Thần Của Chopper · Cư trú: Lâu Đài Drum & Làng Bighorn",
         "png": "assets/archetypes/arch_pirate.png",
-        "desc": "Hiriluk xuất hiện chính thức tại Đảo Mùa Đông Drum (Chap 140 · Tập 85 (2000)), sinh sống/hoạt động tại Làng Bighorn (Cảng Tuyết).",
+        "desc": "Vị bác sĩ lang băm vĩ đại đã nuôi dưỡng Chopper và dành 30 năm tạo ra hoa anh đào nở giữa mùa đông Vương quốc Drum.",
         "rank": "E",
         "stats": [
           24,
@@ -82792,7 +83075,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Hiriluk là nhân vật chính truyện (Canon) xuất hiện lần đầu tại Chap 140 · Tập 85 (2000) ở Đảo Mùa Đông Drum, sinh sống tại Làng Bighorn (Cảng Tuyết).",
+    "bio": "Vị bác sĩ lang băm vĩ đại đã nuôi dưỡng Chopper và dành 30 năm tạo ra hoa anh đào nở giữa mùa đông Vương quốc Drum.",
     "rank": "E",
     "rankGroup": "E",
     "rankMod": "",
@@ -83098,7 +83381,12 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 951 · Tập 951 (2019) · Wano Quốc & Onigashima",
     "homePlace": "Đảo Quỷ Onigashima (Wano Quốc & Onigashima)",
     "arcs": [
-      "wano"
+      "wano",
+      "thriller_bark",
+      "sabaody",
+      "marineford",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_samurai.png",
@@ -85133,7 +85421,12 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 1 (2009) · Làng Foosha & Shells Town",
     "homePlace": "Làng Foosha (Gần Partys Bar) (Làng Foosha & Shells Town)",
     "arcs": [
-      "romance_dawn"
+      "romance_dawn",
+      "thriller_bark",
+      "sabaody",
+      "marineford",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate.png",
@@ -85188,7 +85481,10 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 3 · Tập 2 (1997) · Làng Foosha & Shells Town",
     "homePlace": "Núi Colubo (Khu Rừng Dadan) (Làng Foosha & Shells Town)",
     "arcs": [
-      "romance_dawn"
+      "romance_dawn",
+      "water_7",
+      "marineford",
+      "hachinosu_winner"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_marine_v1.png",
@@ -86440,9 +86736,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "onimaru_c936_1091",
-    "name": "Onimaru",
+    "name": "Gyukimaru / Cáo Thần Onimaru",
     "originalName": "Onimaru",
-    "epithet": "Nhân vật Canon (Chap 936 · Tập 932 (2019))",
+    "epithet": "Linh Cáo Hộ Kiếm Cầu Oihagi (Ringo)",
     "role": "SUPPORTING",
     "faction": "yonko",
     "factionVi": "Các Băng Tứ Hoàng",
@@ -86451,7 +86747,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "wano",
     "debutLabel": "Chap 936 · Tập 932 (2019) · Wano Quốc & Onigashima",
-    "homePlace": "Làng Okobore & Amigasa (Kuri) (Wano Quốc & Onigashima)",
+    "homePlace": "Cầu Oihagi (Wano Quốc)",
     "arcs": [
       "wano"
     ],
@@ -86463,9 +86759,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 936 · Tập 932 (2019)",
         "arc": "Wano Quốc & Onigashima",
         "bounty": "Nhân vật Canon · Wano Quốc & Onigashima",
-        "power": "Các Băng Tứ Hoàng · Cư trú: Làng Okobore & Amigasa (Kuri)",
+        "power": "Linh Cáo Hộ Kiếm Cầu Oihagi (Ringo) · Cư trú: Cầu Oihagi (Wano Quốc)",
         "png": "assets/archetypes/arch_samurai_v2.png",
-        "desc": "Onimaru is a komagitsune who was once the companion of the late daimyo of Ringo, Shimotsuki Ushimaru. After the death of his master, he joined forces with Kawamatsu in collecting weapons for the final battle against Kaidou and protecting th",
+        "desc": "Chú cáo trắng trung thành của Lãnh chúa Ushimaru, hóa dạng tăng lữ Onyudo thu gom hàng nghìn thanh kiếm cho trận Onigashima.",
         "rank": "F+",
         "stats": [
           25,
@@ -86477,7 +86773,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "Onimaru is a komagitsune who was once the companion of the late daimyo of Ringo, Shimotsuki Ushimaru. After the death of his master, he joined forces with Kawamatsu in collecting weapons for the final battle against Kaidou and protecting th",
+    "bio": "Chú cáo trắng trung thành của Lãnh chúa Ushimaru, hóa dạng tăng lữ Onyudo thu gom hàng nghìn thanh kiếm cho trận Onigashima.",
     "rank": "F+",
     "rankGroup": "F",
     "rankMod": "+",
@@ -87498,7 +87794,12 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 929 · Tập 922 (2019) · Wano Quốc & Onigashima",
     "homePlace": "Vùng Tuyết Ringo (Wano Quốc & Onigashima)",
     "arcs": [
-      "wano"
+      "wano",
+      "thriller_bark",
+      "sabaody",
+      "marineford",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_samurai_v2.png",
@@ -88035,9 +88336,9 @@ window.ONEPIECE_CHARACTERS = [
   },
   {
     "key": "bell_m_re_c77_95",
-    "name": "Bell-mère",
+    "name": "Bell-mère (Mẹ Nuôi Nami & Nojiko)",
     "originalName": "Bell-mère",
-    "epithet": "Nhân vật Canon (Chap 77 · Tập 32 (1999))",
+    "epithet": "Cựu Nữ Hải Quân · Mẹ Nuôi Nami & Nojiko",
     "role": "SUPPORTING",
     "faction": "villain",
     "factionVi": "Hải Tặc & Nhân Vật Phụ",
@@ -88046,7 +88347,7 @@ window.ONEPIECE_CHARACTERS = [
     "haki": "—",
     "debutArc": "arlong_park",
     "debutLabel": "Chap 77 · Tập 32 (1999) · Đảo Conomi & Làng Cocoyasi",
-    "homePlace": "Pháo Đài Arlong Park (Đảo Conomi & Làng Cocoyasi)",
+    "homePlace": "Vườn Quýt Nhà Bell-mère (Làng Cocoyasi)",
     "arcs": [
       "arlong_park"
     ],
@@ -88058,9 +88359,9 @@ window.ONEPIECE_CHARACTERS = [
         "stage": "Hồ Sơ Toàn Thân PNG · Chap 77 · Tập 32 (1999)",
         "arc": "Đảo Conomi & Làng Cocoyasi",
         "bounty": "Nhân vật Canon · Đảo Conomi & Làng Cocoyasi",
-        "power": "Hải Tặc & Nhân Vật Phụ · Cư trú: Pháo Đài Arlong Park",
+        "power": "Cựu Nữ Hải Quân · Mẹ Nuôi Nami & Nojiko · Cư trú: Vườn Quýt Nhà Bell-mère (Làng Cocoyasi)",
         "png": "assets/archetypes/arch_female_pirate_v2.png",
-        "desc": "She was first mentioned by Nami in Chapter 50.",
+        "desc": "Cựu nữ lính Hải Quân nhận nuôi hai bé mồ côi Nami và Nojiko. Bà đã dùng cả tính mạng mình để bảo vệ danh phận hai đứa con gái trước họng súng của Arlong.",
         "rank": "F+",
         "stats": [
           12,
@@ -88072,7 +88373,7 @@ window.ONEPIECE_CHARACTERS = [
         ]
       }
     ],
-    "bio": "She was first mentioned by Nami in Chapter 50.",
+    "bio": "Cựu nữ lính Hải Quân nhận nuôi hai bé mồ côi Nami và Nojiko. Bà đã dùng cả tính mạng mình để bảo vệ danh phận hai đứa con gái trước họng súng của Arlong.",
     "rank": "F+",
     "rankGroup": "F",
     "rankMod": "+",
@@ -89038,7 +89339,12 @@ window.ONEPIECE_CHARACTERS = [
     "debutLabel": "Chap 1 (2012) · Làng Foosha & Shells Town",
     "homePlace": "Núi Colubo (Khu Rừng Dadan) (Làng Foosha & Shells Town)",
     "arcs": [
-      "romance_dawn"
+      "romance_dawn",
+      "thriller_bark",
+      "sabaody",
+      "marineford",
+      "levely",
+      "egghead"
     ],
     "fullBody": true,
     "png": "assets/archetypes/arch_pirate_v1.png",
@@ -89242,5 +89548,1280 @@ window.ONEPIECE_CHARACTERS = [
       5
     ],
     "powerScore": 7
+  },
+  {
+    "key": "koshiro_shimotsuki",
+    "name": "Sư Phụ Shimotsuki Koshiro",
+    "originalName": "Koshiro",
+    "epithet": "Chủ Võ Đường Isshin · Thầy Của Zoro & Kuina",
+    "role": "FEATURED",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Võ Đường Làng Shimotsuki",
+    "devilFruit": "Không",
+    "haki": "Kiếm Đạo Thượng Thừa",
+    "debutArc": "romance_dawn",
+    "debutLabel": "Chap 5 · Làng Shimotsuki",
+    "homePlace": "Võ Đường Isshin (East Blue)",
+    "arcs": [
+      "romance_dawn",
+      "wano"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_samurai.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 5",
+        "arc": "Chap 5 · Làng Shimotsuki",
+        "bounty": "Võ Đường Làng Shimotsuki",
+        "power": "Chủ Võ Đường Isshin · Thầy Của Zoro & Kuina · Cư trú: Võ Đường Isshin (East Blue)",
+        "png": "assets/archetypes/arch_samurai.png",
+        "desc": "Con trai thợ rèn huyền thoại Shimotsuki Kozaburo từ Wano Quốc, người truyền dạy kiếm đạo 'chém được sắt và không chém tờ giấy' cho Roronoa Zoro và trao lại bảo kiếm Wado Ichimonji.",
+        "rank": "A-",
+        "stats": [
+          55,
+          57,
+          62,
+          51,
+          64,
+          61
+        ]
+      }
+    ],
+    "bio": "Con trai thợ rèn huyền thoại Shimotsuki Kozaburo từ Wano Quốc, người truyền dạy kiếm đạo 'chém được sắt và không chém tờ giấy' cho Roronoa Zoro và trao lại bảo kiếm Wado Ichimonji.",
+    "rank": "A-",
+    "rankGroup": "A",
+    "rankMod": "-",
+    "rankOrder": 14,
+    "fx": "wind",
+    "stats": [
+      55,
+      57,
+      62,
+      51,
+      64,
+      61
+    ],
+    "powerScore": 57
+  },
+  {
+    "key": "daddy_masterson",
+    "name": "Daddy Masterson (Daddy The Father)",
+    "originalName": "Daddy Masterson",
+    "epithet": "Xạ Thủ Thợ Săn Tiền Thưởng Loguetown",
+    "role": "SUPPORTING",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Cựu Thiếu Úy Hải Quân",
+    "devilFruit": "Không",
+    "haki": "Xạ thủ bậc thầy",
+    "debutArc": "loguetown",
+    "debutLabel": "Tập 50 · Loguetown",
+    "homePlace": "Quảng Trường Loguetown",
+    "arcs": [
+      "loguetown"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_marine.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Tập 50",
+        "arc": "Tập 50 · Loguetown",
+        "bounty": "Cựu Thiếu Úy Hải Quân",
+        "power": "Xạ Thủ Thợ Săn Tiền Thưởng Loguetown · Cư trú: Quảng Trường Loguetown",
+        "png": "assets/archetypes/arch_marine.png",
+        "desc": "Xạ thủ từng thách đấu Yasopp tại Loguetown và giúp Usopp nhận ra lòng dũng cảm thật sự của một chiến binh biển cả.",
+        "rank": "C+",
+        "stats": [
+          43,
+          45,
+          50,
+          39,
+          47,
+          49
+        ]
+      }
+    ],
+    "bio": "Xạ thủ từng thách đấu Yasopp tại Loguetown và giúp Usopp nhận ra lòng dũng cảm thật sự của một chiến binh biển cả.",
+    "rank": "C+",
+    "rankGroup": "C",
+    "rankMod": "+",
+    "rankOrder": 18,
+    "fx": "wind",
+    "stats": [
+      43,
+      45,
+      50,
+      39,
+      47,
+      49
+    ],
+    "powerScore": 45
+  },
+  {
+    "key": "south_bird_jaya",
+    "name": "Chim Phương Nam (South Bird)",
+    "originalName": "South Bird",
+    "epithet": "Sinh Vật La Bàn Rừng Đảo Jaya",
+    "role": "SUPPORTING",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Sinh Vật Quý Hiếm Đảo Jaya",
+    "devilFruit": "Không",
+    "haki": "—",
+    "debutArc": "jaya",
+    "debutLabel": "Chap 230 · Rừng Đảo Jaya",
+    "homePlace": "Rừng Jaya & Nhà Mont Blanc Cricket",
+    "arcs": [
+      "jaya"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_skypiea_v2.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 230",
+        "arc": "Chap 230 · Rừng Đảo Jaya",
+        "bounty": "Sinh Vật Quý Hiếm Đảo Jaya",
+        "power": "Sinh Vật La Bàn Rừng Đảo Jaya · Cư trú: Rừng Jaya & Nhà Mont Blanc Cricket",
+        "png": "assets/archetypes/arch_skypiea_v2.png",
+        "desc": "Loài chim kỳ lạ ở Jaya có cái đầu luôn xoay chuẩn xác về hướng Nam, giúp Băng Mũ Rơm định vị chuẩn cột nước Knock Up Stream bay lên Đảo Trên Trời.",
+        "rank": "F+",
+        "stats": [
+          16,
+          18,
+          10,
+          12,
+          20,
+          22
+        ]
+      }
+    ],
+    "bio": "Loài chim kỳ lạ ở Jaya có cái đầu luôn xoay chuẩn xác về hướng Nam, giúp Băng Mũ Rơm định vị chuẩn cột nước Knock Up Stream bay lên Đảo Trên Trời.",
+    "rank": "F+",
+    "rankGroup": "F",
+    "rankMod": "+",
+    "rankOrder": 27,
+    "fx": "wind",
+    "stats": [
+      16,
+      18,
+      10,
+      12,
+      20,
+      22
+    ],
+    "powerScore": 18
+  },
+  {
+    "key": "t_bone_marine",
+    "name": "Phó Đô Đốc T-Bone (Người Chặt Tàu)",
+    "originalName": "T-Bone",
+    "epithet": "Kiếm Sĩ Hải Quân Chính Trực Nhất Thế Giới",
+    "role": "FEATURED",
+    "faction": "marine",
+    "factionVi": "Hải Quân & Chính Phủ Thế Giới",
+    "bounty": "Thương Dân Hơn Bản Thân · SWORD/HQ",
+    "devilFruit": "Không",
+    "haki": "Haki Vũ Trang & Quan Sát",
+    "debutArc": "enies_lobby",
+    "debutLabel": "Chap 367 · Tàu Hỏa Biển Puffing Tom",
+    "homePlace": "Ga Blue Station → Enies Lobby",
+    "arcs": [
+      "water_7",
+      "enies_lobby",
+      "marineford"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_marine.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 367",
+        "arc": "Chap 367 · Tàu Hỏa Biển Puffing Tom",
+        "bounty": "Thương Dân Hơn Bản Thân · SWORD/HQ",
+        "power": "Kiếm Sĩ Hải Quân Chính Trực Nhất Thế Giới · Cư trú: Ga Blue Station → Enies Lobby",
+        "png": "assets/archetypes/arch_marine.png",
+        "desc": "Vị sĩ quan Hải Quân nổi tiếng vì sẵn sàng xé áo choàng băng vết xước cho binh lính và làm 100 việc thiện mỗi ngày; từng giao đấu kiếm đạo đầy danh dự với Zoro trên Tàu Hỏa Biển.",
+        "rank": "B+",
+        "stats": [
+          52,
+          58,
+          59,
+          48,
+          61,
+          54
+        ]
+      }
+    ],
+    "bio": "Vị sĩ quan Hải Quân nổi tiếng vì sẵn sàng xé áo choàng băng vết xước cho binh lính và làm 100 việc thiện mỗi ngày; từng giao đấu kiếm đạo đầy danh dự với Zoro trên Tàu Hỏa Biển.",
+    "rank": "B+",
+    "rankGroup": "B",
+    "rankMod": "+",
+    "rankOrder": 15,
+    "fx": "wind",
+    "stats": [
+      52,
+      58,
+      59,
+      48,
+      61,
+      54
+    ],
+    "powerScore": 54
+  },
+  {
+    "key": "baskerville_el",
+    "name": "Thẩm Phán Ba Đầu Baskerville",
+    "originalName": "Baskerville",
+    "epithet": "Chánh Án Tòa Án Enies Lobby",
+    "role": "SUPPORTING",
+    "faction": "marine",
+    "factionVi": "Hải Quân & Chính Phủ Thế Giới",
+    "bounty": "Chánh Án Chính Phủ Thế Giới",
+    "devilFruit": "Không (3 anh em ghép vai)",
+    "haki": "—",
+    "debutArc": "enies_lobby",
+    "debutLabel": "Chap 379 · Tòa Án Enies Lobby",
+    "homePlace": "Tòa Án Tối Cao Enies Lobby",
+    "arcs": [
+      "enies_lobby"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_noble_v1.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 379",
+        "arc": "Chap 379 · Tòa Án Enies Lobby",
+        "bounty": "Chánh Án Chính Phủ Thế Giới",
+        "power": "Chánh Án Tòa Án Enies Lobby · Cư trú: Tòa Án Tối Cao Enies Lobby",
+        "png": "assets/archetypes/arch_noble_v1.png",
+        "desc": "Bộ ba anh em Bas, Kerville và Công Chúa đứng ghép thành vị thẩm phán 'ba đầu' nổi tiếng của Tòa Án Đảo Tư Pháp Enies Lobby.",
+        "rank": "C+",
+        "stats": [
+          43,
+          49,
+          37,
+          51,
+          47,
+          45
+        ]
+      }
+    ],
+    "bio": "Bộ ba anh em Bas, Kerville và Công Chúa đứng ghép thành vị thẩm phán 'ba đầu' nổi tiếng của Tòa Án Đảo Tư Pháp Enies Lobby.",
+    "rank": "C+",
+    "rankGroup": "C",
+    "rankMod": "+",
+    "rankOrder": 18,
+    "fx": "wind",
+    "stats": [
+      43,
+      49,
+      37,
+      51,
+      47,
+      45
+    ],
+    "powerScore": 45
+  },
+  {
+    "key": "risky_brothers",
+    "name": "Anh Em Sóc Risky (Băng Rolling)",
+    "originalName": "Risky Brothers",
+    "epithet": "Thuyền Viên Băng Rolling Của Lola",
+    "role": "SUPPORTING",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Nạn Nhân Mất Bóng Thriller Bark",
+    "devilFruit": "Không",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Chap 475 · Rừng Thriller Bark",
+    "homePlace": "Khu Rừng & Nghĩa Trang Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 475",
+        "arc": "Chap 475 · Rừng Thriller Bark",
+        "bounty": "Nạn Nhân Mất Bóng Thriller Bark",
+        "power": "Thuyền Viên Băng Rolling Của Lola · Cư trú: Khu Rừng & Nghĩa Trang Thriller Bark",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Hai anh em thuyền viên trung thành của thuyền trưởng Lola đã giúp Luffy nạp 100 chiếc bóng tạo nên Nightmare Luffy đánh bại Oars.",
+        "rank": "D+",
+        "stats": [
+          34,
+          36,
+          28,
+          30,
+          38,
+          40
+        ]
+      }
+    ],
+    "bio": "Hai anh em thuyền viên trung thành của thuyền trưởng Lola đã giúp Luffy nạp 100 chiếc bóng tạo nên Nightmare Luffy đánh bại Oars.",
+    "rank": "D+",
+    "rankGroup": "D",
+    "rankMod": "+",
+    "rankOrder": 21,
+    "fx": "shadow",
+    "stats": [
+      34,
+      36,
+      28,
+      30,
+      38,
+      40
+    ],
+    "powerScore": 36
+  },
+  {
+    "key": "captain_john",
+    "name": "Thuyền Trưởng John (Cựu Băng Rocks)",
+    "originalName": "Captain John",
+    "epithet": "Cựu Hải Tặc Băng Rocks · Kho Báu Huyền Thoại",
+    "role": "FEATURED",
+    "faction": "villain",
+    "factionVi": "Phản Diện & Thế Lực Đối Địch",
+    "bounty": "Huyền Thoại Kho Báu (Buggy Truy Tìm)",
+    "devilFruit": "Không",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Chap 450 · Thriller Bark (Zombie Tướng Quân)",
+    "homePlace": "Lâu Đài Chính Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_pirate_v1.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 450",
+        "arc": "Chap 450 · Thriller Bark (Zombie Tướng Quân)",
+        "bounty": "Huyền Thoại Kho Báu (Buggy Truy Tìm)",
+        "power": "Cựu Hải Tặc Băng Rocks · Kho Báu Huyền Thoại · Cư trú: Lâu Đài Chính Thriller Bark",
+        "png": "assets/archetypes/arch_pirate_v1.png",
+        "desc": "Cựu thành viên khét tiếng của Băng Hải Tặc Rocks năm xưa, kẻ giấu kho báu khổng lồ mà Buggy săn lùng bằng chiếc vòng tay đánh dấu.",
+        "rank": "A-",
+        "stats": [
+          55,
+          57,
+          49,
+          51,
+          64,
+          57
+        ]
+      }
+    ],
+    "bio": "Cựu thành viên khét tiếng của Băng Hải Tặc Rocks năm xưa, kẻ giấu kho báu khổng lồ mà Buggy săn lùng bằng chiếc vòng tay đánh dấu.",
+    "rank": "A-",
+    "rankGroup": "A",
+    "rankMod": "-",
+    "rankOrder": 14,
+    "fx": "shadow",
+    "stats": [
+      55,
+      57,
+      49,
+      51,
+      64,
+      57
+    ],
+    "powerScore": 57
+  },
+  {
+    "key": "brownbeard_ph",
+    "name": "Râu Nâu (Chadros Higelyges · Brownbeard)",
+    "originalName": "Brownbeard",
+    "epithet": "Cựu Hải Tặc Tân Thế Giới · Đội Trưởng Tuần Tra Punk Hazard",
+    "role": "SUPPORTING",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "80,060,000 Belly",
+    "devilFruit": "Không (Nhân mã cá sấu do Law ghép)",
+    "haki": "—",
+    "debutArc": "punk_hazard",
+    "debutLabel": "Chap 581 → 660 · Punk Hazard",
+    "homePlace": "Phòng Thí Nghiệm Caesar (Punk Hazard)",
+    "arcs": [
+      "punk_hazard"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_pirate_v1.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 581 → 660",
+        "arc": "Chap 581 → 660 · Punk Hazard",
+        "bounty": "80,060,000 Belly",
+        "power": "Cựu Hải Tặc Tân Thế Giới · Đội Trưởng Tuần Tra Punk Hazard · Cư trú: Phòng Thí Nghiệm Caesar (Punk Hazard)",
+        "png": "assets/archetypes/arch_pirate_v1.png",
+        "desc": "Từng bị Caesar Clown lừa làm chuột bạch, sau khi biết bộ mặt thật của Caesar đã hết lòng chở nhóm Luffy & giải cứu bọn trẻ bị thí nghiệm.",
+        "rank": "C+",
+        "stats": [
+          43,
+          45,
+          37,
+          51,
+          47,
+          49
+        ]
+      }
+    ],
+    "bio": "Từng bị Caesar Clown lừa làm chuột bạch, sau khi biết bộ mặt thật của Caesar đã hết lòng chở nhóm Luffy & giải cứu bọn trẻ bị thí nghiệm.",
+    "rank": "C+",
+    "rankGroup": "C",
+    "rankMod": "+",
+    "rankOrder": 18,
+    "fx": "ice",
+    "stats": [
+      43,
+      45,
+      37,
+      51,
+      47,
+      49
+    ],
+    "powerScore": 45
+  },
+  {
+    "key": "sicilian_zou",
+    "name": "Sicilian (Thủ Lĩnh Ba Chàng Ngự Lâm Inuarashi)",
+    "originalName": "Sicilian",
+    "epithet": "Đội Trưởng Hộ Vệ Ngày · Tộc Sư Tử Mink",
+    "role": "FEATURED",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Chiến Binh Tinh Nhuệ Công Quốc Mokomo",
+    "devilFruit": "Không (Electro & Sulong)",
+    "haki": "Electro · Sulong",
+    "debutArc": "zou",
+    "debutLabel": "Chap 809 · Đảo Voi Zou",
+    "homePlace": "Thành Phố Claw (Zou) → Onigashima",
+    "arcs": [
+      "zou",
+      "wano"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_mink.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 809",
+        "arc": "Chap 809 · Đảo Voi Zou",
+        "bounty": "Chiến Binh Tinh Nhuệ Công Quốc Mokomo",
+        "power": "Đội Trưởng Hộ Vệ Ngày · Tộc Sư Tử Mink · Cư trú: Thành Phố Claw (Zou) → Onigashima",
+        "png": "assets/archetypes/arch_mink.png",
+        "desc": "Chiến binh sư tử dũng mãnh đứng đầu Đội Ngự Lâm của Vua Ngày Inuarashi, dẫn đầu đội quân Mink hóa dạng Sulong trong trận tập kích Onigashima.",
+        "rank": "A-",
+        "stats": [
+          55,
+          57,
+          62,
+          63,
+          64,
+          61
+        ]
+      }
+    ],
+    "bio": "Chiến binh sư tử dũng mãnh đứng đầu Đội Ngự Lâm của Vua Ngày Inuarashi, dẫn đầu đội quân Mink hóa dạng Sulong trong trận tập kích Onigashima.",
+    "rank": "A-",
+    "rankGroup": "A",
+    "rankMod": "-",
+    "rankOrder": 14,
+    "fx": "lightning",
+    "stats": [
+      55,
+      57,
+      62,
+      63,
+      64,
+      61
+    ],
+    "powerScore": 57
+  },
+  {
+    "key": "du_feld",
+    "name": "Du Feld (Thần Tài Thế Giới Ngầm)",
+    "originalName": "Du Feld",
+    "epithet": "Trùm Cho Vay Thế Giới Ngầm · Khách Tiệc Trà",
+    "role": "SUPPORTING",
+    "faction": "villain",
+    "factionVi": "Phản Diện & Thế Lực Đối Địch",
+    "bounty": "Hoàng Đế Thế Giới Ngầm",
+    "devilFruit": "Không",
+    "haki": "—",
+    "debutArc": "whole_cake",
+    "debutLabel": "Chap 860 · Tiệc Trà Whole Cake",
+    "homePlace": "Lâu Đài Bánh Kem Whole Cake Chateau",
+    "arcs": [
+      "whole_cake"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_noble.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 860",
+        "arc": "Chap 860 · Tiệc Trà Whole Cake",
+        "bounty": "Hoàng Đế Thế Giới Ngầm",
+        "power": "Trùm Cho Vay Thế Giới Ngầm · Khách Tiệc Trà · Cư trú: Lâu Đài Bánh Kem Whole Cake Chateau",
+        "png": "assets/archetypes/arch_noble.png",
+        "desc": "Nhà tài trợ bí mật của nhóm khoa học MADS năm xưa, kẻ đã lén mở chiếc Hộp Kho Báu Tamate khiến cả Lâu Đài Bánh Kem phát nổ sụp đổ.",
+        "rank": "D+",
+        "stats": [
+          34,
+          36,
+          28,
+          30,
+          38,
+          36
+        ]
+      }
+    ],
+    "bio": "Nhà tài trợ bí mật của nhóm khoa học MADS năm xưa, kẻ đã lén mở chiếc Hộp Kho Báu Tamate khiến cả Lâu Đài Bánh Kem phát nổ sụp đổ.",
+    "rank": "D+",
+    "rankGroup": "D",
+    "rankMod": "+",
+    "rankOrder": 21,
+    "fx": "wind",
+    "stats": [
+      34,
+      36,
+      28,
+      30,
+      38,
+      36
+    ],
+    "powerScore": 36
+  },
+  {
+    "key": "hyogoro_wano",
+    "name": "Ông Trùm Hyogoro Hoa (Thầy Dạy Haki Ryuo)",
+    "originalName": "Hyogoro",
+    "epithet": "Huyền Thoại Yakuza Hoa Đô · Bậc Thầy Haki Ryuo",
+    "role": "FEATURED",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Thủ Lĩnh Liên Minh Yakuza Wano",
+    "devilFruit": "Không",
+    "haki": "Haki Vũ Trang Cao Cấp (Ryuo)",
+    "debutArc": "wano",
+    "debutLabel": "Chap 926 · Nhà Tù Udon",
+    "homePlace": "Nhà Tù Khai Thác Udon & Hoa Đô (Wano)",
+    "arcs": [
+      "wano"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_samurai_v1.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 926",
+        "arc": "Chap 926 · Nhà Tù Udon",
+        "bounty": "Thủ Lĩnh Liên Minh Yakuza Wano",
+        "power": "Huyền Thoại Yakuza Hoa Đô · Bậc Thầy Haki Ryuo · Cư trú: Nhà Tù Khai Thác Udon & Hoa Đô (Wano)",
+        "png": "assets/archetypes/arch_samurai_v1.png",
+        "desc": "Huyền thoại Yakuza từng được cả Kozuki Oden kính trọng. Trong Nhà Tù Udon, ông đã trực tiếp truyền dạy Haki Vũ Trang Lưu Anh (Ryuo) giúp Luffy xuyên thủng lớp vảy Rồng của Kaido.",
+        "rank": "A",
+        "stats": [
+          58,
+          60,
+          65,
+          54,
+          67,
+          64
+        ]
+      }
+    ],
+    "bio": "Huyền thoại Yakuza từng được cả Kozuki Oden kính trọng. Trong Nhà Tù Udon, ông đã trực tiếp truyền dạy Haki Vũ Trang Lưu Anh (Ryuo) giúp Luffy xuyên thủng lớp vảy Rồng của Kaido.",
+    "rank": "A",
+    "rankGroup": "A",
+    "rankMod": "",
+    "rankOrder": 13,
+    "fx": "flame",
+    "stats": [
+      58,
+      60,
+      65,
+      54,
+      67,
+      64
+    ],
+    "powerScore": 60
+  },
+  {
+    "key": "kozuki_toki",
+    "name": "Công Nương Kozuki Toki (Toki Toki no Mi)",
+    "originalName": "Kozuki Toki",
+    "epithet": "Phu Nhân Kozuki Oden · Lữ Khách Vượt 800 Năm",
+    "role": "FEATURED",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Người Đến Từ Thế Kỷ Trống",
+    "devilFruit": "Toki Toki no Mi (Trái Thời Gian)",
+    "haki": "—",
+    "debutArc": "wano",
+    "debutLabel": "Chap 919 · Hồi Ức Wano",
+    "homePlace": "Lâu Đài Kuri & Hoa Đô (Wano)",
+    "arcs": [
+      "wano"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_noble.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 919",
+        "arc": "Chap 919 · Hồi Ức Wano",
+        "bounty": "Người Đến Từ Thế Kỷ Trống",
+        "power": "Phu Nhân Kozuki Oden · Lữ Khách Vượt 800 Năm · Cư trú: Lâu Đài Kuri & Hoa Đô (Wano)",
+        "png": "assets/archetypes/arch_noble.png",
+        "desc": "Người phụ nữ sinh ra từ 800 năm trước sở hữu Trái Thời Gian, đã gửi Momonosuke và Cửu Hồng Bao vượt 20 năm tới tương lai cùng lời tiên tri: 'Ánh trăng không biết đến bình minh...'.",
+        "rank": "B+",
+        "stats": [
+          52,
+          54,
+          46,
+          60,
+          61,
+          58
+        ]
+      }
+    ],
+    "bio": "Người phụ nữ sinh ra từ 800 năm trước sở hữu Trái Thời Gian, đã gửi Momonosuke và Cửu Hồng Bao vượt 20 năm tới tương lai cùng lời tiên tri: 'Ánh trăng không biết đến bình minh...'.",
+    "rank": "B+",
+    "rankGroup": "B",
+    "rankMod": "+",
+    "rankOrder": 15,
+    "fx": "sakura",
+    "stats": [
+      52,
+      54,
+      46,
+      60,
+      61,
+      58
+    ],
+    "powerScore": 54
+  },
+  {
+    "key": "holdem_wano",
+    "name": "Holdem (Headliner Sư Tử Vùng Kuri)",
+    "originalName": "Holdem",
+    "epithet": "Đội Trưởng Gifters Thị Trấn Bakura",
+    "role": "SUPPORTING",
+    "faction": "yonko",
+    "factionVi": "Tứ Hoàng & Hạm Đội",
+    "bounty": "Headliner Băng Bách Thú",
+    "devilFruit": "SMILE Sư Tử (Kamijiro)",
+    "haki": "—",
+    "debutArc": "wano",
+    "debutLabel": "Chap 915 · Thị Trấn Bakura (Kuri)",
+    "homePlace": "Làng Okobore & Thị Trấn Bakura (Wano)",
+    "arcs": [
+      "wano"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_samurai_v2.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 915",
+        "arc": "Chap 915 · Thị Trấn Bakura (Kuri)",
+        "bounty": "Headliner Băng Bách Thú",
+        "power": "Đội Trưởng Gifters Thị Trấn Bakura · Cư trú: Làng Okobore & Thị Trấn Bakura (Wano)",
+        "png": "assets/archetypes/arch_samurai_v2.png",
+        "desc": "Tên Headliner sở hữu đầu sư tử Kamijiro ngay trước bụng đã bắt cóc cô bé O-Tama và bị Luffy hạ gục trong 1 đấm Red Hawk.",
+        "rank": "C+",
+        "stats": [
+          48,
+          45,
+          37,
+          51,
+          47,
+          45
+        ]
+      }
+    ],
+    "bio": "Tên Headliner sở hữu đầu sư tử Kamijiro ngay trước bụng đã bắt cóc cô bé O-Tama và bị Luffy hạ gục trong 1 đấm Red Hawk.",
+    "rank": "C+",
+    "rankGroup": "C",
+    "rankMod": "+",
+    "rankOrder": 18,
+    "fx": "flame",
+    "stats": [
+      48,
+      45,
+      37,
+      51,
+      47,
+      45
+    ],
+    "powerScore": 45
+  },
+  {
+    "key": "hacha_numbers",
+    "name": "Hacha (Numbers #8 · Người Khổng Lồ Cổ Đại)",
+    "originalName": "Hacha",
+    "epithet": "Thành Viên Đội Numbers Băng Bách Thú",
+    "role": "SUPPORTING",
+    "faction": "yonko",
+    "factionVi": "Tứ Hoàng & Hạm Đội",
+    "bounty": "Đội Numbers Onigashima",
+    "devilFruit": "Không (Thí nghiệm Người Khổng Lồ)",
+    "haki": "—",
+    "debutArc": "wano",
+    "debutLabel": "Chap 981 · Onigashima",
+    "homePlace": "Vòm Đầu Lâu Onigashima (Wano)",
+    "arcs": [
+      "wano"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_giant_v2.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 981",
+        "arc": "Chap 981 · Onigashima",
+        "bounty": "Đội Numbers Onigashima",
+        "power": "Thành Viên Đội Numbers Băng Bách Thú · Cư trú: Vòm Đầu Lâu Onigashima (Wano)",
+        "png": "assets/archetypes/arch_giant_v2.png",
+        "desc": "Một trong 10 gã khổng lồ cổ đại thất bại do Punk Hazard chế tạo mà Kaido mua về làm lực lượng xung kích tại đại tiệc Onigashima.",
+        "rank": "B-",
+        "stats": [
+          51,
+          48,
+          40,
+          54,
+          50,
+          48
+        ]
+      }
+    ],
+    "bio": "Một trong 10 gã khổng lồ cổ đại thất bại do Punk Hazard chế tạo mà Kaido mua về làm lực lượng xung kích tại đại tiệc Onigashima.",
+    "rank": "B-",
+    "rankGroup": "B",
+    "rankMod": "-",
+    "rankOrder": 17,
+    "fx": "flame",
+    "stats": [
+      51,
+      48,
+      40,
+      54,
+      50,
+      48
+    ],
+    "powerScore": 48
+  },
+  {
+    "key": "marys_wano",
+    "name": "Biệt Đội Trinh Sát Marys (Bao Huang)",
+    "originalName": "Marys",
+    "epithet": "Mạng Lưới Mắt Thần Gián Điệp Onigashima",
+    "role": "SUPPORTING",
+    "faction": "yonko",
+    "factionVi": "Tứ Hoàng & Hạm Đội",
+    "bounty": "Tình Báo Băng Bách Thú",
+    "devilFruit": "Lá Bùa Truyền Hình Ảnh",
+    "haki": "—",
+    "debutArc": "wano",
+    "debutLabel": "Chap 985 · Onigashima",
+    "homePlace": "Vòm Đầu Lâu Onigashima (Wano)",
+    "arcs": [
+      "wano"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_samurai_v1.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 985",
+        "arc": "Chap 985 · Onigashima",
+        "bounty": "Tình Báo Băng Bách Thú",
+        "power": "Mạng Lưới Mắt Thần Gián Điệp Onigashima · Cư trú: Vòm Đầu Lâu Onigashima (Wano)",
+        "png": "assets/archetypes/arch_samurai_v1.png",
+        "desc": "Hệ thống trinh sát đeo bùa mắt giấy phủ khắp lâu đài Onigashima giúp truyền trực tiếp hình ảnh chiến trường cho Bao Huang và Kaido.",
+        "rank": "D",
+        "stats": [
+          36,
+          33,
+          25,
+          39,
+          35,
+          33
+        ]
+      }
+    ],
+    "bio": "Hệ thống trinh sát đeo bùa mắt giấy phủ khắp lâu đài Onigashima giúp truyền trực tiếp hình ảnh chiến trường cho Bao Huang và Kaido.",
+    "rank": "D",
+    "rankGroup": "D",
+    "rankMod": "",
+    "rankOrder": 22,
+    "fx": "shadow",
+    "stats": [
+      36,
+      33,
+      25,
+      39,
+      35,
+      33
+    ],
+    "powerScore": 33
+  },
+  {
+    "key": "roki_numbers",
+    "name": "Roki (Numbers #6 · Onigashima)",
+    "originalName": "Roki",
+    "epithet": "Người Khổng Lồ Đội Numbers",
+    "role": "SUPPORTING",
+    "faction": "yonko",
+    "factionVi": "Tứ Hoàng & Hạm Đội",
+    "bounty": "Đội Numbers Onigashima",
+    "devilFruit": "Không",
+    "haki": "—",
+    "debutArc": "wano",
+    "debutLabel": "Chap 1030 · Onigashima",
+    "homePlace": "Vòm Đầu Lâu Onigashima (Wano)",
+    "arcs": [
+      "wano"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_giant_v1.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 1030",
+        "arc": "Chap 1030 · Onigashima",
+        "bounty": "Đội Numbers Onigashima",
+        "power": "Người Khổng Lồ Đội Numbers · Cư trú: Vòm Đầu Lâu Onigashima (Wano)",
+        "png": "assets/archetypes/arch_giant_v1.png",
+        "desc": "Thành viên khổng lồ số 6 của Băng Bách Thú trấn giữ tầng hầm kho vũ khí Onigashima.",
+        "rank": "B-",
+        "stats": [
+          51,
+          48,
+          40,
+          42,
+          50,
+          48
+        ]
+      }
+    ],
+    "bio": "Thành viên khổng lồ số 6 của Băng Bách Thú trấn giữ tầng hầm kho vũ khí Onigashima.",
+    "rank": "B-",
+    "rankGroup": "B",
+    "rankMod": "-",
+    "rankOrder": 17,
+    "fx": "flame",
+    "stats": [
+      51,
+      48,
+      40,
+      42,
+      50,
+      48
+    ],
+    "powerScore": 48
+  },
+  {
+    "key": "stelly_goa",
+    "name": "Quốc Vương Stelly (Em Nuôi Sabo)",
+    "originalName": "Stelly",
+    "epithet": "Vua Vương Quốc Goa · Tham Dự Hội Nghị Levely",
+    "role": "SUPPORTING",
+    "faction": "villain",
+    "factionVi": "Phản Diện & Thế Lực Đối Địch",
+    "bounty": "Quốc Vương Vương Quốc Goa",
+    "devilFruit": "Không",
+    "haki": "—",
+    "debutArc": "levely",
+    "debutLabel": "Chap 585 → 905 · Goa → Mary Geoise",
+    "homePlace": "Quảng Trường Giao Lưu (Mary Geoise)",
+    "arcs": [
+      "romance_dawn",
+      "levely",
+      "dressrosa",
+      "egghead",
+      "lodestar",
+      "laugh_tale"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_noble_v1.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 585 → 905",
+        "arc": "Chap 585 → 905 · Goa → Mary Geoise",
+        "bounty": "Quốc Vương Vương Quốc Goa",
+        "power": "Vua Vương Quốc Goa · Tham Dự Hội Nghị Levely · Cư trú: Quảng Trường Giao Lưu (Mary Geoise)",
+        "png": "assets/archetypes/arch_noble_v1.png",
+        "desc": "Đứa con nuôi tham vọng của gia đình Sabo, sau này kết hôn và lên ngôi Vua Vương quốc Goa, háo hức mong được trở thành Thiên Long Nhân.",
+        "rank": "F-",
+        "stats": [
+          10,
+          12,
+          5,
+          6,
+          14,
+          12
+        ]
+      }
+    ],
+    "bio": "Đứa con nuôi tham vọng của gia đình Sabo, sau này kết hôn và lên ngôi Vua Vương quốc Goa, háo hức mong được trở thành Thiên Long Nhân.",
+    "rank": "F-",
+    "rankGroup": "F",
+    "rankMod": "-",
+    "rankOrder": 29,
+    "fx": "wind",
+    "stats": [
+      10,
+      12,
+      5,
+      6,
+      14,
+      12
+    ],
+    "powerScore": 12
+  },
+  {
+    "key": "raoul_logue",
+    "name": "Lão Chủ Quán Rượu Gold Roger Bar (Raoul)",
+    "originalName": "Raoul",
+    "epithet": "Chủ Quán Rượu Gold Roger · Nhân Chứng Thời Đại Roger",
+    "role": "SUPPORTING",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Cư Dân Loguetown",
+    "devilFruit": "Không",
+    "haki": "—",
+    "debutArc": "loguetown",
+    "debutLabel": "Tập 48 · Loguetown",
+    "homePlace": "Quán Rượu Gold Roger (Loguetown)",
+    "arcs": [
+      "loguetown"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_villager.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Tập 48",
+        "arc": "Tập 48 · Loguetown",
+        "bounty": "Cư Dân Loguetown",
+        "power": "Chủ Quán Rượu Gold Roger · Nhân Chứng Thời Đại Roger · Cư trú: Quán Rượu Gold Roger (Loguetown)",
+        "png": "assets/archetypes/arch_villager.png",
+        "desc": "Ông lão từng rót rượu cho Gol D. Roger thuở trẻ trước khi ông bước vào Đại Hải Trình, nhìn thấy bóng dáng Vua Hải Tặc trong nụ cười của Luffy.",
+        "rank": "F+",
+        "stats": [
+          16,
+          18,
+          10,
+          12,
+          20,
+          22
+        ]
+      }
+    ],
+    "bio": "Ông lão từng rót rượu cho Gol D. Roger thuở trẻ trước khi ông bước vào Đại Hải Trình, nhìn thấy bóng dáng Vua Hải Tặc trong nụ cười của Luffy.",
+    "rank": "F+",
+    "rankGroup": "F",
+    "rankMod": "+",
+    "rankOrder": 27,
+    "fx": "wind",
+    "stats": [
+      16,
+      18,
+      10,
+      12,
+      20,
+      22
+    ],
+    "powerScore": 18
+  },
+  {
+    "key": "tamachibi_drum",
+    "name": "Bác Sĩ Isshi-20 (20 Danh Y Vương Quốc Drum)",
+    "originalName": "Isshi-20",
+    "epithet": "Đội Ngũ 20 Bác Sĩ Hoàng Gia Vương Quốc Sakura",
+    "role": "SUPPORTING",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Vương Quốc Sakura (Drum)",
+    "devilFruit": "Không",
+    "haki": "Y thuật bậc thầy",
+    "debutArc": "drum_island",
+    "debutLabel": "Chap 135 · Đảo Drum",
+    "homePlace": "Lâu Đài Drum & Làng Bighorn",
+    "arcs": [
+      "drum_island"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_villager.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 135",
+        "arc": "Chap 135 · Đảo Drum",
+        "bounty": "Vương Quốc Sakura (Drum)",
+        "power": "Đội Ngũ 20 Bác Sĩ Hoàng Gia Vương Quốc Sakura · Cư trú: Lâu Đài Drum & Làng Bighorn",
+        "png": "assets/archetypes/arch_villager.png",
+        "desc": "Hai mươi vị danh y từng bị Wapol độc chiếm làm bác sĩ riêng, sau khi Wapol bị đánh đuổi đã quay lại chữa bệnh miễn phí cho toàn bộ người dân đảo Drum.",
+        "rank": "E",
+        "stats": [
+          22,
+          24,
+          29,
+          18,
+          26,
+          28
+        ]
+      }
+    ],
+    "bio": "Hai mươi vị danh y từng bị Wapol độc chiếm làm bác sĩ riêng, sau khi Wapol bị đánh đuổi đã quay lại chữa bệnh miễn phí cho toàn bộ người dân đảo Drum.",
+    "rank": "E",
+    "rankGroup": "E",
+    "rankMod": "",
+    "rankOrder": 25,
+    "fx": "ice",
+    "stats": [
+      22,
+      24,
+      29,
+      18,
+      26,
+      28
+    ],
+    "powerScore": 24
+  },
+  {
+    "key": "shimotsuki_yasuie",
+    "name": "Lãnh Chúa Shimotsuki Yasuie (Tonoyasu)",
+    "originalName": "Yasuie",
+    "epithet": "Cựu Lãnh Chúa Hakumai · Người Hy Sinh Châm Ngòi Khởi Nghĩa Wano",
+    "role": "FEATURED",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Làng Ebisu (Hoa Đô · Wano)",
+    "devilFruit": "Trái SMILE Lỗi",
+    "haki": "—",
+    "debutArc": "wano",
+    "debutLabel": "Chap 929 · Làng Ebisu (Hoa Đô)",
+    "homePlace": "Hoa Đô & Làng Okobore (Wano)",
+    "arcs": [
+      "wano"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_samurai.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 929",
+        "arc": "Chap 929 · Làng Ebisu (Hoa Đô)",
+        "bounty": "Làng Ebisu (Hoa Đô · Wano)",
+        "power": "Cựu Lãnh Chúa Hakumai · Người Hy Sinh Châm Ngòi Khởi Nghĩa Wano · Cư trú: Hoa Đô & Làng Okobore (Wano)",
+        "png": "assets/archetypes/arch_samurai.png",
+        "desc": "Cựu Lãnh chúa Hakumai từng cưu mang Orochi thuở hàn vi. Ông đã chấp nhận lên pháp trường Hoa Đô, mỉm cười chỉnh lại địa điểm tập kết bí mật để cứu toàn bộ kế hoạch tập kích Onigashima của 5.400 samurai!",
+        "rank": "C+",
+        "stats": [
+          43,
+          45,
+          37,
+          51,
+          51,
+          49
+        ]
+      }
+    ],
+    "bio": "Cựu Lãnh chúa Hakumai từng cưu mang Orochi thuở hàn vi. Ông đã chấp nhận lên pháp trường Hoa Đô, mỉm cười chỉnh lại địa điểm tập kết bí mật để cứu toàn bộ kế hoạch tập kích Onigashima của 5.400 samurai!",
+    "rank": "C+",
+    "rankGroup": "C",
+    "rankMod": "+",
+    "rankOrder": 18,
+    "fx": "sakura",
+    "stats": [
+      43,
+      45,
+      37,
+      51,
+      51,
+      49
+    ],
+    "powerScore": 45
+  },
+  {
+    "key": "kurozumi_semimaru",
+    "name": "Lão Đạo Sĩ Kurozumi Semimaru (Bari Bari Đời Trước)",
+    "originalName": "Semimaru",
+    "epithet": "Chủ Nhân Đời Trước Trái Kết Giới Bari Bari no Mi",
+    "role": "SUPPORTING",
+    "faction": "villain",
+    "factionVi": "Phản Diện & Thế Lực Đối Địch",
+    "bounty": "Gia Tộc Kurozumi (Hồi Ức Wano)",
+    "devilFruit": "Bari Bari no Mi (Trái Kết Giới)",
+    "haki": "—",
+    "debutArc": "wano",
+    "debutLabel": "Chap 965 · Hồi Ức Wano",
+    "homePlace": "Lâu Đài Shogun Hoa Đô (Wano)",
+    "arcs": [
+      "wano"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_samurai_v1.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 965",
+        "arc": "Chap 965 · Hồi Ức Wano",
+        "bounty": "Gia Tộc Kurozumi (Hồi Ức Wano)",
+        "power": "Chủ Nhân Đời Trước Trái Kết Giới Bari Bari no Mi · Cư trú: Lâu Đài Shogun Hoa Đô (Wano)",
+        "png": "assets/archetypes/arch_samurai_v1.png",
+        "desc": "Ông lão gia tộc Kurozumi từng dựng kết giới không thể phá vỡ bảo vệ Orochi trước nhát chém phẫn nộ của Kozuki Oden.",
+        "rank": "B-",
+        "stats": [
+          46,
+          48,
+          40,
+          54,
+          50,
+          48
+        ]
+      }
+    ],
+    "bio": "Ông lão gia tộc Kurozumi từng dựng kết giới không thể phá vỡ bảo vệ Orochi trước nhát chém phẫn nộ của Kozuki Oden.",
+    "rank": "B-",
+    "rankGroup": "B",
+    "rankMod": "-",
+    "rankOrder": 17,
+    "fx": "shadow",
+    "stats": [
+      46,
+      48,
+      40,
+      54,
+      50,
+      48
+    ],
+    "powerScore": 48
+  },
+  {
+    "key": "sodom_gomorrah",
+    "name": "Sodom & Gomorrah (Vua Cá Sấu Yagara)",
+    "originalName": "Sodom and Gomorrah",
+    "epithet": "Hai Vua Biển Kéo Xe Của Gia Đình Franky",
+    "role": "SUPPORTING",
+    "faction": "ally",
+    "factionVi": "Đồng Minh & Vương Quốc",
+    "bounty": "Hộ Vệ Gia Đình Franky",
+    "devilFruit": "Không",
+    "haki": "—",
+    "debutArc": "enies_lobby",
+    "debutLabel": "Chap 374 · Water 7 → Enies Lobby",
+    "homePlace": "Căn Cứ Franky House → Enies Lobby",
+    "arcs": [
+      "water_7",
+      "enies_lobby"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_fishman.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 374",
+        "arc": "Chap 374 · Water 7 → Enies Lobby",
+        "bounty": "Hộ Vệ Gia Đình Franky",
+        "power": "Hai Vua Biển Kéo Xe Của Gia Đình Franky · Cư trú: Căn Cứ Franky House → Enies Lobby",
+        "png": "assets/archetypes/arch_fishman.png",
+        "desc": "Hai Vua Cá Sấu khổng lồ đã dũng cảm lao xuyên làn đạn pháo Enies Lobby đưa Băng Mũ Rơm tới Tòa Án cứu Nico Robin.",
+        "rank": "C+",
+        "stats": [
+          43,
+          45,
+          37,
+          39,
+          47,
+          49
+        ]
+      }
+    ],
+    "bio": "Hai Vua Cá Sấu khổng lồ đã dũng cảm lao xuyên làn đạn pháo Enies Lobby đưa Băng Mũ Rơm tới Tòa Án cứu Nico Robin.",
+    "rank": "C+",
+    "rankGroup": "C",
+    "rankMod": "+",
+    "rankOrder": 18,
+    "fx": "water",
+    "stats": [
+      43,
+      45,
+      37,
+      39,
+      47,
+      49
+    ],
+    "powerScore": 45
+  },
+  {
+    "key": "yeti_cool_bros",
+    "name": "Anh Em Yeti Cool (Rock & Scotch)",
+    "originalName": "Yeti Cool Brothers",
+    "epithet": "Sát Thủ Khổng Lồ Tuyết Punk Hazard",
+    "role": "SUPPORTING",
+    "faction": "villain",
+    "factionVi": "Phản Diện & Thế Lực Đối Địch",
+    "bounty": "20,000,000 Belly",
+    "devilFruit": "Không",
+    "haki": "—",
+    "debutArc": "punk_hazard",
+    "debutLabel": "Chap 666 · Punk Hazard",
+    "homePlace": "Núi Tuyết Punk Hazard",
+    "arcs": [
+      "punk_hazard"
+    ],
+    "fullBody": true,
+    "png": "assets/archetypes/arch_giant_v1.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Hồ Sơ Toàn Thân PNG · Chap 666",
+        "arc": "Chap 666 · Punk Hazard",
+        "bounty": "20,000,000 Belly",
+        "power": "Sát Thủ Khổng Lồ Tuyết Punk Hazard · Cư trú: Núi Tuyết Punk Hazard",
+        "png": "assets/archetypes/arch_giant_v1.png",
+        "desc": "Cặp sát thủ khổng lồ bí ẩn ẩn mình trong bão tuyết Punk Hazard làm việc cho Caesar Clown.",
+        "rank": "B-",
+        "stats": [
+          46,
+          48,
+          40,
+          42,
+          50,
+          48
+        ]
+      }
+    ],
+    "bio": "Cặp sát thủ khổng lồ bí ẩn ẩn mình trong bão tuyết Punk Hazard làm việc cho Caesar Clown.",
+    "rank": "B-",
+    "rankGroup": "B",
+    "rankMod": "-",
+    "rankOrder": 17,
+    "fx": "ice",
+    "stats": [
+      46,
+      48,
+      40,
+      42,
+      50,
+      48
+    ],
+    "powerScore": 48
   }
 ];

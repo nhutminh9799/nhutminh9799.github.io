@@ -3559,3 +3559,32 @@ dialog.landmark-modal {
   border-color: #fde047;
   background: rgba(251, 191, 36, 0.22);
 }
+
+/* Pro Interactive Zoom Slider & Live Readout */
+.zoom-control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 6px;
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+}
+.ctrl-btn-sq {
+  min-inline-size: 26px;
+  padding-inline: 6px;
+  font-weight: 800;
+}
+.zoom-slider {
+  inline-size: 84px;
+  accent-color: #fbbf24;
+  cursor: pointer;
+}
+.zoom-pct-badge {
+  font-family: "Chakra Petch", monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  min-inline-size: 38px;
+  text-align: center;
+  color: #fde047;
+}

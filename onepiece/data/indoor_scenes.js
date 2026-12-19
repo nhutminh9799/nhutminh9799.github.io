@@ -117,14 +117,67 @@ window.ONEPIECE_INDOORS = (function () {
       image: "assets/indoors/alubarna_tomb.png",
       indoorTitle: "Bên Trong Hoàng Cung Alubarna & Lăng Mộ Hoàng Gia (Hầm Poneglyph)",
       atmosphere: "Uy nghiêm cổ kính · Ánh nắng sa mạc & bí mật 800 năm dưới lòng đất",
-      summary: "Hoàng cung tráng lệ mang kiến trúc Ả Rập trắng-vàng của gia tộc Nefertari. Ẩn sâu bên dưới sàn đá của Lăng Mộ Hoàng Gia là căn hầm tối cổ đại cất giữ phiến Poneglyph khắc bí mật về Vũ Khí Cổ Đại Pluton.",
+      summary: "Hoàng cung tráng lệ mang kiến trúc Ả Rập trắng-vàng mái vòm ngọc lam của gia tộc Nefertari nằm trên cao nguyên kinh đô Alubarna. Ẩn sâu bên dưới sàn đá là Lăng Mộ Hoàng Gia cất giữ phiến Poneglyph khắc bí mật về Vũ Khí Cổ Đại Pluton.",
       rooms: [
-        "Đại Sảnh Ngai Vàng Alubarna: Các cột đá sa thạch chạm khắc hoa văn hoàng gia, mái vòm cao đón nắng sa mạc và thảm nhung đỏ dẫn tới ngai vàng Vua Cobra.",
-        "Phòng Tiệc & Khu Bể Tắm Hoàng Gia: Nơi Băng Mũ Rơm được khoản đãi bữa đại tiệc lịch sử sau khi giải phóng Alabasta khỏi hạn hán.",
-        "Hầm Mộ Hoàng Gia Bí Mật (Tomb of the Kings): Lối cầu thang đá xoắn ốc dẫn xuống căn phòng ngầm tối sẫm, chính giữa đặt khối đá vuông Poneglyph màu xanh đen không thể phá hủy."
+        "Đại Sảnh Ngai Vàng Alubarna: Các cột đá sa thạch chạm khắc hoa văn hoàng gia, mái vòm ngọc lam đón nắng sa mạc và thảm nhung đỏ dẫn tới ngai vàng Vua Cobra.",
+        "Phòng Tiệc & Sân Đài Phun Nước Hoàng Gia: Nơi Băng Mũ Rơm được khoản đãi bữa đại tiệc lịch sử sau khi giải phóng Alabasta khỏi hạn hán.",
+        "Hầm Mộ Hoàng Gia Bí Mật (Tomb of the Kings): Lối cầu thang đá xoắn ốc dẫn xuống căn phòng ngầm thắp đuốc, chính giữa đặt khối đá vuông Poneglyph màu xanh đen khắc vị trí Vũ Khí Cổ Đại Pluton."
       ],
       artifacts: ["Phiến Poneglyph Alabasta khắc vị trí Vũ Khí Cổ Đại Pluton", "Lá thư cổ 800 năm của Nữ Hoàng Nefertari D. Lili"],
       events: "Trận quyết chiến sinh tử giữa Luffy và Thất Vũ Hải Crocodile làm sụp đổ tầng hầm lăng mộ; Nico Robin đọc Poneglyph và quyết định gia nhập Băng Mũ Rơm."
+    },
+    rain_dinners: {
+      image: "assets/indoors/rain_dinners_scene.png",
+      indoorTitle: "Bên Trong Sòng Bạc Rain Dinners (Kim Tự Tháp Cá Sấu & Tầng Hầm VIP)",
+      atmosphere: "Xa hoa lộng lẫy tầng trên · Lạnh lẽo chết chóc dưới hầm cá sấu chuối tầng dưới",
+      summary: "Đại bản doanh sòng bạc kim tự tháp cá sấu vàng khổng lồ của Thất Vũ Hải Sir Crocodile tại Rainbase. Phía sau sảnh đánh bạc lấp lánh vàng bạc là cánh cửa sập bí mật dẫn thẳng xuống phòng VIP ngầm với hồ cá sấu khổng lồ Bananawani và chiếc lồng Đá Biển không thể phá vỡ.",
+      rooms: [
+        "Đại Sảnh Casino Tầng Trên: Bàn Roulette, bàn bài Poker, tượng cá sấu vàng ròng, đèn chùm pha lê và lối cửa sập bí mật dẫn xuống phòng VIP.",
+        "Phòng Làm Việc VIP Của Mr. 0 (Crocodile): Bàn gỗ bọc da sang trọng nơi Crocodile điều hành kế hoạch Utopia của Baroque Works và tiếp chuyện Miss All Sunday (Robin).",
+        "Hầm Giam Lồng Đá Biển (Seastone Cage): Chiếc lồng sắt Đá Biển khổng lồ đặt giữa bệ đá — nơi Luffy, Zoro, Nami, Usopp và Đại Tá Smoker từng bị nhốt chờ nước tràn vào.",
+        "Hồ Cá Sấu Khổng Lồ Bananawani: Bể kính ngầm nuôi bầy cá sấu khổng lồ có sừng chuối ăn thịt cả Vua Biển; một con đã nuốt mất chìa khóa lồng trước khi bị Sanji (Mr. Prince) đá gục."
+      ],
+      artifacts: ["Chìa khóa thật của Lồng Đá Biển nằm trong bụng cá sấu Bananawani", "Hồ sơ mật Chiến Dịch Utopia & bột tạo mưa Dance Powder"],
+      events: "Sanji cải trang 'Mr. Prince' đánh lừa Crocodile, giải cứu toàn bộ nhóm Luffy và Smoker khỏi hầm nước ngập cá sấu Bananawani."
+    },
+    clock_tower: {
+      image: "assets/indoors/alubarna_clocktower_scene.png",
+      indoorTitle: "Bên Trong Tháp Đồng Hồ Quảng Trường Alubarna",
+      atmosphere: "Căng thẳng nghẹt thở · Tiếng bánh răng đồng hồ & đồng hồ đếm ngược quả bom",
+      summary: "Tòa tháp đồng hồ bằng đá sa thạch cao nhất quảng trường trung tâm kinh đô Alubarna — nơi Mr. 7 và Miss Father's Day ẩn nấp cùng khẩu đại bác chứa quả bom hẹn giờ đủ sức san phẳng cả quân Hoàng Gia lẫn Quân Nổi Dậy.",
+      rooms: [
+        "Tầng Trệt Cổng Vào & Phòng Canh: Cửa vòm đá sa thạch dẫn thẳng vào cầu thang xoắn ốc hẹp leo lên đỉnh tháp.",
+        "Khoang Bánh Răng Đồng Hồ Khổng Lồ: Hàng loạt bánh răng đồng thau khổng lồ quay đều đặn cùng quả lắc vang vọng khắp quảng trường.",
+        "Đài Chuông Đỉnh Tháp & Khẩu Đại Bác Bom Hẹn Giờ: Gian gác mái vòm thoáng gió nhìn ra toàn bộ quảng trường Alubarna, nơi Vivi phát hiện bom hẹn giờ vẫn tiếp tục đếm ngược."
+      ],
+      artifacts: ["Quả bom hủy diệt bán kính 5 km của Baroque Works", "Khẩu pháo đồng phóng bom đặt trên bệ đỉnh tháp"],
+      events: "Cả Băng Mũ Rơm tung Vivi lên đỉnh tháp phá pháo, và Hộ Vệ Thần Chim Ưng Pell đã gắp quả bom bay vút lên tầng mây cao, hy sinh thân mình cứu sống hàng vạn người dân Alabasta."
+    },
+    yuba_oasis: {
+      image: "assets/indoors/yuba_oasis_scene.png",
+      indoorTitle: "Bên Trong Ốc Đảo Yuba & Giếng Đào Giữa Bão Cát Của Ông Toto",
+      atmosphere: "Khô cằn gió cát · Ấm áp nghị lực kiên cường của người dân Alabasta",
+      summary: "Từng là ốc đảo trù phú nhất phía Tây Alabasta trước khi bị bão cát liên miên do âm mưu Dance Powder của Crocodile vùi lấp. Chỉ còn lại lão ông Toto ngày đêm đào giếng tìm lại mạch nước ngầm cho quê hương.",
+      rooms: [
+        "Quán Trọ Đất Nung Yuba: Ngôi nhà vách đất ấm áp đầy bình gốm chứa nước, chiếu dệt và giường nghỉ nơi nhóm Luffy trú chân qua đêm bão cát.",
+        "Sân Đào Giếng Nước Ngầm Của Ông Toto: Chiếc hố cát sâu hoắm với giàn giáo gỗ, xô gỗ và xẻng nơi Luffy phụ ông Toto đào suốt đêm tìm thấy nước ngọt.",
+        "Khu Chợ Mái Bạt Cũ & Vườn Chà Là: Những gốc cây chà là kiên cường và lều vải từng là trạm dừng chân của các đoàn thương buôn sa mạc."
+      ],
+      artifacts: ["Bình nước Yuba quý giá ông Toto tự tay trao cho Luffy trước khi lên đường", "Chiếc xẻng gỗ mòn vẹt vì nhiều năm đào giếng giữa bão cát"],
+      events: "Ông Toto trao bình nước Yuba cho Luffy — chính bình nước đó đã giúp Luffy nghĩ ra chiến thuật 'Water Luffy' đánh trúng thân thể cát Logia của Crocodile!"
+    },
+    nanohana_port: {
+      image: "assets/indoors/nanohana_bazaar_scene.png",
+      indoorTitle: "Bên Trong Phố Cảng Nanohana · Quán Ăn Sa Mạc & Chợ Hương Liệu",
+      atmosphere: "Náo nhiệt thơm nồng · Mùi nước hoa, gia vị sa mạc & khói lửa quán ăn",
+      summary: "Thành phố cảng phồn hoa nổi tiếng với nước hoa và gia vị ở cửa sông Sandora — nơi Băng Mũ Rơm đặt chân đầu tiên lên Alabasta và cũng là nơi diễn ra cuộc hội ngộ kinh điển giữa Luffy, anh trai Portgas D. Ace và Đại Tá Smoker.",
+      rooms: [
+        "Quán Ăn 'Spice Bean' Bên Đường Cảng: Quầy ăn gỗ đầy ắp đĩa thịt sa mạc nơi Ace ngủ gục giữa bàn, Luffy đâm sầm vào Smoker bay xuyên 5 bức tường.",
+        "Khu Chợ Nước Hoa & Gia Vị Nanohana: Các sạp mái che sặc sỡ bày bán hàng trăm lọ nước hoa quý, thảo dược và vải choàng sa mạc Alabasta.",
+        "Cầu Cảng Gỗ Sông Sandora: Bến thuyền tấp nập tàu buôn và nơi Ace dùng Hỏa Quyền 'Hiken' đốt cháy cả hạm đội tàu truy đuổi của Baroque Works."
+      ],
+      artifacts: ["Tờ giấy sinh mệnh (Vivre Card) đầu tiên Ace trao cho Luffy", "Chiếc vòng tay & lọ nước hoa đặc sản cảng Nanohana"],
+      events: "Luffy hội ngộ anh trai Portgas D. Ace giữa quán ăn Nanohana, Ace trao cho Luffy mảnh Vivre Card đầu tiên và chặn đứng Hải Quân giúp em trai tiến sâu vào sa mạc."
     },
 
     // --- SKYPIEA ---
@@ -686,8 +739,8 @@ window.ONEPIECE_INDOORS = (function () {
     syrup_houses: "assets/submaps/submap_bandit_hut.png",
     going_merry_dock: "assets/submaps/submap_harbor_dock.png",
     bezan_black: "assets/submaps/submap_shipyard_ship.png",
-    baratie_ship: "assets/submaps/submap_shipyard_ship.png",
-    arlong_tower: "assets/submaps/submap_tower_prison.png",
+    baratie_ship: "assets/submaps/submap_restaurant_ship.png",
+    arlong_tower: "assets/submaps/submap_arlong_maproom.png",
     bellmere_house: "assets/submaps/submap_mayor_house.png",
     cocoyasi_houses: "assets/submaps/submap_shop_forge.png",
     gosa_ruins: "assets/submaps/submap_bandit_hut.png",
@@ -705,11 +758,11 @@ window.ONEPIECE_INDOORS = (function () {
     drum_castle: "assets/submaps/submap_clinic_library.png",
     bighorn_village: "assets/submaps/submap_mayor_house.png",
     cocoa_weed: "assets/submaps/submap_shop_forge.png",
-    alubarna_palace: "assets/submaps/submap_palace.png",
+    alubarna_palace: "assets/submaps/submap_alubarna_palace.png",
     clock_tower: "assets/submaps/submap_clock_tower.png",
-    rain_dinners: "assets/submaps/submap_desert_casino.png",
-    yuba_oasis: "assets/submaps/submap_bandit_hut.png",
-    nanohana_port: "assets/submaps/submap_harbor_dock.png",
+    rain_dinners: "assets/submaps/submap_rain_dinners.png",
+    yuba_oasis: "assets/submaps/submap_yuba_oasis.png",
+    nanohana_port: "assets/submaps/submap_nanohana_bazaar.png",
     tropical_hotel: "assets/submaps/submap_tavern.png",
     cricket_house: "assets/submaps/submap_mayor_house.png",
     giant_jack: "assets/submaps/submap_yggdrasil_canopy.png",
@@ -720,7 +773,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // Arc 15-23: Water 7 -> Fish-Man Island
     water7_fountain: "assets/submaps/submap_mansion_villa.png",
-    dock_one: "assets/submaps/submap_shipyard_ship.png",
+    dock_one: "assets/submaps/submap_shipyard.png",
     franky_house: "assets/submaps/submap_bandit_hut.png",
     canal_houses: "assets/submaps/submap_shop_forge.png",
     blue_station_b: "assets/submaps/submap_train_station.png",
@@ -756,7 +809,7 @@ window.ONEPIECE_INDOORS = (function () {
     fire_volcano: "assets/submaps/submap_udon_prison.png",
     biscuits_room: "assets/submaps/submap_candy_chateau.png",
     royal_palace_dr: "assets/submaps/submap_palace.png",
-    corrida_colosseum: "assets/submaps/submap_colosseum_arena.png",
+    corrida_colosseum: "assets/submaps/submap_colosseum.png",
     smile_factory: "assets/submaps/submap_scifi_lab.png",
     tontatta_village: "assets/submaps/submap_yggdrasil_canopy.png",
     acacia_houses: "assets/submaps/submap_mansion_villa.png",
@@ -770,7 +823,7 @@ window.ONEPIECE_INDOORS = (function () {
     pangaea_castle: "assets/submaps/submap_palace.png",
     room_of_flowers: "assets/submaps/submap_mansion_villa.png",
     social_plaza: "assets/submaps/submap_execution_plaza.png",
-    onigashima_skull: "assets/submaps/submap_gothic_castle.png",
+    onigashima_skull: "assets/submaps/submap_onigashima_livefloor.png",
     flower_castle: "assets/submaps/submap_wano_edo.png",
     okobore_village: "assets/submaps/submap_wano_village.png",
     udon_mine: "assets/submaps/submap_udon_prison.png",
@@ -833,6 +886,15 @@ window.ONEPIECE_INDOORS = (function () {
 
   const ALL_SUBMAP_POOL = [
     "assets/submaps/submap_tavern.png",
+    "assets/submaps/submap_restaurant_ship.png",
+    "assets/submaps/submap_arlong_maproom.png",
+    "assets/submaps/submap_rain_dinners.png",
+    "assets/submaps/submap_alubarna_palace.png",
+    "assets/submaps/submap_yuba_oasis.png",
+    "assets/submaps/submap_nanohana_bazaar.png",
+    "assets/submaps/submap_shipyard.png",
+    "assets/submaps/submap_colosseum.png",
+    "assets/submaps/submap_onigashima_livefloor.png",
     "assets/submaps/submap_windmill.png",
     "assets/submaps/submap_mayor_house.png",
     "assets/submaps/submap_bandit_hut.png",

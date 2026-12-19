@@ -376,24 +376,26 @@ window.ONEPIECE_ARCS = [
     },
     summary: "Băng Mũ Rơm vượt sa mạc Sandy rộng lớn qua Nanohana, Yuba, Rainbase đến kinh đô Alubarna để ngăn cuộc nội chiến do Thất Vũ Hải Crocodile dàn dựng. Luffy đánh bại Crocodile dưới hầm mộ Poneglyph, chấm dứt hạn hán, chia tay Vivi bằng dấu X trên cánh tay và chào đón Nico Robin gia nhập băng.",
     villages: [
-      { id: "nanohana", name: "Thành Phố Cảng Nanohana", gx: 2.2, gy: 8.2, desc: "Nơi Luffy bất ngờ hội ngộ anh trai Portgas D. Ace giữa quán ăn." },
-      { id: "yuba", name: "Ốc Đảo Yuba (Ông Toto)", gx: 4.8, gy: 7.2, desc: "Ốc đảo bị bão cát vùi lấp vì bột tạo mưa Dance Powder." },
-      { id: "rainbase", name: "Thành Phố Sòng Bạc Rainbase", gx: 7.8, gy: 6.4, desc: "Sào huyệt sòng bạc Rain Dinners của Crocodile." },
-      { id: "alubarna", name: "Kinh Đô Alubarna & Lăng Mộ Hoàng Gia", gx: 5.5, gy: 2.8, desc: "Thủ đô cổ kính trên cao nguyên đá, chiến trường quyết định với Baroque Works." }
+      { id: "nanohana", name: "Thành Phố Cảng Nanohana", gx: 2.7, gy: 8.6, desc: "Nơi Luffy bất ngờ hội ngộ anh trai Portgas D. Ace giữa quán ăn." },
+      { id: "yuba", name: "Ốc Đảo Yuba (Ông Toto)", gx: 2.3, gy: 5.1, desc: "Ốc đảo bị bão cát vùi lấp vì bột tạo mưa Dance Powder." },
+      { id: "rainbase", name: "Thành Phố Sòng Bạc Rainbase", gx: 6.1, gy: 2.3, desc: "Sào huyệt sòng bạc Rain Dinners kim tự tháp cá sấu của Crocodile." },
+      { id: "alubarna", name: "Kinh Đô Alubarna & Lăng Mộ Hoàng Gia", gx: 7.4, gy: 5.6, desc: "Thủ đô cổ kính trên cao nguyên đá, chiến trường quyết định với Baroque Works." }
     ],
     buildings: [
-      { id: "alubarna_palace", name: "Hoàng Cung Alubarna", type: "palace", gx: 5.5, gy: 2.4, w: 3.0, d: 2.4, h: 3.8, color: "#fef3c7", roofColor: "#0284c7", village: "Kinh Đô Alubarna", desc: "Cung điện vương triều Nefertari lưu giữ Poneglyph về Vũ Khí Cổ Đại Pluton." },
-      { id: "clock_tower", name: "Tháp Đồng Hồ Quảng Trường Alubarna", type: "tower", gx: 7.8, gy: 3.6, w: 1.4, d: 1.4, h: 3.8, color: "#fde68a", roofColor: "#b45309", village: "Kinh Đô Alubarna", desc: "Nơi Pell Chim Ưng bay vút lên trời ôm quả bom cứu cả kinh đô." },
-      { id: "rain_dinners", name: "Sòng Bạc Rain Dinners (Kim Tự Tháp Cá Sấu)", type: "dome", gx: 8.4, gy: 6.4, w: 2.2, d: 2.0, h: 2.8, color: "#fbbf24", roofColor: "#15803d", village: "Rainbase", desc: "Sòng bạc xa hoa có lồng đá biển giam nhóm Luffy và Smoker." },
-      { id: "yuba_oasis", name: "Làng Ốc Đảo Yuba", type: "village_cluster", gx: 4.5, gy: 7.0, w: 1.8, d: 1.5, h: 1.2, color: "#fed7aa", roofColor: "#92400e", village: "Ốc Đảo Yuba", desc: "Nơi ông Toto miệt mài đào giếng giữa sa mạc." },
-      { id: "nanohana_port", name: "Phố Cảng Nanohana", type: "house", gx: 2.2, gy: 8.2, w: 1.8, d: 1.4, h: 1.5, color: "#ffedd5", roofColor: "#0ea5e9", village: "Nanohana", desc: "Thành phố nước hoa bên cửa sông Sandora." }
+      { id: "alubarna_palace", name: "Hoàng Cung Alubarna", type: "palace", gx: 7.2, gy: 4.9, w: 3.0, d: 2.4, h: 3.8, color: "#fef3c7", roofColor: "#0284c7", village: "Kinh Đô Alubarna", desc: "Cung điện vương triều Nefertari lưu giữ Poneglyph về Vũ Khí Cổ Đại Pluton." },
+      { id: "clock_tower", name: "Tháp Đồng Hồ Quảng Trường Alubarna", type: "tower", gx: 7.9, gy: 3.7, w: 1.4, d: 1.4, h: 3.8, color: "#fde68a", roofColor: "#b45309", village: "Kinh Đô Alubarna", desc: "Nơi Pell Chim Ưng bay vút lên trời ôm quả bom cứu cả kinh đô." },
+      { id: "rain_dinners", name: "Sòng Bạc Rain Dinners (Kim Tự Tháp Cá Sấu)", type: "dome", gx: 6.1, gy: 1.7, w: 2.2, d: 2.0, h: 2.8, color: "#fbbf24", roofColor: "#15803d", village: "Rainbase", desc: "Sòng bạc kim tự tháp cá sấu vàng xa hoa có tầng hầm lồng đá biển giam nhóm Luffy và Smoker." },
+      { id: "yuba_oasis", name: "Làng Ốc Đảo Yuba", type: "village_cluster", gx: 2.3, gy: 4.5, w: 1.8, d: 1.5, h: 1.2, color: "#fed7aa", roofColor: "#92400e", village: "Ốc Đảo Yuba", desc: "Nơi ông Toto miệt mài đào giếng giữa sa mạc." },
+      { id: "nanohana_port", name: "Phố Cảng Nanohana", type: "house", gx: 2.7, gy: 8.1, w: 1.8, d: 1.4, h: 1.5, color: "#ffedd5", roofColor: "#0ea5e9", village: "Nanohana", desc: "Thành phố nước hoa bên cửa sông Sandora." }
     ],
     pirates: [
-      { key: "luffy", name: "Monkey D. Luffy", faction: "strawhat", role: "Hạ gục Thất Vũ Hải đầu tiên", bounty: "100,000,000 Belly", gx: 5.5, gy: 4.6, quote: "Ta sẽ vượt qua ngươi, Crocodile!!" },
-      { key: "crocodile", name: "Sir Crocodile (Mr. 0)", faction: "warlord", role: "Thất Vũ Hải · Chủ tịch Baroque Works", bounty: "81M → 1.965B Belly", gx: 8.2, gy: 5.0, quote: "Kẻ yếu không có quyền chọn cách chết!" },
-      { key: "ace", name: "Portgas D. Ace", faction: "yonko", role: "Đội trưởng Đội 2 Băng Râu Trắng", bounty: "550,000,000 Belly", gx: 2.6, gy: 6.8, quote: "Hãy chăm sóc thằng em rắc rối của anh nhé!" },
-      { key: "robin", name: "Nico Robin", faction: "strawhat", role: "Nhà Khảo Cổ · Đồng đội #6", bounty: "79M → 930M Belly", gx: 4.2, gy: 3.8, quote: "Cậu đã cứu tôi, giờ cậu phải chịu trách nhiệm!" },
-      { key: "mr2", name: "Bentham (Mr. 2 Bon Clay)", faction: "ally", role: "Tình bạn Okama bất diệt", bounty: "32,000,000 Belly", gx: 2.2, gy: 9.2, quote: "Tình bạn không tính bằng thời gian gặp nhau!" }
+      { key: "luffy", name: "Monkey D. Luffy", faction: "strawhat", role: "Hạ gục Thất Vũ Hải đầu tiên", bounty: "100,000,000 Belly", gx: 7.1, gy: 5.5, quote: "Ta sẽ vượt qua ngươi, Crocodile!!" },
+      { key: "crocodile", name: "Sir Crocodile (Mr. 0)", faction: "warlord", role: "Thất Vũ Hải · Chủ Sòng Bạc Rain Dinners", bounty: "81M → 1.965B Belly", gx: 6.1, gy: 2.2, quote: "Kẻ yếu không có quyền chọn cách chết!" },
+      { key: "vivi", name: "Công Chúa Nefertari D. Vivi", faction: "ally", role: "Công Chúa Alabasta · Đồng Đội Danh Dự", bounty: "Hoàng Gia Nefertari", gx: 7.4, gy: 4.9, quote: "Nếu gặp lại nhau, các cậu vẫn gọi tớ là đồng đội chứ?!" },
+      { key: "ace", name: "Portgas D. Ace", faction: "yonko", role: "Đội trưởng Đội 2 · Hội ngộ tại Nanohana", bounty: "550,000,000 Belly", gx: 2.8, gy: 7.8, quote: "Hãy chăm sóc thằng em rắc rối của anh nhé!" },
+      { key: "robin", name: "Nico Robin", faction: "strawhat", role: "Nhà Khảo Cổ · Đọc Poneglyph Lăng Mộ", bounty: "79M → 930M Belly", gx: 6.7, gy: 4.8, quote: "Cậu đã cứu tôi, giờ cậu phải chịu trách nhiệm!" },
+      { key: "smoker", name: "Đại Tá Smoker", faction: "marine", role: "Truy đuổi Luffy tại Nanohana & Rainbase", bounty: "Hải Quân", gx: 3.3, gy: 8.3, quote: "Mũ Rơm, ta sẽ đuổi theo ngươi tới tận cùng!" },
+      { key: "mr2", name: "Bentham (Mr. 2 Bon Clay)", faction: "ally", role: "Tình bạn Okama bất diệt", bounty: "32,000,000 Belly", gx: 4.5, gy: 7.5, quote: "Tình bạn không tính bằng thời gian gặp nhau!" }
     ]
   },
 
@@ -520,16 +522,16 @@ window.ONEPIECE_ARCS = [
     },
     summary: "Thành phố trên mặt nước đẹp như Venice với những con kênh Yagara Bull và xưởng đóng tàu lừng danh Galley-La. Bi kịch liên tiếp ập đến: Going Merry hỏng sống tàu không thể sửa, Usopp rời băng, Robin hy sinh bản thân theo mật vụ CP9 lên Tàu Hỏa Biển Puffing Tom trong cơn sóng thần Aqua Laguna.",
     villages: [
-      { id: "galley_la", name: "Xưởng Đóng Tàu Galley-La (Dock 1)", gx: 5.5, gy: 3.4, desc: "Đại bản doanh của Thị trưởng Iceburg và những thợ đóng tàu giỏi nhất thế giới." },
-      { id: "canal_city", name: "Khu Phố Kênh Đào & Nhà Franky", gx: 3.0, gy: 7.0, desc: "Phố cổ ven kênh rạch và căn cứ Nhà Franky (Franky House)." },
-      { id: "blue_station", name: "Ga Tàu Hỏa Biển Blue Station", gx: 8.4, gy: 7.4, desc: "Nhà ga nơi Tàu Hỏa Biển Puffing Tom chở Robin tiến về Enies Lobby." }
+      { id: "galley_la", name: "Xưởng Đóng Tàu Galley-La (Dock 1)", gx: 8.2, gy: 6.2, desc: "Đại bản doanh của Thị trưởng Iceburg và những thợ đóng tàu giỏi nhất thế giới." },
+      { id: "canal_city", name: "Khu Phố Kênh Đào & Nhà Franky", gx: 6.4, gy: 8.2, desc: "Phố cổ ven kênh rạch và căn cứ Nhà Franky (Franky House)." },
+      { id: "blue_station", name: "Ga Tàu Hỏa Biển Blue Station", gx: 2.3, gy: 7.2, desc: "Nhà ga nơi Tàu Hỏa Biển Puffing Tom chở Robin tiến về Enies Lobby." }
     ],
     buildings: [
-      { id: "water7_fountain", name: "Đài Phun Nước & Dinh Thị Trưởng Iceburg", type: "palace", gx: 5.5, gy: 2.6, w: 2.8, d: 2.4, h: 4.0, color: "#fefce8", roofColor: "#0284c7", village: "Đỉnh Thủy Đô", desc: "Tòa nhà cao nhất thành phố với dòng nước đổ từ đỉnh xuống hệ thống kênh đào." },
-      { id: "dock_one", name: "Xưởng Đóng Tàu Dock 1 (Galley-La)", type: "dock", gx: 8.2, gy: 4.2, w: 2.2, d: 1.8, h: 2.2, color: "#fed7aa", roofColor: "#b45309", village: "Galley-La", desc: "Nơi Rob Lucci, Kaku, Kalifa ẩn thân suốt 5 năm để tìm bản vẽ Pluton." },
-      { id: "franky_house", name: "Căn Cứ Franky House", type: "house", gx: 2.6, gy: 6.4, w: 1.8, d: 1.5, h: 1.8, color: "#f97316", roofColor: "#0ea5e9", village: "Khu Kênh Đào", desc: "Hang ổ của Gia đình Franky bị nhóm Luffy san phẳng để trả thù cho Usopp." },
-      { id: "canal_houses", name: "Phố Nhà Cổ Kênh Đào Water 7", type: "village_cluster", gx: 4.4, gy: 7.8, w: 2.2, d: 1.6, h: 1.6, color: "#ffedd5", roofColor: "#dc2626", village: "Khu Kênh Đào", desc: "Những ngôi nhà nổi màu ấm chạy dọc kênh nước xanh biếc." },
-      { id: "blue_station_b", name: "Ga Tàu Hỏa Biển Blue Station", type: "gate", gx: 8.4, gy: 7.8, w: 2.2, d: 1.4, h: 2.0, color: "#cbd5e1", roofColor: "#1e40af", village: "Blue Station", desc: "Điểm khởi hành của tuyến đường ray trên biển do ông Tom xây dựng." }
+      { id: "water7_fountain", name: "Đài Phun Nước & Dinh Thị Trưởng Iceburg", type: "palace", gx: 5.0, gy: 2.2, w: 2.8, d: 2.4, h: 4.0, color: "#fefce8", roofColor: "#0284c7", village: "Đỉnh Thủy Đô", desc: "Tòa nhà cao nhất thành phố với dòng nước đổ từ đỉnh xuống hệ thống kênh đào." },
+      { id: "dock_one", name: "Xưởng Đóng Tàu Dock 1 (Galley-La)", type: "dock", gx: 8.2, gy: 5.8, w: 2.2, d: 1.8, h: 2.2, color: "#fed7aa", roofColor: "#b45309", village: "Galley-La", desc: "Nơi Rob Lucci, Kaku, Kalifa ẩn thân suốt 5 năm để tìm bản vẽ Pluton." },
+      { id: "franky_house", name: "Căn Cứ Franky House", type: "house", gx: 6.4, gy: 7.8, w: 1.8, d: 1.5, h: 1.8, color: "#f97316", roofColor: "#0ea5e9", village: "Khu Kênh Đào", desc: "Hang ổ của Gia đình Franky bị nhóm Luffy san phẳng để trả thù cho Usopp." },
+      { id: "canal_houses", name: "Phố Nhà Cổ Kênh Đào Water 7", type: "village_cluster", gx: 4.3, gy: 6.4, w: 2.2, d: 1.6, h: 1.6, color: "#ffedd5", roofColor: "#dc2626", village: "Khu Kênh Đào", desc: "Những ngôi nhà nổi màu ấm chạy dọc kênh nước xanh biếc." },
+      { id: "blue_station_b", name: "Ga Tàu Hỏa Biển Blue Station", type: "gate", gx: 2.3, gy: 6.7, w: 2.2, d: 1.4, h: 2.0, color: "#cbd5e1", roofColor: "#1e40af", village: "Blue Station", desc: "Điểm khởi hành của tuyến đường ray trên biển do ông Tom xây dựng." }
     ],
     pirates: [
       { key: "franky", name: "Franky (Cutty Flam)", faction: "strawhat", role: "Thợ đóng tàu · Đồng đội #7", bounty: "44M → 394M Belly", gx: 3.2, gy: 7.4, quote: "AUU!! SUPER!!" },
@@ -864,16 +866,16 @@ window.ONEPIECE_ARCS = [
     },
     summary: "Vương quốc tình yêu, đam mê và đồ chơi ẩn giấu bi kịch 10 năm dưới ách thống trị của Thất Vũ Hải Donquixote Doflamingo. Sabo bất ngờ tái xuất và kế thừa Trái Mera Mera no Mi của Ace! Usopp thức tỉnh Haki Quan Sát giải cứu cả nước ('God Usopp'), Luffy tung tuyệt chiêu Gear 4 Boundman đấm vỡ Lồng Chim, và 5.640 hải tặc kết nghĩa lập Đại Hạm Đội Mũ Rơm.",
     villages: [
-      { id: "acacia", name: "Thành Phố Cảng Acacia & Đấu Trường Corrida", gx: 3.4, gy: 7.4, desc: "Thành phố rực rỡ kiểu Địa Trung Hải với Đấu Trường tranh Trái Mera Mera." },
-      { id: "royal_plateau", name: "Cao Nguyên Hoàng Gia & Đồi Hoa Hướng Dương", gx: 6.2, gy: 3.2, desc: "Nơi đặt Hoàng cung Doflamingo và cánh đồng hoa ký ức của Kyros – Rebecca." },
-      { id: "green_bit", name: "Vương Quốc Người Tí Hon Tontatta (Green Bit)", gx: 8.8, gy: 7.8, desc: "Khu rừng cổ đại dưới lòng đất của tộc người tí hon Tontatta." }
+      { id: "acacia", name: "Thành Phố Cảng Acacia & Đấu Trường Corrida", gx: 6.5, gy: 6.9, desc: "Thành phố rực rỡ kiểu Địa Trung Hải với Đấu Trường tranh Trái Mera Mera." },
+      { id: "royal_plateau", name: "Cao Nguyên Hoàng Gia & Đồi Hoa Hướng Dương", gx: 3.3, gy: 3.0, desc: "Nơi đặt Hoàng cung Doflamingo và cánh đồng hoa ký ức của Kyros – Rebecca." },
+      { id: "green_bit", name: "Vương Quốc Người Tí Hon Tontatta (Green Bit)", gx: 8.8, gy: 2.6, desc: "Khu rừng cổ đại dưới lòng đất của tộc người tí hon Tontatta." }
     ],
     buildings: [
-      { id: "royal_palace_dr", name: "Hoàng Cung Cao Nguyên Vua (Doflamingo)", type: "palace", gx: 6.2, gy: 2.6, w: 2.8, d: 2.2, h: 4.4, color: "#fef2f2", roofColor: "#e11d48", village: "Cao Nguyên Hoàng Gia", desc: "Đỉnh chiến trường nơi Luffy Gear 4 tung cú King Kong Gun kết liễu Doflamingo." },
-      { id: "corrida_colosseum", name: "Đấu Trường La Mã Corrida Colosseum", type: "colosseum", gx: 3.2, gy: 6.6, w: 2.8, d: 2.6, h: 2.4, color: "#fef3c7", roofColor: "#dc2626", village: "Acacia", desc: "Đấu trường nơi Lucy (Luffy & Sabo) tranh đoạt Trái Ác Quỷ Mera Mera no Mi." },
-      { id: "smile_factory", name: "Nhà Máy SMILE & Tháp Đồ Chơi", type: "lab", gx: 8.2, gy: 4.6, w: 2.0, d: 1.8, h: 2.4, color: "#f472b6", roofColor: "#7e22ce", village: "Acacia", desc: "Nơi Franky đấu tay đôi nam nhi với Senor Pink và Usopp đánh ngất Sugar." },
-      { id: "tontatta_village", name: "Làng Người Tí Hon Tontatta", type: "village_cluster", gx: 8.6, gy: 8.0, w: 1.8, d: 1.5, h: 1.3, color: "#86efac", roofColor: "#16a34a", village: "Green Bit", desc: "Ngôi làng nhỏ bé ẩn dưới rễ cây rừng Green Bit." },
-      { id: "acacia_houses", name: "Phố Nhà Mái Đỏ Acacia", type: "village_cluster", gx: 5.4, gy: 8.0, w: 2.0, d: 1.5, h: 1.4, color: "#ffedd5", roofColor: "#ea580c", village: "Acacia", desc: "Khu dân cư màu pastel nơi Đô đốc Fujitora cúi đầu tạ lỗi trước Vua Riku." }
+      { id: "royal_palace_dr", name: "Hoàng Cung Cao Nguyên Vua (Doflamingo)", type: "palace", gx: 3.3, gy: 2.3, w: 2.8, d: 2.2, h: 4.4, color: "#fef2f2", roofColor: "#e11d48", village: "Cao Nguyên Hoàng Gia", desc: "Đỉnh chiến trường nơi Luffy Gear 4 tung cú King Kong Gun kết liễu Doflamingo." },
+      { id: "corrida_colosseum", name: "Đấu Trường La Mã Corrida Colosseum", type: "colosseum", gx: 6.6, gy: 6.1, w: 2.8, d: 2.6, h: 2.4, color: "#fef3c7", roofColor: "#dc2626", village: "Acacia", desc: "Đấu trường nơi Lucy (Luffy & Sabo) tranh đoạt Trái Ác Quỷ Mera Mera no Mi." },
+      { id: "smile_factory", name: "Nhà Máy SMILE & Tháp Đồ Chơi", type: "lab", gx: 7.4, gy: 4.2, w: 2.0, d: 1.8, h: 2.4, color: "#f472b6", roofColor: "#7e22ce", village: "Acacia", desc: "Nơi Franky đấu tay đôi nam nhi với Senor Pink và Usopp đánh ngất Sugar." },
+      { id: "tontatta_village", name: "Làng Người Tí Hon Tontatta", type: "village_cluster", gx: 8.8, gy: 2.0, w: 1.8, d: 1.5, h: 1.3, color: "#86efac", roofColor: "#16a34a", village: "Green Bit", desc: "Ngôi làng nhỏ bé ẩn dưới rễ cây rừng Green Bit." },
+      { id: "acacia_houses", name: "Phố Nhà Mái Đỏ Acacia", type: "village_cluster", gx: 3.8, gy: 7.6, w: 2.0, d: 1.5, h: 1.4, color: "#ffedd5", roofColor: "#ea580c", village: "Acacia", desc: "Khu dân cư màu pastel nơi Đô đốc Fujitora cúi đầu tạ lỗi trước Vua Riku." }
     ],
     pirates: [
       { key: "luffy", name: "Luffy (Gear 4 Boundman)", faction: "strawhat", role: "King Kong Gun hạ Doflamingo", bounty: "500,000,000 Belly", gx: 5.6, gy: 4.4, quote: "GEAR FOURTH — BOUNDMAN!!" },
@@ -936,15 +938,15 @@ window.ONEPIECE_ARCS = [
     },
     summary: "Đột nhập lãnh địa 34 hòn đảo bánh kẹo Totto Land của Tứ Hoàng Big Mom để giải cứu Sanji khỏi đám cưới chính trị với gia tộc Germa 66. Brook xuất thần sao chép Road Poneglyph, Jinbe chính thức tuyên bố rời băng Big Mom gia nhập Mũ Rơm, và Luffy chiến đấu 11 tiếng trong Thế Giới Gương đánh thức Haki Quan Sát Nhìn Thấy Tương Lai (Gear 4 Snakeman) hạ gục Charlotte Katakuri.",
     villages: [
-      { id: "sweet_city", name: "Thành Phố Ngọt Sweet City", gx: 3.4, gy: 7.0, desc: "Thành phố kẹo ngọt nơi mọi ngôi nhà làm bằng bánh kem và có linh hồn Homies." },
-      { id: "cacao_island", name: "Đảo Cacao (Tiệm Sô-cô-la Pudding)", gx: 8.6, gy: 7.4, desc: "Nơi Sanji làm chiếc bánh cưới ngon nhất thế giới và chờ Luffy bước ra từ chiếc gương." },
-      { id: "seduction_woods", name: "Rừng Quyến Rũ (Seducing Woods)", gx: 2.8, gy: 4.0, desc: "Khu rừng cây biết nói nơi Luffy giao chiến với Charlotte Cracker." }
+      { id: "sweet_city", name: "Thành Phố Ngọt Sweet City", gx: 4.6, gy: 7.4, desc: "Thành phố kẹo ngọt nơi mọi ngôi nhà làm bằng bánh kem và có linh hồn Homies." },
+      { id: "cacao_island", name: "Đảo Cacao (Tiệm Sô-cô-la Pudding)", gx: 9.0, gy: 4.6, desc: "Nơi Sanji làm chiếc bánh cưới ngon nhất thế giới và chờ Luffy bước ra từ chiếc gương." },
+      { id: "seduction_woods", name: "Rừng Quyến Rũ (Seducing Woods)", gx: 1.8, gy: 5.5, desc: "Khu rừng cây biết nói nơi Luffy giao chiến với Charlotte Cracker." }
     ],
     buildings: [
-      { id: "whole_cake_chateau", name: "Lâu Đài Bánh Kem Whole Cake Chateau", type: "palace", gx: 5.5, gy: 2.6, w: 3.2, d: 2.6, h: 4.8, color: "#fdf2f8", roofColor: "#ec4899", village: "Đảo Bánh", desc: "Tòa lâu đài bánh gato khổng lồ nơi diễn ra Tiệc Trà Đẫm Máu và kho Poneglyph của Big Mom." },
-      { id: "sweet_houses", name: "Làng Bánh Kẹo Sweet City", type: "village_cluster", gx: 3.6, gy: 7.4, w: 2.2, d: 1.6, h: 1.5, color: "#fce7f3", roofColor: "#f43f5e", village: "Sweet City", desc: "Những ngôi nhà bánh gừng, kẹo bông và dòng sông nước ép trái cây." },
-      { id: "mirror_world", name: "Cổng Gương Thế Giới Gương (vs Katakuri)", type: "gate", gx: 8.2, gy: 5.0, w: 1.8, d: 1.4, h: 3.0, color: "#c084fc", roofColor: "#38bdf8", village: "Thế Giới Gương", desc: "Đấu trường nơi Luffy Gear 4 Snakeman vượt qua giới hạn trước Katakuri." },
-      { id: "cacao_town", name: "Thị Trấn Sô-cô-la Cacao", type: "house", gx: 8.6, gy: 7.8, w: 1.8, d: 1.5, h: 1.6, color: "#78350f", roofColor: "#f59e0b", village: "Đảo Cacao", desc: "Quán cà phê Caramel của Pudding và nơi băng Mặt Trời bảo vệ Sunny rút lui." }
+      { id: "whole_cake_chateau", name: "Lâu Đài Bánh Kem Whole Cake Chateau", type: "palace", gx: 5.0, gy: 3.3, w: 3.2, d: 2.6, h: 4.8, color: "#fdf2f8", roofColor: "#ec4899", village: "Đảo Bánh", desc: "Tòa lâu đài bánh gato khổng lồ nơi diễn ra Tiệc Trà Đẫm Máu và kho Poneglyph của Big Mom." },
+      { id: "sweet_houses", name: "Làng Bánh Kẹo Sweet City", type: "village_cluster", gx: 4.6, gy: 6.8, w: 2.2, d: 1.6, h: 1.5, color: "#fce7f3", roofColor: "#f43f5e", village: "Sweet City", desc: "Những ngôi nhà bánh gừng, kẹo bông và dòng sông nước ép trái cây." },
+      { id: "mirror_world", name: "Cổng Gương Thế Giới Gương (vs Katakuri)", type: "gate", gx: 1.8, gy: 4.9, w: 1.8, d: 1.4, h: 3.0, color: "#c084fc", roofColor: "#38bdf8", village: "Thế Giới Gương", desc: "Đấu trường nơi Luffy Gear 4 Snakeman vượt qua giới hạn trước Katakuri." },
+      { id: "cacao_town", name: "Thị Trấn Sô-cô-la Cacao", type: "house", gx: 9.0, gy: 4.1, w: 1.8, d: 1.5, h: 1.6, color: "#78350f", roofColor: "#f59e0b", village: "Đảo Cacao", desc: "Quán cà phê Caramel của Pudding và nơi băng Mặt Trời bảo vệ Sunny rút lui." }
     ],
     pirates: [
       { key: "big_mom", name: "Tứ Hoàng Big Mom (Charlotte Linlin)", faction: "yonko", role: "Nữ Vương Totto Land (Soru Soru)", bounty: "4,388,000,000 Belly", gx: 5.5, gy: 3.4, quote: "WEDDING CAKEEE!! Mamamama!!" },
@@ -1019,17 +1021,17 @@ window.ONEPIECE_ARCS = [
     },
     summary: "Đất nước Samurai đóng cửa suốt 800 năm dưới ách thống trị của Tứ Hoàng Kaido và Shogun Orochi. Cả băng thâm nhập các vùng Kuri, Hoa Đô, Nhà tù Udon, Ringo trước khi 5.400 chiến binh tập kích Đảo Quỷ Onigashima trong đêm Lễ Hội Lửa. Zoro thức tỉnh Haki Bá Vương với kiếm Enma, Sanji đánh thức Ifrit Jambe, Law & Kid hạ gục Big Mom, và Luffy thức tỉnh Trái Hito Hito no Mi Model: NIKA — GEAR 5 đánh bay Kaido, mở ra kỷ nguyên Tứ Hoàng mới!",
     villages: [
-      { id: "flower_capital", name: "Hoa Đô (Flower Capital)", gx: 4.0, gy: 4.8, desc: "Kinh đô rực rỡ hoa anh đào, nơi tổ chức Lễ Hội Lửa thả hàng nghìn đèn trời cầu nguyện." },
-      { id: "kuri_okobore", name: "Vùng Kuri · Làng Okobore & Làng Amigasa", gx: 2.2, gy: 8.2, desc: "Nơi Luffy gặp cô bé O-Tama và hứa sẽ biến Wano thành nơi ai cũng được ăn no." },
-      { id: "udon_prison", name: "Mỏ Tù Udon (Luyện Haki Ryuo)", gx: 7.4, gy: 8.0, desc: "Nơi Luffy học Haki Vũ Trang cao cấp Ryuo từ lão Hyogoro." },
-      { id: "onigashima", name: "Đảo Quỷ Onigashima (Vòm Đầu Lâu Bay)", gx: 8.2, gy: 2.8, desc: "Pháo đài đầu lâu khổng lồ bay trên không trung — nơi Gear 5 Sun God Nika ra đời!" }
+      { id: "flower_capital", name: "Hoa Đô (Flower Capital)", gx: 5.3, gy: 3.6, desc: "Kinh đô rực rỡ hoa anh đào, nơi tổ chức Lễ Hội Lửa thả hàng nghìn đèn trời cầu nguyện." },
+      { id: "kuri_okobore", name: "Vùng Kuri · Làng Okobore & Làng Amigasa", gx: 3.6, gy: 7.8, desc: "Nơi Luffy gặp cô bé O-Tama và hứa sẽ biến Wano thành nơi ai cũng được ăn no." },
+      { id: "udon_prison", name: "Mỏ Tù Udon (Luyện Haki Ryuo)", gx: 1.6, gy: 4.1, desc: "Nơi Luffy học Haki Vũ Trang cao cấp Ryuo từ lão Hyogoro." },
+      { id: "onigashima", name: "Đảo Quỷ Onigashima (Vòm Đầu Lâu Bay)", gx: 7.3, gy: 8.3, desc: "Pháo đài đầu lâu khổng lồ ngoài khơi — nơi Gear 5 Sun God Nika ra đời!" }
     ],
     buildings: [
-      { id: "onigashima_skull", name: "Vòm Đầu Lâu Onigashima (Đỉnh Chiến Kaido)", type: "skull_dome", gx: 8.2, gy: 2.6, w: 3.0, d: 2.6, h: 4.8, color: "#e2e8f0", roofColor: "#7c3aed", village: "Onigashima", desc: "Trên đỉnh mái vòm, Trống Giải Phóng vang lên đánh thức Thần Mặt Trời Nika (Gear 5)!" },
-      { id: "flower_castle", name: "Lâu Đài Shogun Hoa Đô (Lâu Đài Orochi)", type: "pagoda", gx: 4.0, gy: 4.2, w: 2.4, d: 2.2, h: 4.0, color: "#fef2f2", roofColor: "#e11d48", village: "Hoa Đô", desc: "Lâu đài 5 tầng uy nghiêm giữa kinh đô ngập tràn hoa anh đào." },
-      { id: "okobore_village", name: "Làng Okobore & Làng Amigasa (Kuri)", type: "village_cluster", gx: 2.2, gy: 7.8, w: 2.0, d: 1.6, h: 1.3, color: "#fed7aa", roofColor: "#92400e", village: "Vùng Kuri", desc: "Ngôi làng nhỏ của O-Tama, O-Kiku và thợ rèn Hitetsu (Sukiyaki)." },
-      { id: "udon_mine", name: "Nhà Tù Khai Thác Udon", type: "prison", gx: 7.4, gy: 7.8, w: 2.2, d: 1.8, h: 2.2, color: "#78350f", roofColor: "#ea580c", village: "Udon", desc: "Đấu trường Sumo địa ngục nơi Luffy luyện thành Haki Ryuo." },
-      { id: "mt_fuji_wano", name: "Núi Phú Sĩ Wano & Cổng Torii", type: "shrine", gx: 5.4, gy: 7.0, w: 2.0, d: 1.8, h: 2.8, color: "#dc2626", roofColor: "#fda4af", village: "Trung Tâm Wano", desc: "Ngọn núi thiêng cất giấu Vũ Khí Cổ Đại Pluton dưới đáy hồ cổ." }
+      { id: "onigashima_skull", name: "Vòm Đầu Lâu Onigashima (Đỉnh Chiến Kaido)", type: "skull_dome", gx: 7.3, gy: 7.7, w: 3.0, d: 2.6, h: 4.8, color: "#e2e8f0", roofColor: "#7c3aed", village: "Onigashima", desc: "Trên đỉnh mái vòm, Trống Giải Phóng vang lên đánh thức Thần Mặt Trời Nika (Gear 5)!" },
+      { id: "flower_castle", name: "Lâu Đài Shogun Hoa Đô (Lâu Đài Orochi)", type: "pagoda", gx: 5.6, gy: 3.0, w: 2.4, d: 2.2, h: 4.0, color: "#fef2f2", roofColor: "#e11d48", village: "Hoa Đô", desc: "Lâu đài 5 tầng uy nghiêm giữa kinh đô ngập tràn hoa anh đào." },
+      { id: "okobore_village", name: "Làng Okobore & Làng Amigasa (Kuri)", type: "village_cluster", gx: 3.7, gy: 7.3, w: 2.0, d: 1.6, h: 1.3, color: "#fed7aa", roofColor: "#92400e", village: "Vùng Kuri", desc: "Ngôi làng nhỏ của O-Tama, O-Kiku và thợ rèn Hitetsu (Sukiyaki)." },
+      { id: "udon_mine", name: "Nhà Tù Khai Thác Udon", type: "prison", gx: 1.6, gy: 3.6, w: 2.2, d: 1.8, h: 2.2, color: "#78350f", roofColor: "#ea580c", village: "Udon", desc: "Đấu trường Sumo địa ngục nơi Luffy luyện thành Haki Ryuo." },
+      { id: "mt_fuji_wano", name: "Núi Phú Sĩ Wano & Cổng Torii", type: "shrine", gx: 4.1, gy: 1.3, w: 2.0, d: 1.8, h: 2.8, color: "#dc2626", roofColor: "#fda4af", village: "Trung Tâm Wano", desc: "Ngọn núi thiêng cất giấu Vũ Khí Cổ Đại Pluton dưới đáy hồ cổ." }
     ],
     pirates: [
       { key: "luffy", name: "Luffy (GEAR 5 · Thần Mặt Trời Nika)", faction: "strawhat", role: "TỨ HOÀNG MỚI · Joy Boy tái sinh", bounty: "3,000,000,000 Belly", gx: 7.4, gy: 4.2, quote: "Đây là đỉnh cao của ta!! GEAR FIFTH!!" },

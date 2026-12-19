@@ -651,8 +651,36 @@
       this.rotation = (this.rotation + delta + 4) % 4;
     }
 
-    setZoom(z) {
-      this.targetZoom = Math.max(0.85, Math.min(4.5, z));
+    setZoom(z, pivotX = null, pivotY = null) {
+      const clamped = Math.max(0.85, Math.min(3.8, z));
+      const oldZ = this.targetZoom || 1.0;
+      if (pivotX !== null && pivotY !== null && Math.abs(clamped - oldZ) > 0.0001) {
+        const cx = this.w * 0.5;
+        const cy = this.h * 0.5;
+        const ratio = clamped / oldZ;
+        const nextPx = (pivotX - cx) - ((pivotX - cx) - this.targetPanX) * ratio;
+        const nextPy = (pivotY - cy) - ((pivotY - cy) - this.targetPanY) * ratio;
+        const clampedPan = this._clampPan(nextPx, nextPy, clamped);
+        this.targetPanX = clampedPan.x;
+        this.targetPanY = clampedPan.y;
+      } else {
+        const clampedPan = this._clampPan(this.targetPanX, this.targetPanY, clamped);
+        this.targetPanX = clampedPan.x;
+        this.targetPanY = clampedPan.y;
+      }
+      this.targetZoom = clamped;
+      if (this.cb.onZoomChange) this.cb.onZoomChange(this.targetZoom);
+    }
+
+    _clampPan(px, py, z = this.targetZoom) {
+      const rw = (this.w || 900) * 0.98 * z;
+      const rh = rw / 1.777;
+      const maxX = Math.max(60, (rw - (this.w || 900)) * 0.5 + (this.w || 900) * 0.24);
+      const maxY = Math.max(60, (rh - (this.h || 560)) * 0.5 + (this.h || 560) * 0.24);
+      return {
+        x: Math.max(-maxX, Math.min(maxX, px)),
+        y: Math.max(-maxY, Math.min(maxY, py)),
+      };
     }
 
     resetCamera() {
@@ -661,6 +689,7 @@
       this.targetPanY = 0;
       this.rotation = 0;
       this.highlightedCharKey = null;
+      if (this.cb.onZoomChange) this.cb.onZoomChange(1.0);
     }
 
     _getIslandRect() {
@@ -739,8 +768,48 @@
 
     _bindEvents() {
       this._suppressNextClick = false;
+      this.wheelZoomEnabled = false;
+      this._activePointers = new Map();
+      this._pinchStartDist = 0;
+      this._pinchStartZoom = 1;
+
+      const handleMinimapJump = (mx, my) => {
+        const mw = 112, mh = 112;
+        const mmX = this.w - mw - 14;
+        const mmY = this.h - mh - 46;
+        if (mx >= mmX && mx <= mmX + mw && my >= mmY && my <= mmY + mh) {
+          const nx = Math.max(0, Math.min(1, (mx - mmX) / mw));
+          const ny = Math.max(0, Math.min(1, (my - mmY) / mh));
+          const z = Math.max(1.45, this.targetZoom);
+          const rw = this.w * 0.98 * z;
+          const rh = rw / 1.777;
+          const p = this._clampPan(-(nx - 0.5) * rw, -(ny - 0.5) * rh, z);
+          this.targetZoom = z;
+          this.targetPanX = p.x;
+          this.targetPanY = p.y;
+          if (this.cb.onZoomChange) this.cb.onZoomChange(this.targetZoom);
+          return true;
+        }
+        return false;
+      };
+
       this.canvas.addEventListener("pointerdown", (e) => {
         if (e.button !== 0 && e.pointerType === "mouse") return;
+        this._activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (this._activePointers.size === 2) {
+          const pts = Array.from(this._activePointers.values());
+          this._pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          this._pinchStartZoom = this.targetZoom;
+          this.isDragging = false;
+          this.movedDuringDrag = true;
+          return;
+        }
+        const rect = this.canvas.getBoundingClientRect();
+        if (handleMinimapJump(e.clientX - rect.left, e.clientY - rect.top)) {
+          this._suppressNextClick = true;
+          this.isDragging = false;
+          return;
+        }
         this.isDragging = true;
         this.movedDuringDrag = false;
         this._suppressNextClick = false;
@@ -754,18 +823,30 @@
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
 
+        if (this._activePointers.has(e.pointerId)) {
+          this._activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (this._activePointers.size === 2) {
+            const pts = Array.from(this._activePointers.values());
+            const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+            const midX = (pts[0].x + pts[1].x) * 0.5 - rect.left;
+            const midY = (pts[0].y + pts[1].y) * 0.5 - rect.top;
+            this.setZoom(this._pinchStartZoom * (dist / this._pinchStartDist), midX, midY);
+            return;
+          }
+        }
+
         if (this.isDragging) {
           const dx = e.clientX - this.dragStart.x;
           const dy = e.clientY - this.dragStart.y;
-          // 12px click deadzone prevents Mac trackpad micro-wiggles from cancelling clicks!
-          if (!this.movedDuringDrag && Math.hypot(dx, dy) > 12) {
+          if (!this.movedDuringDrag && Math.hypot(dx, dy) > 10) {
             this.movedDuringDrag = true;
           }
           if (this.movedDuringDrag) {
-            this.targetPanX = this.panStart.x + dx;
-            this.targetPanY = this.panStart.y + dy;
-            this.panX = this.targetPanX;
-            this.panY = this.targetPanY;
+            const clamped = this._clampPan(this.panStart.x + dx, this.panStart.y + dy, this.targetZoom);
+            this.targetPanX = clamped.x;
+            this.targetPanY = clamped.y;
+            this.panX = clamped.x;
+            this.panY = clamped.y;
           }
           return;
         }
@@ -777,6 +858,7 @@
       });
 
       this.canvas.addEventListener("pointerup", (e) => {
+        this._activePointers.delete(e.pointerId);
         this._suppressNextClick = this.movedDuringDrag;
         this.isDragging = false;
         try {
@@ -786,8 +868,6 @@
         } catch (_) {}
       });
 
-      // Open modals on native `click` (AFTER pointerup completes) so Chrome's
-      // native <dialog closedby="any"> light-dismiss NEVER auto-closes the modal!
       this.canvas.addEventListener("click", (e) => {
         if (this._suppressNextClick) {
           this._suppressNextClick = false;
@@ -808,17 +888,41 @@
         }
       });
 
-      this.canvas.addEventListener("pointercancel", () => {
+      // Double-click empty terrain to smoothly zoom in right at cursor (or reset if already max!)
+      this.canvas.addEventListener("dblclick", (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        const hit = this._hitTest(mx, my, false);
+        if (hit) return;
+        if (this.targetZoom >= 2.8) this.resetCamera();
+        else this.setZoom(this.targetZoom + 0.7, mx, my);
+      });
+
+      this.canvas.addEventListener("pointercancel", (e) => {
+        this._activePointers.delete(e.pointerId);
         this.isDragging = false;
         this.movedDuringDrag = false;
       });
 
+      // Proportional, cursor-anchored zoom!
+      // - Mac trackpad pinch (ctrlKey) & Ctrl+Wheel ALWAYS zoom smoothly without hijacking normal page scroll.
+      // - Plain wheel zooms smoothly when user toggles "🖱️ Cuộn Zoom" ON (so scrolling down the page is never blocked!).
       this.canvas.addEventListener(
         "wheel",
         (e) => {
+          const isPinchOrMod = e.ctrlKey || e.metaKey;
+          if (!isPinchOrMod && !this.wheelZoomEnabled) {
+            return; // Let page scroll naturally!
+          }
           e.preventDefault();
-          const delta = e.deltaY > 0 ? -0.16 : 0.16;
-          this.setZoom(this.targetZoom + delta);
+          const rect = this.canvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const dy = Math.max(-90, Math.min(90, e.deltaY));
+          const sensitivity = isPinchOrMod ? 0.009 : 0.0024;
+          const factor = Math.exp(-dy * sensitivity);
+          this.setZoom(this.targetZoom * factor, mx, my);
         },
         { passive: false }
       );
@@ -1330,8 +1434,8 @@
 
     loadSubmap({ buildingName, submapImage, sceneImage, rooms, artifacts, actors }) {
       this.buildingName = buildingName || "";
-      this.submapImageUrl = submapImage ? `${submapImage}?v=3` : "";
-      this.sceneImageUrl = sceneImage ? `${sceneImage}?v=3` : "";
+      this.submapImageUrl = submapImage ? `${submapImage}?v=5` : "";
+      this.sceneImageUrl = sceneImage ? `${sceneImage}?v=5` : "";
       if (this.submapImageUrl) getImg(this.submapImageUrl);
       if (this.sceneImageUrl) getImg(this.sceneImageUrl);
 
@@ -1345,6 +1449,7 @@
       this.selectedItem = null;
       this.hoveredItem = null;
       this.highlightedKey = null;
+      if (this.cb.onZoomChange) this.cb.onZoomChange(1.0);
 
       // Distribute rooms naturally across the 4 cutaway floorplan quadrants
       const ROOM_SLOTS = [
@@ -1417,8 +1522,36 @@
       this.rotation = (this.rotation + delta + 4) % 4;
     }
 
-    setZoom(z) {
-      this.targetZoom = Math.max(0.9, Math.min(3.8, z));
+    _clampPan(px, py, z = this.targetZoom) {
+      const rw = (this.w || 900) * 0.96 * z;
+      const rh = rw / 1.777;
+      const maxX = Math.max(55, (rw - (this.w || 900)) * 0.5 + (this.w || 900) * 0.24);
+      const maxY = Math.max(55, (rh - (this.h || 520)) * 0.5 + (this.h || 520) * 0.24);
+      return {
+        x: Math.max(-maxX, Math.min(maxX, px)),
+        y: Math.max(-maxY, Math.min(maxY, py)),
+      };
+    }
+
+    setZoom(z, pivotX = null, pivotY = null) {
+      const clamped = Math.max(0.9, Math.min(3.8, z));
+      const oldZ = this.targetZoom || 1.0;
+      if (pivotX !== null && pivotY !== null && Math.abs(clamped - oldZ) > 0.0001) {
+        const cx = this.w * 0.5;
+        const cy = this.h * 0.5;
+        const ratio = clamped / oldZ;
+        const nextPx = (pivotX - cx) - ((pivotX - cx) - this.targetPanX) * ratio;
+        const nextPy = (pivotY - cy) - ((pivotY - cy) - this.targetPanY) * ratio;
+        const cp = this._clampPan(nextPx, nextPy, clamped);
+        this.targetPanX = cp.x;
+        this.targetPanY = cp.y;
+      } else {
+        const cp = this._clampPan(this.targetPanX, this.targetPanY, clamped);
+        this.targetPanX = cp.x;
+        this.targetPanY = cp.y;
+      }
+      this.targetZoom = clamped;
+      if (this.cb.onZoomChange) this.cb.onZoomChange(this.targetZoom);
     }
 
     resetCamera() {
@@ -1427,6 +1560,7 @@
       this.targetPanY = 0;
       this.rotation = 0;
       this.highlightedKey = null;
+      if (this.cb.onZoomChange) this.cb.onZoomChange(1.0);
     }
 
     focusOnPoint(gx, gy, zoomLevel = 2.05) {
@@ -1435,8 +1569,10 @@
       const ny = (gy - 0.5) / this.gridSize;
       const rw = (this.w || 900) * 0.96 * this.targetZoom;
       const rh = rw / 1.777;
-      this.targetPanX = -(nx - 0.5) * rw * 0.78;
-      this.targetPanY = -(ny - 0.5) * rh * 0.72;
+      const cp = this._clampPan(-(nx - 0.5) * rw * 0.78, -(ny - 0.5) * rh * 0.72, zoomLevel);
+      this.targetPanX = cp.x;
+      this.targetPanY = cp.y;
+      if (this.cb.onZoomChange) this.cb.onZoomChange(this.targetZoom);
     }
 
     focusOnRoom(idx) {
@@ -1514,12 +1650,13 @@
         if (this.isDragging) {
           const dx = e.clientX - this.dragStart.x;
           const dy = e.clientY - this.dragStart.y;
-          if (!this.movedDuringDrag && Math.hypot(dx, dy) > 12) this.movedDuringDrag = true;
+          if (!this.movedDuringDrag && Math.hypot(dx, dy) > 10) this.movedDuringDrag = true;
           if (this.movedDuringDrag) {
-            this.targetPanX = this.panStart.x + dx;
-            this.targetPanY = this.panStart.y + dy;
-            this.panX = this.targetPanX;
-            this.panY = this.targetPanY;
+            const cp = this._clampPan(this.panStart.x + dx, this.panStart.y + dy, this.targetZoom);
+            this.targetPanX = cp.x;
+            this.targetPanY = cp.y;
+            this.panX = cp.x;
+            this.panY = cp.y;
           }
           return;
         }
@@ -1550,6 +1687,22 @@
         const rect = this.canvas.getBoundingClientRect();
         const mx = e.clientX - rect.left;
         const my = e.clientY - rect.top;
+        // Click minimap to teleport camera inside submap
+        const mw = 104, mh = 68;
+        const mmX = this.w - mw - 12, mmY = this.h - mh - 36;
+        if (mx >= mmX && mx <= mmX + mw && my >= mmY && my <= mmY + mh) {
+          const nx = Math.max(0, Math.min(1, (mx - mmX) / mw));
+          const ny = Math.max(0, Math.min(1, (my - mmY) / mh));
+          const z = Math.max(1.5, this.targetZoom);
+          const rw = this.w * 0.96 * z;
+          const rh = rw / 1.777;
+          const cp = this._clampPan(-(nx - 0.5) * rw, -(ny - 0.5) * rh, z);
+          this.targetZoom = z;
+          this.targetPanX = cp.x;
+          this.targetPanY = cp.y;
+          if (this.cb.onZoomChange) this.cb.onZoomChange(this.targetZoom);
+          return;
+        }
         const hit = this._hitTest(mx, my) || this.hoveredItem;
         if (hit) {
           this.selectedItem = hit;
@@ -1564,12 +1717,26 @@
         }
       });
 
+      this.canvas.addEventListener("dblclick", (e) => {
+        const rect = this.canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const my = e.clientY - rect.top;
+        if (this._hitTest(mx, my)) return;
+        if (this.targetZoom >= 2.8) this.resetCamera();
+        else this.setZoom(this.targetZoom + 0.7, mx, my);
+      });
+
       this.canvas.addEventListener(
         "wheel",
         (e) => {
           e.preventDefault();
-          const delta = e.deltaY > 0 ? -0.18 : 0.18;
-          this.setZoom(this.targetZoom + delta);
+          const rect = this.canvas.getBoundingClientRect();
+          const mx = e.clientX - rect.left;
+          const my = e.clientY - rect.top;
+          const dy = Math.max(-90, Math.min(90, e.deltaY));
+          const sensitivity = e.ctrlKey || e.metaKey ? 0.009 : 0.0026;
+          const factor = Math.exp(-dy * sensitivity);
+          this.setZoom(this.targetZoom * factor, mx, my);
         },
         { passive: false }
       );

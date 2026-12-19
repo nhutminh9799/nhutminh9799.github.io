@@ -8,8 +8,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@600;700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../universe-bar.css?v=20261218c">
-  <link rel="stylesheet" href="styles.css?v=20261218c">
+  <link rel="stylesheet" href="../universe-bar.css?v=20261219">
+  <link rel="stylesheet" href="styles.css?v=20261219">
 </head>
 <body class="has-universe-bar">
   <a href="#main-content" class="skip-link visually-hidden">Chuyển đến nội dung chính</a>
@@ -63,7 +63,7 @@
         <button type="button" class="nav-tab" data-view="characters" aria-pressed="false">
           <span class="tab-ico" aria-hidden="true">🏴‍☠️</span>
           <span>Nhân Vật</span>
-          <span class="tab-pill" id="navCharCount">1.611</span>
+          <span class="tab-pill" id="navCharCount">1.634</span>
         </button>
         <button type="button" class="nav-tab" data-view="tierlist" aria-pressed="false">
           <span class="tab-ico" aria-hidden="true">🏆</span>
@@ -148,11 +148,17 @@
             </div>
 
             <div class="iso-controls" role="toolbar" aria-label="Điều khiển bản đồ 3D">
-              <button type="button" class="ctrl-btn" id="btnRotLeft" aria-label="Xoay bản đồ sang trái">⟲ Xoay</button>
-              <button type="button" class="ctrl-btn" id="btnRotRight" aria-label="Xoay bản đồ sang phải">⟳ Xoay</button>
-              <button type="button" class="ctrl-btn" id="btnZoomOut" aria-label="Thu nhỏ">−</button>
-              <button type="button" class="ctrl-btn" id="btnZoomIn" aria-label="Phóng to">+</button>
-              <button type="button" class="ctrl-btn" id="btnResetCam" aria-label="Đặt lại góc nhìn">↺ Reset</button>
+              <div class="zoom-control-group" aria-label="Thu phóng bản đồ 3D">
+                <button type="button" class="ctrl-btn ctrl-btn-sq" id="btnZoomOut" aria-label="Thu nhỏ">−</button>
+                <label for="islandZoomSlider" class="visually-hidden">Mức thu phóng bản đồ đảo</label>
+                <input type="range" id="islandZoomSlider" class="zoom-slider" min="85" max="380" step="5" value="100">
+                <button type="button" class="ctrl-btn ctrl-btn-sq" id="btnZoomIn" aria-label="Phóng to">+</button>
+                <span class="zoom-pct-badge" id="islandZoomPct">100%</span>
+                <button type="button" class="ctrl-btn" id="btnResetCam" aria-label="Đặt lại góc nhìn vừa khung">↺ Fit</button>
+              </div>
+              <button type="button" class="ctrl-btn" id="btnToggleWheelZoom" aria-pressed="false" title="Bật để cuộn chuột phóng to trực tiếp (hoặc luôn dùng Pinch / Ctrl+Cuộn)">🖱️ Cuộn Zoom</button>
+              <button type="button" class="ctrl-btn" id="btnRotLeft" aria-label="Xoay bản đồ sang trái">⟲</button>
+              <button type="button" class="ctrl-btn" id="btnRotRight" aria-label="Xoay bản đồ sang phải">⟳</button>
               <button type="button" class="ctrl-btn is-on" id="btnTogglePirates" aria-pressed="true">🏴‍☠️ Cư Dân</button>
               <button type="button" class="ctrl-btn is-on" id="btnToggleHomes" aria-pressed="true">🏠 Chỗ Ở</button>
               <button type="button" class="ctrl-btn is-on" id="btnToggleDense" aria-pressed="true">👥 Đông Đúc (48) · Bấm để Phủ Toàn Đảo!</button>
@@ -629,13 +635,18 @@
           </div>
         </div>
         <div class="submap-top-controls" role="toolbar" aria-label="Điều khiển bản đồ con 2.5D">
-          <button type="button" class="ctrl-btn" id="btnSubmapPrev" aria-label="Địa điểm trước">← Địa Điểm Trước</button>
+          <button type="button" class="ctrl-btn" id="btnSubmapPrev" aria-label="Địa điểm trước">← Trước</button>
           <button type="button" class="ctrl-btn" id="btnSubmapNext" aria-label="Địa điểm tiếp">Sau →</button>
           <button type="button" class="ctrl-btn is-on" id="btnSubmapViewMode" aria-pressed="true">🗺️ Bản Đồ 2.5D</button>
-          <button type="button" class="ctrl-btn" id="btnSubmapRot" aria-label="Xoay bản đồ con">⟳ Xoay</button>
-          <button type="button" class="ctrl-btn" id="btnSubmapZoomOut" aria-label="Thu nhỏ">−</button>
-          <button type="button" class="ctrl-btn" id="btnSubmapZoomIn" aria-label="Phóng to">+</button>
-          <button type="button" class="ctrl-btn" id="btnSubmapReset" aria-label="Đặt lại góc nhìn">↺ Reset</button>
+          <div class="zoom-control-group" aria-label="Thu phóng bản đồ con 2.5D">
+            <button type="button" class="ctrl-btn ctrl-btn-sq" id="btnSubmapZoomOut" aria-label="Thu nhỏ">−</button>
+            <label for="submapZoomSlider" class="visually-hidden">Mức thu phóng submap</label>
+            <input type="range" id="submapZoomSlider" class="zoom-slider" min="90" max="380" step="5" value="100">
+            <button type="button" class="ctrl-btn ctrl-btn-sq" id="btnSubmapZoomIn" aria-label="Phóng to">+</button>
+            <span class="zoom-pct-badge" id="submapZoomPct">100%</span>
+            <button type="button" class="ctrl-btn" id="btnSubmapReset" aria-label="Đặt lại góc nhìn">↺ Fit</button>
+          </div>
+          <button type="button" class="ctrl-btn" id="btnSubmapRot" aria-label="Xoay bản đồ con">⟳</button>
           <button type="button" class="ctrl-btn is-on" id="btnSubmapChars" aria-pressed="true">👥 Nhân Vật</button>
           <button type="button" class="ctrl-btn is-on" id="btnSubmapHotspots" aria-pressed="true">🚪 Phòng</button>
           <button type="button" class="ctrl-btn" id="btnSubmapTorch" aria-pressed="false">🕯️ Đêm</button>
@@ -697,12 +708,12 @@
     </div>
   </dialog>
 
-  <script src="data/voyage_arcs.js?v=20261218"></script>
-  <script src="data/characters_db.js?v=20261218"></script>
-  <script src="data/indoor_scenes.js?v=20261218b"></script>
-  <script src="data/devil_fruits.js?v=20261218"></script>
-  <script src="data/thousand_sunny.js?v=20261218"></script>
-  <script src="map25d.js?v=20261218c"></script>
-  <script src="app.js?v=20261218c"></script>
+  <script src="data/voyage_arcs.js?v=20261219"></script>
+  <script src="data/characters_db.js?v=20261219"></script>
+  <script src="data/indoor_scenes.js?v=20261219"></script>
+  <script src="data/devil_fruits.js?v=20261219"></script>
+  <script src="data/thousand_sunny.js?v=20261219"></script>
+  <script src="map25d.js?v=20261219"></script>
+  <script src="app.js?v=20261219"></script>
 </body>
 </html>
