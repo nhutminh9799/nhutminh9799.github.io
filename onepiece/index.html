@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@600;700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../universe-bar.css?v=20261219g">
-  <link rel="stylesheet" href="styles.css?v=20261219g">
+  <link rel="stylesheet" href="styles.css?v=20261221skycast">
 </head>
 <body class="has-universe-bar">
   <a href="#main-content" class="skip-link visually-hidden">Chuyển đến nội dung chính</a>
@@ -544,6 +544,20 @@
   </dialog>
 
   <!-- Native Accessible Interactive INDOOR SUBMAP Modal (<dialog>) -->
+  <dialog id="floorDialog" aria-labelledby="floorTitle">
+    <header>
+      <form method="dialog"><button class="ctrl-btn">← Về bản đồ địa điểm</button></form>
+      <h2 id="floorTitle"></h2>
+      <div id="floorZoomControls" aria-label="Thu phóng bản đồ chi tiết" hidden>
+        <button id="floorZoomOut" class="ctrl-btn" type="button" aria-label="Thu nhỏ">−</button>
+        <button id="floorZoomReset" class="ctrl-btn" type="button" title="Về mức thu phóng ban đầu">100%</button>
+        <button id="floorZoomIn" class="ctrl-btn" type="button" aria-label="Phóng to">+</button>
+      </div>
+    </header>
+    <nav id="floorLevels" aria-label="Các khoang bên trong" hidden></nav>
+    <div id="floorViewport"><div class="floor-plan"><img id="floorImage" alt=""><div id="floorPins"></div><div id="floorActors"></div></div></div>
+    <p id="floorRoom" aria-live="polite"></p>
+  </dialog>
   <dialog id="landmarkModal" class="landmark-modal" closedby="any" aria-labelledby="lmTitle">
     <div class="lm-shell">
       <!-- Submap Navigation Toolbar -->
@@ -570,7 +584,7 @@
           </div>
           <button type="button" class="ctrl-btn" id="btnSubmapRot" aria-label="Xoay bản đồ con">⟳</button>
           <button type="button" class="ctrl-btn is-on" id="btnSubmapChars" aria-pressed="true">👥 Nhân Vật</button>
-          <button type="button" class="ctrl-btn" id="btnSubmapHotspots" aria-pressed="false">🚪 Phòng</button>
+          <button type="button" class="ctrl-btn" id="btnSubmapHotspots" aria-pressed="false">📍 Khu vực</button>
           <button type="button" class="ctrl-btn" id="btnSubmapTorch" aria-pressed="false">🕯️ Đêm</button>
           <form method="dialog">
             <button type="submit" class="modal-close-btn" aria-label="Đóng Submap địa điểm">✕</button>
@@ -580,7 +594,7 @@
 
       <h1 id="lmTitle"></h1>
       <div class="submap-stage" id="submapStage">
-        <canvas id="submapCanvas" class="submap-canvas" aria-label="Bản đồ con 2.5D cắt lớp nội thất bên trong địa điểm có thể phóng to, kéo thả và bấm vào phòng hoặc nhân vật"></canvas>
+        <canvas id="submapCanvas" class="submap-canvas" aria-label="Bản đồ địa điểm, có thể phóng to, kéo và chọn khu vực hoặc nhân vật"></canvas>
 
         <!-- Floating Submap Inspector Callout (Top-Right, never covers characters) -->
         <div class="submap-callout" id="submapCallout" hidden>
@@ -590,6 +604,7 @@
 
       </div>
       <div class="lm-body">
+        <nav id="regionLinks" aria-label="Điểm đến trên bản đồ" hidden></nav>
         <div class="cast-heading">
           <h2>Nhân vật <span id="castCount"></span></h2>
           <select id="castEra" aria-label="Thời điểm ở quán" hidden>
@@ -599,14 +614,14 @@
         </div>
         <div id="lmResidentsGrid" class="lm-residents-grid"></div>
         <details class="landmark-story">
-          <summary>Phòng, bảo vật và câu chuyện</summary>
+          <summary>Khu vực, bảo vật và câu chuyện</summary>
           <p id="lmIndoorTitle"></p><p id="lmAtmosphere"></p>
         <p id="lmSummary" class="lm-summary"></p>
 
         <div class="lm-columns">
           <div class="lm-col">
             <div class="lm-box">
-              <h2>🚪 Mô Tả Kiến Trúc &amp; Không Gian Bên Trong (Indoor)</h2>
+              <h2>📍 Các khu vực</h2>
               <ul id="lmRoomsList" class="lm-rooms-list"></ul>
             </div>
             <div class="lm-box">
@@ -617,7 +632,7 @@
 
           <div class="lm-col">
             <div class="lm-box lm-events-box">
-              <h2>📜 Sự Kiện Lịch Sử Nổi Bật Bên Trong</h2>
+              <h2>📜 Sự kiện nổi bật</h2>
               <p id="lmEvents"></p>
             </div>
           </div>
@@ -627,15 +642,15 @@
     </div>
   </dialog>
 
-  <script src="data/voyage_arcs.js?v=20261219d"></script>
-  <script src="data/characters_db.js?v=20261220a"></script>
-  <script src="data/cast_art.js?v=20261219d"></script>
-  <script src="data/cast.js?v=20261219d"></script>
-  <script src="data/indoor_scenes.js?v=20261219g"></script>
+  <script src="data/voyage_arcs.js?v=20261221skycast"></script>
+  <script src="data/characters_db.js?v=20261221skycast"></script>
+  <script src="data/cast_art.js?v=20261221skycast"></script>
+  <script src="data/cast.js?v=20261221skycast"></script>
+  <script src="data/indoor_scenes.js?v=20261221skycast3"></script>
   <script src="data/devil_fruits.js?v=20261219d"></script>
   <script src="data/thousand_sunny.js?v=20261219d"></script>
   <script src="skill_vfx.js?v=20261220a"></script>
-  <script src="map25d.js?v=20261219h"></script>
-  <script src="app.js?v=20261219g"></script>
+  <script src="map25d.js?v=20261221skycast"></script>
+  <script src="app.js?v=20261221skycast2"></script>
 </body>
 </html>

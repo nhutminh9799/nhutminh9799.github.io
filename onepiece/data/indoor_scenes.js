@@ -1,12 +1,61 @@
 /* ============================================================================
    ONE PIECE GRAND ATLAS — LANDMARK & INDOOR INTERIOR DATABASE
-   Covers all 129 landmarks across all 32 arcs (Chapter 1 -> Elbaf)
-   with 24 bespoke hand-painted anime interior scenes + room-by-room indoor lore
+   Landmark maps and optional separate perspective illustrations.
    ============================================================================ */
 
 window.ONEPIECE_INDOORS = (function () {
   // Exact per-building bespoke indoor profiles (iconics across every saga)
   const BY_BUILDING_ID = {
+    cocoa_weed: {
+      indoorTitle: "Đường tuyết từ Cocoa Weed tới Gyasta",
+      atmosphere: "Đảo Drum · Vương quốc Sakura",
+      summary: "Dalton, Vivi và Usopp tới Cocoa Weed tìm bác sĩ cho Nami. Kureha vừa rời quán ăn để lên đường tới Gyasta.",
+      rooms: [
+        "Quán Stool: Kureha và Chopper chữa bệnh cho Tamachibi tại Cocoa Weed.",
+        "Cầu đá: Con đường nối hai thị trấn băng qua suối tuyết.",
+        "Gyasta: Thị trấn nằm ngay dưới những sườn núi trượt tuyết.",
+      ],
+      zones: [[6.7,9],[4.6,6.9],[6.9,3]],
+      positions: [[4.6,6.9,1],[6.5,3.1,2],[7.8,3.4,2],[7.3,8.9,0],[5.9,8.4,0],[3.1,7.4,1]],
+      artifacts: ["Túi thuốc của Kureha", "Xe trượt tuyết"],
+      events: "Tin Wapol trở về khiến Dalton phải quay lại Bighorn.",
+    },
+    ordeal_balls: {
+      image: "assets/indoors/ordeal_balls.webp",
+      indoorTitle: "Rừng Lạc Lối",
+      atmosphere: "Upper Yard · Thử thách Bóng",
+      summary: "Luffy, Sanji và Usopp đi thuyền Karasumaru vào rừng. Satori dùng Mantra để đọc chuyển động của họ.",
+      rooms: [
+        "Sông mây: Con thuyền trôi theo dòng mây vào rừng.",
+        "Bãi bóng: Những quả cầu mây giống hệt nhau có thể giấu rắn hoặc phát nổ.",
+        "Lối ra: Giữa rừng cây chằng chịt là đường dẫn ra khỏi thử thách.",
+      ],
+      zones: [[1,4.9],[5.7,5.6],[8.9,4.1]],
+      positions: [[6.3,4.5,1],[4.8,6.2,1],[7.3,6.4,1],[1,4.9,0]],
+      artifacts: ["Impact Dial", "Thuyền Karasumaru", "Bóng mây bất ngờ"],
+      events: "Usopp đuổi theo thuyền trong khi Luffy và Sanji phối hợp đối phó với Satori.",
+    },
+    ordeal_string: {
+      indoorTitle: "Mạng dây mây của Shura", atmosphere: "Upper Yard · Thử thách Dây",
+      summary: "Shura cưỡi chim Fuza, dùng dây mây vô hình giữ chân đối thủ rồi tấn công bằng thương lửa.",
+      rooms: ["Vách rừng: Đường vào khe núi.", "Mạng mây: Những sợi dây mảnh căng giữa các cây.", "Bệ đá: Vị trí quan sát phía bên kia vực."],
+      zones: [[2,5.9],[5.5,5.1],[9,5.6]], artifacts: ["Thương lửa", "Dây mây"],
+      events: "Gan Fall và Pierre tới cứu Chopper khi Shura tấn công tàu Going Merry.",
+    },
+    ordeal_swamp: {
+      indoorTitle: "Đầm mây của Gedatsu", atmosphere: "Upper Yard · Thử thách Đầm Lầy",
+      summary: "Những vùng mây trông như mặt đất có thể nhấn chìm người đặt chân lên chúng.",
+      rooms: ["Đầm mây: Mây lún dưới chân người đi.", "Đá bước: Lối đi hẹp giữa các đầm.", "Rễ cây: Nền đất cao ở bìa rừng."],
+      zones: [[2.9,5.4],[5.6,7.7],[7.8,3.2]], artifacts: ["Jet Dial", "Mây đầm lầy"],
+      events: "Chopper đối đầu Gedatsu trong cuộc sinh tồn ở Upper Yard.",
+    },
+    ordeal_iron: {
+      indoorTitle: "Đấu trường của Ohm", atmosphere: "Upper Yard · Thử thách Sắt",
+      summary: "Ohm cùng chó Holy trấn giữ khu phế tích. Mây sắt có thể biến thành lưỡi kiếm hay hàng rào.",
+      rooms: ["Vành đai: Lồng thép gai bao quanh di tích.", "Đấu trường: Khoảng sân giữa các cột đá.", "Đền cổ: Bậc thang lên tầng cao của di tích."],
+      zones: [[2.5,4.4],[5.6,6.1],[6.6,3.8]], artifacts: ["Kiếm mây sắt", "Hàng rào thép gai"],
+      events: "Zoro phải tìm cách vượt qua tầm đánh của thanh kiếm biến hình của Ohm.",
+    },
     // --- ROMANCE DAWN ---
     partys_bar: {
       costumes: {
@@ -38,7 +87,6 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Luffy tự rạch vết sẹo dưới mắt trái để chứng minh lòng dũng cảm, ăn Trái Ác Quỷ huyền thoại và nghe Shanks kể chuyện Đại Hải Trình."
     },
     windmill_foosha: {
-      image: "assets/indoors/partys_bar.webp",
       indoorTitle: "Bên Trong Tháp Cối Xay Gió Làng Foosha",
       atmosphere: "Gió biển lồng lộng · Mùi bột mì & bánh răng gỗ cổ",
       summary: "Biểu tượng cao nhất của Làng Foosha. Bên trong tháp là hệ thống trục bánh răng gỗ khổng lồ quay nhịp nhàng nhờ gió biển East Blue, đồng thời là đài quan sát cao nhất nơi Luffy thuở nhỏ thường trèo lên ngóng tàu hải tặc ngoài khơi.",
@@ -51,7 +99,6 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Điểm ngắm hoàng hôn quen thuộc của Luffy và nơi dân làng chạy lên reo hò mỗi khi báo hải âu đưa tin về chiến công mới của Băng Mũ Rơm."
     },
     dadan_hut: {
-      image: "assets/indoors/elbaf_viking_hall.webp",
       indoorTitle: "Bên Trong Căn Cứ Sơn Tặc Gia Đình Dadan (Núi Colubo)",
       atmosphere: "Ồn ào · Khói bếp thịt thú rừng & đậm tình huynh đệ ASL",
       summary: "Ngôi nhà gỗ rộng lớn nằm sâu giữa rừng già Núi Colubo do bà trùm sơn tặc Curly Dadan cai quản. Dù mang tiếng ổ sơn tặc, đây thực chất là mái ấm tuổi thơ rộn rã tiếng cãi vã và tiếng cười của ba anh em kết nghĩa Ace – Sabo – Luffy.",
@@ -64,7 +111,6 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Phó Đô Đốc Garp gửi gắm Ace và Luffy tại đây; ba anh em lớn lên, rèn luyện sinh tồn trước khi lần lượt dong buồm ra khơi."
     },
     marine_base_153: {
-      image: "assets/indoors/marineford_warroom.webp",
       indoorTitle: "Bên Trong Căn Cứ Hải Quân Chi Nhánh 153 (Shells Town)",
       atmosphere: "Nghiêm nghị · Tường đá trắng & cờ Hải Quân",
       summary: "Pháo đài Hải Quân nằm trên ngọn đồi cao nhất Shells Town, từng bị Đại Tá Morgan Tay Rìu cai trị bằng thiết quân luật trước khi bị Luffy và Zoro lật đổ.",
@@ -96,13 +142,19 @@ window.ONEPIECE_INDOORS = (function () {
     // --- ARLONG PARK ---
     arlong_tower: {
       image: "assets/indoors/arlong_map_room.webp",
-      indoorTitle: "Bên Trong Tháp Arlong Park & Phòng Bản Đồ Tầng Thượng Của Nami",
-      atmosphere: "Ngột ngạt u tối · Mùi giấy mực cũ & dấu ấn 8 năm nước mắt",
-      summary: "Tòa tháp bê tông 5 tầng kiểu chùa cá mập thống trị đảo Conomi. Tầng trệt là hồ bơi nối thẳng ra biển của băng Người Cá, còn căn phòng đỉnh tháp là 'nhà tù không song sắt' nơi Nami bị ép vẽ hải đồ suốt 8 năm ròng để chuộc lại Làng Cocoyasi.",
+      indoorTitle: "Tháp Arlong Park và sân hồ",
+      atmosphere: "Đảo Conomi · Bờ biển làng Cocoyasi",
+      summary: "Đầu cá mập há miệng nhô lên trên mái ngói đỏ của tòa tháp. Ba vòm nước ở chân tháp dẫn ra dãy hồ giữa hai nhà thủy tạ. Trên tầng cao nhất, Arlong ép Nami vẽ hải đồ.",
       rooms: [
-        "Phòng Bản Đồ Tầng Thượng (Nami's Map Room): Chiếc bàn vẽ gỗ dài ngập ngụa thước đo, la bàn, bút lông chấm mực đỏ-đen và những giá sách chất cao tới trần chứa hàng nghìn tấm hải đồ bị khóa chặt.",
-        "Đại sảnh ngai vàng Arlong: Căn phòng rộng ốp đá vảy cá với chiếc ghế bành lớn và lối đi nối thẳng ra hồ bơi lộ thiên.",
-        "Tầng kho chứa vũ khí & Tiền cống nạp: Nơi Arlong cất thanh đại đao răng cưa Kiribachi và sổ thu thuế hàng tháng của 20 ngôi làng."
+        "Tháp chính: Mở mặt cắt năm tầng và tìm phòng hải đồ của Nami.",
+        "Sân hồ: Các lối đi bắc qua mặt nước giữa hai nhà thủy tạ.",
+        "Cổng biển: Lối dẫn từ biển vào khu hồ của băng Arlong."
+      ],
+      zones: [[7.2, 3.25], [4.9, 6.35], [1.95, 8.35]],
+      positions: [
+        [7.6, 5.85, 0], [3.45, 6.15, 1], [6.1, 7.8, 1],
+        [2.3, 5.9, 2], [6.05, 5, 0], [4.9, 6, 1],
+        [1.2, 9, 2], [8.5, 5, 0], [3.25, 8.25, 1],
       ],
       artifacts: ["Cây bút vẽ nhuốm máu của Nami", "Tủ gỗ chứa hàng nghìn hải đồ bị Luffy dùng 'Gomu Gomu no Ono' đập tan nát để giải phóng Nami"],
       events: "Luffy đập vỡ toàn bộ căn phòng bản đồ cùng tòa tháp Arlong Park bằng cú đá rìu từ trời giáng, hét vang: 'Nami, cậu là đồng đội của tớ!'."
@@ -111,14 +163,11 @@ window.ONEPIECE_INDOORS = (function () {
     // --- DRUM ISLAND ---
     drum_castle: {
       image: "assets/indoors/drum_clinic.webp",
-      indoorTitle: "Bên Trong Lâu Đài Drum & Phòng Y Khoa Bác Sĩ Kureha",
+      indoorTitle: "Lâu đài Drum trên đỉnh núi tuyết",
       atmosphere: "Ấm áp giữa bão tuyết · Mùi thảo dược & ánh lửa lò sưởi",
       summary: "Tòa lâu đài đá cổ nằm chót vót trên đỉnh núi Drum Rockies cao 5.000m. Sau khi Wapol bỏ chạy, Bác sĩ Kureha biến nơi đây thành trung tâm nghiên cứu y học và phòng điều trị ấm áp, đồng thời là nơi Tony Tony Chopper học trọn bộ y thuật cứu người.",
-      rooms: [
-        "Phòng Khám & Điều Chế Thảo Dược: Đầy ắp giá sách y học hàng trăm năm tuổi, hàng trăm lọ thủy tinh đựng thuốc, cối giã thảo dược và chiếc lò sưởi rực lửa sưởi ấm cho Nami.",
-        "Phòng Thí Nghiệm Rumble Ball của Chopper: Góc bàn gỗ nhỏ với kính hiển vi, ống nghiệm và bản ghi chép công thức viên thuốc biến hình 7 cấp độ.",
-        "Tháp Canh Cờ Hải Tặc Hiriluk: Nơi đặt chiếc đại bác bắn loại bột hóa học biến tuyết rơi toàn vương quốc thành hoa anh đào hồng rực."
-      ],
+      rooms: ["Cổng thành", "Sân trong", "Tháp lâu đài"],
+      zones: [[4.6,6.7],[5.5,4.4],[6.4,2.8]],
       artifacts: ["Lá cờ hải tặc đầu lâu hoa anh đào của Bác sĩ Hiriluk", "Công thức bột hoa anh đào 30 năm nghiên cứu"],
       events: "Luffy leo tay trần lên vách núi băng 5.000m cõng Nami và Sanji, bảo vệ lá cờ của Hiriluk và chiêu mộ bác sĩ tuần lộc Chopper."
     },
@@ -193,29 +242,12 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- SKYPIEA ---
     shandora_ruins: {
-      image: "assets/indoors/shandora_temple.webp",
-      indoorTitle: "Bên Trong Đền Vàng Cổ Đại Shandora & Bệ Chuông Vàng",
-      atmosphere: "Huyền bí chói lọi · Ánh vàng 1.100 năm & dây leo rừng rậm",
-      summary: "Thành phố Vàng huyền thoại từng nằm ở Jaya trước khi bị cột nước Knock Up Stream hất văng lên trời 400 năm trước. Bên trong những ngôi đền bằng vàng nguyên khối là di tích của nền văn minh cổ đại đã chiến đấu bảo vệ Poneglyph.",
-      rooms: [
-        "Đền Thờ Trung Tâm Shandora: Những cột đá khắc hoa văn Maya dát vàng ròng, dây leo xanh khổng lồ xuyên qua mái đá đổ nát đón tia nắng Biển Trắng.",
-        "Bệ Đá Poneglyph & Lời Nhắn Gol D. Roger: Tọa lạc tại chân Chuông Vàng — mang theo dòng chữ Cổ Ngữ do Vua Hải Tặc nhờ Kozuki Oden khắc lại: 'Ta đã đến đây và sẽ dẫn đoạn văn này tới tận cùng thế giới'.",
-        "Kho Vàng Cổ Đại: Nơi những cột vàng khổng lồ nằm ẩn dưới gốc cây đậu khổng lồ Giant Jack."
-      ],
-      artifacts: ["Chuông Vàng Shandora (Ánh Lửa Shandora)", "Phiến Poneglyph tiết lộ vị trí Vũ Khí Cổ Đại Poseidon"],
-      events: "Luffy dùng đòn 'Gomu Gomu no Ogon Rifle' đánh bay Enel vào Chuông Vàng, gióng lên hồi chuông vang vọng khắp Biển Xanh minh oan cho lời hứa 400 năm của Mont Blanc Noland."
+      artifacts: ["Văn tự dẫn đường đến tháp chuông"],
+      events: "Robin tìm thấy phần chính của Shandora dưới lớp mây đảo ở chân Giant Jack.",
     },
-    giant_jack: {
-      image: "assets/indoors/shandora_temple.webp",
-      indoorTitle: "Bên Trong Vòm Đỉnh Cây Đậu Giant Jack & Tháp Chuông Vàng",
-      atmosphere: "Lộng gió trên tầng mây 10.000m · Tiếng chuông vàng vang dội",
-      summary: "Thân cây đậu khổng lồ vươn xuyên qua tầng mây Upper Yard, ôm trọn di tích tháp Chuông Vàng Shandora trên đỉnh cao nhất Skypiea.",
-      rooms: [
-        "Lối leo xoắn ốc bên trong thân cây khổng lồ: Các rãnh vỏ cây rộng như đại lộ nơi xe Waver có thể phóng vút lên trời.",
-        "Đỉnh Tháp Chuông Vàng: Không gian mở dưới bầu trời quang đãng với khối chuông vàng cao hàng chục mét."
-      ],
-      artifacts: ["Quả Chuông Vàng nguyên khối cao hơn 10m", "Hầm khắc chữ của Gol D. Roger"],
-      events: "Màn gióng chuông lịch sử kết thúc cuộc chiến 400 năm giữa người Skypiea và tộc chiến binh Shandia."
+    golden_belfry: {
+      artifacts: ["Chuông Vàng", "Phiến Poneglyph về Poseidon", "Lời nhắn của Gol D. Roger"],
+      events: "Sau trận chiến, Robin đọc văn tự cổ và lời nhắn khắc cạnh phiến đá.",
     },
 
     // --- WATER 7 ---
@@ -248,7 +280,6 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Băng Mũ Rơm đứng ngang hàng trên nóc Tòa Án tuyên chiến với Chính Phủ Thế Giới; Robin bật khóc hét lên: 'Tôi muốn sống!'."
     },
     courthouse: {
-      image: "assets/indoors/enies_tower_law.webp",
       indoorTitle: "Bên Trong Tòa Án Tối Cao Enies Lobby",
       atmosphere: "Trang nghiêm đáng sợ · Búa phán quyết & tiếng hô 'Có Tội!'",
       summary: "Phòng xử án khổng lồ với hàng trăm ghế bồi thẩm đoàn (vốn là các tử tù) và ghế Chánh án 3 đầu Baskerville, nơi chưa từng tuyên một bản án vô tội nào trong 800 năm.",
@@ -396,7 +427,6 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Vua Cobra chất vấn về chữ D. và Nữ Hoàng Lili rồi hy sinh; Sabo chứng kiến sự tồn tại của Imu và thoát thân trong gang tấc."
     },
     room_of_flowers: {
-      image: "assets/indoors/mary_geoise_throne.webp",
       indoorTitle: "Bên Trong Vườn Hoa Cấm Của Imu (Room of Flowers)",
       atmosphere: "Tĩnh lặng siêu thực · Hoa bướm nở rộ trong tòa lâu đài kín bưng",
       summary: "Khu vườn trong nhà tuyệt mật ẩn sâu trong Lâu Đài Pangaea, nơi Imu bước đi giữa những khóm hoa rực rỡ và cánh bướm trong khi tay cầm ảnh truy nã bị cắt nát của Luffy, Râu Đen, Shirahoshi và Công chúa Vivi.",
@@ -437,7 +467,6 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- EGGHEAD ISLAND ---
     punk_records: {
-      image: "assets/indoors/egghead_labophase.webp",
       indoorTitle: "Bên Trong Punk Records & Phòng Thí Nghiệm Labophase (Egghead)",
       atmosphere: "Tương lai 500 năm · Ánh sáng hologram xanh lam & công nghệ cổ đại",
       summary: "Đỉnh quả trứng khổng lồ chứa bộ não vĩ đại nhất nhân loại của Tiến sĩ Vegapunk, kết nối trực tiếp với toàn bộ 6 phân thân Satellite và mạng lưới dữ liệu toàn cầu. Bên trong là phòng thí nghiệm tối tân đi trước thế giới 500 năm.",
@@ -479,14 +508,11 @@ window.ONEPIECE_INDOORS = (function () {
     },
     owl_library: {
       image: "assets/indoors/elbaf_owl_library.webp",
-      indoorTitle: "Bên Trong Thư Viện Cú Khổng Lồ (Owl Library — Kho Sách Ohara)",
+      indoorTitle: "Thư viện Cú",
       atmosphere: "Huyền diệu ấm áp · Mùi giấy cổ, đèn đồng vàng & phép thuật phóng đại sách",
       summary: "Thư viện kỳ diệu nằm ẩn trong nhánh cây khổng lồ của Yggdrasil tại Elbaf, do Chú Cú Khổng Lồ Biblo (ăn Trái Iku Iku no Mi giúp phóng to mọi vật vô tri) canh giữ. Đây là nơi lưu giữ toàn bộ kho tàng sách lịch sử Ohara mà Jaguar D. Saul và đội quân Elbaf đã trục vớt 22 năm trước!",
-      rooms: [
-        "Vòm Giá Sách Khổng Lồ Ohara: Hàng chục tầng kệ gỗ hình xoắn ốc chứa những cuốn sách được phép thuật phóng to thành kích cỡ khổng lồ để cả Người Khổng Lồ lẫn con người đều đọc được.",
-        "Góc Nghiên Cứu Của Giáo Sư Jaguar D. Saul: Bàn đọc sách lớn ngập ánh nắng xuyên qua tán lá Yggdrasil — nơi Nico Robin cuối cùng được ôm chầm lấy người ân nhân còn sống sau 22 năm chia cách!",
-        "Tủ Văn Bản Cổ Harley & Bản Đồ Thế Giới Cổ: Cất giữ những cuộn giấy quý nhất về lịch sử Thế Kỷ Trống."
-      ],
+      rooms: ["Sảnh thư viện", "Xe chở sách", "Cầu đá"],
+      zones: [[4.2,5.7],[3.8,8.4],[9.6,7.9]],
       artifacts: ["Kho tàng sách cứu từ hồ Ohara 22 năm trước", "Cuốn thánh thư cổ 'Harley' ghi chép về 3 Thế Giới"],
       events: "Cuộc hội ngộ đẫm nước mắt giữa Nico Robin và Jaguar D. Saul; Franky và Ripley cùng Băng Mũ Rơm khám phá di sản tri thức vĩ đại của Ohara."
     },
@@ -517,7 +543,6 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Băng Mũ Rơm tái ngộ trọn vẹn 10 thành viên trong trang phục Viking Elbaf, nâng ly ăn mừng cùng toàn thể Vương Quốc Người Khổng Lồ và gặp gỡ 'Cánh Tay Trái Vua Hải Tặc' Scopper Gaban!"
     },
     yggdrasil_tree: {
-      image: "assets/indoors/elbaf_aurust_hall.webp",
       indoorTitle: "Bên Trong Thân Cây Thế Giới Yggdrasil (Bảo Thụ Adam 3 Tầng)",
       atmosphere: "Thần bí vĩ đại · Rừng mây tầng trời & gỗ bất diệt nghìn năm",
       summary: "Cây Bảo Thụ Adam khổng lồ nhất thế giới chia vương quốc Elbaf thành 3 tầng không gian riêng biệt: Minh Giới (Underworld) dưới rễ băng, Dương Giới (Sun World) giữa thân cây có làng mạc – lâu đài – thư viện, và Thiên Giới (Heaven World) trên đỉnh mây.",
@@ -530,14 +555,11 @@ window.ONEPIECE_INDOORS = (function () {
       events: "Băng Mũ Rơm chính thức đặt chân đến hòn đảo ước mơ suốt 25 năm của Usopp và khám phá mắt xích cuối cùng của lịch sử Thế Kỷ Trống."
     },
     walrus_school: {
-      image: "assets/indoors/elbaf_owl_library.webp",
-      indoorTitle: "Bên Trong Trường Học Hải Mã (Walrus School — Cô Giáo Ripley)",
+      indoorTitle: "Trường Hải Mã",
       atmosphere: "Tươi sáng trong trẻo · Bàn ghế gỗ khổng lồ & bảng viết lịch sử",
       summary: "Ngôi trường tiên tiến do Vua Harald sáng lập nhằm giáo dục thế hệ trẻ Người Khổng Lồ sống hòa bình thay vì chỉ biết chiến tranh. Cô giáo sinh học Ripley và Thầy Hiệu trưởng Kiba giảng dạy tại đây.",
-      rooms: [
-        "Phòng Học Khổng Lồ: Dãy bàn ghế gỗ Bắc Âu khổng lồ cho các bé Người Khổng Lồ như Colon, đầy tranh vẽ thiên nhiên và mô hình biển cả.",
-        "Khu Vườn Sinh Vật Học Của Ripley: Nơi nuôi dưỡng thực vật quý hiếm mọc trên thân cây Yggdrasil."
-      ],
+      rooms: ["Nhà học", "Sân chơi", "Cổng Hải Mã"],
+      zones: [[1.9,3.8],[3.2,7],[8,5.3]],
       artifacts: ["Tập sách giáo khoa hòa bình do Vua Harald biên soạn", "Bản vẽ bản đồ 3 tầng Yggdrasil"],
       events: "Kỵ Sĩ Thánh gây hỗn loạn và bắt cóc học sinh Trường Hải Mã nhằm ép các chiến binh Elbaf đầu hàng, mở màn đại chiến Elbaf."
     },
@@ -598,138 +620,112 @@ window.ONEPIECE_INDOORS = (function () {
     }
   };
 
-  // Smart arc-level & building-type fallback generator so ALL 129 landmarks have rich indoor artwork & room-by-room descriptions!
-  const ARC_DEFAULT_IMG = {
-    romance_dawn: "assets/indoors/partys_bar.webp",
-    orange_town: "assets/indoors/partys_bar.webp",
-    syrup_village: "assets/indoors/partys_bar.webp",
-    baratie: "assets/indoors/baratie_hall.webp",
-    arlong_park: "assets/indoors/arlong_map_room.webp",
-    loguetown: "assets/indoors/partys_bar.webp",
-    reverse_mountain: "assets/indoors/water7_dock1.webp",
-    whisky_peak: "assets/indoors/partys_bar.webp",
-    little_garden: "assets/indoors/shandora_temple.webp",
-    drum_island: "assets/indoors/drum_clinic.webp",
-    alabasta: "assets/indoors/alubarna_tomb.webp",
-    jaya: "assets/indoors/shakkys_bar.webp",
-    skypiea: "assets/indoors/shandora_temple.webp",
-    long_ring: "assets/indoors/baratie_hall.webp",
-    water_7: "assets/indoors/water7_dock1.webp",
-    enies_lobby: "assets/indoors/enies_tower_law.webp",
-    thriller_bark: "assets/indoors/thriller_hall.webp",
-    sabaody: "assets/indoors/shakkys_bar.webp",
-    amazon_lily: "assets/indoors/alubarna_tomb.webp",
-    impel_down: "assets/indoors/newkama_land.webp",
-    marineford: "assets/indoors/marineford_warroom.webp",
-    return_sabaody: "assets/indoors/shakkys_bar.webp",
-    fishman_island: "assets/indoors/ryugu_throne.webp",
-    punk_hazard: "assets/indoors/punk_sad_lab.webp",
-    dressrosa: "assets/indoors/corrida_colosseum.webp",
-    zou: "assets/indoors/shandora_temple.webp",
-    whole_cake: "assets/indoors/whole_cake_ballroom.webp",
-    levely: "assets/indoors/mary_geoise_throne.webp",
-    wano: "assets/indoors/wano_flower_castle.webp",
-    egghead: "assets/indoors/egghead_labophase.webp",
-    hachinosu_winner: "assets/indoors/onigashima_live_floor.webp",
-    elbaf: "assets/indoors/elbaf_viking_hall.webp",
-    lodestar: "assets/indoors/lodestar_magnet_temple.webp",
-    laugh_tale: "assets/indoors/laughtale_onepiece_hall.webp",
-  };
-
-  const TYPE_TEMPLATES = {
-    bar: {
-      img: "assets/indoors/partys_bar.webp",
-      atmosphere: "Ấm áp sôi động · Mùi rượu rum, tiếng chạm cốc & tin đồn Đại Hải Trình",
-      rooms: (b) => [
-        `Quầy bar gỗ cổ điển của ${b.name}: Chất đầy thùng rượu đặc sản vùng biển và bảng thông báo lệnh truy nã mới nhất.`,
-        "Khu bàn tiệc trung tâm: Nơi các hải tặc, thương nhân và cư dân địa phương tụ tập ăn uống, trao đổi tin tức về Tân Thế Giới.",
-        "Góc nghỉ & Kho rượu phía sau: Lưu trữ thực phẩm đường biển, hải đồ cũ và các món đồ kỷ niệm của chủ quán."
-      ]
-    },
-    palace: {
-      img: "assets/indoors/alubarna_tomb.webp",
-      atmosphere: "Uy nghiêm lộng lẫy · Kiến trúc hoàng gia & hành lang đá cẩm thạch",
-      rooms: (b) => [
-        `Đại Sảnh Ngai Vàng ${b.name}: Không gian trần cao tráng lệ với hàng cột điêu khắc, thảm đỏ hoàng gia và đèn chùm lấp lánh.`,
-        "Phòng Hội Đồng & Tiếp Kiến: Nơi quốc vương, thủ lĩnh cùng các cận vệ bàn bạc vận mệnh toàn vương quốc.",
-        "Phòng Tiệc & Khu Vườn Nội Cung: Sảnh ban công rộng mở nhìn bao quát toàn cảnh hòn đảo 3D bên dưới."
-      ]
-    },
-    castle: {
-      img: "assets/indoors/marineford_warroom.webp",
-      atmosphere: "Kiên cố hùng tráng · Tường thành đá dày & cờ hiệu bay phấp phới",
-      rooms: (b) => [
-        `Phòng Chỉ Huy Trung Tâm ${b.name}: Bản đồ chiến thuật khổ lớn trải trên bàn gỗ cùng giá vũ khí biểu tượng phe phái.`,
-        "Hành Lang Phòng Thủ & Kho Trang Bị: Nơi tập kết tinh binh, đạn dược và hệ thống Ốc Sên Truyền Tin báo động.",
-        "Tháp Canh Đỉnh Thành: Đài quan sát toàn cảnh vùng biển xung quanh và lối đi dẫn thẳng xuống khu làng chính."
-      ]
-    },
-    ship: {
-      img: "assets/indoors/baratie_hall.webp",
-      atmosphere: "Hào sảng gió biển · Sàn gỗ sồi chắc chắn & tiếng sóng vỗ mạn tàu",
-      rooms: (b) => [
-        `Khoang Thuyền Trưởng & Phòng Hải Đồ (${b.name}): Trải rộng tấm bản đồ Grand Line, La Bàn Từ (Log Pose) và bàn họp thủy thủ đoàn.`,
-        "Nhà Ăn & Căn Bếp Trên Tàu: Không gian ấm cúng với bàn ăn dài, tủ thực phẩm khóa chặt và tiếng cười náo nhiệt mỗi tối.",
-        "Khoang Ngủ & Kho Vũ Khí Tầng Dưới: Chứa võng ngủ thủy thủ, thùng thuốc súng, đại bác mạn tàu và kho báu cất giữ."
-      ]
-    },
-    lab: {
-      img: "assets/indoors/egghead_labophase.webp",
-      atmosphere: "Khoa học tối tân · Đèn neon sáng rực, ống nghiệm & màn hình phân tích",
-      rooms: (b) => [
-        `Phòng Thí Nghiệm Trung Tâm (${b.name}): Trang bị hàng loạt bồn kính hóa chất, bảng mạch điện tử và cánh tay cơ khí tự động.`,
-        "Kho Dữ Liệu & Bản Thiết Kế Mật: Lưu giữ hồ sơ nghiên cứu công nghệ, vũ khí và công thức sinh học tối mật.",
-        "Hành Lang Cách Ly & Buồng Kiểm Nghiệm: Cửa thép tự động bảo vệ các phát minh quan trọng nhất của hòn đảo."
-      ]
-    },
-    colosseum: {
-      img: "assets/indoors/corrida_colosseum.webp",
-      atmosphere: "Nảy lửa kịch tính · Tiếng hò reo vang dội & sàn đấu cát nhuốm nắng",
-      rooms: (b) => [
-        `Hành Lang Võ Sĩ & Phòng Trang Bị (${b.name}): Giá treo kiếm, khiên, giáo mác cùng cổng sắt mở thẳng ra đấu trường chính.`,
-        "Khán Đài Vòng Cung Đa Tầng: Sức chứa hàng chục nghìn khán giả vây quanh sàn đấu trung tâm.",
-        "Khu Y Tế & Phòng Trao Giải Đấu Sĩ: Nơi ghi danh các chiến binh mạnh nhất hội tụ tranh tài."
-      ]
-    },
-    prison: {
-      img: "assets/indoors/newkama_land.webp",
-      atmosphere: "U ám kiên cố · Song sắt Đá Biển & hành lang đá sâu hun hút",
-      rooms: (b) => [
-        `Khu Giam Giữ & Song Sắt Đá Biển (${b.name}): Những dãy xà lim kiên cố canh phòng nghiêm ngặt bằng Ốc Sên Giám Sát.`,
-        "Trạm Gác & Phòng Kiểm Soát Cai Ngục: Lưu giữ chùm chìa khóa, hồ sơ tù nhân và lệnh điều động canh gác.",
-        "Lối Thoát Bí Mật & Tầng Hầm Sâu: Đường hầm ẩn dẫn ra bên ngoài dành cho những cuộc vượt ngục ngoạn mục."
-      ]
-    },
-    pagoda: {
-      img: "assets/indoors/wano_flower_castle.webp",
-      atmosphere: "Cổ kính trang nghiêm · Gỗ sơn son thếp vàng & ánh đèn lồng ấm",
-      rooms: (b) => [
-        `Đại Sảnh Chiếu Tatami (${b.name}): Cửa trượt gỗ tinh xảo, hương trầm thoang thoảng và ánh đèn lồng đỏ rực.`,
-        "Tầng Tháp Quan Sát & Võ Đường: Nơi các kiếm sĩ, thủ lĩnh rèn luyện kiếm đạo và phóng tầm mắt ra toàn đảo.",
-        "Gian Phòng Bí Mật Tầng Đáy: Cất giữ cổ vật, thư tịch lịch sử và bảo vật truyền đời."
-      ]
-    },
-    village_cluster: {
-      img: "assets/indoors/partys_bar.webp",
-      atmosphere: "Gần gũi bình dị · Mùi cơm nhà ấm cúng & tiếng trò chuyện dân làng",
-      rooms: (b) => [
-        `Phòng Khách Gia Đình Trong ${b.name}: Không gian sinh hoạt mộc mạc với bàn gỗ, cửa sổ mở đón gió biển và ảnh gia đình.`,
-        "Khu Bếp & Xưởng Nghề Địa Phương: Nơi dân làng chế biến đặc sản truyền thống và sửa chữa nông cụ, lưới cá.",
-        "Sân Chung & Quán Nước Đầu Làng: Điểm tụ họp mỗi chiều nghe tin tức báo Hải Âu đưa về từ khắp Đại Hải Trình."
-      ]
-    },
-    house: {
-      img: "assets/indoors/drum_clinic.webp",
-      atmosphere: "Ấm cúng riêng tư · Đồ đạc đặc trưng gắn liền kỷ niệm nhân vật",
-      rooms: (b) => [
-        `Không Gian Sinh Hoạt Chính (${b.name}): Căn phòng gọn gàng lưu giữ nhiều kỷ vật gắn liền với tuổi thơ và hành trình của chủ nhân.`,
-        "Góc Làm Việc & Tủ Đồ Cá Nhân: Sách vở, bản đồ, dụng cụ chuyên môn và những món đồ thân thuộc hàng ngày.",
-        "Hiên Nhà & Cửa Sổ Nhìn Ra Làng: Góc yên bình ngắm toàn cảnh khu dân cư và bến cảng hòn đảo."
-      ]
-    }
+  // Landmark coordinates in percent of the local map width and height.
+  const LANDMARK_ZONES = {
+    sword_ship: [[24,72,"Mũi tàu"],[46,48,"Pháo hạm"],[70,25,"Đài chỉ huy"]],
+    mayor_house: [[32,42,"Phòng làm việc"],[68,51,"Phòng họp"],[46,77,"Cửa chính"]],
+    foosha_dock: [[34,36,"Kho hàng"],[59,53,"Cầu tàu"],[75,72,"Thuyền buồm"]],
+    rika_house: [[28,55,"Gian trước"],[62,44,"Bếp"],[73,73,"Cửa sau"]],
+    buggy_tent: [[48,57,"Sân diễn"],[24,33,"Khán đài"],[73,36,"Hậu trường"]],
+    pet_shop: [[30,58,"Quầy hàng"],[66,41,"Kệ thức ăn"],[59,80,"Lối vào"]],
+    boodle_house: [[27,48,"Phòng khách"],[66,43,"Bàn tròn"],[51,75,"Sảnh"]],
+    orange_houses: [[22,55,"Cửa hàng"],[56,69,"Phố lát đá"],[75,38,"Nhà mái ngói"]],
+    big_top_ship: [[24,51,"Mũi tàu"],[50,55,"Sân xiếc"],[76,52,"Khoang sau"]],
+    kaya_mansion: [[22,47,"Phòng ngủ"],[56,57,"Đại sảnh"],[78,36,"Phòng ăn"]],
+    usopp_house: [[28,59,"Thềm nhà"],[55,46,"Gian chính"],[76,62,"Vườn sau"]],
+    syrup_houses: [[22,59,"Nhà ven đường"],[53,68,"Đường làng"],[74,40,"Đồi cỏ"]],
+    going_merry_dock: [[29,49,"Mũi cừu"],[65,46,"Khoang lái"],[51,80,"Cầu tàu"]],
+    bezan_black: [[22,46,"Mũi mèo đen"],[52,45,"Phòng thuyền trưởng"],[76,59,"Khoang nghỉ"]],
+    dreadnaught: [[23,51,"Pháo mũi"],[56,62,"Boong vỡ"],[77,39,"Phòng chỉ huy"]],
+    mihawk_coffin: [[22,62,"Mũi thuyền"],[53,51,"Ghế Mihawk"],[77,42,"Đuôi thuyền"]],
+    merry_baratie: [[16,57,"Going Merry"],[58,48,"Nhà hàng"],[43,82,"Sàn nổi"]],
+    bellmere_house: [[28,44,"Bếp"],[65,45,"Phòng ngủ"],[48,75,"Vườn quýt"]],
+    cocoyasi_houses: [[17,62,"Phòng khám"],[52,56,"Quảng trường"],[71,29,"Vườn quýt"]],
+    gosa_ruins: [[26,47,"Nhà đổ"],[51,68,"Lối qua làng"],[78,49,"Đống đổ nát"]],
+    execution_platform: [[27,51,"Hàng rào"],[54,41,"Đài xử tử"],[68,74,"Quảng trường"]],
+    sword_shop: [[29,49,"Giá kiếm"],[64,44,"Quầy hàng"],[53,77,"Cửa tiệm"]],
+    marine_hq_logue: [[22,49,"Phòng trực"],[55,59,"Sân tập"],[77,39,"Trụ sở"]],
+    gold_roger_bar: [[25,60,"Bàn khách"],[53,37,"Quầy rượu"],[79,40,"Kho thùng"]],
+    red_line_peak: [[23,39,"Dòng hải lưu"],[50,51,"Điểm giao"],[73,63,"Lối xuống"]],
+    twin_lighthouse: [[26,47,"Hải đăng"],[61,45,"Nhà Crocus"],[73,71,"Bến nhỏ"]],
+    laboon_bay: [[26,55,"Vách đá"],[53,66,"Vịnh"],[77,42,"Bờ biển"]],
+    cactus_rock: [[25,57,"Đường hẻm núi"],[51,37,"Đỉnh Xương Rồng"],[78,66,"Khu dân cư"]],
+    banquet_hall: [[28,51,"Sảnh tiệc"],[66,37,"Phòng trong"],[63,76,"Sân"]],
+    whisky_houses: [[27,50,"Dãy nhà"],[52,69,"Phố chính"],[78,43,"Quán rượu"]],
+    volcano_lg: [[29,61,"Trại Dorry"],[50,25,"Núi lửa"],[74,36,"Trại Brogy"]],
+    wax_house: [[26,54,"Bệ sáp"],[52,38,"Tháp nến"],[73,70,"Lối thoát"]],
+    mr3_hideout: [[24,55,"Cửa sáp"],[52,53,"Phòng liên lạc"],[75,39,"Góc ẩn náu"]],
+    bighorn_village: [[22,59,"Bến tàu"],[66,37,"Nhà lớn"],[58,55,"Quảng trường"]],
+    tropical_hotel: [[25,52,"Sảnh ăn"],[52,50,"Sân trong"],[76,51,"Phòng trọ"]],
+    cricket_house: [[22,57,"Bãi biển"],[57,42,"Nhà Cricket"],[74,70,"Bến thuyền"]],
+    mock_village: [[23,54,"Quán ven phố"],[53,66,"Phố chính"],[76,38,"Nhà trọ"]],
+    knock_up: [[23,47,"Bờ đá"],[51,38,"Cột nước"],[65,73,"Vòng xoáy"]],
+    ark_maxim: [[46,62,"Boong trước"],[54,42,"Điện vàng"],[79,36,"Khoang máy"]],
+    angel_village: [[26,33,"Nhà mây"],[67,36,"Kênh mây"],[50,70,"Bờ biển"]],
+    shandia_huts: [[26,37,"Lối vào rừng"],[55,42,"Bếp lửa"],[78,66,"Cầu gỗ"]],
+    tonjit_tent: [[28,56,"Đồng cỏ"],[54,48,"Lều Tonjit"],[77,66,"Bãi chăn"]],
+    sexy_foxy: [[24,50,"Khán đài"],[52,47,"Võ đài"],[79,43,"Khoang lái"]],
+    ice_road: [[21,55,"Bờ băng"],[53,51,"Đường băng"],[77,38,"Vách băng"]],
+    water7_fountain: [[19,42,"Cầu phía tây"],[51,54,"Đài phun nước"],[78,65,"Kênh đào"]],
+    franky_house: [[27,43,"Xưởng tháo tàu"],[51,51,"Sân ngôi sao"],[74,61,"Kho phụ tùng"]],
+    canal_houses: [[23,37,"Nhà ven kênh"],[52,62,"Cầu đá"],[76,49,"Bến thuyền"]],
+    blue_station_b: [[24,57,"Đường ray"],[49,40,"Nhà ga"],[74,64,"Sân ga"]],
+    gates_of_justice: [[21,55,"Cầu dẫn"],[52,43,"Cổng chính"],[77,65,"Hải lưu"]],
+    bridge_hesitation: [[19,60,"Đầu cầu"],[49,46,"Nhịp cầu"],[75,36,"Tháp canh"]],
+    perona_garden: [[27,60,"Vườn hồng"],[52,46,"Đài phun"],[75,36,"Tháp"]],
+    ryuma_tower: [[24,45,"Lối lên"],[51,60,"Sàn đấu"],[78,46,"Hành lang"]],
+    graveyard_huts: [[26,51,"Mộ cổ"],[51,71,"Đường mòn"],[73,38,"Hầm mộ"]],
+    yarukiman_1: [[23,44,"Hàng ghế"],[52,51,"Sân khấu"],[76,67,"Hậu trường"]],
+    sabaody_park: [[24,47,"Vòng quay"],[52,56,"Sân chơi"],[76,39,"Đường tàu"]],
+    grove_12: [[24,51,"Rễ cây"],[49,68,"Khoảng trống"],[75,42,"Nhà gỗ"]],
+    kuja_palace: [[27,52,"Đại điện"],[62,42,"Phòng riêng"],[74,71,"Hồ tắm"]],
+    kuja_arena: [[22,48,"Khán đài"],[51,55,"Sàn đấu"],[78,61,"Cổng vào"]],
+    kuja_houses: [[23,53,"Nhà dân"],[54,66,"Phố chính"],[75,44,"Cổng làng"]],
+    impel_tower: [[23,51,"Buồng giam"],[52,53,"Cầu thang"],[78,59,"Lối tuần tra"]],
+    impel_gate: [[22,53,"Phòng điều khiển"],[56,44,"Cổng thép"],[79,64,"Hành lang"]],
+    ace_scaffold: [[28,58,"Sân hành quyết"],[51,39,"Đài xử tử"],[75,49,"Tháp phòng thủ"]],
+    moby_dick: [[26,45,"Mũi tàu"],[49,59,"Boong chính"],[73,46,"Khoang sau"]],
+    ox_bell: [[23,57,"Hành lang"],[52,41,"Chuông Ox"],[72,69,"Sân đá"]],
+    grove_46: [[27,58,"Đường mòn"],[50,48,"Bãi tập hợp"],[75,35,"Rễ cây"]],
+    sunny_coated: [[23,67,"Bến cảng"],[47,79,"Cầu tàu"],[76,56,"Sunny bọc bong bóng"]],
+    sabaody_concert: [[23,60,"Khán đài"],[53,39,"Sân khấu"],[75,62,"Lối ra"]],
+    noah_ark: [[20,53,"Mũi tàu"],[53,38,"Boong trên"],[72,69,"Neo xích"]],
+    coral_village: [[28,49,"Nhà san hô"],[52,69,"Quảng trường"],[75,38,"Cổng vòm"]],
+    sea_forest: [[16,68,"Poneglyph"],[49,53,"Mộ Otohime"],[78,66,"Xác tàu"]],
+    fire_volcano: [[24,50,"Sườn núi"],[55,58,"Đường dung nham"],[73,38,"Vách đá"]],
+    biscuits_room: [[24,51,"Khu vui chơi"],[53,47,"Sảnh bánh"],[74,64,"Phòng nghỉ"]],
+    royal_palace_dr: [[23,57,"Vườn cung điện"],[53,37,"Tháp chính"],[69,70,"Cổng ngoài"]],
+    smile_factory: [[25,53,"Bồn nguyên liệu"],[54,43,"Dây chuyền"],[76,70,"Kho hàng"]],
+    tontatta_village: [[23,49,"Hốc cây"],[50,65,"Lối mòn"],[77,44,"Nhà nấm"]],
+    acacia_houses: [[26,53,"Cửa tiệm"],[53,60,"Quảng trường"],[78,42,"Dãy nhà"]],
+    whale_tree: [[27,47,"Rễ cây"],[52,64,"Lối vào"],[70,46,"Poneglyph"]],
+    kurau_city: [[22,49,"Nhà trên cây"],[54,63,"Cầu gỗ"],[76,40,"Tháp"]],
+    rightbelly_fort: [[29,50,"Tường đá"],[52,42,"Pháo đài"],[77,71,"Thác nước"]],
+    sweet_houses: [[22,53,"Phố bánh"],[52,37,"Nhà kem"],[75,67,"Bến kẹo"]],
+    mirror_world: [[23,49,"Gương bên trái"],[54,59,"Lối đi"],[76,37,"Cổng gương"]],
+    cacao_town: [[25,48,"Phố sô-cô-la"],[52,34,"Cửa hàng"],[73,70,"Bến tàu"]],
+    social_plaza: [[25,48,"Vườn thượng uyển"],[51,63,"Đài phun nước"],[73,43,"Hành lang"]],
+    okobore_village: [[25,44,"Nhà gỗ"],[51,64,"Đường làng"],[77,52,"Giếng"]],
+    udon_mine: [[24,45,"Buồng giam"],[52,56,"Sân đấu"],[77,38,"Tháp canh"]],
+    mt_fuji_wano: [[37,67,"Cổng torii"],[50,29,"Núi Phú Sĩ"],[69,73,"Bến cảng"]],
+    fabirio_city: [[24,57,"Phố tương lai"],[53,32,"Mái vòm"],[76,61,"Đường trên cao"]],
+    emet_giant: [[26,48,"Rừng cây"],[52,58,"Robot cổ đại"],[75,68,"Bãi phế liệu"]],
+    hachinosu_skull: [[24,56,"Phố hải tặc"],[52,39,"Núi đầu lâu"],[71,76,"Bến tàu"]],
+    pirate_slums: [[26,65,"Bến thuyền"],[49,51,"Phố hẹp"],[74,39,"Sườn núi"]],
+    land_of_gods: [[25,55,"Nhà xếp hình"],[57,38,"Lâu đài"],[73,69,"Cầu"]],
+    lodestar_fortress: [[23,59,"Pháo đài ngoài"],[53,40,"Thành chính"],[73,68,"Cổng"]],
+    lodestar_north_port: [[23,46,"Hải đăng"],[52,61,"Bến tàu"],[71,40,"Khu cảng"]],
+    lodestar_crystal_ruins: [[26,45,"Tháp pha lê"],[52,55,"Tàn tích"],[78,63,"Hồ nước"]],
+    laughtale_dawn_arena: [[23,46,"Khán đài"],[51,56,"Biểu tượng mặt trời"],[76,45,"Cổng đấu trường"]],
+    laughtale_all_blue: [[26,49,"Hồ nước"],[52,65,"Kênh"],[74,39,"Sảnh"]],
+    laughtale_sanctuary_east: [[26,53,"Đường hành hương"],[52,35,"Thánh điện"],[75,64,"Thác nước"]],
   };
 
   const SUBMAP_BY_ID = {
+    ordeal_balls: "assets/submaps/submap_ordeal_balls.webp",
+    ordeal_string: "assets/submaps/submap_ordeal_string.webp",
+    ordeal_swamp: "assets/submaps/submap_ordeal_swamp.webp",
+    ordeal_iron: "assets/submaps/submap_ordeal_iron.webp",
     // Arc 1: Romance Dawn (7/7 unique)
     windmill_foosha: "assets/submaps/submap_windmill.webp",
     partys_bar: "assets/submaps/submap_tavern.webp",
@@ -744,94 +740,94 @@ window.ONEPIECE_INDOORS = (function () {
     pet_shop: "assets/submaps/submap_pet_shop.webp",
     boodle_house: "assets/submaps/submap_boodle_house.webp",
     orange_houses: "assets/submaps/submap_orange_houses.webp",
-    big_top_ship: "assets/sunny/sunny_aquarium_bar.webp",
+    big_top_ship: "assets/submaps/submap_big_top_ship.webp",
     kaya_mansion: "assets/submaps/submap_mansion_villa.webp",
     usopp_house: "assets/submaps/submap_usopp_house.webp",
     syrup_houses: "assets/submaps/submap_syrup_houses.webp",
-    going_merry_dock: "assets/sunny/sunny_galley.webp",
-    bezan_black: "assets/sunny/sunny_crows_nest.webp",
+    going_merry_dock: "assets/submaps/submap_going_merry_dock.webp",
+    bezan_black: "assets/submaps/submap_bezan_black.webp",
     baratie_ship: "assets/submaps/submap_restaurant_ship.webp",
-    dreadnaught: "assets/sunny/sunny_bath_engine.webp",
+    dreadnaught: "assets/submaps/submap_dreadnaught.webp",
     mihawk_coffin: "assets/submaps/submap_mihawk_coffin.webp",
-    merry_baratie: "assets/sunny/sunny_mens_quarters.webp",
+    merry_baratie: "assets/submaps/submap_merry_baratie.webp",
     arlong_tower: "assets/submaps/submap_arlong_maproom.webp",
     bellmere_house: "assets/submaps/submap_bellmere_house.webp",
-    cocoyasi_houses: "assets/indoors/arlong_map_room.webp",
+    cocoyasi_houses: "assets/submaps/submap_cocoyasi_houses.webp",
     gosa_ruins: "assets/submaps/submap_gosa_ruins.webp",
     execution_platform: "assets/submaps/submap_execution_plaza.webp",
     sword_shop: "assets/submaps/submap_sword_shop.webp",
     marine_hq_logue: "assets/submaps/submap_marine_hq_logue.webp",
-    gold_roger_bar: "assets/indoors/partys_bar.webp",
+    gold_roger_bar: "assets/submaps/submap_gold_roger_bar.webp",
 
     // Arc 7-14: Grand Line -> Skypiea -> Long Ring (29/29 unique!)
     red_line_peak: "assets/submaps/submap_red_line_peak.webp",
     twin_lighthouse: "assets/submaps/submap_lighthouse_cape.webp",
     laboon_bay: "assets/submaps/submap_laboon_bay.webp",
-    cactus_rock: "assets/indoors/alubarna_tomb.webp",
+    cactus_rock: "assets/submaps/submap_cactus_rock.webp",
     banquet_hall: "assets/submaps/submap_desert_casino.webp",
     whisky_houses: "assets/submaps/submap_whisky_houses.webp",
     volcano_lg: "assets/submaps/submap_volcano_lg.webp",
     wax_house: "assets/submaps/submap_wax_house.webp",
     mr3_hideout: "assets/submaps/submap_mr3_hideout.webp",
     drum_castle: "assets/submaps/submap_clinic_library.webp",
-    bighorn_village: "assets/indoors/drum_clinic.webp",
-    cocoa_weed: "assets/sunny/sunny_sickbay.webp",
+    bighorn_village: "assets/submaps/submap_bighorn_village.webp",
+    cocoa_weed: "assets/submaps/submap_cocoa_weed.webp",
     alubarna_palace: "assets/submaps/submap_alubarna_palace.webp",
     clock_tower: "assets/submaps/submap_clock_tower.webp",
     rain_dinners: "assets/submaps/submap_rain_dinners.webp",
     yuba_oasis: "assets/submaps/submap_yuba_oasis.webp",
     nanohana_port: "assets/submaps/submap_nanohana_bazaar.webp",
-    tropical_hotel: "assets/indoors/baratie_hall.webp",
+    tropical_hotel: "assets/submaps/submap_tropical_hotel.webp",
     cricket_house: "assets/submaps/submap_cricket_house.webp",
     mock_village: "assets/submaps/submap_mock_village.webp",
     knock_up: "assets/submaps/submap_knock_up.webp",
-    giant_jack: "assets/indoors/shandora_temple.webp",
-    ark_maxim: "assets/sunny/sunny_usopp_workshop.webp",
+    giant_jack: "assets/submaps/submap_giant_jack.webp",
+    ark_maxim: "assets/submaps/submap_ark_maxim.webp",
     angel_village: "assets/submaps/submap_sky_village.webp",
     shandia_huts: "assets/submaps/submap_shandia_huts.webp",
     shandora_ruins: "assets/submaps/submap_temple_ruins.webp",
     tonjit_tent: "assets/submaps/submap_tonjit_tent.webp",
-    sexy_foxy: "assets/sunny/sunny_womens_quarters.webp",
+    sexy_foxy: "assets/submaps/submap_sexy_foxy.webp",
     ice_road: "assets/submaps/submap_ice_road.webp",
 
     // Arc 15-23: Water 7 -> Marineford -> Fish-Man Island (34/34 unique!)
-    water7_fountain: "assets/indoors/water7_dock1.webp",
+    water7_fountain: "assets/submaps/submap_water7_fountain.webp",
     dock_one: "assets/submaps/submap_shipyard.webp",
-    franky_house: "assets/sunny/sunny_franky_factory.webp",
+    franky_house: "assets/submaps/submap_franky_house.webp",
     canal_houses: "assets/submaps/submap_canal_houses.webp",
     blue_station_b: "assets/submaps/submap_train_station.webp",
-    tower_justice: "assets/indoors/enies_tower_law.webp",
+    tower_justice: "assets/submaps/submap_tower_justice.webp",
     courthouse: "assets/submaps/submap_courthouse.webp",
     gates_of_justice: "assets/submaps/submap_gates_of_justice.webp",
     bridge_hesitation: "assets/submaps/submap_bridge_hesitation.webp",
-    mast_castle: "assets/indoors/thriller_hall.webp",
+    mast_castle: "assets/submaps/submap_mast_castle.webp",
     perona_garden: "assets/submaps/submap_perona_garden.webp",
     ryuma_tower: "assets/submaps/submap_ryuma_tower.webp",
     graveyard_huts: "assets/submaps/submap_graveyard_huts.webp",
     yarukiman_1: "assets/submaps/submap_yarukiman_1.webp",
-    shakkys_bar: "assets/indoors/shakkys_bar.webp",
+    shakkys_bar: "assets/submaps/submap_shakkys_bar.webp",
     sabaody_park: "assets/submaps/submap_bubble_park.webp",
     grove_12: "assets/submaps/submap_grove_12.webp",
     kuja_palace: "assets/submaps/submap_palace.webp",
     kuja_arena: "assets/submaps/submap_colosseum_arena.webp",
     kuja_houses: "assets/submaps/submap_kuja_houses.webp",
     impel_tower: "assets/submaps/submap_tower_prison.webp",
-    newkama_hall: "assets/indoors/newkama_land.webp",
+    newkama_hall: "assets/submaps/submap_newkama_hall.webp",
     impel_gate: "assets/submaps/submap_impel_gate.webp",
-    marine_hq_mf: "assets/indoors/marineford_warroom.webp",
+    marine_hq_mf: "assets/submaps/submap_marine_hq_mf.webp",
     ace_scaffold: "assets/submaps/submap_ace_scaffold.webp",
     moby_dick: "assets/submaps/submap_shipyard_ship.webp",
     ox_bell: "assets/submaps/submap_ox_bell.webp",
     grove_46: "assets/submaps/submap_grove_46.webp",
-    sunny_coated: "assets/sunny/sunny_lawn_deck.webp",
+    sunny_coated: "assets/submaps/submap_sunny_coated.webp",
     sabaody_concert: "assets/submaps/submap_sabaody_concert.webp",
     ryugu_palace: "assets/submaps/submap_underwater_palace.webp",
-    noah_ark: "assets/sunny/sunny_library.webp",
+    noah_ark: "assets/submaps/submap_noah_ark.webp",
     coral_village: "assets/submaps/submap_coral_village.webp",
-    sea_forest: "assets/indoors/ryugu_throne.webp",
+    sea_forest: "assets/submaps/submap_sea_forest.webp",
 
     // Arc 24-31: New World -> Wano -> Egghead -> Hachinosu
-    caesar_lab: "assets/indoors/punk_sad_lab.webp",
+    caesar_lab: "assets/submaps/submap_caesar_lab.webp",
     fire_volcano: "assets/submaps/submap_fire_volcano.webp",
     biscuits_room: "assets/submaps/submap_candy_chateau.webp",
     royal_palace_dr: "assets/submaps/submap_royal_palace_dr.webp",
@@ -841,177 +837,622 @@ window.ONEPIECE_INDOORS = (function () {
     acacia_houses: "assets/submaps/submap_acacia_houses.webp",
     whale_tree: "assets/submaps/submap_whale_tree.webp",
     kurau_city: "assets/submaps/submap_kurau_city.webp",
-    rightbelly_fort: "assets/submaps/submap_elbaf_hall.webp",
+    rightbelly_fort: "assets/submaps/submap_rightbelly_fort.webp",
     whole_cake_chateau: "assets/submaps/submap_whole_cake_vault.webp",
-    sweet_houses: "assets/indoors/whole_cake_ballroom.webp",
+    sweet_houses: "assets/submaps/submap_sweet_houses.webp",
     mirror_world: "assets/submaps/submap_mirror_realm.webp",
-    cacao_town: "assets/submaps/submap_orange_houses.webp",
-    pangaea_castle: "assets/indoors/mary_geoise_throne.webp",
-    room_of_flowers: "assets/submaps/submap_perona_garden.webp",
-    social_plaza: "assets/submaps/submap_royal_palace_dr.webp",
+    cacao_town: "assets/submaps/submap_cacao_town.webp",
+    pangaea_castle: "assets/submaps/submap_pangaea_castle.webp",
+    room_of_flowers: "assets/submaps/submap_room_of_flowers.webp",
+    social_plaza: "assets/submaps/submap_social_plaza.webp",
     onigashima_skull: "assets/submaps/submap_onigashima_livefloor.webp",
     flower_castle: "assets/submaps/submap_wano_edo.webp",
     okobore_village: "assets/submaps/submap_wano_village.webp",
     udon_mine: "assets/submaps/submap_udon_prison.webp",
-    mt_fuji_wano: "assets/indoors/wano_flower_castle.webp",
-    punk_records: "assets/indoors/egghead_labophase.webp",
-    labophase_ring: "assets/submaps/submap_scifi_lab.webp",
-    fabirio_city: "assets/submaps/submap_bubble_park.webp",
-    emet_giant: "assets/submaps/submap_fire_volcano.webp",
-    hachinosu_skull: "assets/submaps/submap_gothic_castle.webp",
-    pirate_slums: "assets/indoors/onigashima_live_floor.webp",
-    sword_ship: "assets/sunny/sunny_soldier_dock.webp",
+    mt_fuji_wano: "assets/submaps/submap_mt_fuji_wano.webp",
+    punk_records: "assets/submaps/submap_punk_records.webp",
+    labophase_ring: "assets/submaps/submap_labophase_ring.webp",
+    fabirio_city: "assets/submaps/submap_fabirio_city.webp",
+    emet_giant: "assets/submaps/submap_emet_giant.webp",
+    hachinosu_skull: "assets/submaps/submap_hachinosu_skull.webp",
+    pirate_slums: "assets/submaps/submap_pirate_slums.webp",
+    sword_ship: "assets/submaps/submap_sword_ship.webp",
 
     // Arc 32: Elbaf (7/7 completely different!)
     yggdrasil_tree: "assets/submaps/submap_yggdrasil_canopy.webp",
-    aurust_castle: "assets/indoors/elbaf_aurust_hall.webp",
-    owl_library: "assets/indoors/elbaf_owl_library.webp",
-    walrus_school: "assets/indoors/elbaf_viking_hall.webp",
-    western_village_b: "assets/submaps/submap_elbaf_lego_village.webp",
-    land_of_gods: "assets/submaps/submap_circus_tent.webp",
+    aurust_castle: "assets/submaps/submap_aurust_castle.webp",
+    owl_library: "assets/submaps/submap_owl_library.webp",
+    walrus_school: "assets/submaps/submap_walrus_school.webp",
+    western_village_b: "assets/submaps/submap_western_village_b.webp",
+    land_of_gods: "assets/submaps/submap_land_of_gods.webp",
     loki_chains: "assets/submaps/submap_elbaf_underworld.webp",
 
     // Arc 33-34: Post-Elbaf Lodestar & Laugh Tale (10/10 completely different!)
-    lodestar_magnet_temple: "assets/indoors/lodestar_magnet_temple.webp",
-    lodestar_blackship: "assets/indoors/lodestar_blackship.webp",
-    lodestar_fortress: "assets/submaps/submap_gates_of_justice.webp",
-    lodestar_north_port: "assets/submaps/submap_harbor_dock.webp",
-    lodestar_crystal_ruins: "assets/indoors/elbaf_underworld_cavern.webp",
+    lodestar_magnet_temple: "assets/submaps/submap_lodestar_magnet_temple.webp",
+    lodestar_blackship: "assets/submaps/submap_lodestar_blackship.webp",
+    lodestar_fortress: "assets/submaps/submap_lodestar_fortress.webp",
+    lodestar_north_port: "assets/submaps/submap_lodestar_north_port.webp",
+    lodestar_crystal_ruins: "assets/submaps/submap_lodestar_crystal_ruins.webp",
     laughtale_onepiece_hall: "assets/submaps/submap_laughtale_sanctuary.webp",
-    laughtale_rio_poneglyph: "assets/indoors/laughtale_rio_poneglyph.webp",
-    laughtale_dawn_arena: "assets/indoors/corrida_colosseum.webp",
+    laughtale_rio_poneglyph: "assets/submaps/submap_laughtale_rio_poneglyph.webp",
+    laughtale_dawn_arena: "assets/submaps/submap_laughtale_dawn_arena.webp",
     laughtale_all_blue: "assets/submaps/submap_laughtale_allblue.webp",
-    laughtale_sanctuary_east: "assets/indoors/laughtale_onepiece_hall.webp",
+    laughtale_sanctuary_east: "assets/submaps/submap_laughtale_sanctuary_east.webp",
   };
 
-  const SUBMAP_BY_TYPE = {
-    bar: "assets/submaps/submap_tavern.webp",
-    windmill: "assets/submaps/submap_windmill.webp",
-    house: "assets/submaps/submap_mayor_house.webp",
-    village_cluster: "assets/submaps/submap_wano_village.webp",
-    palace: "assets/submaps/submap_palace.webp",
-    castle: "assets/submaps/submap_marine_hq.webp",
-    prison: "assets/submaps/submap_udon_prison.webp",
-    tower: "assets/submaps/submap_clock_tower.webp",
-    ship: "assets/submaps/submap_shipyard_ship.webp",
-    dock: "assets/submaps/submap_harbor_dock.webp",
-    library: "assets/submaps/submap_clinic_library.webp",
-    school: "assets/submaps/submap_mayor_house.webp",
-    lab: "assets/submaps/submap_scifi_lab.webp",
-    dome: "assets/submaps/submap_bubble_park.webp",
-    pagoda: "assets/submaps/submap_wano_edo.webp",
-    skull_dome: "assets/submaps/submap_gothic_castle.webp",
-    shrine: "assets/submaps/submap_temple_ruins.webp",
-    bell: "assets/submaps/submap_clock_tower.webp",
-    colosseum: "assets/submaps/submap_colosseum_arena.webp",
-    gate: "assets/submaps/submap_train_station.webp",
-    yggdrasil: "assets/submaps/submap_yggdrasil_canopy.webp",
-    iceberg: "assets/submaps/submap_elbaf_underworld.webp",
-    tree: "assets/submaps/submap_yggdrasil_canopy.webp",
+  // Cast order follows data/cast.js. Each entry is [grid X, grid Y, landmark index].
+  const CAST_POSITIONS = {
+    volcano_lg: [[3,6.9,0],[8.35,4.05,2],[4.65,6.7,0],[6.6,5.6,2]],
+    shandia_huts: [[3.1,4.1,0],[5,5.5,1],[8.7,7.4,2],[6.9,5.7,1]],
+    ark_maxim: [[5.9,4.4,1],[4.9,7,0],[6.7,6,1],[8.8,4.1,2],[3.8,6.5,0]],
   };
 
-  const ALL_SUBMAP_POOL = [
-    "assets/submaps/submap_tavern.webp",
-    "assets/submaps/submap_restaurant_ship.webp",
-    "assets/submaps/submap_arlong_maproom.webp",
-    "assets/submaps/submap_rain_dinners.webp",
-    "assets/submaps/submap_alubarna_palace.webp",
-    "assets/submaps/submap_yuba_oasis.webp",
-    "assets/submaps/submap_nanohana_bazaar.webp",
-    "assets/submaps/submap_shipyard.webp",
-    "assets/submaps/submap_colosseum.webp",
-    "assets/submaps/submap_onigashima_livefloor.webp",
-    "assets/submaps/submap_windmill.webp",
-    "assets/submaps/submap_mayor_house.webp",
-    "assets/submaps/submap_bandit_hut.webp",
-    "assets/submaps/submap_harbor_dock.webp",
-    "assets/submaps/submap_shop_forge.webp",
-    "assets/submaps/submap_mansion_villa.webp",
-    "assets/submaps/submap_circus_tent.webp",
-    "assets/submaps/submap_execution_plaza.webp",
-    "assets/submaps/submap_lighthouse_cape.webp",
-    "assets/submaps/submap_desert_casino.webp",
-    "assets/submaps/submap_sky_village.webp",
-    "assets/submaps/submap_clock_tower.webp",
-    "assets/submaps/submap_train_station.webp",
-    "assets/submaps/submap_bubble_park.webp",
-    "assets/submaps/submap_colosseum_arena.webp",
-    "assets/submaps/submap_underwater_palace.webp",
-    "assets/submaps/submap_candy_chateau.webp",
-    "assets/submaps/submap_mirror_realm.webp",
-    "assets/submaps/submap_wano_village.webp",
-    "assets/submaps/submap_udon_prison.webp",
-    "assets/submaps/submap_yggdrasil_canopy.webp",
-    "assets/submaps/submap_elbaf_underworld.webp",
-    "assets/submaps/submap_elbaf_lego_village.webp",
-    "assets/submaps/submap_laughtale_allblue.webp",
-    "assets/submaps/submap_palace.webp",
-    "assets/submaps/submap_tower_prison.webp",
-    "assets/submaps/submap_shipyard_ship.webp",
-    "assets/submaps/submap_clinic_library.webp",
-    "assets/submaps/submap_temple_ruins.webp",
-    "assets/submaps/submap_gothic_castle.webp",
-    "assets/submaps/submap_marine_hq.webp",
-    "assets/submaps/submap_wano_edo.webp",
-    "assets/submaps/submap_scifi_lab.webp",
-    "assets/submaps/submap_elbaf_hall.webp",
-    "assets/submaps/submap_laughtale_sanctuary.webp",
-  ];
+  // The key is the zero-based pin on the parent location map.
+  const PIN_INTERIORS = {
+    arlong_tower: {
+      0: {
+        name: "Tháp Arlong Park · Mặt cắt 5 tầng",
+        section: true,
+        image: "assets/indoors/arlong_tower.webp",
+        residents: {
+          nami: [63, 32], luffy: [37, 32], arlong: [65, 81],
+          hatchan_c69_577: [36, 65], kuroobi_c69_827: [63, 65], chew_c69_288: [29, 81],
+        },
+        rooms: [
+          [50, 77, "Tầng 1 · Sảnh chính và ba vòm nước"],
+          [50, 61, "Tầng 2 · Phòng ăn"],
+          [50, 49, "Tầng 3 · Phòng ngủ"],
+          [50, 38, "Tầng 4 · Kho hải đồ"],
+          [50, 26, "Tầng 5 · Phòng vẽ hải đồ của Nami"],
+        ],
+      },
+    },
+    shandia_huts: {
+      0: {
+        name: "Nhà hội đồng Shandia",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_hut_atlas.webp",
+        residents: {
+          wyper: [35, 67],
+          kamakiri_c249_735: [29, 46],
+          aisa_c249_15: [74, 75],
+          raki_c249_1225: [70, 52],
+          genbo_c249_496: [20, 72],
+          braham_c249_144: [59, 54],
+          shandia_chief_c275_1348: [79, 30],
+        },
+        rooms: [
+          [18, 33, "Nơi cất vũ khí"],
+          [50, 48, "Bếp lửa hội đồng"],
+          [50, 19, "Chỗ nghỉ"],
+          [79, 29, "Ghế trưởng làng"],
+          [87, 57, "Góc thuốc và băng bó"],
+          [51, 80, "Bàn họp"],
+        ],
+      },
+    },
+    god_shrine: {
+      0: {
+        name: "Điện thờ của Enel",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_shrine_atlas.webp",
+        residents: {
+          enel: [82, 20],
+          satori_c241_1321: [35, 49],
+          shura_c241_1376: [53, 65],
+          gedatsu_c241_494: [67, 61],
+          ohm_c241_1080: [88, 78],
+          yama_c254_1582: [60, 50],
+          hotori_c260_627: [20, 68],
+          kotori_c260_803: [38, 82],
+        },
+        rooms: [
+          [80, 13, "Nơi Enel nghỉ"],
+          [24, 12, "Bể tắm"],
+          [52, 42, "Khu hội ý thần quan"],
+          [17, 72, "Nơi dâng lễ vật"],
+          [86, 72, "Kho di vật"],
+        ],
+      },
+    },
+    ark_maxim: {
+      0: {
+        name: "Ark Maxim · Khoang máy",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_maxim_atlas.webp",
+        residents: {
+          enel: [49, 35],
+          nami: [36, 51],
+          luffy: [67, 51],
+          sanji: [22, 75],
+          usopp: [78, 85],
+          moyle_c272_1000: [38, 85],
+        },
+        rooms: [
+          [18, 18, "Bộ bánh răng"],
+          [53, 16, "Máy phát điện"],
+          [86, 16, "Dãy Jet Dial"],
+          [52, 59, "Cầu bảo trì"],
+          [19, 80, "Bàn dụng cụ"],
+          [78, 82, "Kho linh kiện"],
+        ],
+        levels: [{
+          name: "Ark Maxim · Khoang hàng",
+          scene: true,
+          dense: true,
+          image: "assets/indoors/sky_hold_atlas.webp",
+          residents: {
+            enel: [45, 53],
+            nami: [27, 64],
+            luffy: [53, 75],
+            sanji: [79, 73],
+            usopp: [72, 51],
+            moyle_c272_1000: [23, 77],
+          },
+          rooms: [
+            [20, 23, "Kho thùng hàng"],
+            [75, 21, "Dials dự phòng"],
+            [52, 46, "Cầu thang"],
+            [72, 77, "Bàn sửa đồ"],
+            [87, 55, "Kho dây và buồm"],
+          ],
+        }],
+      },
+    },
+    shandora_chamber: {
+      0: {
+        name: "Phòng văn tự cổ Shandora",
+        note: "Robin và Yama thuộc thời điểm arc Skypiea. Kalgara và Noland thuộc hồi tưởng về Shandora 400 năm trước.",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_shandora_atlas.webp",
+        residents: {
+          robin: [51, 58],
+          yama_c254_1582: [80, 51],
+          kalgara_c286_733: [29, 55],
+          mont_blanc_noland_c286_979: [41, 75],
+        },
+        rooms: [
+          [24, 24, "Văn tự cổ trên tường"],
+          [65, 24, "Rễ Giant Jack"],
+          [75, 75, "Khu khai quật"],
+          [14, 75, "Lối sang hành lang"],
+        ],
+      },
+    },
+    gan_fall_stable: {
+      0: {
+        name: "Chuồng của Pierre",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_stable_atlas.webp",
+        residents: {
+          gan_fall_c237_481: [40, 65],
+          pierre_c237_1130: [57, 58],
+          conis_c239_321: [31, 51],
+          pagaya_c239_1099: [73, 66],
+          su_c239_1422: [46, 81],
+        },
+        rooms: [
+          [13, 62, "Yên cương"],
+          [70, 51, "Máng nước"],
+          [82, 20, "Gác chứa cỏ khô"],
+          [52, 29, "Lối ra vườn bí"],
+        ],
+      },
+    },
+    lovely_street: {
+      0: {
+        name: "Cửa hàng Dial · Phố Lovely",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_lovely_atlas.webp",
+        residents: {
+          conis_c239_321: [83, 70],
+          luffy: [38, 73],
+          usopp: [78, 30],
+          sanji: [44, 52],
+          mckinley_c241_920: [76, 65],
+          su_c239_1422: [90, 81],
+        },
+        rooms: [
+          [88, 65, "Cửa ra phố"],
+          [46, 32, "Kệ Dial"],
+          [63, 69, "Quầy giới thiệu"],
+          [59, 48, "Góc thử thiết bị"],
+          [81, 19, "Bàn sửa Waver"],
+        ],
+      },
+    },
+    maxim_hangar: {
+      0: {
+        name: "Hang giấu Ark Maxim",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_hangar_atlas.webp",
+        residents: {
+          enel: [74, 33],
+          nami: [46, 55],
+          moyle_c272_1000: [23, 81],
+        },
+        rooms: [
+          [12, 26, "Giàn giáo"],
+          [87, 18, "Thân Ark Maxim"],
+          [70, 39, "Cầu lên tàu"],
+          [15, 74, "Dụng cụ đóng tàu"],
+          [83, 81, "Lối ra hang"],
+        ],
+      },
+    },
+    sacrifice_altar: {
+      0: {
+        name: "Going Merry · Bên trong tàu",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_merry_atlas.webp",
+        residents: {
+          chopper: [78, 71],
+          zoro: [36, 63],
+          nami: [62, 42],
+          robin: [53, 80],
+          luffy: [28, 79],
+          sanji: [21, 37],
+          usopp: [68, 67],
+          gan_fall_c237_481: [45, 43],
+        },
+        rooms: [
+          [23, 23, "Gian bếp"],
+          [76, 22, "Bàn hải đồ"],
+          [49, 55, "Bàn ăn"],
+          [83, 67, "Góc sơ cứu"],
+          [18, 79, "Kho dây thừng"],
+        ],
+      },
+    },
+    heavens_gate: {
+      0: {
+        name: "Cổng Trời · Trạm kiểm soát",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_heaven_atlas.webp",
+        residents: {
+          luffy: [33, 63],
+          nami: [55, 54],
+          usopp: [42, 83],
+          sanji: [71, 65],
+          amazon_c238_28: [38, 42],
+          zoro: [78, 48],
+          robin: [24, 57],
+          chopper: [63, 78],
+        },
+        rooms: [
+          [8, 43, "Sông mây"],
+          [37, 39, "Quầy kiểm tra"],
+          [85, 24, "Lối lên vọng gác"],
+          [22, 73, "Bến chờ"],
+        ],
+      },
+    },
+    ordeal_gate: {
+      0: {
+        name: "Cổng thử thách · Đường hầm",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_tunnel_atlas.webp",
+        residents: {
+          luffy: [40, 79],
+          sanji: [63, 63],
+          usopp: [77, 84],
+          satori_c241_1321: [89, 49],
+        },
+        rooms: [
+          [51, 23, "Bốn cửa thử thách"],
+          [31, 74, "Thuyền Karasumaru"],
+          [49, 49, "Sông mây"],
+          [90, 43, "Lối tới rừng bóng"],
+        ],
+      },
+    },
+    upper_ruins: {
+      0: {
+        name: "Phế tích cổ tầng trên",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_ruin_upper_atlas.webp",
+        residents: {
+          zoro: [43, 51],
+          wyper: [69, 43],
+          ohm_c241_1080: [81, 37],
+          gan_fall_c237_481: [45, 65],
+          holy_c241_620: [63, 65],
+          chopper: [24, 56],
+          aisa_c249_15: [87, 70],
+        },
+        rooms: [
+          [19, 24, "Bức tường cổ"],
+          [59, 32, "Rễ cây"],
+          [76, 29, "Bậc đá"],
+          [54, 54, "Sân cổ"],
+        ],
+      },
+    },
+    ordeal_balls: {
+      0: {
+        name: "Thử thách Bóng · Rừng lạc lối",
+        scene: true,
+        dense: true,
+        outdoor: true,
+        image: "assets/submaps/submap_sky_balls_detail_atlas.webp",
+        residents: {
+          satori_c241_1321: [71, 51],
+          luffy: [36, 64],
+          sanji: [59, 58],
+          usopp: [47, 77],
+        },
+        rooms: [
+          [16, 41, "Lối vào"],
+          [64, 39, "Bóng mây bất ngờ"],
+          [48, 73, "Thuyền Karasumaru"],
+          [84, 53, "Đường thoát"],
+        ],
+      },
+    },
+    ordeal_string: {
+      0: {
+        name: "Thử thách Dây · Mạng dây mây",
+        scene: true,
+        dense: true,
+        outdoor: true,
+        image: "assets/submaps/submap_sky_string_detail_atlas.webp",
+        residents: {
+          shura_c241_1376: [76, 25],
+          gan_fall_c237_481: [27, 70],
+          pierre_c237_1130: [25, 53],
+          chopper: [17, 62],
+          fuza_c241_469: [67, 19],
+          genbo_c249_496: [22, 79],
+          kamakiri_c249_735: [66, 76],
+        },
+        rooms: [
+          [15, 37, "Lối vào"],
+          [40, 39, "Dây mây"],
+          [76, 20, "Bệ đá"],
+          [50, 76, "Vực nước"],
+        ],
+      },
+    },
+    ordeal_swamp: {
+      0: {
+        name: "Thử thách Đầm lầy · Mây lún",
+        scene: true,
+        dense: true,
+        outdoor: true,
+        image: "assets/submaps/submap_sky_swamp_detail_atlas.webp",
+        residents: {
+          gedatsu_c241_494: [52, 55],
+          chopper: [42, 72],
+          skypiea_gedatsu_soldier: [69, 71],
+        },
+        rooms: [
+          [24, 48, "Mây đầm lầy"],
+          [43, 67, "Đá bước"],
+          [61, 43, "Vùng đất cao"],
+        ],
+      },
+    },
+    ordeal_iron: {
+      0: {
+        name: "Thử thách Sắt · Đấu trường của Ohm",
+        scene: true,
+        dense: true,
+        outdoor: true,
+        image: "assets/submaps/submap_sky_iron_detail_atlas.webp",
+        residents: {
+          ohm_c241_1080: [70, 47],
+          zoro: [49, 58],
+          wyper: [61, 71],
+          gan_fall_c237_481: [29, 50],
+          holy_c241_620: [63, 42],
+          chopper: [36, 69],
+          aisa_c249_15: [76, 67],
+        },
+        rooms: [
+          [16, 35, "Lưới mây sắt"],
+          [51, 55, "Đấu trường"],
+          [55, 25, "Đền cổ"],
+          [76, 68, "Lối qua tàn tích"],
+        ],
+      },
+    },
+    gan_fall_home: {
+      0: {
+        name: "Nhà Gan Fall",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_gan_fall_cloud.webp",
+        residents: {
+          gan_fall_c237_481: [47, 67],
+          pierre_c237_1130: [23, 56],
+          conis_c239_321: [68, 51],
+          pagaya_c239_1099: [58, 77],
+          su_c239_1422: [34, 81],
+        },
+        rooms: [[7, 39, "Góc cất bí ngô"], [42, 23, "Mũ và thương của Gan Fall"], [84, 46, "Gian bếp"]],
+      },
+    },
+    conis_house: {
+      0: {
+        name: "Nhà Conis và Pagaya",
+        scene: true,
+        dense: true,
+        image: "assets/indoors/sky_conis_atlas.webp",
+        residents: {
+          conis_c239_321: [31, 53],
+          pagaya_c239_1099: [39, 82],
+          usopp: [59, 58],
+          sanji: [73, 27],
+          su_c239_1422: [44, 54],
+          luffy: [25, 22],
+          zoro: [49, 68],
+          robin: [54, 26],
+          chopper: [83, 77],
+        },
+        rooms: [[23, 45, "Góc đàn hạc của Conis"], [24, 15, "Phòng ngủ"], [83, 20, "Bếp dùng Dial"], [64, 49, "Phòng ăn"], [22, 77, "Bàn sửa Waver"], [72, 78, "Góc để đồ"]],
+      },
+    },
+  };
 
-  // Guarantees ZERO duplicate cutaway submaps within the SAME island across ALL 34 islands!
-  function resolveSubmapImage(building, arc) {
-    const preferred = (b) => SUBMAP_BY_ID[b.id] || SUBMAP_BY_TYPE[b.type] || "assets/submaps/submap_tavern.webp";
-    if (!arc || !Array.isArray(arc.buildings)) return preferred(building);
+  // The positions of neighboring places are shared across a regional map.
+  // Each point is [location ID, short label, x%, y%]. Local features only zoom.
+  const SKY_REGIONS = {
+    angel: [
+      ["conis_house", "Nhà Conis", 18, 66],
+      ["angel_beach", "Bãi biển Angel", 45, 69],
+      ["lovely_street", "Phố Lovely", 34, 29],
+      ["angel_dock", "Bến thuyền", 83, 56],
+      ["angel_village", "Làng Mây", 77, 23],
+    ],
+    camp: [
+      ["shandia_huts", "Làng Shandia", 50, 37],
+      [null, "Tượng Kalgara", 26, 32],
+      [null, "Cổng làng", 50, 77],
+      [null, "Bến thuyền", 74, 82],
+    ],
+    sea: [
+      ["sky_white_sea", "Biển Trắng", 20, 78],
+      ["heavens_gate", "Cổng Trời", 16, 43],
+      ["milky_road", "Sông mây", 50, 51],
+      ["white_white_sea", "Biển Trắng Trắng", 86, 15],
+      ["cloud_end", "Cloud End", 78, 66],
+    ],
+    vine: [
+      ["giant_jack", "Giant Jack", 51, 43],
+      ["ark_maxim", "Ark Maxim", 26, 17],
+      ["golden_belfry", "Chuông Vàng", 77, 16],
+      ["god_shrine", "Điện Enel", 80, 38],
+      ["upper_ruins", "Phế tích trên mây", 18, 43],
+    ],
+    east: [
+      ["upper_yard_land", "Rừng Upper Yard", 24, 42],
+      ["sacrifice_altar", "Tế đàn", 72, 31],
+      ["sky_camp", "Trại đêm", 50, 52],
+      ["ordeal_gate", "Bốn thử thách", 61, 77],
+    ],
+    garden: [
+      ["gan_fall_home", "Nhà Gan Fall", 28, 44],
+      [null, "Vườn bí", 50, 63],
+      ["gan_fall_stable", "Chuồng của Pierre", 65, 35],
+      [null, "Cầu tàu", 67, 67],
+      [null, "Giếng nước", 54, 49],
+    ],
+    ruins: [
+      ["shandora_ruins", "Shandora", 48, 44],
+      ["shandora_chamber", "Phòng văn tự cổ", 83, 49],
+      [null, "Cầu đá", 21, 69],
+      [null, "Rễ Giant Jack", 76, 24],
+      ["maxim_hangar", "Hang Ark Maxim", 50, 77],
+    ],
+    trials: [
+      ["ordeal_swamp", "Đầm lầy", 21, 53],
+      ["ordeal_iron", "Sắt", 28, 30],
+      ["ordeal_string", "Dây", 69, 26],
+      ["ordeal_balls", "Bóng", 80, 52],
+      ["ordeal_gate", "Lối vào", 51, 84],
+    ],
+  };
 
-    const used = new Set();
-    let seed = (arc.order || 1) * 7;
-    for (const b of arc.buildings) {
-      let chosen = preferred(b);
-      if (used.has(chosen)) {
-        // Pick a unique unused cutaway submap so NO two landmarks on this island ever repeat!
-        for (let tries = 0; tries < ALL_SUBMAP_POOL.length; tries++) {
-          const cand = ALL_SUBMAP_POOL[(seed + tries) % ALL_SUBMAP_POOL.length];
-          if (!used.has(cand)) {
-            chosen = cand;
-            seed += tries + 1;
-            break;
-          }
-        }
-      }
-      used.add(chosen);
-      if (b.id === building.id) return chosen;
-    }
-    return preferred(building);
+  // Map percentages measured on each regional illustration. Actors stay around
+  // the relevant landmarks and paths as the location's cast grows.
+  const SKY_CAST_SLOTS = {
+    giant_jack: [[48, 49], [55, 60], [53, 37], [39, 58], [36, 69], [57, 72], [43, 38], [64, 54], [44, 78], [66, 70]],
+    ark_maxim: [[25, 25], [19, 23], [33, 25], [21, 17], [28, 18], [34, 18]],
+    angel_village: [[77, 33], [69, 39], [61, 45], [79, 55], [86, 47], [90, 36], [74, 63], [60, 28], [86, 26]],
+    shandia_huts: [[51, 59], [40, 56], [62, 69], [63, 44], [36, 68], [73, 55], [52, 36]],
+    shandora_ruins: [[48, 49], [39, 63], [58, 39], [34, 48], [64, 72], [69, 51], [29, 72], [76, 39]],
+    golden_belfry: [[74, 22], [81, 23], [86, 31], [71, 31], [75, 16], [65, 36], [58, 46], [52, 33], [86, 45]],
+    god_shrine: [[80, 35], [74, 45], [88, 45], [71, 55], [86, 56], [80, 49], [67, 62], [92, 62]],
+    ordeal_gate: [[45, 82], [52, 79], [61, 82], [80, 54], [69, 31], [21, 55], [28, 31]],
+    sacrifice_altar: [[72, 39], [64, 46], [80, 48], [67, 59], [58, 68], [84, 30], [77, 58], [87, 42], [54, 49], [90, 53], [49, 66], [68, 70], [58, 80]],
+    gan_fall_home: [[29, 45], [22, 48], [35, 48], [43, 54], [32, 63]],
+    gan_fall_stable: [[57, 45], [65, 36], [70, 44], [65, 51], [54, 53]],
+    heavens_gate: [[13, 45], [25, 48], [20, 59], [29, 35], [16, 37], [39, 32], [37, 49], [29, 63]],
+    upper_yard_land: [[24, 43], [31, 55], [40, 50], [20, 57], [42, 66], [37, 37], [15, 45], [33, 65], [24, 71], [50, 40], [47, 59], [29, 77]],
+    sky_white_sea: [[28, 66], [22, 72], [16, 79], [20, 83], [30, 75], [36, 65], [44, 72], [34, 58], [20, 57], [42, 59]],
+    milky_road: [[46, 52], [54, 43], [55, 56], [47, 65], [40, 49], [62, 38], [64, 56]],
+    white_white_sea: [[85, 18], [72, 28], [92, 20], [78, 40], [61, 29], [54, 36], [69, 51], [83, 51], [89, 39], [62, 47]],
+    angel_beach: [[43, 69], [35, 77], [48, 56], [52, 72], [61, 56], [37, 57], [66, 45], [30, 60], [57, 49], [45, 43], [31, 69]],
+    conis_house: [[18, 67], [25, 72], [27, 58], [34, 61], [13, 75], [38, 71], [28, 79], [40, 59], [20, 54]],
+    lovely_street: [[37, 32], [27, 36], [46, 29], [51, 42], [56, 37], [34, 44]],
+    angel_dock: [[78, 56], [66, 46], [88, 58], [75, 46], [64, 39], [86, 47], [71, 64], [59, 52], [93, 51]],
+    upper_ruins: [[16, 43], [24, 42], [12, 35], [32, 47], [20, 51], [27, 61], [36, 56], [38, 40]],
+    shandora_chamber: [[81, 50], [73, 59], [68, 46], [86, 56]],
+    maxim_hangar: [[53, 78], [44, 79], [59, 85]],
+    sky_camp: [[51, 55], [45, 65], [59, 65], [40, 58], [48, 74], [64, 50], [57, 44], [67, 60], [36, 49]],
+    cloud_end: [[77, 65], [82, 58], [68, 62], [87, 53], [62, 49], [90, 45], [58, 60], [72, 46], [68, 37], [84, 39], [64, 71], [76, 36]],
+    ordeal_balls: [[80, 52], [73, 63], [82, 63], [67, 56]],
+    ordeal_string: [[73, 27], [65, 38], [62, 30], [58, 45], [84, 33], [77, 43], [73, 52]],
+    ordeal_swamp: [[21, 53], [27, 63], [15, 60]],
+    ordeal_iron: [[29, 28], [24, 39], [34, 41], [18, 44], [35, 31], [40, 48], [21, 33]],
+  };
+
+  function skyProfile(building, exact) {
+    const region = building.id === "ordeal_gate" ? "trials" :
+      Object.keys(SKY_REGIONS).find(key => SKY_REGIONS[key].some(([id]) => id === building.id));
+    const points = SKY_REGIONS[region];
+    const submapImage = "assets/submaps/submap_sky_" + region + "_atlas.webp";
+    const focus = points.findIndex(([id]) => id === building.id);
+    const zones = points.map(([, , x, y]) => [(x - 8) / 8.4 + 0.5, (y - 12) / 7.8 + 0.5]);
+    const slots = SKY_CAST_SLOTS[building.id];
+    const positions = slots?.slice(0, building.cast.length).map(([x, y]) =>
+      [(x - 8) / 8.4 + 0.5, (y - 12) / 7.8 + 0.5, focus]);
+    return {
+      region, focus, submapImage,
+      image: submapImage,
+      indoorTitle: building.name,
+      atmosphere: building.village,
+      summary: exact?.summary || building.desc,
+      rooms: points.map(([, title]) => title),
+      destinations: points.map(([id]) => id),
+      zones,
+      positions,
+      artifacts: exact?.artifacts || [],
+      events: exact?.events || "",
+    };
   }
 
   function getIndoorProfile(building, arc) {
     if (!building) return null;
-    const submapImage = resolveSubmapImage(building, arc);
+    const submapImage = SUBMAP_BY_ID[building.id];
     const exact = BY_BUILDING_ID[building.id];
+    if (arc?.id === "skypiea") return skyProfile(building, exact);
     const costumes = building.id === "dadan_hut" ? {
       ace: "assets/fullbody/child_ace.png",
       sabo: "assets/fullbody/child_sabo.png",
       luffy: "assets/fullbody/child_luffy.png",
     } : null;
-    if (exact) return { costumes, ...exact, submapImage };
+    const positions = exact?.positions || CAST_POSITIONS[building.id];
+    const completePositions = positions
+      ? building.cast.map((_, index) => positions[index] || null)
+      : undefined;
+    if (exact) return { costumes, image: submapImage, ...exact, submapImage, positions: completePositions };
 
-    const tmpl = TYPE_TEMPLATES[building.type] || TYPE_TEMPLATES.house;
-    const img = ARC_DEFAULT_IMG[arc?.id] || tmpl.img || "assets/indoors/partys_bar.webp";
+    const points = LANDMARK_ZONES[building.id] || [];
     return {
-      image: img,
-      costumes,
-      submapImage,
-      indoorTitle: `Bản Đồ 2.5D Bên Trong ${building.name}`,
-      atmosphere: tmpl.atmosphere,
-      summary: `${building.desc} Đây là một trong những công trình trọng điểm thuộc khu vực ${building.village || arc?.nameVi}, mang đậm dấu ấn kiến trúc và câu chuyện lịch sử của Arc ${arc?.name || "One Piece"}.`,
-      rooms: tmpl.rooms(building),
-      artifacts: [
-        `Di vật & dấu ấn đặc trưng của khu vực ${building.village || arc?.nameVi}`,
-        `Hồ sơ sự kiện cột mốc ${arc?.chapters || ""} (${arc?.sea || "Grand Line"})`
-      ],
+      image: submapImage, submapImage, costumes,
+      indoorTitle: building.name,
+      atmosphere: building.village || arc?.nameVi,
+      summary: building.desc,
+      positions: completePositions,
+      rooms: points.map(([, , title]) => title),
+      // Inverse of the indoor canvas projection.
+      zones: points.map(([x, y]) => [0.5 + (x - 8) / 8.4, 0.5 + (y - 12) / 7.8]),
+      artifacts: [],
       events: arc?.summary || building.desc
     };
   }
 
-  return { BY_BUILDING_ID, getIndoorProfile };
+  return { BY_BUILDING_ID, PIN_INTERIORS, getIndoorProfile };
 })();

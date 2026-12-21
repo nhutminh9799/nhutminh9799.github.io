@@ -1,10 +1,10 @@
 # Ảnh nhân vật theo bản đồ
 
-Đã kiểm tra 139 địa điểm trên 34 bản đồ thuộc 12 saga. Cả 356 hồ sơ được chọn cho các địa điểm và các vị trí chính trên đảo đều dùng PNG toàn thân.
+Đã kiểm tra 163 địa điểm trên 34 bản đồ thuộc 12 saga. Cả 437 hồ sơ được chọn cho các địa điểm và các vị trí chính trên đảo đều dùng PNG toàn thân.
 
-Trong 1634 hồ sơ có 535 hồ sơ với ảnh toàn thân, 60 hồ sơ có chân dung và 1039 hồ sơ còn dùng hình chung. Nhóm cuối gồm 50 đơn vị Pacifista Mark III cùng mẫu. Một hồ sơ có thể xuất hiện trên nhiều đảo.
+Trong 1635 hồ sơ có 548 hồ sơ với ảnh toàn thân, 60 hồ sơ có chân dung và 1027 hồ sơ còn dùng hình chung. Nhóm cuối gồm 50 đơn vị Pacifista Mark III cùng mẫu. Một hồ sơ có thể xuất hiện trên nhiều đảo.
 
-Có 522 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng chung một ảnh. Số này không tính trang phục bổ sung và các giai đoạn khác. Ảnh mới là tranh minh họa tạo bằng AI, có thể khác nguyên tác. Kiểm tra tự động xác nhận liên kết và định dạng tệp, chưa xác minh ngoại hình từng nhân vật.
+Có 535 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng chung một ảnh. Số này không tính trang phục bổ sung và các giai đoạn khác. Ảnh mới là tranh minh họa tạo bằng AI, có thể khác nguyên tác. Kiểm tra tự động xác nhận liên kết và định dạng tệp, chưa xác minh ngoại hình từng nhân vật.
 
 | Saga | Đảo | Địa điểm | Cư dân | Toàn thân | Chân dung | Hình chung |
 |---|---|---:|---:|---:|---:|---:|
@@ -12,18 +12,18 @@ Có 522 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 | Biển Đông (East Blue) | Thị Trấn Cam (Băng Buggy) | 5 | 13 | 12 | 0 | 1 |
 | Biển Đông (East Blue) | Làng Syrup (Going Merry) | 5 | 24 | 19 | 0 | 5 |
 | Biển Đông (East Blue) | Nhà Hàng Trên Biển Baratie | 4 | 24 | 16 | 0 | 8 |
-| Biển Đông (East Blue) | Làng Cocoyasi & Arlong Park | 4 | 25 | 20 | 0 | 5 |
+| Biển Đông (East Blue) | Làng Cocoyasi & Arlong Park | 4 | 27 | 22 | 0 | 5 |
 | Biển Đông (East Blue) | Thị Trấn Khởi Đầu & Kết Thúc | 4 | 28 | 22 | 0 | 6 |
 | Vương Quốc Alabasta | Núi Đảo Ngược & Mũi Sinh Đôi | 3 | 16 | 12 | 0 | 4 |
 | Vương Quốc Alabasta | Đảo Xương Rồng Whisky Peak | 3 | 20 | 16 | 0 | 4 |
-| Vương Quốc Alabasta | Đảo Tiền Sử Little Garden (Dorry & Brogy) | 3 | 22 | 16 | 0 | 6 |
+| Vương Quốc Alabasta | Đảo Tiền Sử Little Garden (Dorry & Brogy) | 3 | 24 | 18 | 0 | 6 |
 | Vương Quốc Alabasta | Đảo Mùa Đông Drum (Chopper) | 3 | 24 | 21 | 0 | 3 |
 | Vương Quốc Alabasta | Vương Quốc Sa Mạc Alabasta | 5 | 78 | 35 | 4 | 39 |
 | Đảo Trên Trời (Skypiea) | Đảo Jaya & Thị Trấn Mock Town | 4 | 46 | 29 | 0 | 17 |
-| Đảo Trên Trời (Skypiea) | Đảo Trên Trời Skypiea & Shandora | 5 | 61 | 24 | 1 | 36 |
+| Đảo Trên Trời (Skypiea) | Đảo Trên Trời Skypiea & Shandora | 29 | 63 | 38 | 1 | 24 |
 | Thủy Đô Water 7 & Enies Lobby | Đảo Vòng Nhẫn (Davy Back Fight) | 3 | 28 | 17 | 0 | 11 |
 | Thủy Đô Water 7 & Enies Lobby | Thủy Đô Water 7 (Xưởng Galley-La) | 5 | 58 | 35 | 1 | 22 |
-| Thủy Đô Water 7 & Enies Lobby | Đảo Tư Pháp Enies Lobby (Gear 2 & 3) | 4 | 69 | 32 | 0 | 37 |
+| Thủy Đô Water 7 & Enies Lobby | Đảo Tư Pháp Enies Lobby (Gear 2 & 3) | 4 | 70 | 33 | 0 | 37 |
 | Tam Giác Ma Florian | Con Tàu Ma Thriller Bark (Brook) | 4 | 45 | 21 | 1 | 23 |
 | Đại Chiến Thượng Đỉnh | Quần Đảo Sabaody (11 Siêu Tân Tinh) | 4 | 60 | 34 | 0 | 26 |
 | Đại Chiến Thượng Đỉnh | Đảo Nữ Nhi Amazon Lily (Boa Hancock) | 3 | 35 | 15 | 1 | 19 |
@@ -32,15 +32,15 @@ Có 522 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 | Đảo Người Cá (Sau 2 Năm) | Hội Ngộ Sabaody Sau 2 Năm (Timeskip) | 3 | 30 | 16 | 4 | 10 |
 | Đảo Người Cá (Sau 2 Năm) | Vương Quốc Ryugu · Đảo Người Cá | 4 | 85 | 34 | 5 | 46 |
 | Vương Quốc Dressrosa | Đảo Băng Hỏa Punk Hazard | 3 | 55 | 29 | 0 | 26 |
-| Vương Quốc Dressrosa | Vương Quốc Dressrosa (Gear 4 & Đại Hạm Đội) | 5 | 107 | 44 | 7 | 56 |
+| Vương Quốc Dressrosa | Vương Quốc Dressrosa (Gear 4 & Đại Hạm Đội) | 5 | 109 | 46 | 7 | 56 |
 | Đảo Bánh & Hội Nghị Levely | Đảo Voi Khổng Lồ Zou (Road Poneglyph) | 3 | 52 | 30 | 0 | 22 |
 | Đảo Bánh & Hội Nghị Levely | Đảo Bánh Ngọt Totto Land (Big Mom) | 4 | 141 | 61 | 1 | 79 |
 | Đảo Bánh & Hội Nghị Levely | Thánh Địa Mary Geoise (Hội Nghị Levely) | 3 | 67 | 40 | 0 | 27 |
 | Wano Quốc & Onigashima | Wano Quốc & Đảo Quỷ Onigashima (Gear 5 Nika!) | 5 | 318 | 81 | 12 | 225 |
-| Final Saga: Egghead → Elbaf | Đảo Tương Lai Egghead (Dr. Vegapunk & Ngũ Lão Tinh) | 4 | 137 | 44 | 3 | 90 |
+| Final Saga: Egghead → Elbaf | Đảo Tương Lai Egghead (Dr. Vegapunk & Ngũ Lão Tinh) | 4 | 141 | 48 | 3 | 90 |
 | Final Saga: Egghead → Elbaf | Đảo Hải Tặc Hachinosu & Trận Chiến Các Tứ Hoàng | 3 | 26 | 26 | 0 | 0 |
-| Final Saga: Egghead → Elbaf | Vương Quốc Người Khổng Lồ Elbaf (Chap Hiện Tại!) | 7 | 90 | 32 | 17 | 41 |
-| 🌟 Giả Tưởng Sau Elbaf (Lodestar → Laugh Tale) | 🌟 Đảo Từ Trường Lodestar & Con Tàu Đen Hinokizu (Giả Tưởng) | 5 | 36 | 36 | 0 | 0 |
+| Final Saga: Egghead → Elbaf | Vương Quốc Người Khổng Lồ Elbaf (Chap Hiện Tại!) | 7 | 92 | 34 | 17 | 41 |
+| 🌟 Giả Tưởng Sau Elbaf (Lodestar → Laugh Tale) | 🌟 Đảo Từ Trường Lodestar & Con Tàu Đen Hinokizu (Giả Tưởng) | 5 | 37 | 37 | 0 | 0 |
 | 🌟 Giả Tưởng Sau Elbaf (Lodestar → Laugh Tale) | 👑 Đảo Tận Cùng LAUGH TALE & Bình Minh Thế Giới (Giả Tưởng) | 5 | 40 | 40 | 0 | 0 |
 
 ## Hồ sơ còn thiếu ảnh toàn thân theo đảo
@@ -132,11 +132,11 @@ Có 522 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 </details>
 
 <details>
-<summary>Đảo Trên Trời Skypiea & Shandora · 37 hồ sơ</summary>
+<summary>Đảo Trên Trời Skypiea & Shandora · 25 hồ sơ</summary>
 
 **Đã có chân dung** · Moda
 
-**Còn dùng hình chung** · Amazon, Aruyutayan V, Braham, Chiya, Coburn, Comil, Fuza, Genbo, Gode, Hakowan, Herb, Holy, Honner, Hotori, Isa, Kashigami, Kashigami's Child, Kinderella, Koda, Kotori, Kurotsuru, Kyuji, Marilyn, Mayushika, McKinley, Mochi, Mousse, Moyle, Seto, Shandia Chief, Su, Ubau, Warashi, Yama, Yotsubane, Zabo
+**Còn dùng hình chung** · Aruyutayan V, Chiya, Coburn, Comil, Gode, Hakowan, Herb, Honner, Isa, Kashigami, Kashigami's Child, Kinderella, Koda, Kurotsuru, Kyuji, Marilyn, Mayushika, Mochi, Mousse, Seto, Ubau, Warashi, Yotsubane, Zabo
 
 </details>
 

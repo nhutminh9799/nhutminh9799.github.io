@@ -34,20 +34,27 @@
     SS:  { color: "#c084fc", sec: "#e879f9", intensity: 0.8,  sparks: 5, ring: true,  shadow: 13 },
     S:   { color: "#38bdf8", sec: "#7dd3fc", intensity: 0.72, sparks: 4, ring: true,  shadow: 11 },
     A:   { color: "#34d399", sec: "#6ee7b7", intensity: 0.62, sparks: 3, ring: true,  shadow: 9  },
-    B:   { color: "#fbbf24", sec: "#fde68a", intensity: 0.52, sparks: 2, ring: false, shadow: 8  },
-    C:   { color: "#60a5fa", sec: "#93c5fd", intensity: 0.42, sparks: 1, ring: false, shadow: 6  },
-    D:   { color: "#2dd4bf", sec: "#99f6e4", intensity: 0.34, sparks: 0, ring: false, shadow: 5  },
-    E:   { color: "#94a3b8", sec: "#cbd5e1", intensity: 0.25, sparks: 0, ring: false, shadow: 4  },
-    F:   { color: "#cbd5e1", sec: "#e2e8f0", intensity: 0.2,  sparks: 0, ring: false, shadow: 3  },
+    B:   { color: "#fb923c", sec: "#fed7aa", intensity: 0.52, sparks: 2, ring: false, shadow: 8  },
+    C:   { color: "#a3e635", sec: "#d9f99d", intensity: 0.42, sparks: 1, ring: false, shadow: 6  },
+    D:   { color: "#94a3b8", sec: "#cbd5e1", intensity: 0.34, sparks: 0, ring: false, shadow: 5  },
+    E:   { color: "#cbd5e1", sec: "#f1f5f9", intensity: 0.25, sparks: 0, ring: false, shadow: 4  },
+    F:   { color: "#64748b", sec: "#94a3b8", intensity: 0.2,  sparks: 0, ring: false, shadow: 3  },
   };
 
-  function getTierStyle(rankGrp) {
-    return TIER_AURA_STYLE[rankGrp] || TIER_AURA_STYLE.C;
+  function getTierStyle(rankGrp, rank = "") {
+    const style = TIER_AURA_STYLE[rankGrp] || TIER_AURA_STYLE.C;
+    const adjustment = rank.endsWith("+") ? 1 : rank.endsWith("-") ? -1 : 0;
+    if (!adjustment) return style;
+    return {
+      ...style,
+      intensity: Math.min(1, style.intensity + adjustment * 0.035),
+      shadow: Math.max(2, style.shadow + adjustment),
+    };
   }
 
   // Draws tiered glowing ground pedestal, radial energy aura, rotating Haki ring & rising sparks!
-  function drawTierAura(ctx, x, y, spriteSize, rankGrp, time, scale, seed, isActive) {
-    const ts = getTierStyle(rankGrp);
+  function drawTierAura(ctx, x, y, spriteSize, rankGrp, time, scale, seed, isActive, rank = "", vivid = false) {
+    const ts = getTierStyle(rankGrp, rank);
     const pulse = 1 + Math.sin(time * 4.2 + seed) * (0.08 + ts.intensity * 0.08);
     const boost = isActive ? 1.25 : 1.0;
 
@@ -58,9 +65,15 @@
     ctx.ellipse(x, y + 3, rx, ry, 0, 0, Math.PI * 2);
     ctx.fillStyle = "rgba(2, 6, 23, 0.62)";
     ctx.fill();
+    ctx.save();
     ctx.strokeStyle = isActive ? "#ffffff" : ts.color;
     ctx.lineWidth = (1.5 + ts.intensity * 1.4) * (isActive ? 1.35 : 1);
+    if (vivid) {
+      ctx.shadowColor = ts.color;
+      ctx.shadowBlur = (5 + ts.shadow) * ctx.getTransform().a;
+    }
     ctx.stroke();
+    ctx.restore();
 
     // 2. Outer rotating Haki / Tier Halo Ring (for A -> EX!)
     if (ts.ring || isActive) {
@@ -77,10 +90,10 @@
     }
 
     // 3. Vertical Glowing Body Aura behind Full-Body PNG (scales cleanly from F -> EX!)
-    const auraR = spriteSize * (0.42 + ts.intensity * 0.34) * pulse * boost;
+    const auraR = spriteSize * ((vivid ? 0.55 : 0.42) + ts.intensity * 0.34) * pulse * boost;
     const ay = y - spriteSize * 0.48;
-    const alphaHex = Math.round(Math.min(0.75, 0.16 + ts.intensity * 0.42) * 255).toString(16).padStart(2, "0");
-    const midHex = Math.round(Math.min(0.45, 0.08 + ts.intensity * 0.24) * 255).toString(16).padStart(2, "0");
+    const alphaHex = Math.round(Math.min(0.84, (vivid ? 0.28 : 0.16) + ts.intensity * 0.5) * 255).toString(16).padStart(2, "0");
+    const midHex = Math.round(Math.min(0.53, (vivid ? 0.15 : 0.08) + ts.intensity * 0.29) * 255).toString(16).padStart(2, "0");
     const ag = ctx.createRadialGradient(x, ay, 2, x, ay, auraR);
     ag.addColorStop(0, ts.sec + alphaHex);
     ag.addColorStop(0.5, ts.color + midHex);
@@ -457,7 +470,7 @@
           ctx.restore();
         }
 
-        const thumb = getImg(`assets/previews/${arc.id}.webp`);
+        const thumb = getImg(`assets/previews/${arc.id}.webp${arc.mapVersion ? "?v=" + arc.mapVersion : ""}`);
         ctx.save();
         ctx.beginPath();
         ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
@@ -672,7 +685,7 @@
       this.zoom = 1.0;
       this.targetZoom = 1.0;
       this.rotation = 0;
-      getImg(`assets/islands/${arc.id}.webp?v=9`);
+      getImg(`assets/islands/${arc.id}.webp?v=${arc.mapVersion || 9}`);
       this._buildSpaciousResidents();
     }
 
@@ -914,7 +927,7 @@
     }
 
     _getIslandRect() {
-      const img = this.arc ? getImg(`assets/islands/${this.arc.id}.webp?v=9`) : null;
+      const img = this.arc ? getImg(`assets/islands/${this.arc.id}.webp?v=${this.arc.mapVersion || 9}`) : null;
       const aspect = img && img.complete && img.naturalWidth > 0 ? img.naturalWidth / img.naturalHeight : 1.777;
       // Full-bleed crisp widescreen fit (fills entire wide panoramic viewport cleanly at 1.0x!)
       let rw = this.w * this.zoom;
@@ -1368,7 +1381,7 @@
         rect.img && rect.img.complete && rect.img.naturalWidth > 0
           ? rect.img
           : this.arc
-          ? getImg(`assets/previews/${this.arc.id}.webp`)
+          ? getImg(`assets/previews/${this.arc.id}.webp${this.arc.mapVersion ? "?v=" + this.arc.mapVersion : ""}`)
           : null;
       if (readyImg && readyImg.complete && readyImg.naturalWidth > 0) {
         ctx.save();
@@ -1522,8 +1535,8 @@
       this.targetPanY = 0;
       this.rotation = 0;
       this.torchMode = false;
-      this.showActors = true;
-      this.showRooms = false;
+      this.showActors = false;
+      this.showRooms = true;
 
       this.time = 0;
       this.active = false;
@@ -1556,9 +1569,10 @@
       fitCanvas(this);
     }
 
-    loadSubmap({ buildingName, submapImage, sceneImage, rooms, artifacts, actors }) {
+    loadSubmap({ buildingName, submapImage, sceneImage, zones, rooms, artifacts, actors, destinations, focus }) {
+      this.viewMode = "submap";
       this.buildingName = buildingName || "";
-      this.submapImageUrl = submapImage ? `${submapImage}?v=9` : "";
+      this.submapImageUrl = submapImage ? `${submapImage}?v=12` : "";
       this.sceneImageUrl = sceneImage ? `${sceneImage}?v=9` : "";
       if (this.submapImageUrl) getImg(this.submapImageUrl);
       if (this.sceneImageUrl) getImg(this.sceneImageUrl);
@@ -1582,16 +1596,19 @@
         { gx: 2.8, gy: 7.3, rw: 3.4, rh: 2.9, col: "#34d399" },
         { gx: 7.4, gy: 7.3, rw: 3.4, rh: 2.9, col: "#f472b6" },
       ];
-      this.rooms = (rooms || []).slice(0, 4).map((raw, i) => {
+      this.rooms = (rooms || []).map((raw, i) => {
         const s = ROOM_SLOTS[i % ROOM_SLOTS.length];
         const parts = raw.split(":");
-        const title = parts.length > 1 ? parts[0].trim() : `Phòng ${i + 1}`;
+        const title = parts[0].trim();
         return {
           idx: i,
+          destination: destinations?.[i],
+          current: i === focus,
+          regional: !!destinations,
           title,
           desc: raw,
-          gx: s.gx,
-          gy: s.gy,
+          gx: zones?.[i]?.[0] ?? s.gx,
+          gy: zones?.[i]?.[1] ?? s.gy,
           rw: s.rw,
           rh: s.rh,
           color: s.col,
@@ -1608,22 +1625,42 @@
         return { idx: i, title: `✨ Bảo Vật #${i + 1}`, desc: txt, gx: s.gx, gy: s.gy };
       });
 
-      // Place full-body PNG characters inside distinct rooms on the floorplan!
-      // Space the people sharing a room across its width, even on small screens.
+      // Keep hand-authored placements and spread additional actors around each landmark.
       const anchors = this.rooms.length ? this.rooms : [{ gx: 5.0, gy: 5.2, title: buildingName }];
+      const occupied = (actors || []).filter(a => a.gx != null && a.gy != null).map(a => [a.gx, a.gy]);
+      const spacing = actors.length > 18 ? 1.05 : actors.length > 10 ? 1.3 : 1.6;
+      const distance = (x, y, otherX, otherY) => Math.hypot(x - otherX, (y - otherY) * 0.7);
       this.actors = (actors || []).map((a, i) => {
-        const room = anchors[a.room ?? (i % anchors.length)];
-        const count = Math.ceil((actors.length - i % anchors.length) / anchors.length);
-        const offset = Math.floor(i / anchors.length) - (count - 1) / 2;
-        if (a.png) getImg(`${a.png}?v=5`);
+        const roomIdx = a.room ?? (i % anchors.length);
+        const room = anchors[roomIdx];
+        let gx = a.gx;
+        let gy = a.gy;
+        if (gx == null || gy == null) {
+          let bestScore = -Infinity;
+          // Try staggered rows near this room, allowing the crowded maps to
+          // spread out while avoiding hand-placed sprites and their nameplates.
+          for (const dy of [0.6, 2.25, -1.05, 3.9, -2.7]) {
+            for (const dx of [0, -1.35, 1.35, -2.7, 2.7, -4.05, 4.05]) {
+              const x = Math.max(0.8, Math.min(9.6, room.gx + dx));
+              const y = Math.max(1.4, Math.min(9.4, room.gy + dy));
+              const clearance = Math.min(spacing, ...occupied.map(([ox, oy]) => distance(x, y, ox, oy)));
+              const score = clearance * 4 - distance(x, y, room.gx, room.gy + 0.6) * 0.35;
+              if (score <= bestScore) continue;
+              bestScore = score;
+              gx = x;
+              gy = y;
+            }
+          }
+          occupied.push([gx, gy]);
+        }
+        if (a.png) getImg(`${a.png}?v=10`);
         return {
           ...a,
-          roomIdx: a.room ?? (i % anchors.length),
+          roomIdx,
           roomTitle: room.title,
           homeGx: room.gx,
           homeGy: room.gy,
-          gx: a.gx ?? Math.max(0.8, Math.min(9.2, room.gx + offset * Math.min(1.65, 3.6 / count))),
-          gy: a.gy ?? Math.max(1.2, Math.min(9.0, room.gy + 0.6)),
+          gx, gy,
         };
       });
 
@@ -1631,6 +1668,7 @@
     }
 
     setViewMode(mode) {
+      this.resetCamera();
       this.viewMode = mode === "scene" ? "scene" : "submap";
     }
 
@@ -1705,7 +1743,7 @@
       const aspect = img && img.complete && img.naturalWidth > 0 ? img.naturalWidth / img.naturalHeight : 1.714;
       let rw = (this.w || 900) * 0.97 * this.zoom;
       let rh = rw / aspect;
-      if (rh > (this.h || 480) * 0.96 * this.zoom && aspect < 1.35) {
+      if (rh > (this.h || 480) * 0.96 * this.zoom) {
         rh = (this.h || 480) * 0.96 * this.zoom;
         rw = rh * aspect;
       }
@@ -1922,91 +1960,16 @@
         ctx.restore();
       }
 
-      // 1. Draw Interactive Room Zones on the Cutaway Floorplan
-      if (this.showRooms) {
-        for (const r of this.rooms) {
-          const p = this.projectPoint(r.gx, r.gy);
-          const isHov = this.hoveredItem && this.hoveredItem.kind === "room" && this.hoveredItem.data.idx === r.idx;
-          const isSel = this.selectedItem && this.selectedItem.kind === "room" && this.selectedItem.data.idx === r.idx;
-          const radX = 56 * Math.min(1.6, this.zoom);
-          const radY = 26 * Math.min(1.6, this.zoom);
-
-          ctx.save();
-          // Subtle glowing isometric room floor footprint
-          ctx.beginPath();
-          ctx.ellipse(p.x, p.y + 8, radX, radY, 0, 0, Math.PI * 2);
-          ctx.fillStyle = isHov || isSel ? r.color + "28" : r.color + "12";
-          ctx.fill();
-          ctx.strokeStyle = isHov || isSel ? "#fde047" : r.color + "aa";
-          ctx.lineWidth = isHov || isSel ? 2.4 : 1.4;
-          ctx.setLineDash([6, 4]);
-          ctx.lineDashOffset = -this.time * 10;
-          ctx.stroke();
-          ctx.setLineDash([]);
-
-          // Room Badge Pill
-          const shortT = r.title.length > 26 ? r.title.slice(0, 24) + "…" : r.title;
-          const label = `🚪 P${r.idx + 1}: ${shortT}`;
-          ctx.font = isHov || isSel ? "800 11px 'Be Vietnam Pro', sans-serif" : "800 9.8px 'Be Vietnam Pro', sans-serif";
-          const tw = ctx.measureText(label).width;
-          const bw = tw + 16;
-          const bh = 22;
-          const bx = Math.max(10, Math.min(w - bw - 10, p.x - bw / 2));
-          const by = p.y - radY - 18;
-          ctx.fillStyle = isSel ? "rgba(217, 119, 6, 0.96)" : isHov ? "rgba(2, 132, 199, 0.96)" : "rgba(6, 16, 36, 0.92)";
-          roundedRectPath(ctx, bx, by, bw, bh, 9);
-          ctx.fill();
-          ctx.strokeStyle = isHov || isSel ? "#fef08a" : r.color;
-          ctx.lineWidth = 1.5;
-          ctx.stroke();
-          ctx.fillStyle = "#ffffff";
-          ctx.textAlign = "center";
-          ctx.fillText(label, bx + bw / 2, by + 14.5);
-          ctx.restore();
-
-          this.hitRegions.push({ kind: "room", data: r, x: bx - 4, y: by - 4, w: bw + 8, h: bh + 8 });
-        }
-
-        // 2. Draw Interactive Treasure / Artifact / Poneglyph Chests inside rooms
-        for (const a of this.artifacts) {
-          const p = this.projectPoint(a.gx, a.gy);
-          const isHov = this.hoveredItem && this.hoveredItem.kind === "artifact" && this.hoveredItem.data.idx === a.idx;
-          const pulse = 1 + Math.sin(this.time * 4 + a.idx) * 0.14;
-
-          ctx.save();
-          const g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, 22 * pulse);
-          g.addColorStop(0, "rgba(253, 224, 71, 0.8)");
-          g.addColorStop(1, "rgba(253, 224, 71, 0)");
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, 22 * pulse, 0, Math.PI * 2);
-          ctx.fill();
-
-          const lbl = `✨ Bí Mật ${a.idx + 1}`;
-          ctx.font = "800 9.5px 'Chakra Petch', sans-serif";
-          const tw = ctx.measureText(lbl).width;
-          const bw = tw + 14;
-          const bh = 20;
-          const bx = p.x - bw / 2;
-          const by = p.y - 10;
-          ctx.fillStyle = isHov ? "#f59e0b" : "rgba(20, 14, 4, 0.92)";
-          roundedRectPath(ctx, bx, by, bw, bh, 10);
-          ctx.fill();
-          ctx.strokeStyle = "#fde047";
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-          ctx.fillStyle = isHov ? "#0f172a" : "#fef08a";
-          ctx.textAlign = "center";
-          ctx.fillText(lbl, p.x, by + 13.5);
-          ctx.restore();
-
-          this.hitRegions.push({ kind: "artifact", data: a, x: bx - 4, y: by - 4, w: bw + 8, h: bh + 8 });
-        }
+      // A perspective illustration has no map coordinates.
+      if (this.viewMode === "scene") return;
+      if (this.showRooms && !this.showActors) {
+        for (const room of this.rooms) this.drawZonePin(room);
       }
 
       // 3. Draw Full-Body Transparent PNG Characters Standing Inside Their Exact Rooms!
       if (this.showActors) {
         const sorted = this.actors.slice().sort((a, b) => this.projectPoint(a.gx, a.gy).y - this.projectPoint(b.gx, b.gy).y);
+        const crowdScale = sorted.length > 18 ? 0.62 : sorted.length > 14 ? 0.7 : sorted.length > 10 ? 0.77 : sorted.length > 7 ? 0.86 : 1;
         for (const a of sorted) {
           const p = this.projectPoint(a.gx, a.gy);
           const homeP = this.projectPoint(a.homeGx, a.homeGy);
@@ -2014,7 +1977,7 @@
           const isHi = this.highlightedKey === a.key;
           const col = a.color || "#fbbf24";
           const scale = Math.min(1.55, this.zoom * Math.min(1, w / 960));
-          const spriteSize = (isHov || isHi ? 104 : 84) * scale;
+          const spriteSize = (isHov || isHi ? 104 : 84) * scale * crowdScale * (a.spriteScale || 1);
 
           ctx.save();
           // Golden dashed link from actor to their room
@@ -2032,15 +1995,15 @@
           // Tier-scaled glowing pedestal, Haki ring, aura halo & rising sparks!
           const aRank = a.rank || "C";
           const aGrp = a.rankGroup || aRank.replace(/[+-]$/, "");
-          const ts = drawTierAura(ctx, p.x, p.y, spriteSize, aGrp, this.time, scale, a.gx * 2.1 + a.gy, isHov || isHi);
+          const ts = drawTierAura(ctx, p.x, p.y, spriteSize, aGrp, this.time, scale, a.gx * 2.1 + a.gy, isHov || isHi, aRank, true);
 
-          const img = a.png ? getImg(`${a.png}?v=5`) : null;
+          const img = a.png ? getImg(`${a.png}?v=10`) : null;
           if (img && img.complete && img.naturalWidth > 0) {
             const ratio = Math.min(spriteSize / img.naturalWidth, (spriteSize * 1.25) / img.naturalHeight);
             const rw = img.naturalWidth * ratio;
             const rh = img.naturalHeight * ratio;
-            ctx.shadowColor = isHov || isHi ? "#fde047" : ts.color;
-            ctx.shadowBlur = isHov || isHi ? 18 : ts.shadow;
+            ctx.shadowColor = ts.color;
+            ctx.shadowBlur = (ts.shadow + (isHov || isHi ? 12 : 6)) * ctx.getTransform().a;
             ctx.drawImage(img, p.x - rw / 2, p.y - rh + 5, rw, rh);
             ctx.shadowBlur = 0;
           }
@@ -2084,6 +2047,54 @@
       if (this.zoom > 1.2 && w > 540) this._drawSubmapMinimap(rect);
     }
 
+    drawZonePin(room) {
+      const { x, y } = this.projectPoint(room.gx, room.gy);
+      const active = room.current || this.hoveredItem?.data === room || this.selectedItem?.data === room;
+      const index = room.idx + 1;
+      const r = (this.w < 540 ? 11 : 15) + (active ? 3 : 0);
+      const ctx = this.ctx;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.shadowColor = "#06101f";
+      ctx.shadowBlur = 7;
+      ctx.shadowOffsetY = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 4);
+      ctx.lineTo(-r * 0.79, -r * 0.89);
+      ctx.arc(0, -r * 1.5, r, 2.48, Math.PI * 2 + 0.66);
+      ctx.closePath();
+      ctx.fillStyle = room.current ? "#56f0de" : active ? "#fff6cf" : "#ffce56";
+      ctx.fill();
+      ctx.shadowBlur = ctx.shadowOffsetY = 0;
+      ctx.strokeStyle = "#311d0a";
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.fillStyle = "#14213a";
+      ctx.font = `900 ${r}px system-ui`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(index, 0, -r * 1.5);
+      ctx.restore();
+      if (room.regional && (this.w >= 580 || this.zoom > 1.4)) {
+        ctx.save();
+        ctx.font = "700 12px system-ui";
+        const width = ctx.measureText(room.title).width + 16;
+        const left = Math.max(3, Math.min(this.w - width - 3, x - width / 2));
+        const top = y + 7;
+        roundedRectPath(ctx, left, top, width, 22, 7);
+        ctx.fillStyle = room.current ? "#073f49" : "rgba(5,20,38,0.9)";
+        ctx.fill();
+        ctx.fillStyle = "#fff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(room.title, left + width / 2, top + 11);
+        ctx.restore();
+        this.hitRegions.push({ kind: "room", data: room, x: left, y: top, w: width, h: 22 });
+      }
+      const hit = Math.max(15, r + 4);
+      this.hitRegions.push({ kind: "room", data: room, x: x-hit, y: y-2*r-10, w: 2*hit, h: 2*r+17 });
+    }
+
     _drawSubmapMinimap(rect) {
       const ctx = this.ctx;
       const mw = 104, mh = 68;
@@ -2119,5 +2130,5 @@
     }
   }
 
-  window.OnePieceMap25D = { WorldVoyage25D, Island25D, IndoorSubmap25D, FACTION_COLORS, resolveCharStageForArc };
+  window.OnePieceMap25D = { WorldVoyage25D, Island25D, IndoorSubmap25D, FACTION_COLORS, resolveCharStageForArc, getTierStyle };
 })();

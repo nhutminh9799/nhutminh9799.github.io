@@ -3972,3 +3972,149 @@ dialog.landmark-modal { inline-size: min(1300px,96dvw); }
   box-shadow: 0 0 10px var(--rc, rgba(251, 191, 36, 0.65));
   z-index: 2;
 }
+.lm-res-card .lm-res-btn img {
+  filter: drop-shadow(0 3px 4px #020617b3) drop-shadow(0 0 var(--resident-glow, 5px) var(--rc, #fbbf24));
+}
+
+#floorDialog { width:min(96vw,1440px); max-height:94dvh; padding:12px; box-sizing:border-box; background:#081527; color:white; border:1px solid #bc9245; border-radius:16px; }
+#floorDialog::backdrop { background:#020814d9; }
+#floorDialog header { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px; }
+#floorTitle { font-size:1.1rem; margin:0; }
+.floor-plan { position:relative; }
+#floorZoomControls:not([hidden]) { display:flex; gap:5px; margin-left:auto; align-items:center; }
+#floorZoomControls button { padding:5px 10px; min-height:34px; }
+#floorViewport { border-radius:10px; }
+#floorViewport.is-zoomed { overflow:auto; max-height:65dvh; overscroll-behavior:contain; scrollbar-color:#64748b #081527; }
+.floor-plan img { display:block; width:100%; border-radius:10px; }
+#floorPins button { position:absolute; transform:translate(-50%,-50%); border-radius:50%; min-width:28px; height:28px; border:2px solid #422d12; background:#ffd060; color:#152238; font-weight:bold; cursor:pointer; }
+#floorPins button:focus { outline:3px solid #0085c8; }
+#floorRoom { margin:8px 0 0; }
+
+#floorActors button { position:absolute; transform:translate(-50%,-88%); display:grid; justify-items:center; gap:1px; background:transparent; border:0; color:white; padding:0; cursor:pointer; }
+#floorActors img {
+  position:relative;
+  z-index:1;
+  width:clamp(28px,5vw,70px);
+  height:clamp(37px,7vw,100px);
+  object-fit:contain;
+  filter:drop-shadow(0 2px 2px #07122499)
+    drop-shadow(0 0 var(--actor-glow-near, 4px) var(--actor-color, #fbbf24))
+    drop-shadow(0 0 var(--actor-glow-far, 9px) color-mix(in srgb, var(--actor-color, #fbbf24) 68%, transparent));
+}
+#floorActors span { position:relative; z-index:2; background:#0c1c32; color:white; padding:1px 5px; border-radius:6px; font-size:clamp(9px,1vw,14px); white-space:nowrap; }
+
+#floorActors .floor-rank { position:relative; z-index:2; background:#08172b; color:white; border:1px solid; border-radius:4px; padding:0 3px; font-size:clamp(9px,.85vw,12px); font-weight:700; white-space:nowrap; box-shadow:0 0 5px color-mix(in srgb,var(--actor-color,#fbbf24) 60%,transparent); }
+
+/* Rank aura remains visible on the transparent sprite without tinting its art. */
+.floor-actor-aura, .floor-actor-ring { position:absolute; pointer-events:none; z-index:0; }
+.floor-actor-aura {
+  inset:-12% -12% 24%;
+  border-radius:50%;
+  background:radial-gradient(ellipse at center,
+    color-mix(in srgb,var(--actor-secondary,#fde68a) 72%,transparent) 0%,
+    color-mix(in srgb,var(--actor-color,#fbbf24) 38%,transparent) 40%, transparent 74%);
+  opacity:var(--actor-halo-opacity,.65);
+  animation:floor-aura-pulse 2.6s ease-in-out infinite alternate;
+  animation-delay:var(--actor-pulse-delay,0s);
+}
+.floor-actor-ring {
+  bottom:30px;
+  left:50%;
+  width:74%;
+  height:12%;
+  border:var(--actor-ring-width,1.5px) solid var(--actor-color,#fbbf24);
+  border-radius:50%;
+  background:color-mix(in srgb,var(--actor-color,#fbbf24) 15%,transparent);
+  box-shadow:0 0 var(--actor-glow-near,4px) var(--actor-color,#fbbf24),
+    inset 0 0 var(--actor-glow-near,4px) var(--actor-color,#fbbf24);
+  transform:translateX(-50%);
+}
+#floorActors button:is([data-rank="EX"],[data-rank="SSS"],[data-rank="SS"],[data-rank="S"],[data-rank="A"]) .floor-actor-ring::before {
+  content:"";
+  position:absolute;
+  inset:-40% -18%;
+  border:1px dashed var(--actor-secondary,#fde68a);
+  border-radius:50%;
+  box-shadow:0 0 7px var(--actor-color,#fbbf24);
+  animation:floor-aura-pulse 1.8s ease-in-out infinite alternate;
+}
+#floorActors button:is([data-rank="EX"],[data-rank="SSS"],[data-rank="SS"],[data-rank="S"]) .floor-actor-aura::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(circle at 18% 45%,var(--actor-secondary) 1.5px,transparent 3px),
+    radial-gradient(circle at 82% 59%,var(--actor-color) 1.5px,transparent 3px),
+    radial-gradient(circle at 28% 16%,var(--actor-secondary) 1px,transparent 2.5px),
+    radial-gradient(circle at 72% 29%,var(--actor-color) 1px,transparent 2.5px);
+  animation:floor-aura-sparks 1.9s ease-out infinite;
+  animation-delay:var(--actor-pulse-delay,0s);
+}
+@keyframes floor-aura-pulse {
+  from { transform:scale(.94); opacity:calc(var(--actor-halo-opacity,.65) * .76); }
+  to { transform:scale(1.08); opacity:var(--actor-halo-opacity,.65); }
+}
+@keyframes floor-aura-sparks {
+  0% { transform:translateY(7px); opacity:.3; }
+  40% { opacity:1; }
+  100% { transform:translateY(-12px); opacity:0; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .floor-actor-aura, .floor-actor-aura::after, .floor-actor-ring::before { animation:none !important; }
+}
+
+#floorDialog.interior-scene { width:min(96vw, max(460px, 166dvh - 160px), 1440px); }
+.interior-scene .floor-plan { container-type:inline-size; }
+.interior-scene #floorRoom { font-size:.85rem; color:#d5e2f6; }
+/* Keep the actor's feet at the map coordinate, independent of the two labels. */
+.interior-scene #floorActors button {
+  transform:translate(-50%,-100%);
+  height:clamp(44px,15.5cqw,220px);
+  width:clamp(44px,13cqw,185px);
+}
+.interior-scene #floorActors button::before {
+  content:"";
+  position:absolute;
+  bottom:-4%;
+  width:74%;
+  height:13%;
+  background:radial-gradient(ellipse,#381b0b99,transparent 72%);
+}
+.interior-scene #floorActors img { position:absolute; inset:0; width:100%; height:100%; object-position:center bottom; border-radius:0; }
+.interior-scene .floor-actor-aura { inset:-12% -12% -3%; }
+.interior-scene .floor-actor-ring { bottom:-5%; }
+.interior-scene #floorActors span { position:absolute; top:105%; font-weight:700; }
+.interior-scene #floorActors .floor-rank { position:absolute; top:calc(105% + clamp(14px,1.5vw,21px)); }
+#floorActors button:is(:hover,:focus-visible) img {
+  filter:drop-shadow(0 0 var(--actor-glow-near,4px) var(--actor-color,#fbbf24))
+    drop-shadow(0 0 var(--actor-glow-far,9px) var(--actor-color,#fbbf24));
+}
+.dense-interior #floorActors button {
+  height:clamp(calc(30px * var(--actor-scale,1)),calc(8.2cqw * var(--actor-scale,1)),calc(116px * var(--actor-scale,1)));
+  width:clamp(calc(30px * var(--actor-scale,1)),calc(8cqw * var(--actor-scale,1)),calc(110px * var(--actor-scale,1)));
+}
+.dense-interior.crowded-interior #floorActors button {
+  height:clamp(calc(26px * var(--actor-scale,1)),calc(6.6cqw * var(--actor-scale,1)),calc(95px * var(--actor-scale,1)));
+  width:clamp(calc(26px * var(--actor-scale,1)),calc(6.4cqw * var(--actor-scale,1)),calc(90px * var(--actor-scale,1)));
+}
+.dense-interior #floorPins button { min-width:24px; height:24px; }
+@media (max-width:540px) {
+  .dense-interior #floorPins button { min-width:19px; height:19px; padding:0; font-size:11px; }
+}
+
+#floorDialog.tower-section { width:min(96vw, 112dvh, 1440px); }
+.tower-section #floorActors img { height:clamp(29px, 6dvh, 76px); width:clamp(25px, 5dvh, 60px); }
+.tower-section #floorActors button { transform:translate(-50%, -73%); }
+@media (max-width:540px) {
+  .tower-section #floorActors img { height:30px; }
+  .tower-section #floorActors button { transform:translate(-50%, -67%); }
+  .tower-section #floorPins button { min-width:24px; height:24px; z-index:1; }
+}
+
+#regionLinks:not([hidden]) { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+#regionLinks button { padding:7px 10px; border:1px solid #35506d; border-radius:8px; color:#f1f5ff; background:#102541; font:inherit; font-size:.82rem; cursor:pointer; }
+#regionLinks button:hover, #regionLinks button:focus-visible { border-color:#ffce56; }
+#regionLinks [aria-current] { background:#073f49; border-color:#56f0de; color:#adfff6; }
+#floorLevels:not([hidden]) { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
+#floorLevels button { padding:7px 10px; border:1px solid #35506d; border-radius:8px; color:#f1f5ff; background:#102541; font:inherit; font-size:.82rem; cursor:pointer; }
+#floorLevels [aria-current] { background:#073f49; border-color:#56f0de; color:#adfff6; }

@@ -10,6 +10,8 @@ for (const source of ["characters_db", "voyage_arcs", "cast_art", "cast", "indoo
 const byId = new Map(ONEPIECE_CHARACTERS.map(c => [c.key, c]));
 const islands = new Set(ONEPIECE_ARCS.map(a => a.id));
 const scenes = new Set();
+const maps = new Set();
+const perspectives = new Set();
 const cast = new Set();
 const checked = new Set();
 const artwork = file => {
@@ -74,7 +76,7 @@ for (const saga of ONEPIECE_SAGAS) {
       cast.add(key);
     }
     arc.pirates.forEach(p => checkPerson(p.key));
-    for (const building of arc.buildings) {
+    for (const building of arc.locations) {
       assert.ok(!scenes.has(building.id), building.id);
       scenes.add(building.id);
       assert.ok(building.cast?.length, building.id);
@@ -86,6 +88,40 @@ for (const saga of ONEPIECE_SAGAS) {
         building.laterCast.forEach(checkPerson);
         assert.equal(building.laterCast.length, profile.laterPositions.length);
       }
+      assert.match(profile.submapImage, /^assets\/submaps\/submap_/, building.id);
+      // Regional maps share the artwork but must open on distinct landmarks.
+      const view = profile.region ? profile.submapImage + "#" + profile.focus : profile.submapImage;
+      assert.ok(!maps.has(view), "Duplicate map destination " + view);
+      maps.add(view);
+      if (profile.region) {
+        assert.equal(profile.destinations[profile.focus], building.id);
+        for (const id of [...profile.destinations, ...(building.links || [])]) {
+          if (id) assert.ok(arc.locations.some(place => place.id === id), id);
+        }
+      }
+      assert.ok(profile.rooms.length, building.id);
+      if (profile.zones) assert.equal(profile.zones.length, profile.rooms.length, building.id);
+      for (const [x, y] of profile.zones || []) {
+        assert.ok(x >= 0 && x <= 10.5 && y >= 0 && y <= 10.5, building.id);
+      }
+      if (profile.image !== profile.submapImage) {
+        assert.ok(!perspectives.has(profile.image), "Duplicate scene " + profile.image);
+        perspectives.add(profile.image);
+      }
+      for (const [pin, floor] of Object.entries(ONEPIECE_INDOORS.PIN_INTERIORS[building.id] || {})) {
+        assert.ok(profile.rooms[pin], building.id + " missing indoor entrance");
+        for (const level of [floor, ...(floor.levels || [])]) {
+          artwork(level.image);
+          assert.ok(level.rooms.length, level.name);
+          for (const [x, y, label] of level.rooms) {
+            assert.ok(x > 0 && x < 100 && y > 0 && y < 100 && label, level.name);
+          }
+          for (const [key, [x, y]] of Object.entries(level.residents || {})) {
+            assert.ok(building.cast.includes(key), level.name + " unknown resident " + key);
+            assert.ok(x > 0 && x < 100 && y > 0 && y < 100, level.name);
+          }
+        }
+      }
       artwork(profile.image);
       artwork(profile.submapImage);
       checkPreview(path.basename(profile.submapImage, path.extname(profile.submapImage)));
@@ -96,7 +132,7 @@ for (const saga of ONEPIECE_SAGAS) {
       }
       if (profile.positions) assert.equal(building.cast.length, profile.positions.length);
     }
-    rows.push([saga.nameVi, arc.nameVi, arc.buildings.length, residents.length,
+    rows.push([saga.nameVi, arc.nameVi, arc.locations.length, residents.length,
       residents.filter(c => c.fullBody).length, residents.filter(c => c.portrait).length,
       residents.filter(c => !c.fullBody && !c.portrait).length]);
   }

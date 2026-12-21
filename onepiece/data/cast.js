@@ -100,6 +100,55 @@
     }
   }
 
+  const skyProfiles = {
+    raki_c249_1225: ["Chiến binh Shandia", "Raki chiến đấu để giành lại quê hương trên Upper Yard. Cô yêu thương Aisa như em gái.", "Súng trường và khiên tay"],
+    aisa_c249_15: ["Cô bé của làng Shandia", "Aisa có thể cảm nhận sự hiện diện của người khác từ khi còn nhỏ.", "Mantra bẩm sinh"],
+    satori_c241_1321: ["Thần quan Satori", "Satori trấn giữ Rừng Lạc Lối. Ông dùng Mantra để đoán đòn và giấu bẫy trong những quả cầu mây.", "Thử thách Bóng · Impact Dial"],
+    shura_c241_1376: ["Thần quan Shura", "Shura giăng những sợi mây mảnh để trói người xâm nhập Upper Yard.", "Thử thách Dây"],
+    gedatsu_c241_494: ["Thần quan Gedatsu", "Gedatsu dùng mây đầm lầy để nhấn chìm đối thủ.", "Thử thách Đầm Lầy"],
+    ohm_c241_1080: ["Thần quan Ohm", "Ohm chiến đấu cùng chú chó Holy và dùng mây sắt để biến đổi lưỡi kiếm.", "Thử thách Sắt"],
+  };
+  for (const [key, [epithet, bio, power]] of Object.entries(skyProfiles)) {
+    const c = byId.get(key);
+    const shandia = key.startsWith("raki_") || key.startsWith("aisa_");
+    const homePlace = shandia ? "Làng Shandia" : key.startsWith("satori_") ? "Rừng Lạc Lối · Upper Yard" : "Upper Yard";
+    Object.assign(c, { epithet, bio, homePlace, faction: shandia ? "ally" : "villain",
+      factionVi: shandia ? "Tộc Shandia" : "Thần quan của Enel" });
+    if (key.startsWith("aisa_")) c.haki = power;
+    Object.assign(c.evolutions[0], { stage: epithet, arc: "Skypiea", power, desc: bio });
+  }
+
+  const skyExpandedProfiles = {
+    amazon_c238_28: ["Người kiểm tra Cổng Trời", "Trạm Cổng Trời · Biển Trắng", "Amazon chụp ảnh những người qua Cổng Trời bằng Vision Dial và thu phí nhập cảnh.", "Vision Dial", "ally", "Dân Skypiea", "F+", [10,12,8,12,12,25]],
+    su_c239_1422: ["Cáo mây của Conis", "Nhà Conis · Đảo Thiên Thần", "Su luôn ở bên Conis, hiểu lời Pagaya và giúp trông nom Usopp cùng Sanji khi họ bị thương.", "Cáo mây", "ally", "Dân Skypiea", "F+", [12,18,8,16,10,18]],
+    mckinley_c241_920: ["Đội trưởng Mũ Nồi Trắng", "Đảo Thiên Thần", "McKinley dẫn đội Mũ Nồi Trắng kiểm tra nhóm Luffy tại bãi Angel, sau đó giúp người dân rời đảo.", "Đội Mũ Nồi Trắng", "ally", "Mũ Nồi Trắng"],
+    shandia_chief_c275_1348: ["Trưởng làng Shandia", "Làng Shandia", "Người gìn giữ truyền thuyết của Kalgara, dẫn dắt bộ tộc và tổ chức sơ tán khi Enel tấn công.", "Trưởng làng", "ally", "Tộc Shandia", "E", [12,15,9,15,21,40]],
+    genbo_c249_496: ["Chiến binh Shandia", "Làng Shandia · Upper Yard", "Genbo cùng Wyper chiến đấu giành lại Upper Yard. Anh sử dụng đại bác bắn đạn sắt và từng đối đầu Yama.", "Bazooka · Skate Waver", "ally", "Tộc Shandia"],
+    braham_c249_144: ["Chiến binh Shandia", "Làng Shandia · Upper Yard", "Braham sử dụng hai Flash Gun để tạo ánh chớp làm lóa mắt đối thủ, từng chiến đấu với Zoro trong rừng.", "Flash Gun · Skate Waver", "ally", "Tộc Shandia", "C+", [53,65,30,52,52,56]],
+    yama_c254_1582: ["Chỉ huy thần binh", "Điện Enel · Phế tích Shandora", "Yama chỉ huy thần binh của Enel, dùng thân hình nặng nề để tấn công. Hắn bị Robin đánh bại vì phá hủy di tích.", "Thể thuật · Axe Dial", "villain", "Quân của Enel", "B-", [72,57,35,63,68,48]],
+    holy_c241_620: ["Chó chiến đấu của Ohm", "Thử thách Sắt · Upper Yard", "Holy là chú chó khổng lồ được Ohm huấn luyện, có thể đứng bằng hai chân và đấm như người.", "Quyền thuật", "villain", "Quân của Enel"],
+    fuza_c241_469: ["Chim khổng lồ của Shura", "Thử thách Dây · Upper Yard", "Fuza chở Shura trên bầu trời và phóng lửa nhờ Flame Dial.", "Flame Dial", "villain", "Quân của Enel"],
+    moyle_c272_1000: ["Cựu thần đội của Gan Fall", "Hang Ark Maxim · Upper Yard", "Moyle bị Enel ép lao động trong quá trình đóng Ark Maxim. Sau khi trốn thoát, ông báo tin cho Conis và Pagaya.", "Thần đội Skypiea", "ally", "Thần đội Gan Fall"],
+    hotori_c260_627: ["Phó chỉ huy thần binh", "Upper Yard · Tế đàn hiến sinh", "Hotori là em sinh ba của Satori, cùng Kotori dùng Dial tấn công Nami và Gan Fall trên Going Merry.", "Dial · Phó chỉ huy", "villain", "Quân của Enel", "C+", [56,54,30,52,56,55]],
+    kotori_c260_803: ["Phó chỉ huy thần binh", "Upper Yard · Tế đàn hiến sinh", "Kotori là em sinh ba của Satori, cùng Hotori chiến đấu chống lại Nami và Gan Fall trên Going Merry.", "Dial · Phó chỉ huy", "villain", "Quân của Enel", "C+", [56,54,30,52,56,55]],
+  };
+  const rankGroups = ["EX", "SSS", "SS", "S", "A", "B", "C", "D", "E", "F"];
+  for (const [key, [epithet, homePlace, bio, power, faction, factionVi, rank, stats]] of Object.entries(skyExpandedProfiles)) {
+    const c = byId.get(key);
+    Object.assign(c, { epithet, homePlace, bio, faction, factionVi, bounty: "—", devilFruit: "Không" });
+    const stage = c.evolutions[0];
+    Object.assign(stage, { stage: epithet, arc: "Skypiea", desc: bio, power, bounty: "—" });
+    // Atlas power ratings are estimates, especially for civilians and the identical twins.
+    if (rank && stats) {
+      const rankGroup = rank.replace(/[+-]$/, "");
+      const rankMod = rank.slice(rankGroup.length);
+      const rankOrder = rankGroups.indexOf(rankGroup) * 3 + (rankMod === "+" ? 0 : rankMod === "-" ? 2 : 1);
+      Object.assign(c, { rank, rankGroup, rankMod, rankOrder, stats,
+        powerScore: Math.round(stats.reduce((sum, value) => sum + value, 0) / stats.length) });
+      Object.assign(stage, { rank, stats });
+    }
+  }
+
   // Characters associated with the place across the story, not a single scene.
   // Keep the later time period separate from the childhood cast.
   const laterCast = { partys_bar: ["makino_c1_881", "makino_s_child_c614_882", "woop_slap_c1_1579"] };
@@ -130,14 +179,34 @@
     wax_house: "mr3 marianne_c117_895 zoro vivi nami",
     mr3_hideout: "mr3 marianne_c117_895",
     drum_castle: "chopper kureha hiriluk_c140_606 wapol luffy sanji nami chess_c131_285 kuromarimo_c131_826 robson_c135_1258 tamachibi_drum",
-    bighorn_village: "dalton_c132_351 vivi usopp tamachibi_c134_1443",
+    bighorn_village: "dalton_c132_351 vivi usopp",
     alubarna_palace: "vivi nefertari_cobra_c142_1037 pell_c155_1121 karoo_c109_745 igaram_c106_645 terracotta_c213_1459 chaka_c155_195 nefertari_titi_c215_1039",
     rain_dinners: "crocodile robin smoker luffy vivi nami zoro",
     cricket_house: "cricket luffy usopp masira_c219_905 shoujou_c226_1374 south_bird_jaya",
     mock_village: "bellamy blackbeard luffy zoro nami sarquiss_c222_1316 roshio_c222_1273",
-    ark_maxim: "enel nami luffy sanji usopp",
-    angel_village: "conis_c239_321 gan_fall_c237_481 luffy nami",
-    shandia_huts: "wyper kamakiri_c249_735 aisa_c249_15 raki_c249_1225",
+    ark_maxim: "enel nami luffy sanji usopp moyle_c272_1000",
+    golden_belfry: "luffy nami enel robin roger wyper kalgara_c286_733 mont_blanc_noland_c286_979 oden",
+    god_shrine: "enel satori_c241_1321 shura_c241_1376 gedatsu_c241_494 ohm_c241_1080 yama_c254_1582 hotori_c260_627 kotori_c260_803",
+    ordeal_gate: "luffy sanji usopp satori_c241_1321 shura_c241_1376 gedatsu_c241_494 ohm_c241_1080",
+    sacrifice_altar: "chopper zoro nami robin gan_fall_c237_481 shura_c241_1376 pierre_c237_1130 fuza_c241_469 hotori_c260_627 kotori_c260_803 luffy sanji usopp",
+    gan_fall_home: "gan_fall_c237_481 pierre_c237_1130 conis_c239_321 pagaya_c239_1099 su_c239_1422",
+    gan_fall_stable: "gan_fall_c237_481 pierre_c237_1130 conis_c239_321 pagaya_c239_1099 su_c239_1422",
+    maxim_hangar: "enel nami moyle_c272_1000",
+    heavens_gate: "luffy nami usopp sanji amazon_c238_28 zoro robin chopper",
+    upper_yard_land: "nami zoro robin wyper nola_c255_1067 luffy sanji chopper braham_c249_144 genbo_c249_496 yama_c254_1582 aisa_c249_15",
+    sky_white_sea: "gan_fall_c237_481 pierre_c237_1130 wyper luffy nami zoro robin chopper sanji usopp",
+    milky_road: "luffy nami chopper usopp zoro sanji robin",
+    white_white_sea: "nami conis_c239_321 pagaya_c239_1099 su_c239_1422 luffy zoro sanji usopp chopper robin",
+    angel_beach: "conis_c239_321 pagaya_c239_1099 nami luffy sanji su_c239_1422 mckinley_c241_920 usopp zoro robin chopper",
+    conis_house: "conis_c239_321 pagaya_c239_1099 usopp sanji su_c239_1422 luffy zoro robin chopper",
+    lovely_street: "conis_c239_321 luffy usopp sanji mckinley_c241_920 su_c239_1422",
+    angel_dock: "conis_c239_321 luffy sanji usopp gan_fall_c237_481 pagaya_c239_1099 su_c239_1422 mckinley_c241_920 nami",
+    upper_ruins: "zoro wyper ohm_c241_1080 gan_fall_c237_481 holy_c241_620 chopper aisa_c249_15 nola_c255_1067",
+    shandora_chamber: "robin yama_c254_1582 kalgara_c286_733 mont_blanc_noland_c286_979",
+    sky_camp: "luffy zoro nami sanji chopper usopp robin gan_fall_c237_481 pierre_c237_1130",
+    cloud_end: "luffy nami usopp chopper zoro sanji robin conis_c239_321 pagaya_c239_1099 su_c239_1422 mckinley_c241_920 amazon_c238_28",
+    angel_village: "conis_c239_321 gan_fall_c237_481 luffy nami pagaya_c239_1099 su_c239_1422 mckinley_c241_920 sanji usopp",
+    shandia_huts: "wyper kamakiri_c249_735 aisa_c249_15 raki_c249_1225 genbo_c249_496 braham_c249_144 shandia_chief_c275_1348",
     tonjit_tent: "tonjit_c304_1478 luffy chopper shelly_c304_1352",
     sexy_foxy: "foxy luffy big_pan_c309_102 pickles_c309_1129 capote_c306_180 itomimizu_c306_667",
     dock_one: "iceburg rob_lucci kaku_c323_729 kalifa_c323_734 franky peepley_lulu_c323_1117 tilestone_c323_1468",
@@ -172,14 +241,18 @@
     cactus_rock: "zoro igaram_c106_645 miss_monday_c107_951 mr_9_c103_1006 vivi",
     whisky_houses: "vivi igaram_c106_645 karoo_c109_745 mr_9_c103_1006 miss_monday_c107_951 miss_catherina_c106_948 mr_beans_c106_1011",
     volcano_lg: "dorry brogy luffy usopp",
-    cocoa_weed: "dalton_c132_351 chopper kureha",
+    cocoa_weed: "dalton_c132_351 chopper kureha tamachibi_c134_1443 vivi usopp",
+    ordeal_string: "shura_c241_1376 gan_fall_c237_481 pierre_c237_1130 chopper fuza_c241_469 genbo_c249_496 kamakiri_c249_735",
+    ordeal_swamp: "gedatsu_c241_494 chopper skypiea_gedatsu_soldier",
+    ordeal_iron: "ohm_c241_1080 zoro wyper gan_fall_c237_481 holy_c241_620 chopper aisa_c249_15",
+    ordeal_balls: "satori_c241_1321 luffy sanji usopp",
     clock_tower: "pell_c155_1121 vivi luffy nami zoro sanji",
     yuba_oasis: "toto_c163_1486 koza_c163_810 vivi luffy",
     nanohana_port: "ace smoker tashigi luffy vivi",
     tropical_hotel: "bellamy blackbeard luffy nami zoro",
     knock_up: "cricket luffy nami usopp",
-    giant_jack: "luffy nami enel wyper zoro nola_c255_1067",
-    shandora_ruins: "robin wyper enel kalgara_c286_733 mont_blanc_noland_c286_979",
+    giant_jack: "luffy nami enel wyper zoro nola_c255_1067 robin aisa_c249_15 gan_fall_c237_481 pierre_c237_1130",
+    shandora_ruins: "robin wyper enel kalgara_c286_733 mont_blanc_noland_c286_979 yama_c254_1582 genbo_c249_496 nola_c255_1067",
     ice_road: "kuzan tonjit_c304_1478 robin luffy",
     water7_fountain: "iceburg paulie_c323_1113 kaku_c323_729 luffy nami",
     franky_house: "franky usopp luffy zoro sanji chopper sodom_gomorrah kiwi_c329_785 mozu_c329_1002",
@@ -245,10 +318,158 @@
     laughtale_all_blue: "sanji jinbe nami",
     laughtale_sanctuary_east: "luffy joy_boy_c628_712 chopper",
   };
+  // Additional characters connected to these landmarks across the arc's scenes.
+  // Preserve the original cast order so existing hand-placed sprites remain aligned.
+  const extraCast = {
+    windmill_foosha: "minatomo_c1_936 shanks benn_beckman_c1_96 lucky_roux_c1_867",
+    partys_bar: "minatomo_c1_936 gyoru_c1_547",
+    mayor_house: "garp gyoru_c1_547 minatomo_c1_936",
+    dadan_hut: "makino_c1_881 woop_slap_c1_1579",
+    foosha_dock: "hongo_c1_622 limejuice_c1_854 bonk_punch_c1_138 monster_c1_977",
+    marine_base_153: "poppoko_c2_1142 peppoko_c2_1124 heppoko_c2_584",
+    buggy_tent: "pinky_c8_1133 boodle_c12_140",
+    pet_shop: "boodle_c12_140 nami zoro",
+    boodle_house: "hocker_c12_612 chouchou_c12_305 poro_c14_1146",
+    orange_houses: "luffy nami zoro hocker_c12_612",
+    big_top_ship: "pinky_c8_1133 nami",
+    kaya_mansion: "piiman_c23_1131 ninjin_c23_1058 tamanegi_c23_1446 luffy",
+    usopp_house: "piiman_c23_1131 ninjin_c23_1058 tamanegi_c23_1446",
+    syrup_houses: "kaya merry_c24_925 luffy nami zoro",
+    going_merry_dock: "piiman_c23_1131 ninjin_c23_1058 tamanegi_c23_1446",
+    bezan_black: "luffy zoro usopp",
+    baratie_ship: "don_krieg pearl_c54_1116 fullbody_c43_465 zoro nami",
+    dreadnaught: "mihawk luffy sanji",
+    mihawk_coffin: "johnny_c42_707 yosaku_c42_1601",
+    merry_baratie: "sanji mihawk zeff_c43_1615",
+    arlong_tower: "zoro sanji usopp nezumi_c69_1050",
+    bellmere_house: "arlong nako_c77_1026",
+    cocoyasi_houses: "luffy zoro sanji usopp johnny_c42_707 yosaku_c42_1601",
+    gosa_ruins: "usopp momoo_c73_969 luffy",
+    execution_platform: "cabaji mohji sanji usopp nami",
+    sword_shop: "ipponume_c97_658",
+    marine_hq_logue: "luffy",
+    red_line_peak: "laboon_c102_841 crocus",
+    twin_lighthouse: "nami usopp sanji zoro vivi mr_9_c103_1006",
+    laboon_bay: "nami zoro usopp sanji vivi yorki_c103_1600",
+    cactus_rock: "luffy gem_c110_495 mikita_c110_931",
+    banquet_hall: "luffy nami usopp sanji igaram_c106_645 mr_9_c103_1006 miss_monday_c107_951",
+    whisky_houses: "robin gem_c110_495 mikita_c110_931 zoro",
+    volcano_lg: "nami vivi zoro sanji island_eater_c129_663",
+    wax_house: "luffy usopp karoo_c109_745 gem_c110_495 mikita_c110_931",
+    mr3_hideout: "sanji mr_13_c105_1010 miss_friday_c105_950 gem_c110_495 mikita_c110_931",
+    drum_castle: "zoro usopp vivi dalton_c132_351",
+    bighorn_village: "luffy sanji chopper kureha wapol",
+    cocoa_weed: "luffy sanji nami",
+    alubarna_palace: "crocodile robin luffy koza_c163_810",
+    clock_tower: "usopp chopper chaka_c155_195 miss_father_s_day_c205_949",
+    rain_dinners: "usopp sanji chopper pell_c155_1121",
+    yuba_oasis: "nami sanji usopp zoro chopper karoo_c109_745 matsuge_c162_914",
+    nanohana_port: "zoro sanji usopp nami chopper",
+    tropical_hotel: "sarquiss_c222_1316 roshio_c222_1273 jesus_burgess_c222_693",
+    cricket_house: "zoro robin nami chopper sanji",
+    mock_village: "jesus_burgess_c222_693 doc_q_c223_377 stronger_c223_1420 van_augur_c222_1536",
+    knock_up: "zoro sanji chopper robin masira_c219_905 shoujou_c226_1374",
+    tonjit_tent: "zoro usopp nami robin sanji",
+    sexy_foxy: "porche_c305_1144 hamburg_c305_555 zoro sanji chopper nami usopp robin",
+    ice_road: "zoro sanji nami chopper usopp shelly_c304_1352",
+    water7_fountain: "robin usopp franky kokoro_c322_793 chimney_c322_293",
+    dock_one: "paulie_c323_1113 luffy nami usopp hattori_c323_579",
+    canal_houses: "luffy nami robin usopp blueno_c325_126",
+    blue_station_b: "t_bone_c365_1435 wanze_c367_1565 nero_c367_1048 luffy usopp",
+    tower_justice: "blueno_c325_126 kumadori_c375_815 fukurou_c375_464 zoro sanji chopper nami",
+    courthouse: "usopp nami franky paulie_c323_1113",
+    gates_of_justice: "luffy sanji nami zoro onigumo_c420_1090 momonga_c420_968",
+    bridge_hesitation: "luffy rob_lucci zoro sanji nami chopper kokoro_c322_793 chimney_c322_293",
+    mast_castle: "victoria_cindry_c468_1544 luffy sanji zoro nami kuma",
+    perona_garden: "nami chopper zoro franky",
+    ryuma_tower: "franky hogback_c446_616",
+    graveyard_huts: "nami usopp chopper charlotte_lola_c476_244",
+    yarukiman_1: "rosward_charlos_c499_1275 jean_bart_c497_685 nami sanji bepo_c498_99 killer",
+    shakkys_bar: "nami usopp zoro sanji chopper robin franky camie_c195_171 pappag_c195_1109",
+    sabaody_park: "nami usopp brook sanji duval_c491_407",
+    grove_12: "sentomaru_c497_1340 sanji usopp nami robin chopper franky brook",
+    kuja_palace: "boa_sandersonia_c516_130 boa_marigold_c516_129 gloriosa_c514_519 kikyo_c514_769",
+    kuja_arena: "marguerite_c514_892 sweet_pea_c514_1434 aphelandra_c514_37 gloriosa_c514_519",
+    kuja_houses: "boa_sandersonia_c516_130 boa_marigold_c516_129 hancock",
+    impel_tower: "luffy ace jinbe crocodile buggy sphinx_c529_1404",
+    newkama_hall: "jinbe crocodile",
+    impel_gate: "mr3 magellan shiryu_c538_1372 blackbeard hannyabal_c525_565",
+    marine_hq_mf: "smoker tashigi helmeppo_c3_583 bastille_c553_81 mihawk doflamingo",
+    ace_scaffold: "mr3 akainu kizaru kuzan marco whitebeard jinbe crocodile",
+    moby_dick: "ace",
+    grove_46: "zoro sanji sentomaru_c497_1340 demalo_black_c598_361 chopper",
+    sunny_coated: "rayleigh duval_c491_407 shakuyaku_c498_1345",
+    sabaody_concert: "sanji zoro luffy demalo_black_c598_361",
+    ryugu_palace: "zoro nami usopp brook robin otohime_c621_1095 dosun_c611_396",
+    noah_ark: "fukaboshi_c609_461 ryuboshi_c609_1285 manboshi_c609_884 megalo_c605_923",
+    coral_village: "sanji chopper nami hatchan_c69_577 megalo_c605_923",
+    sea_forest: "nami franky otohime_c621_1095 joy_boy_c628_712",
+    caesar_lab: "luffy smoker tashigi chopper nami franky momonosuke",
+    fire_volcano: "brook law smoker",
+    biscuits_room: "law smoker tashigi monet_c657_971 momonosuke",
+    royal_palace_dr: "zoro kyros_c702_837 rebecca_c704_1237 fujitora baby_5_c682_60",
+    corrida_colosseum: "hajrudin_c706_551 suleiman_c704_1430 diamante_c700_366 kyros_c702_837",
+    smile_factory: "usopp robin sugar_c682_1424 trebol_c700_1491 mansherry_c717_889 giolla_c682_514",
+    tontatta_village: "kyros_c702_837 rebecca_c704_1237",
+    acacia_houses: "luffy law zoro kinemon kurozumi_kanjuro_c700_831 viola_c703_1553",
+    whale_tree: "luffy nami zoro kinemon momonosuke",
+    kurau_city: "jack luffy zoro nami chopper brook pedro",
+    rightbelly_fort: "luffy inuarashi nekomamushi pedro momonosuke law",
+    whole_cake_chateau: "morgans_c860_984 stussy_c860_1421 du_feld ichiji vinsmoke_niji_c828_1549 vinsmoke_yonji_c825_1552 charlotte_chiffon_c825_214",
+    sweet_houses: "brook pedro carrot cracker smoothie perospero",
+    mirror_world: "nami chopper carrot charlotte_flampe_c891_230",
+    cacao_town: "jinbe caesar pound_c831_1153 charlotte_chiffon_c825_214 bege charlotte_praline_c830_273",
+    pangaea_castle: "rob_lucci fujitora aramaki_c905_38 kuma bonney",
+    social_plaza: "neptune_c611_1046 riku_doldo_iii_c706_1248 nefertari_cobra_c142_1037 pell_c155_1121 chaka_c155_195 rosward_charlos_c499_1275 kaku_c323_729",
+    onigashima_skull: "sanji jinbe robin franky brook chopper usopp nami king queen jack marco momonosuke kinemon ulti black_maria whos_who",
+    flower_castle: "shinobu_c921_1367 nami robin brook shimotsuki_yasuie_c929_1363 kawamatsu_c920_752",
+    okobore_village: "kinemon momonosuke kouzuki_sukiyaki_c911_807 speed_c917_1401 holdem_wano",
+    udon_mine: "chopper raizo_c817_1224 okiku",
+    mt_fuji_wano: "oden momonosuke kinemon kawamatsu_c920_752",
+    punk_records: "lilith_c1061_852 edison_c1065_409 pythagoras_c1065_1214 atlas_c1062_50 bonney kuma stussy_c860_1421",
+    labophase_ring: "rob_lucci kaku_c323_729 luffy zoro sanji kizaru stussy_c860_1421",
+    fabirio_city: "franky brook nami robin sentomaru_c497_1340 rob_lucci kizaru",
+    emet_giant: "bonney sanji saturn topman_warcury_c233_1482 ethanbaron_v_nusjuro_c233_432 marcus_mars_c233_890 shepherd_ju_peter_c233_1353 dorry brogy",
+    hachinosu_skull: "sanjuan_wolf_c575_1309 catarina_devon_c575_186 helmeppo_c3_583 hibari_c1061_590 prince_grus_c966_1154 kujaku_c966_813",
+    pirate_slums: "shiryu_c538_1372 avalo_pizarro_c575_53 vasco_shot_c575_1539 garp kujaku_c966_813",
+    sword_ship: "tashigi",
+    yggdrasil_tree: "road_c898_1256 goldberg_c899_526 stansen_c500_1411 jarul robin lilith_c1061_852",
+    aurust_castle: "harald_c1136_570 killingham shepherd_sommers_c1140_1354",
+    owl_library: "lilith_c1061_852 chopper",
+    walrus_school: "nami usopp lilith_c1061_852",
+    western_village_b: "hajrudin_c706_551 gerd_c866_501 goldberg_c899_526 stansen_c500_1411 usopp luffy",
+    land_of_gods: "gerd_c866_501 goldberg_c899_526",
+    loki_chains: "shamrock gunko zoro sanji",
+    lodestar_magnet_temple: "franky usopp brook jinbe chopper",
+    lodestar_blackship: "robin nami franky law",
+    lodestar_fortress: "zoro sanji jinbe dragon sabo",
+    lodestar_north_port: "nami zoro sanji robin chopper brook jinbe",
+    lodestar_crystal_ruins: "chopper luffy franky brook",
+    laughtale_onepiece_hall: "zoro sanji usopp chopper franky brook jinbe",
+    laughtale_rio_poneglyph: "luffy nami franky brook",
+    laughtale_dawn_arena: "zoro sanji jinbe law shanks sabo dragon",
+    laughtale_all_blue: "luffy zoro usopp robin chopper franky brook",
+    laughtale_sanctuary_east: "nami robin usopp franky brook jinbe",
+  };
   for (const arc of window.ONEPIECE_ARCS) {
-    for (const building of arc.buildings) {
+    arc.locations = [...arc.buildings, ...(arc.subLocations || [])];
+    if (arc.id === "skypiea") {
+      for (const [id, title, priest] of [
+        ["balls", "Bóng", "Satori"], ["string", "Dây", "Shura"],
+        ["swamp", "Đầm Lầy", "Gedatsu"], ["iron", "Sắt", "Ohm"],
+      ]) {
+        arc.locations.push({
+          id: "ordeal_" + id, name: "Thử thách " + title + " · Thần quan " + priest,
+          village: "Upper Yard", type: "forest", links: ["ordeal_gate", "sacrifice_altar"], desc: "Thử thách của thần quan " + priest + " ở Upper Yard.",
+        });
+      }
+    }
+    for (const building of arc.locations) {
       if (laterCast[building.id]) building.laterCast = laterCast[building.id];
-      building.cast = places[building.id].split(" ");
+      building.cast = [...new Set([
+        ...places[building.id].split(" "),
+        ...(extraCast[building.id]?.split(" ") || []),
+      ])];
       for (const key of [...building.cast, ...(building.laterCast || [])]) {
         const c = byId.get(key);
         if (c && !c.arcs.includes(arc.id)) c.arcs.push(arc.id);

@@ -90848,5 +90848,60 @@ window.ONEPIECE_CHARACTERS = [
       48
     ],
     "powerScore": 48
+  },
+  {
+    "key": "skypiea_gedatsu_soldier",
+    "name": "Thần binh của Gedatsu",
+    "originalName": "Thần binh",
+    "epithet": "Thần binh ở đầm lầy",
+    "role": "SUPPORTING",
+    "faction": "villain",
+    "factionVi": "Quân của Enel",
+    "bounty": "—",
+    "devilFruit": "Không",
+    "haki": "—",
+    "debutArc": "skypiea",
+    "debutLabel": "Chap 262 · Tập 172 · Skypiea",
+    "homePlace": "Thử thách Đầm Lầy · Upper Yard",
+    "arcs": [
+      "skypiea"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_skypiea_v1.png",
+    "hasCustomEvo": false,
+    "bio": "Một thần binh không có tên riêng, bị Gedatsu vô tình nhấn chìm trong mây đầm lầy và được Chopper cứu.",
+    "rank": "D+",
+    "rankGroup": "D",
+    "rankMod": "+",
+    "rankOrder": 21,
+    "fx": "spirit",
+    "stats": [
+      41,
+      42,
+      26,
+      42,
+      45,
+      39
+    ],
+    "powerScore": 39,
+    "evolutions": [
+      {
+        "stage": "Thần binh ở đầm lầy",
+        "arc": "Skypiea",
+        "bounty": "—",
+        "power": "Axe Dial · Thần binh",
+        "png": "assets/archetypes/arch_skypiea_v1.png",
+        "desc": "Được Chopper cứu sau khi trúng mây đầm lầy của Gedatsu.",
+        "rank": "D+",
+        "stats": [
+          41,
+          42,
+          26,
+          42,
+          45,
+          39
+        ]
+      }
+    ]
   }
 ];
