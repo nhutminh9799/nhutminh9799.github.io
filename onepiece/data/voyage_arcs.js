@@ -1408,7 +1408,14 @@ const TOTTO_ISLANDS = [
   arc.subLocations = TOTTO_ISLANDS.map(([id, vi, en, town, minister, food, others]) => {
     const placeId = "totto_" + id;
     const [townPoint, workPoint, portPoint] = islandPoints[id] || [[51, 52], [28, 36], [73, 76]];
-    arc.archipelago.push({ id: placeId, name: "Đảo " + vi + " · " + en, town: town + " Town", minister, specialty: food,
+    arc.archipelago.push({
+      id: placeId,
+      name: "Đảo " + vi + " · " + en,
+      town: town + " Town",
+      minister,
+      specialty: food,
+      cast: [minister, ...others],
+      desc: "Thị trấn " + town + " Town sản xuất " + food + " trong lãnh địa Totto Land.",
       ...(id === "fluffy" ? { ministerLabel: "Chiffon · cựu bộ trưởng" } : {}),
     });
     return {
