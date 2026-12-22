@@ -1316,3 +1316,161 @@ window.ONEPIECE_ARCS = [
     ]
   }
 ];
+
+// Totto Land's 34 outlying islands are catalogued in SBS / One Piece Magazine.
+// https://onepiece-log.com/?no=1385
+// The individual atlas landscapes are original illustrations of each island's specialty.
+const TOTTO_ISLANDS = [
+  ["candy","Kẹo","Candy","Perori","perospero","kẹo cứng",["big_mom","charlotte_compote_c860_218","pedro","jinbe"]],
+  ["fruits","Trái Cây","Fruits","Ponchi","charlotte_compote_c860_218","trái cây",["perospero","big_mom"]],
+  ["wheat","Lúa Mì","Wheat","Hakuriki","katakuri","bột mì",["brulee","daifuku","oven"]],
+  ["munchie","Đậu","Munchie","Mamemame","daifuku","đậu",["katakuri","oven"]],
+  ["bakery","Bánh Nướng","Bakery","Fukkura","oven","đồ nướng",["streusen_c858_1418","daifuku","katakuri"]],
+  ["nuts","Hạt","Nuts","Peanuts","charlotte_amande_c827_201","hạt",["charlotte_mond_e_c854_252","charlotte_poire_c860_272"]],
+  ["noko","Kem Tươi","Noko","White","charlotte_opera_c829_268","kem tươi",["charlotte_counter_c845_220","charlotte_mont_d_or_c829_253"]],
+  ["biscuits","Bánh Quy","Biscuits","Cookie","cracker","bánh quy",["charlotte_custard_c862_222","charlotte_angel_c860_203","brulee"]],
+  ["liqueur","Rượu","Liqueur","Gin","charlotte_zuccotto_c862_284","rượu",["charlotte_noisette_c862_263","charlotte_nusstorte_c854_266"]],
+  ["milenge","Bánh Meringue","Milenge","Murenge","charlotte_broy_c864_209","meringue",["brulee","big_mom"]],
+  ["package","Đóng Gói","Package","Shiwake","charlotte_nusstorte_c854_266","đóng gói",["charlotte_dosmarche_c861_227","charlotte_basskarte_c860_206"]],
+  ["black","Trà","Black","Green","charlotte_dosmarche_c861_227","trà",["charlotte_nusstorte_c854_266","charlotte_basskarte_c860_206"]],
+  ["pantry","Kho Bạc","Pantry","Oshimuna","charlotte_noisette_c862_263","tài chính",["perospero","charlotte_zuccotto_c862_284"]],
+  ["loving","Tình Yêu","Loving","Love","charlotte_cornstarch_c865_219","tình yêu",["charlotte_moscato_c829_255","charlotte_mash_c865_249"]],
+  ["ice_cream","Kem Lạnh","Ice Cream","Sherbet","charlotte_moscato_c829_255","kem lạnh",["charlotte_cornstarch_c865_219","charlotte_mash_c865_249"]],
+  ["piepie","Bánh Pie","Piepie","Sakkuri","charlotte_compo_c864_217","bánh pie",["charlotte_laurin_c864_242","charlotte_mobile_c862_251"]],
+  ["cheese","Phô Mai","Cheese","Cheese","charlotte_mont_d_or_c829_253","phô mai",["charlotte_opera_c829_268","brulee"]],
+  ["kibo","Men Nở","Kibo","Kubo","charlotte_marnier_c861_247","men",["charlotte_mozart_c862_256","charlotte_broy_c864_209"]],
+  ["topping","Topping","Topping","Deco","charlotte_tablet_c862_280","trang trí",["jinbe","carrot"]],
+  ["juice","Nước Ép","100%","Kaju","smoothie","nước ép",["charlotte_citron_c861_216","charlotte_cinnamon_c860_215"]],
+  ["kimi","Trứng","Kimi","Shiromi","charlotte_citron_c861_216","trứng",["smoothie","charlotte_cinnamon_c860_215"]],
+  ["flavor","Hương Liệu","Flavor","Essence","charlotte_saint_marc_c862_277","hương liệu",["charlotte_tablet_c862_280","charlotte_dacquoise_c854_223"]],
+  ["jam","Mứt","Jam","Nuru","charlotte_dacquoise_c854_223","mứt",["perospero","charlotte_galette_c829_233"]],
+  ["margarine","Bơ","Margarine","Butter","charlotte_galette_c829_233","bơ",["charlotte_poire_c860_272","charlotte_dacquoise_c854_223"]],
+  ["potato","Khoai Tây","Potato","Chip","charlotte_snack_c894_279","khoai tây",["charlotte_bavarois_c888_207","cracker","smoothie"]],
+  ["unique","Thiết Kế","Unique","Fancy","charlotte_praline_c830_273","thiết kế",["charlotte_prim_c896_274","aladine_c620_19","jinbe"]],
+  ["jelly","Thạch","Jelly","Pururun","charlotte_kanten_c862_239","thạch",["charlotte_kato_c854_241","charlotte_mont_d_or_c829_253"]],
+  ["tanega","Hạt Giống","Tanega","Seed","charlotte_kato_c854_241","hạt giống",["charlotte_kanten_c862_239"]],
+  ["sanshoku","Pha Trộn","Sanshoku","Mix","charlotte_chiboust_c894_213","pha trộn",["charlotte_mobile_c862_251","charlotte_compo_c864_217"]],
+  ["fluffy","Bông Mềm","Fluffy","Fuwarin","charlotte_chiffon_c825_214","bánh chiffon",["bege","charlotte_lola_c476_244","pound_c831_1153"]],
+  ["futoru","Nếm Món","Futoru","Kossori","charlotte_mobile_c862_251","nếm món",["charlotte_compo_c864_217","charlotte_laurin_c864_242"]],
+  ["cutlery","Dao Nĩa","Cutlery","Table","charlotte_mascarpone_c845_248","dao nĩa",["charlotte_joscarpone_c845_238","charlotte_galette_c829_233"]],
+  ["rokumitsu","Mật Ong","Rokumitsu","Nanamitsu","charlotte_flampe_c891_230","mật ong",["katakuri","charlotte_anana_c845_202","brulee"]],
+];
+
+{
+  const arc = window.ONEPIECE_ARCS.find(a => a.id === "whole_cake");
+  const islandPoints = {
+    candy: [[55, 53], [28, 58], [72, 80]],
+    fruits: [[58, 52], [22, 29], [76, 77]],
+    wheat: [[56, 57], [25, 27], [73, 78]],
+    munchie: [[62, 54], [27, 30], [78, 77]],
+    bakery: [[49, 56], [61, 42], [73, 75]],
+    nuts: [[70, 58], [28, 53], [27, 76]],
+    noko: [[61, 51], [24, 35], [28, 77]],
+    biscuits: [[64, 53], [37, 57], [23, 77]],
+    liqueur: [[61, 50], [25, 37], [70, 78]],
+    milenge: [[65, 51], [30, 58], [27, 77]],
+    package: [[59, 51], [78, 61], [80, 78]],
+    black: [[63, 51], [25, 35], [65, 78]],
+    pantry: [[60, 52], [79, 37], [74, 77]],
+    loving: [[52, 48], [27, 60], [73, 77]],
+    cheese: [[62, 51], [28, 48], [25, 78]],
+    ice_cream: [[57, 50], [22, 68], [77, 79]],
+    piepie: [[54, 48], [24, 64], [71, 80]],
+    kibo: [[64, 49], [30, 59], [76, 79]],
+    topping: [[56, 51], [76, 62], [77, 79]],
+    juice: [[60, 50], [29, 63], [76, 78]],
+    margarine: [[62, 50], [20, 65], [73, 78]],
+    potato: [[58, 50], [28, 63], [72, 80]],
+    kimi: [[57, 51], [76, 55], [73, 81]],
+    flavor: [[50, 49], [25, 58], [77, 79]],
+    jam: [[62, 52], [26, 62], [77, 79]],
+    unique: [[53, 50], [75, 65], [77, 81]],
+    jelly: [[58, 49], [29, 64], [74, 81]],
+    tanega: [[52, 47], [27, 61], [74, 80]],
+    sanshoku: [[59, 50], [23, 63], [76, 79]],
+    fluffy: [[56, 49], [26, 57], [75, 80]],
+    rokumitsu: [[61, 48], [22, 57], [78, 80]],
+    futoru: [[55, 51], [74, 66], [77, 79]],
+    cutlery: [[53, 50], [25, 62], [76, 80]],
+  };
+  // Only reviewed illustrations are opened as maps. The catalogue also
+  // contains the named islands whose landscape is still being illustrated.
+  const reviewedMaps = new Set(["germa_kingdom","totto_candy","totto_fruits","totto_wheat","totto_munchie","totto_bakery","totto_nuts","totto_noko","totto_biscuits","totto_liqueur","totto_milenge","totto_package","totto_black","totto_seducing_woods","totto_loving","totto_cheese","totto_pantry","totto_kibo","totto_juice","totto_ice_cream","totto_potato","totto_topping","totto_margarine","totto_kimi","totto_flavor","totto_jam","totto_unique","totto_jelly","totto_tanega","totto_sanshoku","totto_fluffy","totto_rokumitsu","totto_futoru","totto_cutlery"]);
+  arc.summary = arc.summary.replace("34 hòn đảo bánh kẹo", "35 hòn đảo (Đảo Bánh chính và 34 đảo xung quanh)");
+  const cacao = arc.buildings.find(b => b.id === "cacao_town");
+  cacao.name = "Đảo Cacao · Chocolat Town (Thị trấn Sô-cô-la)";
+  cacao.village = "Đảo Cacao · Chocolat Town";
+  cacao.desc = "Đảo sô-cô-la của Totto Land. Chocolat Town có quán Café Caramel của Pudding; Lola từng giữ chức Bộ trưởng Sô-cô-la. Tại đây Sanji, Pudding và Chiffon làm bánh cưới, và băng Mặt Trời hỗ trợ Sunny thoát khỏi hạm đội Big Mom.";
+  arc.archipelago = [
+    { id: "whole_cake_chateau", name: "Whole Cake Island", town: "Sweet City · Thủ đô", minister: "big_mom", central: true },
+    { id: "cacao_town", name: "Đảo Cacao (Sô-cô-la)", town: "Chocolat Town", minister: "pudding", ministerLabel: "Pudding · chủ Café Caramel" },
+  ];
+  arc.subLocations = TOTTO_ISLANDS.map(([id, vi, en, town, minister, food, others]) => {
+    const placeId = "totto_" + id;
+    const [townPoint, workPoint, portPoint] = islandPoints[id] || [[51, 52], [28, 36], [73, 76]];
+    arc.archipelago.push({ id: placeId, name: "Đảo " + vi + " · " + en, town: town + " Town", minister, specialty: food,
+      ...(id === "fluffy" ? { ministerLabel: "Chiffon · cựu bộ trưởng" } : {}),
+    });
+    return {
+      id: placeId,
+      name: "Đảo " + vi + " (" + en + " Island)",
+      village: town + " Town · Totto Land",
+      type: "village_cluster",
+      minister,
+      cast: [minister, ...others],
+      map: "assets/submaps/submap_" + placeId + "_style.webp",
+      mapZones: [[...townPoint, town + " Town"], [...workPoint, "Khu sản xuất " + food], [...portPoint, "Bến tàu và khu dân cư"]],
+      desc: "Một trong 34 đảo trực thuộc Totto Land, chuyên về " + food + ". Thị trấn " + town + " Town. Bản đồ minh họa theo chủ đề; danh sách nhân vật gồm bộ trưởng, người thân và nhân vật liên quan trong arc.",
+    };
+  });
+  arc.subLocations.push(
+    {
+      id: "germa_kingdom", name: "Vương Quốc Di Động Germa 66",
+      village: "Hạm đội ốc sên · Germa Kingdom", type: "palace",
+      cast: ["judge", "reiju", "ichiji", "vinsmoke_niji_c828_1549", "vinsmoke_yonji_c825_1552", "sanji", "cosette_c839_326", "germa_clone_soldier"],
+      map: "assets/submaps/submap_germa_kingdom_style.webp",
+      mapZones: [[65, 45, "Cung điện hoàng gia"], [27, 23, "Phòng thí nghiệm nhân bản"], [31, 64, "Bến hạm đội"]],
+      mapPositions: [[65, 55, 0], [57, 58, 0], [74, 57, 0], [69, 60, 0], [60, 64, 0], [46, 49, 0], [42, 59, 2], [30, 60, 2]],
+      desc: "Vương quốc di động của gia tộc Vinsmoke, cấu thành từ nhiều chiến hạm ốc sên liên kết. Quân đội Germa 66 được Vinsmoke Judge nhân bản và huấn luyện.",
+    },
+    {
+      id: "totto_seducing_woods", name: "Rừng Quyến Rũ (Seducing Woods)",
+      village: "Whole Cake Island", type: "forest",
+      cast: ["luffy", "nami", "carrot", "chopper", "brulee", "cracker", "kingbaum_c836_777", "randolph_c827_1233"],
+      map: "assets/submaps/submap_totto_seducing_woods_style.webp",
+      mapZones: [[52, 72, "Bãi giao chiến Cracker"], [26, 54, "Rừng Homies"], [47, 38, "Lối mòn"]],
+      mapPositions: [[47, 75, 0], [59, 72, 0], [31, 54, 1], [22, 57, 1], [43, 35, 2], [53, 62, 0], [36, 43, 2], [64, 59, 0]],
+      desc: "Khu rừng Homies có cây biết nói, đường đi biến đổi và nhiều cạm bẫy. Luffy và Nami đối đầu với Cracker trong khu rừng này.",
+    },
+    {
+      id: "totto_cacao_bakery", name: "Xưởng bánh cưới Chocolat Town",
+      village: "Đảo Cacao", type: "house",
+      cast: ["sanji", "pudding", "charlotte_chiffon_c825_214", "oven", "pound_c831_1153", "choco_police_c827_300"],
+      map: "assets/submaps/submap_totto_cacao_bakery_style.webp",
+      mapZones: [[50, 48, "Nhà máy sô-cô-la"], [27, 62, "Khu cửa hàng"], [70, 76, "Bến tàu"]],
+      desc: "Khu làm bánh tại Chocolat Town, nơi Sanji, Pudding và Chiffon cùng làm chiếc bánh cưới để ngăn cơn cuồng ăn của Big Mom.",
+    }
+  );
+  const islandLocations = new Map(arc.subLocations.map(b => [b.id, b]));
+  for (const island of arc.archipelago) {
+    const place = islandLocations.get(island.id);
+    if (place) {
+      island.cast = [...new Set(place.cast)];
+      island.desc = place.desc;
+    }
+  }
+  arc.archipelagoExtras = arc.subLocations.slice(-3).map(b => ({
+    id: b.id, name: b.name, town: b.village, cast: b.cast, desc: b.desc,
+  }));
+  const mainPins = {
+    totto_candy: { gx: 9.9, gy: 8.8, w: 1.3, d: 1.2, h: 1.4, color: "#f9a8d4", roofColor: "#f43f5e" },
+    germa_kingdom: { gx: 8.3, gy: 9.9, w: 1.6, d: 1.2, h: 2.4, color: "#475569", roofColor: "#c2410c" },
+    totto_seducing_woods: { gx: 1.55, gy: 6.5, w: 1.4, d: 1.2, h: 1.5, color: "#065f46", roofColor: "#a855f7" },
+  };
+  arc.subLocations = arc.subLocations.filter(b => {
+    if (!reviewedMaps.has(b.id)) return false;
+    if (!mainPins[b.id]) return true;
+    arc.buildings.push(Object.assign(b, mainPins[b.id]));
+    return false;
+  });
+}

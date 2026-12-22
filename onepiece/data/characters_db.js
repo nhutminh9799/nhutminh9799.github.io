@@ -90905,3 +90905,61 @@ window.ONEPIECE_CHARACTERS = [
     ]
   }
 ];
+
+
+// Representative unnamed unit from the Germa clone army.
+window.ONEPIECE_CHARACTERS.push({
+  "key": "germa_clone_soldier",
+  "name": "Binh sĩ nhân bản Germa 66",
+  "originalName": "Germa 66 Clone Soldier",
+  "epithet": "Binh đoàn nhân bản · Germa 66",
+  "role": "SUPPORTING",
+  "faction": "villain",
+  "factionVi": "Quân đội Germa 66",
+  "bounty": "—",
+  "devilFruit": "Không",
+  "haki": "Chưa xác nhận",
+  "debutArc": "whole_cake",
+  "debutLabel": "Chap 840 · Đảo Bánh",
+  "homePlace": "Vương quốc Germa · Hạm đội ốc sên",
+  "arcs": [
+    "whole_cake"
+  ],
+  "fullBody": false,
+  "png": "assets/archetypes/arch_pirate_v1.png",
+  "hasCustomEvo": false,
+  "bio": "Đơn vị đại diện cho các binh sĩ vô danh được Germa nhân bản trong phòng thí nghiệm. Quân đội trung thành với Vinsmoke Judge.",
+  "rank": "C",
+  "rankGroup": "C",
+  "rankMod": "",
+  "rankOrder": 19,
+  "fx": "spirit",
+  "stats": [
+    48,
+    55,
+    22,
+    55,
+    54,
+    50
+  ],
+  "powerScore": 47,
+  "evolutions": [
+    {
+      "stage": "Binh sĩ Germa 66",
+      "arc": "Đảo Bánh Ngọt Totto Land",
+      "bounty": "—",
+      "power": "Huấn luyện quân sự · Cơ thể nhân bản",
+      "png": "assets/archetypes/arch_pirate_v1.png",
+      "desc": "Binh sĩ nhân bản do Germa sản xuất, đại diện cho quân đoàn.",
+      "rank": "C",
+      "stats": [
+        48,
+        55,
+        22,
+        55,
+        54,
+        50
+      ]
+    }
+  ]
+});

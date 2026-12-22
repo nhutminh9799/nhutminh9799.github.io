@@ -418,7 +418,7 @@
     whole_cake_chateau: "morgans_c860_984 stussy_c860_1421 du_feld ichiji vinsmoke_niji_c828_1549 vinsmoke_yonji_c825_1552 charlotte_chiffon_c825_214",
     sweet_houses: "brook pedro carrot cracker smoothie perospero",
     mirror_world: "nami chopper carrot charlotte_flampe_c891_230",
-    cacao_town: "jinbe caesar pound_c831_1153 charlotte_chiffon_c825_214 bege charlotte_praline_c830_273",
+    cacao_town: "jinbe caesar pound_c831_1153 charlotte_chiffon_c825_214 bege charlotte_praline_c830_273 choco_police_c827_300 pekoms_c651_1120 nami chopper",
     pangaea_castle: "rob_lucci fujitora aramaki_c905_38 kuma bonney",
     social_plaza: "neptune_c611_1046 riku_doldo_iii_c706_1248 nefertari_cobra_c142_1037 pell_c155_1121 chaka_c155_195 rosward_charlos_c499_1275 kaku_c323_729",
     onigashima_skull: "sanji jinbe robin franky brook chopper usopp nami king queen jack marco momonosuke kinemon ulti black_maria whos_who",
@@ -452,6 +452,18 @@
     laughtale_sanctuary_east: "nami robin usopp franky brook jinbe",
   };
   for (const arc of window.ONEPIECE_ARCS) {
+    if (arc.archipelago) {
+      for (const island of arc.archipelago) {
+        if (!island.specialty) continue;
+        const c = byId.get(island.minister);
+        if (!c) continue;
+        c.homePlace = island.town + " · " + island.name;
+        c.epithet = (island.id === "totto_fluffy" ? "Cựu bộ trưởng " : "Bộ trưởng ") + island.specialty + " · Totto Land";
+        c.faction = "yonko";
+        c.factionVi = "Băng Big Mom";
+        if (!c.arcs.includes(arc.id)) c.arcs.push(arc.id);
+      }
+    }
     arc.locations = [...arc.buildings, ...(arc.subLocations || [])];
     if (arc.id === "skypiea") {
       for (const [id, title, priest] of [
@@ -466,10 +478,13 @@
     }
     for (const building of arc.locations) {
       if (laterCast[building.id]) building.laterCast = laterCast[building.id];
-      building.cast = [...new Set([
-        ...places[building.id].split(" "),
+      const sceneCast = [...new Set([
+        ...(places[building.id]?.split(" ") || building.cast || []),
         ...(extraCast[building.id]?.split(" ") || []),
       ])];
+      building.cast = arc.archipelago && building.map
+        ? sceneCast.filter(key => byId.get(key)?.fullBody)
+        : sceneCast;
       for (const key of [...building.cast, ...(building.laterCast || [])]) {
         const c = byId.get(key);
         if (c && !c.arcs.includes(arc.id)) c.arcs.push(arc.id);

@@ -870,7 +870,7 @@ window.ONEPIECE_INDOORS = (function () {
   // the building pins so characters do not have to stand on the roofs.
   const ATLAS_CHARACTER_POSITIONS = {
     mirror_world: [[47,45,0],[50,51,0],[44,54,0],[58,61,2],[62,68,2],[64,74,1],[69,77,1],[64,82,2],[50,89,2]],
-    cacao_town: [[70,69,0],[66,72,0],[62,66,0],[59,63,0],[69,41,1],[75,50,1],[64,42,1],[72,75,2],[77,81,2],[33,57,0],[29,66,0],[38,70,0],[24,64,0]],
+    cacao_town: [[70,69,0],[66,72,0],[62,66,0],[59,63,0],[69,41,1],[75,50,1],[64,42,1],[72,75,2],[77,81,2],[33,57,0],[29,66,0],[38,70,0],[24,64,0],[54,67,0],[82,75,2],[46,59,0],[48,65,0]],
     whole_cake_chateau: [[50,65,0],[51,72,0],[47,79,1],[54,82,1],[50,86,1],[46,69,0],[55,69,0],[35,82,1],[41,86,1],[61,85,2],[66,89,2],[64,76,2],[72,85,2],[78,87,2],[87,83,2],[90,74,2],[82,71,2],[76,65,2],[22,53,3]],
     sweet_houses: [[49,40,0],[50,48,0],[44,50,0],[42,44,0],[47,66,1],[44,73,1],[42,66,1],[56,62,1],[60,64,1],[67,64,2],[71,61,2],[74,58,2]],
     western_village_b: [[52,54,0],[45,56,0],[62,54,0],[56,61,0],[68,41,1],[65,48,1],[75,43,1],[41,83,2],[49,75,2],[29,55,2],[24,48,2]],
@@ -1396,6 +1396,43 @@ window.ONEPIECE_INDOORS = (function () {
           chopper: [36,64],
           carrot: [44,59],
           charlotte_flampe_c891_230: [79,59],
+        },
+      },
+    },
+    cacao_town: {
+      1: {
+        name: "Chocolat Town · Xưởng bánh cưới",
+        image: "assets/indoors/cacao_wedding_bakery_atlas.webp",
+        scene: true,
+        dense: true,
+        rooms: [[69, 27, "Lò nướng"], [51, 48, "Bàn trang trí bánh cưới"], [25, 59, "Khu nguyên liệu sô-cô-la"], [49, 81, "Lối ra"]],
+        residents: {
+          sanji: [46, 70],
+          pudding: [56, 63],
+          charlotte_chiffon_c825_214: [62, 77],
+        },
+      },
+    },
+    germa_kingdom: {
+      0: {
+        name: "Germa 66 · Đại sảnh hoàng gia",
+        image: "assets/indoors/germa_royal_hall_atlas.webp",
+        scene: true,
+        dense: true,
+        rooms: [[50, 27, "Ngai của Judge"], [19, 41, "Bản đồ chiến lược"], [81, 43, "Kho thiết bị"], [50, 80, "Cửa ra"]],
+        residents: {
+          judge: [50, 44], reiju: [37, 59], ichiji: [63, 59], vinsmoke_niji_c828_1549: [68, 68],
+          vinsmoke_yonji_c825_1552: [32, 68], sanji: [43, 75], cosette_c839_326: [73, 77], germa_clone_soldier: [24, 76],
+        },
+      },
+      1: {
+        name: "Germa 66 · Phòng thí nghiệm nhân bản",
+        image: "assets/indoors/germa_clone_lab_atlas.webp",
+        scene: true,
+        dense: true,
+        rooms: [[51, 35, "Buồng nuôi nhân bản"], [25, 60, "Dãy bồn nuôi"], [74, 60, "Bảng điều khiển"], [50, 84, "Hành lang"]],
+        residents: {
+          judge: [52, 45], vinsmoke_yonji_c825_1552: [46, 66], sanji: [57, 69], germa_clone_soldier: [50, 80],
         },
       },
     },
@@ -1960,7 +1997,7 @@ window.ONEPIECE_INDOORS = (function () {
 
   function getIndoorProfile(building, arc) {
     if (!building) return null;
-    const submapImage = SUBMAP_BY_ID[building.id];
+    const submapImage = building.map || SUBMAP_BY_ID[building.id];
     const exact = BY_BUILDING_ID[building.id];
     if (arc?.id === "skypiea") return skyProfile(building, exact);
     const indoorImage = BULK_INDOORS[building.id];
@@ -1969,14 +2006,14 @@ window.ONEPIECE_INDOORS = (function () {
       sabo: "assets/fullbody/child_sabo.png",
       luffy: "assets/fullbody/child_luffy.png",
     } : null;
-    const outdoorPositions = ATLAS_CHARACTER_POSITIONS[building.id];
+    const outdoorPositions = building.mapPositions || ATLAS_CHARACTER_POSITIONS[building.id];
     const positions = outdoorPositions
       ? outdoorPositions.map(([x, y, room]) => [0.5 + (x - 8) / 8.4, 0.5 + (y - 12) / 7.8, room])
       : exact?.positions || CAST_POSITIONS[building.id];
     const completePositions = positions
       ? building.cast.map((_, index) => positions[index] || null)
       : undefined;
-    const outdoorPoints = ATLAS_OUTDOOR_ZONES[building.id];
+    const outdoorPoints = building.mapZones || ATLAS_OUTDOOR_ZONES[building.id];
     const outdoorLayout = outdoorPoints ? {
       rooms: outdoorPoints.map(([, , title]) => title),
       zones: outdoorPoints.map(([x, y]) => [0.5 + (x - 8) / 8.4, 0.5 + (y - 12) / 7.8]),

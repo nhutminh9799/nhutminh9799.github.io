@@ -1,10 +1,10 @@
 # Ảnh nhân vật theo bản đồ
 
-Đã kiểm tra 163 địa điểm trên 34 bản đồ thuộc 12 saga. Cả 437 hồ sơ được chọn cho các địa điểm và các vị trí chính trên đảo đều dùng PNG toàn thân.
+Đã kiểm tra 163 địa điểm trên 34 bản đồ thuộc 12 saga. Cả 439 hồ sơ được chọn cho các địa điểm và các vị trí chính trên đảo đều dùng PNG toàn thân.
 
-Trong 1635 hồ sơ có 561 hồ sơ với ảnh toàn thân, 59 hồ sơ có chân dung và 1015 hồ sơ còn dùng hình chung. Nhóm cuối gồm 50 đơn vị Pacifista Mark III cùng mẫu. Một hồ sơ có thể xuất hiện trên nhiều đảo.
+Trong 1636 hồ sơ có 578 hồ sơ với ảnh toàn thân, 59 hồ sơ có chân dung và 999 hồ sơ còn dùng hình chung. Nhóm cuối gồm 50 đơn vị Pacifista Mark III cùng mẫu. Một hồ sơ có thể xuất hiện trên nhiều đảo.
 
-Có 548 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng chung một ảnh. Số này không tính trang phục bổ sung và các giai đoạn khác. Ảnh mới là tranh minh họa tạo bằng AI, có thể khác nguyên tác. Kiểm tra tự động xác nhận liên kết và định dạng tệp, chưa xác minh ngoại hình từng nhân vật.
+Có 565 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng chung một ảnh. Số này không tính trang phục bổ sung và các giai đoạn khác. Ảnh mới là tranh minh họa tạo bằng AI, có thể khác nguyên tác. Kiểm tra tự động xác nhận liên kết và định dạng tệp, chưa xác minh ngoại hình từng nhân vật.
 
 | Saga | Đảo | Địa điểm | Cư dân | Toàn thân | Chân dung | Hình chung |
 |---|---|---:|---:|---:|---:|---:|
@@ -34,7 +34,7 @@ Có 548 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 | Vương Quốc Dressrosa | Đảo Băng Hỏa Punk Hazard | 3 | 55 | 30 | 0 | 25 |
 | Vương Quốc Dressrosa | Vương Quốc Dressrosa (Gear 4 & Đại Hạm Đội) | 5 | 109 | 46 | 7 | 56 |
 | Đảo Bánh & Hội Nghị Levely | Đảo Voi Khổng Lồ Zou (Road Poneglyph) | 3 | 52 | 30 | 0 | 22 |
-| Đảo Bánh & Hội Nghị Levely | Đảo Bánh Ngọt Totto Land (Big Mom) | 4 | 141 | 61 | 1 | 79 |
+| Đảo Bánh & Hội Nghị Levely | Đảo Bánh Ngọt Totto Land (Big Mom) | 4 | 143 | 79 | 1 | 63 |
 | Đảo Bánh & Hội Nghị Levely | Thánh Địa Mary Geoise (Hội Nghị Levely) | 3 | 67 | 40 | 0 | 27 |
 | Wano Quốc & Onigashima | Wano Quốc & Đảo Quỷ Onigashima (Gear 5 Nika!) | 5 | 318 | 81 | 12 | 225 |
 | Final Saga: Egghead → Elbaf | Đảo Tương Lai Egghead (Dr. Vegapunk & Ngũ Lão Tinh) | 4 | 141 | 49 | 2 | 90 |
@@ -246,11 +246,11 @@ Có 548 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 </details>
 
 <details>
-<summary>Đảo Bánh Ngọt Totto Land (Big Mom) · 80 hồ sơ</summary>
+<summary>Đảo Bánh Ngọt Totto Land (Big Mom) · 64 hồ sơ</summary>
 
 **Đã có chân dung** · Charlotte Myukuru
 
-**Còn dùng hình chung** · Buche, Charlotte Akimeg, Charlotte Allmeg, Charlotte Angel, Charlotte Anglais, Charlotte Basans, Charlotte Basskarte, Charlotte Bavarois, Charlotte Brownie, Charlotte Broyé, Charlotte Cabaletta, Charlotte Cadenza, Charlotte Chiboust, Charlotte Compo, Charlotte Cornstarch, Charlotte Counter, Charlotte Custard, Charlotte Dacquoise, Charlotte De-Chat, Charlotte Dolce, Charlotte Dosmarche, Charlotte Dragée, Charlotte Effilée, Charlotte Fuyumeg, Charlotte Hachée, Charlotte Harumeg, Charlotte High-Fat, Charlotte Joconde, Charlotte Joscarpone, Charlotte Kanten, Charlotte Kato, Charlotte Laurin, Charlotte Maple, Charlotte Marble, Charlotte Marnier, Charlotte Mascarpone, Charlotte Mash, Charlotte Melise, Charlotte Mobile, Charlotte Mondée, Charlotte Montb, Charlotte Mozart, Charlotte Newgo, Charlotte Newichi, Charlotte Newji, Charlotte Newsan, Charlotte Newshi, Charlotte Noisette, Charlotte Normande, Charlotte Nougat, Charlotte Nutmeg, Charlotte Panna, Charlotte Prim, Charlotte Raisin, Charlotte Saint-Marc, Charlotte Tablet, Charlotte Wafers, Charlotte Wiro, Charlotte Yuen, Charlotte Zuccotto, Chichilisia, Choco Police, Drug Peclo, Eggplant Soldier, Eiri, Gally, Giberson, Jigra, Jorul, Lady Tree, Lu Feld, Nash, Noble Croc, Nyasha, Rabiyan, Uholisia, Umit, Zepo, Époni
+**Còn dùng hình chung** · Buche, Charlotte Akimeg, Charlotte Allmeg, Charlotte Angel, Charlotte Anglais, Charlotte Basans, Charlotte Basskarte, Charlotte Bavarois, Charlotte Brownie, Charlotte Cabaletta, Charlotte Cadenza, Charlotte Counter, Charlotte Custard, Charlotte De-Chat, Charlotte Dolce, Charlotte Dragée, Charlotte Effilée, Charlotte Fuyumeg, Charlotte Hachée, Charlotte Harumeg, Charlotte High-Fat, Charlotte Joconde, Charlotte Joscarpone, Charlotte Laurin, Charlotte Maple, Charlotte Marble, Charlotte Mash, Charlotte Melise, Charlotte Mondée, Charlotte Montb, Charlotte Mozart, Charlotte Newgo, Charlotte Newichi, Charlotte Newji, Charlotte Newsan, Charlotte Newshi, Charlotte Normande, Charlotte Nougat, Charlotte Nutmeg, Charlotte Panna, Charlotte Prim, Charlotte Raisin, Charlotte Wafers, Charlotte Wiro, Charlotte Yuen, Chichilisia, Drug Peclo, Eggplant Soldier, Eiri, Gally, Giberson, Jigra, Jorul, Lady Tree, Lu Feld, Nash, Noble Croc, Nyasha, Rabiyan, Uholisia, Umit, Zepo, Époni
 
 </details>
 

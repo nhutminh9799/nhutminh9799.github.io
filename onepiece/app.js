@@ -417,6 +417,24 @@
   }
 
   function locateResident(key) {
+    const arc = ARCS.find(a => a.id === currentArcId);
+    if (arc?.archipelago) {
+      const entry = arc.archipelago.find(i => i.minister === key) ||
+        arc.archipelagoExtras.find(i => i.id === "germa_kingdom" && key !== "sanji" && i.cast.includes(key));
+      const place = arc.locations.find(b => b.id === entry?.id) ||
+        arc.locations.find(b => b.cast.includes(key) && !arc.buildings.includes(b));
+      if (place) {
+        enterLandmark(place, arc);
+        return;
+      }
+      if (entry) {
+        tottoSearch.value = entry.name;
+        renderTottoLand(arc);
+        renderTottoDetails(entry, arc);
+        tottoDialog.showModal();
+        return;
+      }
+    }
     if (!islandMap.showPirates) btnPirates.click();
     islandMap.focusOnResident(key);
     islandMap.canvas.scrollIntoView({ block: "nearest" });
@@ -542,6 +560,132 @@
   // Keep the atlas uncluttered on first visit without changing other islands' layer settings.
   let skyResidents = false;
   let otherResidents = true;
+  const tottoDialog = document.getElementById("tottoLandDialog");
+  const tottoSearch = document.getElementById("tottoSearch");
+  const tottoGrid = document.getElementById("tottoIslandGrid");
+  const tottoDetails = document.getElementById("tottoIslandDetails");
+  const tottoButton = document.getElementById("btnTottoLand");
+  const searchKey = value => value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d");
+
+  function renderTottoLand(arc) {
+    const [capital, cacao, ...outerIslands] = arc.archipelago;
+    const germa = arc.archipelagoExtras.find(i => i.id === "germa_kingdom");
+    const entries = [capital, cacao, germa, ...outerIslands,
+      ...arc.archipelagoExtras.filter(i => i.id !== "germa_kingdom")];
+    const filter = searchKey(tottoSearch.value.trim());
+    tottoGrid.replaceChildren();
+    tottoGrid.hidden = false;
+    tottoDetails.hidden = true;
+    let visibleCount = 0;
+    for (const entry of entries) {
+      const place = arc.locations.find(b => b.id === entry.id);
+      const minister = charByKey[entry.minister];
+      const label = minister?.originalName || minister?.name || "";
+      const residentNames = (entry.cast || []).map(key => charByKey[key]?.name || "").join(" ");
+      if (!searchKey([entry.name, entry.town, label, residentNames].join(" ")).includes(filter)) continue;
+      visibleCount++;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "totto-tile";
+      const img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      if (place) {
+        const map = INDOORS.getIndoorProfile(place, arc).submapImage;
+        img.src = entry.central ? "assets/previews/whole_cake.webp" : map.replace("assets/submaps/", "assets/previews/");
+      } else {
+        const person = minister || charByKey[entry.cast?.[0]];
+        if (person?.fullBody) {
+          img.src = person.png;
+          img.className = "totto-resident-thumb";
+        } else img.hidden = true;
+      }
+      const info = document.createElement("span");
+      info.className = "totto-tile-info";
+      const title = document.createElement("strong");
+      title.textContent = entry.name;
+      const town = document.createElement("small");
+      town.textContent = entry.town;
+      const resident = document.createElement("small");
+      resident.textContent = entry.ministerLabel || label || ((entry.cast?.length || place?.cast?.length || 0) + " nhân vật");
+      info.append(title, town, resident);
+      if (!place) {
+        const pending = document.createElement("small");
+        pending.className = "totto-pending";
+        pending.textContent = "Chưa có ảnh submap · Xem hồ sơ";
+        info.appendChild(pending);
+      }
+      button.append(img, info);
+      button.addEventListener("click", () => {
+        if (place) {
+          tottoDialog.close();
+          enterLandmark(place, arc);
+        } else renderTottoDetails(entry, arc);
+      });
+      tottoGrid.appendChild(button);
+    }
+    document.getElementById("tottoResultCount").textContent = visibleCount + " địa điểm";
+  }
+
+  function renderTottoDetails(entry, arc) {
+    tottoGrid.hidden = true;
+    tottoDetails.hidden = false;
+    tottoDetails.replaceChildren();
+    const back = document.createElement("button");
+    back.className = "ctrl-btn";
+    back.type = "button";
+    back.textContent = "← Danh sách đảo";
+    back.addEventListener("click", () => renderTottoLand(arc));
+    const title = document.createElement("h3");
+    title.textContent = entry.name;
+    const description = document.createElement("p");
+    description.textContent = entry.desc || entry.town;
+    const status = document.createElement("p");
+    status.className = "totto-pending";
+    status.textContent = "Ảnh submap đang được hoàn thiện.";
+    const residents = document.createElement("div");
+    residents.className = "totto-roster";
+    for (const key of entry.cast || [entry.minister]) {
+      const ch = charByKey[key];
+      if (!ch) continue;
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "totto-res-card";
+      const era = resolveCharStageForArc?.(ch, arc.order);
+      const tier = era?.rankGroup || ch.rankGroup;
+      const tierColor = (TIER_META[tier] || TIER_META.C).color;
+      card.style.setProperty("--rc", tierColor);
+      const rank = document.createElement("span");
+      rank.className = "lm-res-rank rank-" + tier;
+      rank.textContent = era?.rank || ch.rank;
+      const art = document.createElement("img");
+      if (ch.fullBody || ch.portrait) art.src = ch.portrait || era?.png || ch.png;
+      else art.hidden = true;
+      art.alt = "";
+      const name = document.createElement("strong");
+      name.textContent = ch.originalName || ch.name;
+      card.append(rank, art, name);
+      card.addEventListener("click", () => {
+        tottoDialog.close();
+        openCharModal(ch, era?.stageIdx);
+      });
+      residents.appendChild(card);
+    }
+    tottoDetails.append(back, title, description, status, residents);
+  }
+
+  tottoButton.addEventListener("click", () => {
+    const arc = ARCS.find(a => a.id === currentArcId);
+    if (!arc?.archipelago) return;
+    tottoSearch.value = "";
+    renderTottoLand(arc);
+    tottoDialog.showModal();
+  });
+  tottoSearch.addEventListener("input", () => {
+    const arc = ARCS.find(a => a.id === currentArcId);
+    if (arc?.archipelago) renderTottoLand(arc);
+  });
+
   function selectArc(arcId) {
     const arc = ARCS.find((a) => a.id === arcId);
     if (!arc) return;
@@ -550,6 +694,7 @@
     const showResidents = arc.id === "skypiea" ? skyResidents : otherResidents;
     if (islandMap.showPirates !== showResidents) btnPirates.click();
     currentArcId = arc.id;
+    tottoButton.hidden = !arc.archipelago;
     if (activeSagaFilter !== "all" && activeSagaFilter !== arc.sagaId) {
       activeSagaFilter = "all";
       sagaSelect.value = "all";
@@ -604,8 +749,9 @@
 
     bList.innerHTML = "";
     bList.scrollTop = 0;
-    document.getElementById("buildingCount").textContent = String(arc.buildings.length);
-    for (const b of arc.buildings) {
+    const visiblePlaces = arc.archipelago ? arc.locations : arc.buildings;
+    document.getElementById("buildingCount").textContent = String(visiblePlaces.length);
+    for (const b of visiblePlaces) {
       const li = document.createElement("li");
       const btn = document.createElement("button");
       btn.type = "button";
@@ -1338,7 +1484,7 @@
   function enterLandmark(place, arc) {
     openLandmarkModal(place, arc);
     const floor = INDOORS.PIN_INTERIORS[place.id]?.[0];
-    if (floor?.scene && (place.id === "gan_fall_home" || !arc.buildings.some(b => b.id === place.id))) showFloorPlan(floor);
+    if (floor?.scene && (place.id === "gan_fall_home" || (arc.id !== "whole_cake" && !arc.buildings.some(b => b.id === place.id)))) showFloorPlan(floor);
   }
 
   function renderRegionLinks(info, place) {
@@ -1521,8 +1667,13 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "lm-room-focus-btn";
-      btn.innerHTML = `<span class="lm-room-badge">${idx + 1}</span><span>${r}</span>`;
+      const indoor = activeSubmapArc.id === "whole_cake" ? floorAt(building, { idx }) : null;
+      btn.innerHTML = `<span class="lm-room-badge">${idx + 1}</span><span>${r}${indoor ? " ↗" : ""}</span>`;
       btn.addEventListener("click", () => {
+        if (indoor) {
+          showFloorPlan(indoor);
+          return;
+        }
         setSubmapMode("submap");
         if (!submap25D.showRooms) btnSubmapHotspots.click();
         submap25D.focusOnRoom(idx);

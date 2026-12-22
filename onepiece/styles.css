@@ -3664,6 +3664,97 @@ body.has-universe-bar .site-header { top: 0; background: #0b192e; }
 }
 .building-btn > :last-child { margin-left: auto; padding-right: 4px; font-size: 1.25rem; color: #abc3da; }
 .building-btn:hover, .building-btn:focus-visible { border-color: #ffce56; }
+
+.totto-trigger { color: #ffe297; border-color: #c78c38; background: #422b27; }
+.totto-dialog {
+  width: min(1140px, 96vw);
+  max-height: 90vh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #c78c38;
+  border-radius: 18px;
+  background: #101d32;
+  color: #f8fafc;
+}
+.totto-dialog::backdrop { background: rgba(3, 10, 24, .78); }
+.totto-dialog > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #32425a;
+}
+.totto-dialog h2 { margin: 0; font-size: 1.35rem; color: #ffda82; }
+.totto-dialog header p { margin: 4px 0 0; color: #bac8db; font-size: .88rem; }
+.totto-search {
+  display: flex;
+  padding: 12px 20px;
+  gap: 12px;
+  align-items: center;
+  color: #bac8db;
+}
+.totto-search input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #455871;
+  border-radius: 9px;
+  background: #081323;
+  color: #f8fafc;
+  font: inherit;
+}
+.totto-island-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 0 20px 20px;
+}
+.totto-tile {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #3e506c;
+  border-radius: 10px;
+  background: #172a42;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.totto-tile:hover, .totto-tile:focus-visible { border-color: #ffda82; }
+.totto-tile img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.totto-tile .totto-resident-thumb { object-fit: contain; padding: 9px; background: #0e1c30; }
+.totto-tile-info { display: grid; gap: 4px; padding: 10px; }
+.totto-tile-info strong { font-size: .92rem; }
+.totto-tile-info small { font-size: .76rem; color: #bfccdf; }
+.totto-tile-info .totto-pending { color: #f4cb80; }
+.totto-island-details { padding: 8px 20px 20px; }
+.totto-island-details h3 { color: #ffda82; margin-bottom: 4px; }
+.totto-pending { color: #f4cb80; }
+.totto-roster { display: grid; grid-template-columns: repeat(auto-fill, minmax(125px, 1fr)); gap: 10px; }
+.totto-res-card {
+  position: relative;
+  display: grid;
+  gap: 4px;
+  padding: 9px;
+  min-height: 160px;
+  border: 1px solid #425473;
+  border-radius: 10px;
+  background: #0a1528;
+  color: #f8fafc;
+  cursor: pointer;
+}
+.totto-res-card img { width: 100%; height: 150px; object-fit: contain; filter: drop-shadow(0 0 4px var(--rc)); }
+.totto-res-card .lm-res-rank { position: absolute; top: 7px; left: 7px; }
+.totto-dialog [hidden] { display: none !important; }
+
+@media (max-width: 560px) {
+  .totto-island-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 0 10px 12px; }
+  .totto-dialog > header, .totto-search { padding: 10px; }
+  .totto-search { flex-wrap: wrap; }
+  .totto-tile-info { padding: 7px; }
+}
 .b-info small { color: #aec6dc; }
 .timeline-rail-wrap { padding: 0; border: 0; background: none; }
 .rail-head h3 { font-size: 1.16rem; margin-right: auto; }

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Chakra+Petch:wght@600;700&family=Cinzel+Decorative:wght@700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../universe-bar.css?v=20261219g">
-  <link rel="stylesheet" href="styles.css?v=20261221skycast">
+  <link rel="stylesheet" href="styles.css?v=20261222totto35">
 </head>
 <body class="has-universe-bar">
   <a href="#main-content" class="skip-link visually-hidden">Chuyển đến nội dung chính</a>
@@ -139,6 +139,7 @@
               </div>
 
               <button type="button" class="ctrl-btn is-on" id="btnTogglePirates" aria-pressed="true">🏴‍☠️ Cư Dân</button>
+              <button type="button" class="ctrl-btn totto-trigger" id="btnTottoLand" hidden>🗺️ 35 đảo Totto Land</button>
             <button type="button" class="ctrl-btn" id="layerToggle" aria-expanded="false" aria-controls="layerTools">☷ Lớp bản đồ</button>
           </div>
           <div class="map-tools" id="layerTools" hidden>
@@ -543,6 +544,20 @@
     </div>
   </dialog>
 
+  <dialog id="tottoLandDialog" class="totto-dialog" aria-labelledby="tottoLandTitle">
+    <header>
+      <div><h2 id="tottoLandTitle">Quần đảo Totto Land</h2><p>Chọn một đảo hoặc địa điểm để khám phá submap.</p></div>
+      <form method="dialog"><button class="ctrl-btn" aria-label="Đóng">✕</button></form>
+    </header>
+    <div class="totto-search">
+      <label for="tottoSearch" class="visually-hidden">Tìm đảo hoặc nhân vật</label>
+      <input type="search" id="tottoSearch" placeholder="Tìm đảo, thị trấn, bộ trưởng hoặc Germa 66…">
+      <span id="tottoResultCount" aria-live="polite"></span>
+    </div>
+    <div id="tottoIslandGrid" class="totto-island-grid"></div>
+    <section id="tottoIslandDetails" class="totto-island-details" hidden></section>
+  </dialog>
+
   <!-- Native Accessible Interactive INDOOR SUBMAP Modal (<dialog>) -->
   <dialog id="floorDialog" aria-labelledby="floorTitle">
     <header>
@@ -642,15 +657,15 @@
     </div>
   </dialog>
 
-  <script src="data/voyage_arcs.js?v=20261221skycast"></script>
-  <script src="data/characters_db.js?v=20261221skycast"></script>
-  <script src="data/cast_art.js?v=20261221skycast"></script>
-  <script src="data/cast.js?v=20261221skycast"></script>
-  <script src="data/indoor_scenes.js?v=20261222dressrosawano"></script>
+  <script src="data/voyage_arcs.js?v=20261222totto35"></script>
+  <script src="data/characters_db.js?v=20261222totto35"></script>
+  <script src="data/cast_art.js?v=20261222totto35"></script>
+  <script src="data/cast.js?v=20261222totto35"></script>
+  <script src="data/indoor_scenes.js?v=20261222totto35"></script>
   <script src="data/devil_fruits.js?v=20261219d"></script>
   <script src="data/thousand_sunny.js?v=20261219d"></script>
   <script src="skill_vfx.js?v=20261220a"></script>
   <script src="map25d.js?v=20261221skycast"></script>
-  <script src="app.js?v=20261222dressrosawano"></script>
+  <script src="app.js?v=20261222totto35"></script>
 </body>
 </html>
