@@ -1641,6 +1641,12 @@
     openLandmarkModal(blds[(activeSubmapBuildingIdx + 1) % blds.length], activeSubmapArc);
   });
   const btnSubmapViewMode = document.getElementById("btnSubmapViewMode");
+  function currentSubmapInterior() {
+    const place = activeSubmapArc.locations[activeSubmapBuildingIdx];
+    const floor = INDOORS.PIN_INTERIORS[place.id]?.[0];
+    const profile = INDOORS.getIndoorProfile(place, activeSubmapArc);
+    return floor?.scene && floor.image === profile.image && profile.image !== profile.submapImage ? floor : null;
+  }
   btnSubmapViewMode?.addEventListener("click", () => {
     if (!submap25D) return;
     if (activeSubmapArc.locations[activeSubmapBuildingIdx].id === "sunny_coated") {
@@ -1648,12 +1654,17 @@
       switchView("sunny");
       return;
     }
+    const floor = currentSubmapInterior();
+    if (floor) {
+      showFloorPlan(floor);
+      return;
+    }
     setSubmapMode(submap25D.viewMode === "submap" ? "scene" : "submap");
   });
   function setSubmapMode(next) {
     submap25D.setViewMode(next);
     btnSubmapViewMode.textContent = activeSubmapArc.locations[activeSubmapBuildingIdx].id === "sunny_coated"
-      ? "Khám phá tàu Sunny" : next === "submap" ? "Xem phối cảnh" : "Về bản đồ";
+      ? "Khám phá tàu Sunny" : currentSubmapInterior() ? "Vào bên trong" : next === "submap" ? "Xem phối cảnh" : "Về bản đồ";
     btnSubmapViewMode.setAttribute("aria-pressed", String(next === "submap"));
     btnSubmapChars.disabled = btnSubmapHotspots.disabled = next === "scene";
     submapCallout.hidden = true;
