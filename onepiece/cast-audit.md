@@ -2,9 +2,9 @@
 
 Đã kiểm tra 163 địa điểm trên 34 bản đồ thuộc 12 saga. Cả 437 hồ sơ được chọn cho các địa điểm và các vị trí chính trên đảo đều dùng PNG toàn thân.
 
-Trong 1635 hồ sơ có 548 hồ sơ với ảnh toàn thân, 60 hồ sơ có chân dung và 1027 hồ sơ còn dùng hình chung. Nhóm cuối gồm 50 đơn vị Pacifista Mark III cùng mẫu. Một hồ sơ có thể xuất hiện trên nhiều đảo.
+Trong 1635 hồ sơ có 561 hồ sơ với ảnh toàn thân, 59 hồ sơ có chân dung và 1015 hồ sơ còn dùng hình chung. Nhóm cuối gồm 50 đơn vị Pacifista Mark III cùng mẫu. Một hồ sơ có thể xuất hiện trên nhiều đảo.
 
-Có 535 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng chung một ảnh. Số này không tính trang phục bổ sung và các giai đoạn khác. Ảnh mới là tranh minh họa tạo bằng AI, có thể khác nguyên tác. Kiểm tra tự động xác nhận liên kết và định dạng tệp, chưa xác minh ngoại hình từng nhân vật.
+Có 548 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng chung một ảnh. Số này không tính trang phục bổ sung và các giai đoạn khác. Ảnh mới là tranh minh họa tạo bằng AI, có thể khác nguyên tác. Kiểm tra tự động xác nhận liên kết và định dạng tệp, chưa xác minh ngoại hình từng nhân vật.
 
 | Saga | Đảo | Địa điểm | Cư dân | Toàn thân | Chân dung | Hình chung |
 |---|---|---:|---:|---:|---:|---:|
@@ -18,28 +18,28 @@ Có 535 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 | Vương Quốc Alabasta | Đảo Xương Rồng Whisky Peak | 3 | 20 | 16 | 0 | 4 |
 | Vương Quốc Alabasta | Đảo Tiền Sử Little Garden (Dorry & Brogy) | 3 | 24 | 18 | 0 | 6 |
 | Vương Quốc Alabasta | Đảo Mùa Đông Drum (Chopper) | 3 | 24 | 21 | 0 | 3 |
-| Vương Quốc Alabasta | Vương Quốc Sa Mạc Alabasta | 5 | 78 | 35 | 4 | 39 |
+| Vương Quốc Alabasta | Vương Quốc Sa Mạc Alabasta | 5 | 78 | 36 | 4 | 38 |
 | Đảo Trên Trời (Skypiea) | Đảo Jaya & Thị Trấn Mock Town | 4 | 46 | 29 | 0 | 17 |
 | Đảo Trên Trời (Skypiea) | Đảo Trên Trời Skypiea & Shandora | 29 | 63 | 38 | 1 | 24 |
 | Thủy Đô Water 7 & Enies Lobby | Đảo Vòng Nhẫn (Davy Back Fight) | 3 | 28 | 17 | 0 | 11 |
-| Thủy Đô Water 7 & Enies Lobby | Thủy Đô Water 7 (Xưởng Galley-La) | 5 | 58 | 35 | 1 | 22 |
-| Thủy Đô Water 7 & Enies Lobby | Đảo Tư Pháp Enies Lobby (Gear 2 & 3) | 4 | 70 | 33 | 0 | 37 |
-| Tam Giác Ma Florian | Con Tàu Ma Thriller Bark (Brook) | 4 | 45 | 21 | 1 | 23 |
+| Thủy Đô Water 7 & Enies Lobby | Thủy Đô Water 7 (Xưởng Galley-La) | 5 | 58 | 36 | 1 | 21 |
+| Thủy Đô Water 7 & Enies Lobby | Đảo Tư Pháp Enies Lobby (Gear 2 & 3) | 4 | 70 | 34 | 0 | 36 |
+| Tam Giác Ma Florian | Con Tàu Ma Thriller Bark (Brook) | 4 | 45 | 23 | 1 | 21 |
 | Đại Chiến Thượng Đỉnh | Quần Đảo Sabaody (11 Siêu Tân Tinh) | 4 | 60 | 34 | 0 | 26 |
 | Đại Chiến Thượng Đỉnh | Đảo Nữ Nhi Amazon Lily (Boa Hancock) | 3 | 35 | 15 | 1 | 19 |
 | Đại Chiến Thượng Đỉnh | Đại Ngục Dưới Đáy Biển Impel Down | 3 | 44 | 23 | 0 | 21 |
-| Đại Chiến Thượng Đỉnh | Tổng Bộ Hải Quân Marineford (Đại Chiến) | 4 | 136 | 47 | 3 | 86 |
+| Đại Chiến Thượng Đỉnh | Tổng Bộ Hải Quân Marineford (Đại Chiến) | 4 | 136 | 50 | 3 | 83 |
 | Đảo Người Cá (Sau 2 Năm) | Hội Ngộ Sabaody Sau 2 Năm (Timeskip) | 3 | 30 | 16 | 4 | 10 |
-| Đảo Người Cá (Sau 2 Năm) | Vương Quốc Ryugu · Đảo Người Cá | 4 | 85 | 34 | 5 | 46 |
-| Vương Quốc Dressrosa | Đảo Băng Hỏa Punk Hazard | 3 | 55 | 29 | 0 | 26 |
+| Đảo Người Cá (Sau 2 Năm) | Vương Quốc Ryugu · Đảo Người Cá | 4 | 85 | 36 | 5 | 44 |
+| Vương Quốc Dressrosa | Đảo Băng Hỏa Punk Hazard | 3 | 55 | 30 | 0 | 25 |
 | Vương Quốc Dressrosa | Vương Quốc Dressrosa (Gear 4 & Đại Hạm Đội) | 5 | 109 | 46 | 7 | 56 |
 | Đảo Bánh & Hội Nghị Levely | Đảo Voi Khổng Lồ Zou (Road Poneglyph) | 3 | 52 | 30 | 0 | 22 |
 | Đảo Bánh & Hội Nghị Levely | Đảo Bánh Ngọt Totto Land (Big Mom) | 4 | 141 | 61 | 1 | 79 |
 | Đảo Bánh & Hội Nghị Levely | Thánh Địa Mary Geoise (Hội Nghị Levely) | 3 | 67 | 40 | 0 | 27 |
 | Wano Quốc & Onigashima | Wano Quốc & Đảo Quỷ Onigashima (Gear 5 Nika!) | 5 | 318 | 81 | 12 | 225 |
-| Final Saga: Egghead → Elbaf | Đảo Tương Lai Egghead (Dr. Vegapunk & Ngũ Lão Tinh) | 4 | 141 | 48 | 3 | 90 |
+| Final Saga: Egghead → Elbaf | Đảo Tương Lai Egghead (Dr. Vegapunk & Ngũ Lão Tinh) | 4 | 141 | 49 | 2 | 90 |
 | Final Saga: Egghead → Elbaf | Đảo Hải Tặc Hachinosu & Trận Chiến Các Tứ Hoàng | 3 | 26 | 26 | 0 | 0 |
-| Final Saga: Egghead → Elbaf | Vương Quốc Người Khổng Lồ Elbaf (Chap Hiện Tại!) | 7 | 92 | 34 | 17 | 41 |
+| Final Saga: Egghead → Elbaf | Vương Quốc Người Khổng Lồ Elbaf (Chap Hiện Tại!) | 7 | 92 | 35 | 17 | 40 |
 | 🌟 Giả Tưởng Sau Elbaf (Lodestar → Laugh Tale) | 🌟 Đảo Từ Trường Lodestar & Con Tàu Đen Hinokizu (Giả Tưởng) | 5 | 37 | 37 | 0 | 0 |
 | 🌟 Giả Tưởng Sau Elbaf (Lodestar → Laugh Tale) | 👑 Đảo Tận Cùng LAUGH TALE & Bình Minh Thế Giới (Giả Tưởng) | 5 | 40 | 40 | 0 | 0 |
 
@@ -116,11 +116,11 @@ Có 535 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 </details>
 
 <details>
-<summary>Vương Quốc Sa Mạc Alabasta · 43 hồ sơ</summary>
+<summary>Vương Quốc Sa Mạc Alabasta · 42 hồ sơ</summary>
 
 **Đã có chân dung** · Arrow, Barrel, Brahm, Hyota
 
-**Còn dùng hình chung** · Agotogi, Aswa, Bourbon Jr., Cowboy, Erik, Goldfish Princess, Gyaro, Headband Catfish Village Elder, Hikoichi, Ho, Ivan X, Kappa, Kebi, Kentauros, Macro, Maidy, Makko, Mash, Miss Mother's Day, Miss Saturday, Miss Tuesday, Mr. 10, Mr. 12, Mr. 6, Mr. 7, Mr. Love, Mr. Mellow, Natto, Octopako, Okame, Potsun, Puppu, Sea Boar, Shine, Stomp, Tansui, Tomato Gang, Ultraking, Yoshimoto
+**Còn dùng hình chung** · Agotogi, Aswa, Bourbon Jr., Cowboy, Erik, Goldfish Princess, Gyaro, Headband Catfish Village Elder, Hikoichi, Ho, Ivan X, Kappa, Kebi, Kentauros, Macro, Maidy, Makko, Mash, Miss Mother's Day, Miss Saturday, Miss Tuesday, Mr. 10, Mr. 12, Mr. 6, Mr. Love, Mr. Mellow, Natto, Octopako, Okame, Potsun, Puppu, Sea Boar, Shine, Stomp, Tansui, Tomato Gang, Ultraking, Yoshimoto
 
 </details>
 
@@ -148,27 +148,27 @@ Có 535 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 </details>
 
 <details>
-<summary>Thủy Đô Water 7 (Xưởng Galley-La) · 23 hồ sơ</summary>
+<summary>Thủy Đô Water 7 (Xưởng Galley-La) · 22 hồ sơ</summary>
 
 **Đã có chân dung** · Mishoin Cashible
 
-**Còn dùng hình chung** · Bushon, Corgi, Dago, Dirt Boss, Footbianco, Forest Boss, Gomorrah, Happa Yamao, Ishigo Shitemanna, Jerry, Kakukaku, Kiev, Kop, Kyukyu, Mikazuki, Ottoland, Schollzo, Sodom, Stevie, Tamagon, Tyrannosaurus, Zambai
+**Còn dùng hình chung** · Bushon, Corgi, Dago, Dirt Boss, Footbianco, Forest Boss, Gomorrah, Happa Yamao, Ishigo Shitemanna, Jerry, Kakukaku, Kiev, Kop, Kyukyu, Mikazuki, Ottoland, Schollzo, Sodom, Stevie, Tamagon, Tyrannosaurus
 
 </details>
 
 <details>
-<summary>Đảo Tư Pháp Enies Lobby (Gear 2 & 3) · 37 hồ sơ</summary>
+<summary>Đảo Tư Pháp Enies Lobby (Gear 2 & 3) · 36 hồ sơ</summary>
 
-**Còn dùng hình chung** · And, Attach, Bas, Baskerville, Busshiri, Chesskippa, Cosmo, Doberman, Galaxy, Gatherine, Glove, Gram, Hocha, Hoichael, Kanezenny, Kerville, Laskey, Marumieta, Michael, Mizuira, Nigeratta, Oran, Rint, Roche, Roji, Seamars, Sharinguru, Shu, Spacey, Strawberry, Suzume, Terry Gilteo, Tsumonsieur Kamaya, Very Good, Yamakaji, Yamenahare, Zadie
+**Còn dùng hình chung** · And, Attach, Bas, Busshiri, Chesskippa, Cosmo, Doberman, Galaxy, Gatherine, Glove, Gram, Hocha, Hoichael, Kanezenny, Kerville, Laskey, Marumieta, Michael, Mizuira, Nigeratta, Oran, Rint, Roche, Roji, Seamars, Sharinguru, Shu, Spacey, Strawberry, Suzume, Terry Gilteo, Tsumonsieur Kamaya, Very Good, Yamakaji, Yamenahare, Zadie
 
 </details>
 
 <details>
-<summary>Con Tàu Ma Thriller Bark (Brook) · 24 hồ sơ</summary>
+<summary>Con Tàu Ma Thriller Bark (Brook) · 22 hồ sơ</summary>
 
 **Đã có chân dung** · Alice
 
-**Còn dùng hình chung** · Asahija, Bao, Buhichuck, Cerberus, Egana, Goo, Gyoro, Hildon, Hippo Gentleman, Inuppe, Jack-in-the-Box, Jigoro, Margarita, Mizuta Madaisuki, Mizuta Mawaritosuki, MocDonald, Nin, Risky Brothers, Rug Bear, Spoil, Tsukimi, Unigaro, Wall Zombie
+**Còn dùng hình chung** · Asahija, Bao, Buhichuck, Egana, Goo, Gyoro, Hippo Gentleman, Inuppe, Jack-in-the-Box, Jigoro, Margarita, Mizuta Madaisuki, Mizuta Mawaritosuki, MocDonald, Nin, Risky Brothers, Rug Bear, Spoil, Tsukimi, Unigaro, Wall Zombie
 
 </details>
 
@@ -196,11 +196,11 @@ Có 535 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 </details>
 
 <details>
-<summary>Tổng Bộ Hải Quân Marineford (Đại Chiến) · 89 hồ sơ</summary>
+<summary>Tổng Bộ Hải Quân Marineford (Đại Chiến) · 86 hồ sơ</summary>
 
 **Đã có chân dung** · Epoida, Islewan, Karma
 
-**Còn dùng hình chung** · A O, Aggie 68, Agsilly, Ahho Desunen IX, Ahho Zurako, Amadob, Andre, Arthur, Atmos, Baggaley, Banshee, Barry, Bizarre, Blamenco, Blenheim, Blondie, Bluejam, Brew, Brocca, Candre, Cands, Chadros Higelyges, Choi, Colscon, Cornelia, Curiel, Dalmatian, Delacuaji, Didit, Dogya, Doma, Ducky Bree, Elmy, Finamore, Fishbonen, Forliewbs, Fossa, Gab, Ganryu, Gorilla, Great Michael, Hangan, Happygun, Haritsu Kendiyo, Haruta, Hublot, Jalmack, Julius, Kasa, Kechatch, Kibin, Kimel, Kinga, Kingdew, Kotatsu, Kukai, Lacroix, Leonero, Little Oars Jr., Lonz, Masked Deuce, McGuy, Mihar, Namur, Ninth, Nosgarl, Ossamondo, Outlook III, Palms, Pavlik, Porchemy, Rakuyo, Ramba, Reforte, Royder, Rush, Saber, Sancrin, Skull, Speed Jiru, Squard, Vitan, Wallace, Wallem, Zodia, Zucca
+**Còn dùng hình chung** · A O, Aggie 68, Agsilly, Ahho Desunen IX, Ahho Zurako, Amadob, Andre, Arthur, Atmos, Baggaley, Banshee, Barry, Bizarre, Blamenco, Blenheim, Blondie, Bluejam, Brew, Brocca, Candre, Cands, Chadros Higelyges, Choi, Colscon, Cornelia, Curiel, Dalmatian, Delacuaji, Didit, Dogya, Doma, Ducky Bree, Elmy, Finamore, Fishbonen, Forliewbs, Gab, Ganryu, Gorilla, Great Michael, Hangan, Happygun, Haritsu Kendiyo, Haruta, Hublot, Jalmack, Julius, Kasa, Kechatch, Kibin, Kimel, Kinga, Kingdew, Kotatsu, Kukai, Lacroix, Leonero, Little Oars Jr., Lonz, Masked Deuce, McGuy, Mihar, Ninth, Nosgarl, Ossamondo, Outlook III, Palms, Pavlik, Porchemy, Ramba, Reforte, Royder, Rush, Saber, Sancrin, Skull, Speed Jiru, Squard, Vitan, Wallace, Wallem, Zodia, Zucca
 
 </details>
 
@@ -214,18 +214,18 @@ Có 535 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 </details>
 
 <details>
-<summary>Vương Quốc Ryugu · Đảo Người Cá · 51 hồ sơ</summary>
+<summary>Vương Quốc Ryugu · Đảo Người Cá · 49 hồ sơ</summary>
 
 **Đã có chân dung** · Hiramera, Ishilly, Mero, Napoleon, Seira
 
-**Còn dùng hình chung** · Adele, Ankoro, Blakey, Bobbin, Bomba, Daidalos, Daruma, Den, Donquixote Mjosgard, Donquixote Shivercalero, Fillonce, Gyro, Hoe, Ichika, Jean Noueilles, Junan, Kadar, Kairen, Kasagoba, Lulis, Maria Napole, Miles, Minister of the Left, Minister of the Right, Muti, Nanday, Nika, Nitro, Papaneel, Pike, Poseidon, Sanka, Sarfunkel, Scales, Sora, Splash, Splatter, Togare, Tonjil, Tonsfer, Underbite, Vander Decken, Yonka, Yonka Two, Zeo, Zururin
+**Còn dùng hình chung** · Adele, Ankoro, Blakey, Bobbin, Bomba, Daidalos, Den, Donquixote Mjosgard, Donquixote Shivercalero, Fillonce, Gyro, Hoe, Ichika, Jean Noueilles, Junan, Kadar, Kairen, Kasagoba, Lulis, Maria Napole, Miles, Minister of the Left, Minister of the Right, Muti, Nanday, Nika, Nitro, Papaneel, Pike, Poseidon, Sanka, Sarfunkel, Scales, Sora, Splash, Splatter, Togare, Tonjil, Tonsfer, Underbite, Vander Decken, Yonka, Yonka Two, Zururin
 
 </details>
 
 <details>
-<summary>Đảo Băng Hỏa Punk Hazard · 26 hồ sơ</summary>
+<summary>Đảo Băng Hỏa Punk Hazard · 25 hồ sơ</summary>
 
-**Còn dùng hình chung** · Ally, Baburu, Bakezo, Bimine, Biyo, Camel, Chappe, Doran, Dragon Number Thirteen, Dragon Number Twenty-One, Fen Bock, Gal, Ginko, Hyoutauros, Jero, Kirintauros, Konbu, Minochihuahua, Rock, Run, Scotch, Sind, Smooge, Uzu, Yarisugi, Yeti Cool Brothers
+**Còn dùng hình chung** · Ally, Baburu, Bakezo, Bimine, Biyo, Camel, Chappe, Doran, Dragon Number Twenty-One, Fen Bock, Gal, Ginko, Hyoutauros, Jero, Kirintauros, Konbu, Minochihuahua, Rock, Run, Scotch, Sind, Smooge, Uzu, Yarisugi, Yeti Cool Brothers
 
 </details>
 
@@ -271,20 +271,20 @@ Có 535 tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng c
 </details>
 
 <details>
-<summary>Đảo Tương Lai Egghead (Dr. Vegapunk & Ngũ Lão Tinh) · 93 hồ sơ</summary>
+<summary>Đảo Tương Lai Egghead (Dr. Vegapunk & Ngũ Lão Tinh) · 92 hồ sơ</summary>
 
-**Đã có chân dung** · Bjorn, Colon, John
+**Đã có chân dung** · Bjorn, John
 
 **Còn dùng hình chung** · Achao, Alpha, Barbel, Bekori, Bluegrass, Bulldog, Clapp, Conney, Emma, Fugar, Ganzui, Gerotini, Gill Bastar, Guillotine, Hippie, Hiro Gomon, Hound, Iyan'eno Chinode, Jericho, Jiron, Joshu, Killkhan, Linaria, Mato, Mecha-Shark, Nefertari D. Lili, Oli, Pluming, Pomsky, Pururu, Ratel, Recycle-Wan, Red King, S-Flamingo, S-Wani, Scimitarta, Sig, Thormann, Tosa, Urban, Pacifista Mark III (50 đơn vị)
 
 </details>
 
 <details>
-<summary>Vương Quốc Người Khổng Lồ Elbaf (Chap Hiện Tại!) · 58 hồ sơ</summary>
+<summary>Vương Quốc Người Khổng Lồ Elbaf (Chap Hiện Tại!) · 57 hồ sơ</summary>
 
 **Đã có chân dung** · Bent, Candelle, Doringo, Estrid, Ida, Johanna, Karin, Mag, Manmayer Gurou, Ochoku, Olav, Polo Gram, Ragnir, Reuven, Ronja, Skaldi, Yamon
 
-**Còn dùng hình chung** · Aegir, Alvar, Ange, Asla, Axel, Biblo, Blade, Clara, D. D. Tee, Davy D. Eris, Douzan, Elbow, Emil, Gantonio, Glutbunny, Gustav, Hilmungardr, Hogan, Indigo, Iscat, Kiba, Kyo, Magnolia, Marlon, Mosa, Moulon, Muginn, Needle God, Piper, Ratatoskr, Rhodes, Satchels Maffey, Seagull Guns Nozdon, Sukune, Sunbell, Taro, Tritoma, Warrior God, Wolf, Ylva, Zaza
+**Còn dùng hình chung** · Aegir, Alvar, Ange, Asla, Axel, Blade, Clara, D. D. Tee, Davy D. Eris, Douzan, Elbow, Emil, Gantonio, Glutbunny, Gustav, Hilmungardr, Hogan, Indigo, Iscat, Kiba, Kyo, Magnolia, Marlon, Mosa, Moulon, Muginn, Needle God, Piper, Ratatoskr, Rhodes, Satchels Maffey, Seagull Guns Nozdon, Sukune, Sunbell, Taro, Tritoma, Warrior God, Wolf, Ylva, Zaza
 
 </details>
 

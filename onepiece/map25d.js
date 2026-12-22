@@ -1961,8 +1961,7 @@
       }
 
       // A perspective illustration has no map coordinates.
-      if (this.viewMode === "scene") return;
-      if (this.showRooms && !this.showActors) {
+      if (this.viewMode === "submap" && this.showRooms && !this.showActors) {
         for (const room of this.rooms) this.drawZonePin(room);
       }
 

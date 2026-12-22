@@ -1320,7 +1320,19 @@
   function floorAt(place, point) {
     if (point.destination) return INDOORS.PIN_INTERIORS[point.destination]?.[0];
     if (place.links) return null;
-    return INDOORS.PIN_INTERIORS[place.id]?.[point.idx];
+    const floor = INDOORS.PIN_INTERIORS[place.id]?.[point.idx];
+    if (floor) return floor;
+    const profile = INDOORS.getIndoorProfile(place, activeSubmapArc);
+    if (Number.isInteger(point.idx) && profile.indoorEntrance === point.idx && profile.image && profile.image !== profile.submapImage) {
+      return {
+        name: profile.indoorTitle || place.name,
+        scene: true,
+        dense: true,
+        image: profile.image,
+        rooms: [],
+      };
+    }
+    return null;
   }
 
   function enterLandmark(place, arc) {
@@ -1364,7 +1376,8 @@
     const columns = Math.min(5, count);
     const rows = Math.ceil(count / columns);
     const x = 50 + (index % columns - (columns - 1) / 2) * 13;
-    const y = 67 + (Math.floor(index / columns) - (rows - 1) / 2) * 20;
+    const rowSpacing = Math.min(20, 42 / Math.max(1, rows - 1));
+    const y = 67 + (Math.floor(index / columns) - (rows - 1) / 2) * rowSpacing;
     return [x, y];
   }
 
@@ -1375,7 +1388,7 @@
     dialog.classList.toggle("tower-section", !!floor.section);
     dialog.classList.toggle("interior-scene", !!floor.scene);
     dialog.classList.toggle("dense-interior", !!floor.dense);
-    const crowded = Object.keys(floor.residents || {}).length >= 7;
+    const crowded = (floor.residents ? Object.keys(floor.residents).length : submap25D.actors.length) >= 7;
     dialog.classList.toggle("crowded-interior", crowded);
     const zoomControls = document.getElementById("floorZoomControls");
     const viewport = document.getElementById("floorViewport");
