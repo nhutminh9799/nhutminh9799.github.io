@@ -1395,7 +1395,7 @@ const TOTTO_ISLANDS = [
   };
   // Only reviewed illustrations are opened as maps. The catalogue also
   // contains the named islands whose landscape is still being illustrated.
-  const reviewedMaps = new Set(["germa_kingdom","totto_candy","totto_fruits","totto_wheat","totto_munchie","totto_bakery","totto_nuts","totto_noko","totto_biscuits","totto_liqueur","totto_milenge","totto_package","totto_black","totto_seducing_woods","totto_loving","totto_cheese","totto_pantry","totto_kibo","totto_juice","totto_ice_cream","totto_potato","totto_topping","totto_margarine","totto_kimi","totto_flavor","totto_jam","totto_unique","totto_jelly","totto_tanega","totto_sanshoku","totto_fluffy","totto_rokumitsu","totto_futoru","totto_cutlery"]);
+  const reviewedMaps = new Set(["germa_kingdom","totto_candy","totto_fruits","totto_wheat","totto_munchie","totto_bakery","totto_nuts","totto_noko","totto_biscuits","totto_liqueur","totto_milenge","totto_package","totto_black","totto_seducing_woods","totto_loving","totto_cheese","totto_pantry","totto_kibo","totto_juice","totto_ice_cream","totto_piepie","totto_potato","totto_topping","totto_margarine","totto_kimi","totto_flavor","totto_jam","totto_unique","totto_jelly","totto_tanega","totto_sanshoku","totto_fluffy","totto_rokumitsu","totto_futoru","totto_cutlery"]);
   arc.summary = arc.summary.replace("34 hòn đảo bánh kẹo", "35 hòn đảo (Đảo Bánh chính và 34 đảo xung quanh)");
   const cacao = arc.buildings.find(b => b.id === "cacao_town");
   cacao.name = "Đảo Cacao · Chocolat Town (Thị trấn Sô-cô-la)";
@@ -1480,4 +1480,40 @@ const TOTTO_ISLANDS = [
     arc.buildings.push(Object.assign(b, mainPins[b.id]));
     return false;
   });
+}
+
+// Wano's regional maps retain the main atlas and open at each regional pin.
+{
+  const arc = window.ONEPIECE_ARCS.find(a => a.id === "wano");
+  const maps = {
+    flower_castle: ["submap_flower_castle_orange", [[53, 34, "Lâu đài Shogun"], [32, 58, "Phố Ratetsu"], [77, 75, "Thị trấn Ebisu"]]],
+    okobore_village: ["submap_okobore_village_orange", [[49, 51, "Làng Okobore"], [27, 26, "Làng Amigasa"], [73, 28, "Đường lên núi"]]],
+    udon_mine: ["submap_udon_mine_orange", [[53, 52, "Võ đài Udon"], [25, 67, "Cổng nhà tù"], [75, 23, "Mỏ khai thác"]]],
+    onigashima_skull: ["submap_onigashima_skull_orange", [[51, 42, "Vòm đầu lâu và Live Floor"], [72, 57, "Các dãy nhà Onigashima"], [46, 78, "Bến tàu"]]],
+    mt_fuji_wano: ["submap_mt_fuji_wano_orange", [[80, 62, "Lối xuống Wano cổ"], [51, 41, "Cổng torii"], [27, 66, "Đường núi"]]],
+  };
+  for (const place of arc.buildings) {
+    const spec = maps[place.id];
+    if (!spec) continue;
+    place.map = "assets/submaps/" + spec[0] + ".webp";
+    place.mapZones = spec[1];
+  }
+  for (const [id, name, village, map, gx, gy, cast, zones, desc] of [
+    ["wano_ringo", "Vùng Ringo", "Ringo · Vùng tuyết", "submap_wano_ringo_orange", 8.8, 4.1,
+      ["shimotsuki_ushimaru_c953_1362", "kawamatsu_c920_752", "onimaru_c936_1091", "shimotsuki_ryuma_c1023_1361"],
+      [[39, 53, "Võ đường Ringo"], [75, 28, "Nghĩa trang Ringo"], [57, 65, "Làng tuyết"]],
+      "Vùng tuyết phía bắc Wano, với nghĩa trang Ringo và những ngôi làng của các kiếm sĩ."],
+    ["wano_hakumai", "Vùng Hakumai · Cảng Habu", "Hakumai", "submap_wano_hakumai_orange", 9.1, 6.1,
+      ["kawamatsu_c920_752", "izou_c553_671", "raizo_c817_1224", "kinemon"],
+      [[48, 34, "Xưởng gỗ Oyakodon"], [73, 72, "Cảng Habu"], [28, 56, "Phố cảng"]],
+      "Vùng Hakumai có rừng và các cảng biển, trong đó có cảng Habu và cảng Mogura."],
+    ["wano_kibi", "Vùng Kibi", "Kibi · Nông thôn", "submap_wano_kibi_orange", 4.3, 8.0,
+      ["denjiro_c919_364", "kinemon", "okiku", "momonosuke"],
+      [[48, 57, "Nhà nông Kibi"], [26, 72, "Ruộng bậc thang"], [71, 36, "Đường qua sông"]],
+      "Vùng Kibi với những thửa ruộng và làng nông nghiệp nối nhau bằng đường làng."],
+  ]) {
+    arc.buildings.push({ id, name, village, type: "village_cluster", gx, gy,
+      w: 1.8, d: 1.4, h: 1.5, color: "#d6c3a0", roofColor: "#475569",
+      map: "assets/submaps/" + map + ".webp", cast, mapZones: zones, desc });
+  }
 }

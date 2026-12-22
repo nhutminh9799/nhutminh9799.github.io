@@ -1667,7 +1667,7 @@
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "lm-room-focus-btn";
-      const indoor = activeSubmapArc.id === "whole_cake" ? floorAt(building, { idx }) : null;
+      const indoor = ["whole_cake", "wano"].includes(activeSubmapArc.id) ? floorAt(building, { idx }) : null;
       btn.innerHTML = `<span class="lm-room-badge">${idx + 1}</span><span>${r}${indoor ? " ↗" : ""}</span>`;
       btn.addEventListener("click", () => {
         if (indoor) {

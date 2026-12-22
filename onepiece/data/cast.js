@@ -485,6 +485,15 @@
       building.cast = arc.archipelago && building.map
         ? sceneCast.filter(key => byId.get(key)?.fullBody)
         : sceneCast;
+      if (arc.id === "wano" && building.map?.endsWith("_orange.webp") && building.mapZones) {
+        const offsets = [[0, 9], [-5, 12], [5, 13], [-9, 7], [9, 8], [0, 17]];
+        building.mapPositions = building.cast.map((_, i) => {
+          const zone = i % building.mapZones.length;
+          const [x, y] = building.mapZones[zone];
+          const [dx, dy] = offsets[Math.floor(i / building.mapZones.length) % offsets.length];
+          return [Math.max(5, Math.min(95, x + dx)), Math.max(8, Math.min(93, y + dy)), zone];
+        });
+      }
       for (const key of [...building.cast, ...(building.laterCast || [])]) {
         const c = byId.get(key);
         if (c && !c.arcs.includes(arc.id)) c.arcs.push(arc.id);

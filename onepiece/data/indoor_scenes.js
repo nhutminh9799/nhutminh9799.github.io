@@ -1877,6 +1877,30 @@ window.ONEPIECE_INDOORS = (function () {
     },
   };
 
+  // Entrances on the regional maps use the first pin.
+  Object.assign(PIN_INTERIORS, {
+    wano_ringo: { 0: {
+      name: "Ringo · Võ đường", image: "assets/indoors/wano_ringo_dojo_orange.webp", scene: true, dense: true,
+      rooms: [[49, 57, "Sàn tập"], [24, 44, "Hiên nhìn ra tuyết"], [77, 31, "Gian cất đồ"]],
+      residents: { shimotsuki_ushimaru_c953_1362: [51, 57], kawamatsu_c920_752: [40, 68], onimaru_c936_1091: [65, 68] },
+    } },
+    wano_hakumai: { 0: {
+      name: "Hakumai · Xưởng gỗ Oyakodon", image: "assets/indoors/wano_hakumai_mill_orange.webp", scene: true, dense: true,
+      rooms: [[51, 56, "Bàn gia công"], [24, 65, "Kho gỗ"], [77, 37, "Cửa bốc hàng"]],
+      residents: { kawamatsu_c920_752: [43, 63], izou_c553_671: [57, 66], raizo_c817_1224: [69, 54] },
+    } },
+    wano_kibi: { 0: {
+      name: "Kibi · Nhà nông", image: "assets/indoors/wano_kibi_house_orange.webp", scene: true, dense: true,
+      rooms: [[52, 61, "Bếp và bàn ăn"], [23, 55, "Gian chứa gạo"], [75, 36, "Gian ngủ"]],
+      residents: { denjiro_c919_364: [43, 65], kinemon: [58, 70], okiku: [70, 64], momonosuke: [49, 79] },
+    } },
+    totto_piepie: { 0: {
+      name: "Sakkuri Town · Tiệm bánh pie", image: "assets/indoors/totto_piepie_bakery_orange.webp", scene: true, dense: true,
+      rooms: [[48, 59, "Bàn làm bánh"], [24, 38, "Lò nướng"], [78, 45, "Kệ bánh"]],
+      residents: { charlotte_compo_c864_217: [48, 64], charlotte_laurin_c864_242: [37, 73], charlotte_mobile_c862_251: [66, 69] },
+    } },
+  });
+
   // The positions of neighboring places are shared across a regional map.
   // Each point is [location ID, short label, x%, y%]. Local features only zoom.
   const SKY_REGIONS = {
