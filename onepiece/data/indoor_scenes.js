@@ -830,8 +830,8 @@ window.ONEPIECE_INDOORS = (function () {
     rightbelly_fort: [[63,48,"Pháo đài Phải"],[48,39,"Tường ngoài"],[55,71,"Thác nước"]],
     whole_cake_chateau: [[50,60,"Whole Cake Chateau"],[50,79,"Quảng trường trước lâu đài"],[76,75,"Khu nhà bánh kẹo"],[17,51,"Lối vào rừng kẹo"]],
     sweet_houses: [[49,37,"Phố bánh Sweet City"],[49,66,"Quảng trường và cầu bánh"],[72,68,"Bến tàu"]],
-    mirror_world: [[64,53,"Cổng gương lớn"],[17,43,"Gương trong rừng"],[48,80,"Lối vào Thế Giới Gương"]],
-    cacao_town: [[48,55,"Phố sô-cô-la Cacao"],[38,54,"Khu cửa hàng"],[62,78,"Bến tàu"]],
+    mirror_world: [[47,42,"Cổng vào Thế Giới Gương"],[70,74,"Nhà trong rừng"],[57,61,"Lối mòn Rừng Quyến Rũ"]],
+    cacao_town: [[70,66,"Quán cà phê Caramel"],[70,38,"Nhà máy chocolate"],[77,80,"Bến tàu Cacao"]],
     pangaea_castle: [[52,41,"Lâu đài Pangaea"],[56,56,"Vườn hoàng gia"],[24,73,"Quảng trường giao lưu"]],
     room_of_flowers: [[55,59,"Vườn hoa cấm của Imu"]],
     social_plaza: [[47,61,"Quảng trường 50 quốc vương"],[26,47,"Vườn thượng uyển"],[67,46,"Đường lên Pangaea"]],
@@ -869,6 +869,8 @@ window.ONEPIECE_INDOORS = (function () {
   // Percent coordinates on the illustrated paths and courtyards, separate from
   // the building pins so characters do not have to stand on the roofs.
   const ATLAS_CHARACTER_POSITIONS = {
+    mirror_world: [[47,45,0],[50,51,0],[44,54,0],[58,61,2],[62,68,2],[64,74,1],[69,77,1],[64,82,2],[50,89,2]],
+    cacao_town: [[70,69,0],[66,72,0],[62,66,0],[59,63,0],[69,41,1],[75,50,1],[64,42,1],[72,75,2],[77,81,2],[33,57,0],[29,66,0],[38,70,0],[24,64,0]],
     whole_cake_chateau: [[50,65,0],[51,72,0],[47,79,1],[54,82,1],[50,86,1],[46,69,0],[55,69,0],[35,82,1],[41,86,1],[61,85,2],[66,89,2],[64,76,2],[72,85,2],[78,87,2],[87,83,2],[90,74,2],[82,71,2],[76,65,2],[22,53,3]],
     sweet_houses: [[49,40,0],[50,48,0],[44,50,0],[42,44,0],[47,66,1],[44,73,1],[42,66,1],[56,62,1],[60,64,1],[67,64,2],[71,61,2],[74,58,2]],
     western_village_b: [[52,54,0],[45,56,0],[62,54,0],[56,61,0],[68,41,1],[65,48,1],[75,43,1],[41,83,2],[49,75,2],[29,55,2],[24,48,2]],
@@ -1017,8 +1019,8 @@ window.ONEPIECE_INDOORS = (function () {
     rightbelly_fort: "assets/submaps/submap_rightbelly_fort_atlas.webp",
     whole_cake_chateau: "assets/submaps/submap_whole_cake_chateau_style.webp",
     sweet_houses: "assets/submaps/submap_sweet_houses_style.webp",
-    mirror_world: "assets/submaps/submap_mirror_world_atlas.webp",
-    cacao_town: "assets/submaps/submap_cacao_town_atlas.webp",
+    mirror_world: "assets/submaps/submap_mirror_world_style.webp",
+    cacao_town: "assets/submaps/submap_cacao_town_style.webp",
     pangaea_castle: "assets/submaps/submap_pangaea_castle_atlas.webp",
     room_of_flowers: "assets/submaps/submap_room_of_flowers_atlas.webp",
     social_plaza: "assets/submaps/submap_social_plaza_atlas.webp",
@@ -1091,6 +1093,7 @@ window.ONEPIECE_INDOORS = (function () {
     banquet_hall: "assets/indoors/bulk_banquet_hall.webp",
     smile_factory: "assets/indoors/bulk_smile_factory.webp",
     whole_cake_chateau: "assets/indoors/bulk_whole_cake_chateau.webp",
+    mirror_world: "assets/indoors/mirror_world_atlas.webp",
     punk_records: "assets/indoors/bulk_punk_records.webp",
     aurust_castle: "assets/indoors/bulk_aurust_castle.webp",
     tonjit_tent: "assets/indoors/bulk_tonjit_tent.webp",
@@ -1103,6 +1106,26 @@ window.ONEPIECE_INDOORS = (function () {
 
   // The key is the zero-based pin on the parent location map.
   const PIN_INTERIORS = {
+    mirror_world: {
+      0: {
+        name: "Thế Giới Gương · Trận chiến Luffy và Katakuri",
+        image: "assets/indoors/mirror_world_atlas.webp",
+        scene: true,
+        dense: true,
+        rooms: [[54,69,"Sàn trận chiến"],[44,43,"Cầu thang gương"],[88,52,"Lối dẫn đến các đảo Totto Land"]],
+        residents: {
+          luffy: [48,76],
+          katakuri: [69,70],
+          brulee: [19,58],
+          randolph_c827_1233: [26,48],
+          diesel_c827_368: [22,80],
+          nami: [35,81],
+          chopper: [36,64],
+          carrot: [44,59],
+          charlotte_flampe_c891_230: [79,59],
+        },
+      },
+    },
     windmill_foosha: {
       0: {
         name: "Cối xay gió Foosha · Bên trong tháp",
