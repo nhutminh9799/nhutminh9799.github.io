@@ -85,7 +85,7 @@ for (const saga of ONEPIECE_SAGAS) {
     for (const building of arc.locations) {
       assert.ok(!scenes.has(building.id), building.id);
       scenes.add(building.id);
-      assert.ok(building.cast?.length, building.id);
+      assert.ok(building.cast?.length || (arc.id === "fishman_island" && building.laterCast?.length), building.id);
       assert.equal(new Set(building.cast).size, building.cast.length, building.id);
       building.cast.forEach(key => checkPerson(key, true));
       const profile = ONEPIECE_INDOORS.getIndoorProfile(building, arc);

@@ -427,7 +427,7 @@
     const arc = ARCS.find(a => a.id === currentArcId);
     if (arc?.id === "fishman_island") {
       const locations = arc.locations;
-      const priority = ["mermaid_cove", "coral_village", "fishman_candy_factory", "sea_forest", "fishman_district", "noah_ark", "ryugu_palace", "gyoncorde_plaza"];
+      const priority = ["gyoverly_hills", "johns_candies", "mermaid_cove", "coral_village", "fishman_candy_factory", "sea_forest", "fishman_district", "noah_ark", "ryugu_palace", "gyoncorde_plaza"];
       const place = priority.map(id => locations.find(location => location.id === id))
         .find(location => location?.cast.includes(key));
       const historical = locations.find(location => location.laterCast?.includes(key));
@@ -1734,7 +1734,8 @@
     }
   }
 
-  function openLandmarkModal(building, arc, eraName = "early") {
+  function openLandmarkModal(building, arc, eraName) {
+    eraName ??= !building.cast?.length && building.laterCast?.length ? "later" : "early";
     if (!landmarkModal || !building || !INDOORS) return;
     const info = INDOORS.getIndoorProfile(building, arc);
     if (!info) return;

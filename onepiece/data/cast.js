@@ -193,7 +193,7 @@
   // These characters appear elsewhere or in recollections during chapters
   // 603–653. Keep their profiles searchable for the arc.
   for (const key of ["big_mom", "pudding", "smoker", "tashigi", "coribou_c600_324",
-    "demalo_black_c598_361", "kuma", "whitebeard", "rayleigh", "strawberry_c420_1417"]) {
+    "demalo_black_c598_361", "kuma", "whitebeard", "rayleigh", "strawberry_c420_1417", "octopako_c203_1078"]) {
     const c = byId.get(key);
     if (c && !c.arcs.includes("fishman_island")) c.arcs.push("fishman_island");
   }
@@ -204,6 +204,7 @@
     partys_bar: ["makino_c1_881", "makino_s_child_c614_882", "woop_slap_c1_1579"],
     ryugu_palace: ["otohime_c621_1095", "neptune_c611_1046", "fukaboshi_c609_461", "ryuboshi_c609_1285", "manboshi_c609_884", "shirahoshi", "minister_of_the_left_c612_938", "minister_of_the_right_c612_939", "donquixote_mjosgard_c625_390"],
     coral_village: ["otohime_c621_1095", "papaneel_c621_1107", "zururin_c621_1623", "togare_c628_1469"],
+    johns_candies: ["otohime_c621_1095", "papaneel_c621_1107"],
     gyoncorde_plaza: ["otohime_c621_1095", "neptune_c611_1046", "shirahoshi", "fukaboshi_c609_461", "ryuboshi_c609_1285", "manboshi_c609_884", "papaneel_c621_1107", "togare_c628_1469", "donquixote_mjosgard_c625_390"],
     fishman_district: ["fisher_tiger_c521_444", "jinbe", "arlong", "hatchan_c69_577", "kuroobi_c69_827", "chew_c69_288", "aladine_c620_19", "kadar_c622_722", "koala_c622_786", "macro_c197_871", "tansui_c197_1448", "gyaro_c197_544", "hody", "ikaros_much_c611_646", "daidalos_c630_344"],
   };

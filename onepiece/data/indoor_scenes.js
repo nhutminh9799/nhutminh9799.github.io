@@ -363,7 +363,7 @@ window.ONEPIECE_INDOORS = (function () {
 
     // --- FISH-MAN ISLAND ---
     ryugu_palace: {
-      image: "assets/indoors/ryugu_throne.webp",
+      image: "assets/indoors/fishman_ryugu_hall_v2.webp",
       indoorTitle: "Bên Trong Long Cung Ryugu & Tháp Vỏ Cứng Công Chúa Shirahoshi",
       atmosphere: "Lung linh huyền ảo · Ánh sáng dưới đáy biển 10.000m & san hô phát sáng",
       summary: "Cung điện dưới đáy đại dương bọc trong bong bóng khí khổng lồ của Vua Neptune. Nội thất được xây hoàn toàn từ san hô hồng ngọc, ngọc trai khổng lồ và các dòng nước lưu thông nối liền từng căn phòng lộng lẫy.",
@@ -2023,34 +2023,40 @@ window.ONEPIECE_INDOORS = (function () {
   // another district. Coordinates are percentages of the illustrated map.
   const FISHMAN_MAPS = {
     ryugu_palace: {
-      points: [[49,35,"Đại sảnh Long Cung"], [61,22,"Tháp Vỏ Cứng"], [37,35,"Kho báu hoàng gia"], [48,76,"Quảng trường Gyoncorde","gyoncorde_plaza"]],
+      points: [[52,35,"Đại sảnh Long Cung"], [68,24,"Tháp Vỏ Cứng"], [39,40,"Kho báu hoàng gia"], [50,81,"Quảng trường Gyoncorde","gyoncorde_plaza"]],
       image: "assets/submaps/submap_ryugu_palace_atlas.webp",
     },
     noah_ark: {
-      points: [[65,33,"Khoang tàu Noah"], [82,23,"Boong tàu"], [42,63,"Xích neo khổng lồ"], [16,80,"Khu Phố Người Cá","fishman_district"]],
+      points: [[57,48,"Khoang tàu Noah"], [78,64,"Boong tàu"], [63,83,"Xích neo khổng lồ"], [18,84,"Khu Phố Người Cá","fishman_district"]],
       image: "assets/submaps/submap_noah_ark_atlas.webp",
     },
     coral_village: {
-      points: [[34,53,"Mermaid Café"], [37,77,"Vịnh Nhân Ngư","mermaid_cove"], [78,57,"Quảng trường Gyoncorde","gyoncorde_plaza"], [45,22,"Thị trấn Kẹo","fishman_candy_factory"]],
+      points: [[25,43,"Mermaid Café"], [50,72,"Vịnh Nhân Ngư","mermaid_cove"], [83,48,"Quảng trường Gyoncorde","gyoncorde_plaza"], [61,30,"Thị trấn Kẹo","fishman_candy_factory"], [41,20,"Gyoverly Hills","gyoverly_hills"], [72,57,"John’s Candies Shop","johns_candies"]],
       image: "assets/submaps/submap_coral_village_atlas.webp",
     },
     sea_forest: {
-      points: [[75,27,"Poneglyph và mộ Otohime"], [59,57,"Mộ Hoàng hậu Otohime"], [31,65,"Nghĩa địa tàu đắm"]],
+      points: [[84,15,"Poneglyph và mộ Otohime"], [67,44,"Mộ Hoàng hậu Otohime"], [22,72,"Nghĩa địa tàu đắm"]],
       image: "assets/submaps/submap_sea_forest_atlas.webp",
     },
     gyoncorde_plaza: {
-      points: [[50,57,"Sân chiến đấu Gyoncorde"], [25,33,"Khán đài"], [77,65,"Cổng quảng trường"]],
-      actorPoints: [[43,55],[36,48],[30,55],[40,63],[35,60],[30,45],[42,44],[37,41],[44,63],[45,49],
-        [58,53],[63,43],[65,56],[70,49],[58,62],[68,59],[60,40],[34,79],[49,87],[63,78],[40,78],[70,80],[56,86],[50,84]],
+      points: [[50,46,"Sân chiến đấu Gyoncorde"], [37,30,"Khán đài"], [50,76,"Cổng quảng trường"]],
+      actorPoints: [[43,48],[36,45],[30,50],[40,58],[35,54],[30,43],[42,39],[37,38],[44,60],[45,47],
+        [58,48],[63,40],[65,53],[70,47],[58,58],[68,55],[60,38],[30,69],[49,86],[75,69],[38,72],[65,72],[55,89],[45,89]],
     },
     fishman_district: {
-      points: [[34,53,"Võ đường Karate Người Cá"], [54,68,"Khu dân cư"], [78,29,"Tàu Noah","noah_ark"]],
+      points: [[25,41,"Võ đường Karate Người Cá"], [59,51,"Khu dân cư"], [80,15,"Tàu Noah","noah_ark"]],
     },
     mermaid_cove: {
-      points: [[64,72,"Bãi cát và vịnh"], [28,38,"Nhà của các nàng tiên cá"], [74,48,"Đồi San Hô","coral_village"]],
+      points: [[75,75,"Bãi cát và vịnh"], [24,26,"Nhà của các nàng tiên cá"], [82,23,"Đồi San Hô","coral_village"]],
     },
     fishman_candy_factory: {
-      points: [[80,42,"Nhà máy sản xuất kẹo"], [35,58,"Phố cửa hàng"], [75,77,"Bến giao hàng"]],
+      points: [[67,36,"Nhà máy sản xuất kẹo"], [29,48,"Phố cửa hàng"], [76,69,"Bến giao hàng"]],
+    },
+    gyoverly_hills: {
+      points: [[36,27,"Dinh thự Pappag · cửa hàng Criminal"], [64,57,"Phố thương mại"], [11,56,"Trạm taxi bong bóng"], [68,85,"Đồi San Hô","coral_village"]],
+    },
+    johns_candies: {
+      points: [[50,54,"Cửa hàng kẹo"], [50,71,"Quảng trường · hồi tưởng Otohime"], [18,57,"Đồi San Hô","coral_village"]],
     },
   };
 
@@ -2059,18 +2065,18 @@ window.ONEPIECE_INDOORS = (function () {
     scene: true, dense: true, outdoor, rooms, residents,
   });
   const forestMemorial = fishmanScene("Rừng Biển · Poneglyph và mộ Otohime", "fishman_forest_memorial",
-    [[30,48,"Poneglyph lời xin lỗi"], [71,42,"Mộ Otohime"], [50,70,"Lối đi giữa san hô"]],
+    [[26,32,"Poneglyph lời xin lỗi"], [84,24,"Mộ Otohime"], [50,63,"Lối đi giữa san hô"]],
     { robin:[34,66], jinbe:[45,71], shirahoshi:[69,69], luffy:[57,79], nami:[28,83], franky:[80,80], aladine_c620_19:[18,73], den_c616_363:[60,84], camie_c195_171:[47,84], hatchan_c69_577:[32,88] }, true);
   Object.assign(PIN_INTERIORS, {
     ryugu_palace: {
-      0: fishmanScene("Long Cung Ryugu · Đại sảnh hoàng gia", "fishman_ryugu_hall",
-        [[79,20,"Ngai vua Neptune"], [18,30,"Sảnh tiệc"], [76,65,"Hành lang hoàng gia"]],
-        { neptune_c611_1046:[76,35], fukaboshi_c609_461:[65,33], ryuboshi_c609_1285:[84,36], manboshi_c609_884:[89,39], minister_of_the_left_c612_938:[56,30], minister_of_the_right_c612_939:[59,36], zoro:[42,61], nami:[14,40], usopp:[26,41], brook:[18,89], hody:[70,77], dosun_c611_396:[82,76], jean_noueilles_c617_687:[65,73], otohime_c621_1095:[68,36], donquixote_mjosgard_c625_390:[18,89], shirahoshi:[83,38] }),
+      0: fishmanScene("Long Cung Ryugu · Đại sảnh hoàng gia", "fishman_ryugu_hall_v2",
+        [[58,28,"Ngai vua Neptune"], [37,66,"Sảnh tiếp khách"], [85,43,"Hành lang hoàng gia"]],
+        { neptune_c611_1046:[50,44], fukaboshi_c609_461:[36,45], ryuboshi_c609_1285:[62,45], manboshi_c609_884:[74,46], minister_of_the_left_c612_938:[28,53], minister_of_the_right_c612_939:[82,51], zoro:[37,63], nami:[49,64], usopp:[61,64], brook:[70,76], hody:[49,78], dosun_c611_396:[59,78], jean_noueilles_c617_687:[38,78], otohime_c621_1095:[50,44], donquixote_mjosgard_c625_390:[37,63], shirahoshi:[62,45] }),
       1: fishmanScene("Tháp Vỏ Cứng · Phòng của Shirahoshi", "fishman_hard_shell",
-        [[73,29,"Giường vỏ sò"], [16,21,"Cửa thép bảo vệ"], [74,70,"Góc dùng bữa"]],
+        [[73,33,"Giường vỏ sò"], [22,25,"Cửa thép bảo vệ"], [22,60,"Góc dùng bữa"]],
         { shirahoshi:[68,51], luffy:[49,73], megalo_c605_923:[48,58] }),
       2: fishmanScene("Long Cung Ryugu · Kho báu Tamatebako", "fishman_treasury",
-        [[76,48,"Rương Tamatebako"], [20,47,"Kho hoàng gia"], [51,75,"Lối đi trong kho"]],
+        [[82,43,"Rương Tamatebako"], [12,51,"Kho hoàng gia"], [53,75,"Lối đi trong kho"]],
         { neptune_c611_1046:[47,65], nami:[35,77], robin:[61,82], minister_of_the_left_c612_938:[72,73], minister_of_the_right_c612_939:[24,82] }),
     },
     noah_ark: {
@@ -2093,11 +2099,20 @@ window.ONEPIECE_INDOORS = (function () {
       0: fishmanScene("Nhà máy kẹo · Xưởng sản xuất", "fishman_candy_workshop",
         [[27,41,"Nồi nấu kẹo"], [75,45,"Máy đóng gói"], [51,72,"Sàn đóng hàng"]]),
     },
+    gyoverly_hills: {
+      0: fishmanScene("Dinh thự Pappag · Cửa hàng Criminal", "fishman_criminal_boutique",
+        [[46,54,"Khu trưng bày"], [85,43,"Quầy thanh toán"], [82,25,"Khu thử đồ"]],
+        { pappag_c195_1109:[79,64], nami:[49,64], camie_c195_171:[44,76], luffy:[69,75], usopp:[39,76], brook:[27,72] }),
+    },
+    johns_candies: {
+      0: fishmanScene("John’s Candies Shop · Nội thất minh họa", "fishman_johns_candies_shop",
+        [[70,38,"Quầy bánh kẹo"], [54,64,"Lối đi"], [92,33,"Kho hàng"]], {}),
+    },
   });
   PIN_INTERIORS.ryugu_palace[0].levels = [
-    fishmanScene("Tiệc mừng chiến thắng · Long Cung", "fishman_ryugu_hall",
-      [[18,30,"Khu biểu diễn"], [79,20,"Sảnh hoàng gia"], [76,65,"Bàn tiệc"]],
-      { maria_napole_c649_894:[23,41], blakey_c649_118:[14,41], miles_c649_932:[28,42], brook:[39,59], camie_c195_171:[51,62], ishilly_c608_662:[70,77], seira_c608_1335:[64,74], kairen_c608_726:[79,80], hiramera_c608_605:[72,36], mero_c608_924:[58,36], luffy:[21,89], neptune_c611_1046:[76,35], nami:[46,60], usopp:[83,37] }),
+    fishmanScene("Tiệc mừng chiến thắng · Long Cung", "fishman_ryugu_hall_v2",
+      [[30,48,"Khu biểu diễn"], [50,25,"Sảnh hoàng gia"], [66,70,"Sảnh tiệc"]],
+      { maria_napole_c649_894:[26,52], blakey_c649_118:[37,45], miles_c649_932:[37,56], brook:[48,56], camie_c195_171:[48,69], ishilly_c608_662:[70,77], seira_c608_1335:[60,77], kairen_c608_726:[77,65], hiramera_c608_605:[73,46], mero_c608_924:[63,45], luffy:[38,77], neptune_c611_1046:[50,44], nami:[59,60], usopp:[73,57] }),
   ];
   PIN_INTERIORS.coral_village[0].levels = [
     fishmanScene("Mermaid Café · Sanji hồi phục", "fishman_mermaid_cafe",
