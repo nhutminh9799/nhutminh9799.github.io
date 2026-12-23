@@ -198,9 +198,46 @@
     if (c && !c.arcs.includes("fishman_island")) c.arcs.push("fishman_island");
   }
 
+  const elbafProfiles = {
+    ange_c1131_33: ["Trường Hải Tượng · Thư Viện Cú", "Giáo viên ngôn ngữ và thủ thư", "Ange phụ giúp Saul quản lý sách, dạy trẻ em và bảo vệ các em khi Kỵ Sĩ Thánh tấn công."],
+    kiba_c1142_762: ["Trường Hải Tượng", "Hiệu trưởng Kiba (Tusk)", "Cựu hải tặc khổng lồ, hiệu trưởng trường do Saul sáng lập; dùng búa chiến bảo vệ học sinh."],
+    blade_c1142_117: ["Trường Hải Tượng", "Giáo viên toán", "Blade báo cho hiệu trưởng Kiba khi quái vật tấn công trường học."],
+    wolf_c1142_1578: ["Trường Hải Tượng", "Giáo viên thể dục Wolf", "Wolf cố ngăn các em học sinh đang bị điều khiển rời khỏi trường, nhưng bị thương khi chạm phải gai vô hình của Sommers."],
+    biblo_c1134_101: ["Thư Viện Cú", "Cú thủ thư Biblo", "Nhờ năng lực Iku Iku no Mi, Biblo phóng to sách cho người khổng lồ đọc và bảo vệ sách Ohara."],
+    colon_c1076_315: ["Dương Giới · Trường Hải Tượng", "Con trai Ripley và Scopper Gaban", "Colon muốn trở thành hải tặc và ngưỡng mộ Shanks cùng Luffy; cậu thích chiến đấu hơn các bạn cùng tuổi."],
+    ronja_c1134_1269: ["Trường Hải Tượng", "Lớp trưởng Ronja", "Ronja bảo vệ bạn bè và đề cao việc gìn giữ di sản tri thức của Elbaph."],
+    johanna_c1135_704: ["Trường Hải Tượng", "Học sinh Johanna", "Cô bé mồ côi học với Ange, một trong những học sinh bị Kỵ Sĩ Thánh bắt giữ."],
+    bjorn_c1118_113: ["Trường Hải Tượng", "Học sinh Bjorn", "Em trai của Road, cùng các bạn học tại trường dành cho trẻ em khổng lồ."],
+    olav_c1134_1086: ["Trường Hải Tượng", "Học sinh Olav", "Olav là cháu trai của Oimo và học cùng những đứa trẻ Elbaph."],
+    mato_c1076_909: ["Quán rượu ven biển Elbaph", "Chủ quán rượu Mato", "Mato chăm nom Colon và đón tiếp băng Tóc Đỏ tại quán ven biển."],
+    iscat_c1127_660: ["Land of Gods · Bigstein Castle", "Mèo khổng lồ Iscat", "Một trong các sinh vật được cư dân mô hình của Road xem là thần; cai quản lâu đài Bigstein."],
+    glutbunny_c1129_521: ["Land of Gods", "Thần Tai · Glutbunny", "Thỏ ăn thịt khổng lồ trong mô hình, từng đối đầu nhóm Mũ Rơm."],
+    needle_god_c1127_1036: ["Land of Gods · Bigstein Castle", "Thần Gai · Nhím khổng lồ", "Con nhím nuôi trong mô hình tấn công Nami tại lâu đài Bigstein."],
+    muginn_c1128_1018: ["Land of Gods · Đền Thần Mặt Trời", "Quạ khổng lồ Muginn", "Quạ của Road mang Thousand Sunny cùng nhóm Mũ Rơm vào lâu đài."],
+    hilmungardr_c1128_597: ["Land of Gods · Đền Thần Mặt Trời", "Rắn khổng lồ Hilmungardr", "Một trong các sinh vật canh giữ phòng mô hình, đối đầu Luffy ở Gear 5."],
+    ragnir_c1130_1221: ["Minh Giới · Nơi giam Loki", "Búa Ragnir", "Búa khổng lồ gắn với Loki, mang năng lực Zoan thần thoại hình sóc Ratatoskr."],
+    carmel_c866_182: ["Sheep’s House · Hồi tưởng", "Mẹ Carmel", "Carmel điều hành trại trẻ tại Elbaph trước khi đưa các em rời đảo sau biến cố Linlin."],
+    jorul_c866_709: ["Elbaph · Hồi tưởng", "Râu Thác Nước Jorul", "Cựu đồng thuyền trưởng Hải tặc Khổng Lồ, thiệt mạng sau khi cố ngăn Linlin tàn phá ngôi làng."],
+  };
+  const elbafStudents = ["skaldi_c1134_1382", "emil_c1134_420", "ylva_c1134_1593", "aegir_c1134_6", "bent_c1134_97", "mag_c1134_874", "karin_c1134_743", "axel_c1134_54", "gustav_c1134_543", "alvar_c1142_25"];
+  for (const key of elbafStudents) {
+    const c = byId.get(key);
+    if (c) elbafProfiles[key] = ["Trường Hải Tượng", "Học sinh " + (c.originalName || c.name), "Một trong những trẻ em khổng lồ xuất hiện ở Trường Hải Tượng tại Elbaph."];
+  }
+  for (const [key, [homePlace, epithet, bio]] of Object.entries(elbafProfiles)) {
+    const c = byId.get(key);
+    if (!c) continue;
+    Object.assign(c, { homePlace, epithet, bio, factionVi: "Elbaph" });
+    if (key !== "carmel_c866_182") c.faction = "giant";
+    if (!c.arcs.includes("elbaf")) c.arcs.push("elbaf");
+    if (c.evolutions[0]) Object.assign(c.evolutions[0], { stage: epithet, desc: bio, power: epithet });
+  }
+
   // Characters associated with the place across the story, not a single scene.
   // Keep the later time period separate from the childhood cast.
   const laterCast = {
+    sheeps_house: ["carmel_c866_182", "big_mom", "jorul_c866_709", "jarul"],
+    aurust_castle: ["harald_c1136_570", "loki", "jarul"],
     partys_bar: ["makino_c1_881", "makino_s_child_c614_882", "woop_slap_c1_1579"],
     ryugu_palace: ["otohime_c621_1095", "neptune_c611_1046", "fukaboshi_c609_461", "ryuboshi_c609_1285", "manboshi_c609_884", "shirahoshi", "minister_of_the_left_c612_938", "minister_of_the_right_c612_939", "donquixote_mjosgard_c625_390"],
     coral_village: ["otohime_c621_1095", "papaneel_c621_1107", "zururin_c621_1623", "togare_c628_1469"],
@@ -282,7 +319,7 @@
     udon_mine: "luffy kid killer queen hyogoro_wano babanuki_c934_57",
     labophase_ring: "vegapunk lilith_c1061_852 shaka_c1062_1344 edison_c1065_409 pythagoras_c1065_1214 atlas_c1062_50 york_c1065_1599",
     sword_ship: "garp koby helmeppo_c3_583 hibari_c1061_590 prince_grus_c966_1154 kujaku_c966_813",
-    owl_library: "saul robin",
+    owl_library: "saul robin biblo_c1134_101 ange_c1131_33 nami chopper bonney",
     loki_chains: "loki luffy",
     orange_houses: "boodle_c12_140 poro_c14_1146 chouchou_c12_305",
     big_top_ship: "buggy cabaji mohji richie_c9_1246",
@@ -360,11 +397,11 @@
     emet_giant: "emet_c1065_419 luffy vegapunk",
     hachinosu_skull: "blackbeard kuzan shiryu_c538_1372 koby garp avalo_pizarro_c575_53 vasco_shot_c575_1539 rocks_d_xebec_c957_1262",
     pirate_slums: "koby perona moria hibari_c1061_590 prince_grus_c966_1154",
-    yggdrasil_tree: "hajrudin_c706_551 gerd_c866_501 dorry brogy luffy usopp",
-    aurust_castle: "loki shamrock gunko",
-    walrus_school: "ripley_c1134_1252 saul robin",
+    yggdrasil_tree: "franky ripley_c1134_1252 hajrudin_c706_551 gerd_c866_501 dorry brogy luffy usopp",
+    aurust_castle: "luffy zoro nami road_c898_1256 gaban shamrock gunko killingham shepherd_sommers_c1140_1354 imu",
+    walrus_school: "ripley_c1134_1252 saul ange_c1131_33 kiba_c1142_762 blade_c1142_117 luffy usopp zoro robin colon_c1076_315 ronja_c1134_1269 bjorn_c1118_113 skaldi_c1134_1382 emil_c1134_420 ylva_c1134_1593 aegir_c1134_6 bent_c1134_97 mag_c1134_874 olav_c1134_1086 karin_c1134_743 johanna_c1135_704 axel_c1134_54 gustav_c1134_543 wolf_c1142_1578 alvar_c1142_25",
     western_village_b: "jarul gaban ripley_c1134_1252 dorry brogy",
-    land_of_gods: "road_c898_1256 luffy nami zoro usopp sanji chopper",
+    land_of_gods: "road_c898_1256 luffy nami zoro usopp sanji chopper iscat_c1127_660 glutbunny_c1129_521 needle_god_c1127_1036 muginn_c1128_1018 hilmungardr_c1128_597",
     // The last two maps are explicitly fictional scenarios.
     lodestar_magnet_temple: "nami robin luffy",
     lodestar_blackship: "hinokizu_c1056_600 blackbeard shanks",
@@ -495,12 +532,11 @@
     pirate_slums: "shiryu_c538_1372 avalo_pizarro_c575_53 vasco_shot_c575_1539 garp kujaku_c966_813",
     sword_ship: "tashigi",
     yggdrasil_tree: "road_c898_1256 goldberg_c899_526 stansen_c500_1411 jarul robin lilith_c1061_852",
-    aurust_castle: "harald_c1136_570 killingham shepherd_sommers_c1140_1354",
-    owl_library: "lilith_c1061_852 chopper",
-    walrus_school: "nami usopp lilith_c1061_852",
-    western_village_b: "hajrudin_c706_551 gerd_c866_501 goldberg_c899_526 stansen_c500_1411 usopp luffy",
+    owl_library: "lilith_c1061_852 franky brook usopp",
+    walrus_school: "nami gerd_c866_501 lilith_c1061_852",
+    western_village_b: "hajrudin_c706_551 gerd_c866_501 goldberg_c899_526 stansen_c500_1411 oimo_c377_1082 kashii_c377_748 colon_c1076_315 nami zoro sanji chopper brook jinbe usopp luffy",
     land_of_gods: "gerd_c866_501 goldberg_c899_526",
-    loki_chains: "shamrock gunko zoro sanji",
+    loki_chains: "shamrock gunko zoro sanji ragnir_c1130_1221 hajrudin_c706_551 gerd_c866_501 road_c898_1256 goldberg_c899_526 stansen_c500_1411",
     lodestar_magnet_temple: "franky usopp brook jinbe chopper",
     lodestar_blackship: "robin nami franky law",
     lodestar_fortress: "zoro sanji jinbe dragon sabo",

@@ -778,6 +778,7 @@
           (this.arc.subLocations?.some(b => b.cast.includes(key))
             ? this.arc.buildings.find(b => b.id === "coral_village") : null);
       }
+      if (this.arc.id === "elbaf") return this.arc.buildings.find(b => b.cast.includes(key));
       return this.arc.buildings.find(b => b.cast.includes(key) || b.laterCast?.includes(key));
     }
 
@@ -830,10 +831,11 @@
       }
 
       // 2. Populate Canon Residents across ALL villages & districts!
-      const localFishmanCast = arc.id === "fishman_island"
+      const localCast = ["fishman_island", "elbaf"].includes(arc.id)
         ? new Set(arc.locations.flatMap(place => place.cast)) : null;
       const extraCandidates = this.allIslandResidents.filter(c => !usedKeys.has(c.key) &&
-        (!localFishmanCast || localFishmanCast.has(c.key)) &&
+        (!localCast || localCast.has(c.key)) &&
+        (arc.id !== "elbaf" || !c.homePlace?.startsWith("Land of Gods")) &&
         (this.crowdMode === "all" || c.fullBody));
       extraCandidates.sort((a, b) => Number(b.fullBody) - Number(a.fullBody) || a.rankOrder - b.rankOrder);
 
@@ -877,7 +879,7 @@
           homeGx: anchor.gx,
           homeGy: anchor.gy,
           png: eraPng,
-          pendingArt: arc.id === "fishman_island" && !ch.fullBody,
+          pendingArt: ["fishman_island", "elbaf"].includes(arc.id) && !ch.fullBody,
           rank: era ? era.rank : ch.rank,
           rankGroup: era ? era.rankGroup : ch.rankGroup,
           stageIdx: era ? era.stageIdx : 0,
@@ -916,7 +918,7 @@
           homeGx: b.gx,
           homeGy: b.gy,
           png: eraPng,
-          pendingArt: this.arc.id === "fishman_island" && !ch.fullBody,
+          pendingArt: ["fishman_island", "elbaf"].includes(this.arc.id) && !ch.fullBody,
           rank: era ? era.rank : ch.rank,
           rankGroup: era ? era.rankGroup : ch.rankGroup,
           stageIdx: era ? era.stageIdx : 0,

@@ -73,8 +73,8 @@ for (const saga of ONEPIECE_SAGAS) {
     function checkPerson(key, allowPending = false) {
       const c = byId.get(key);
       assert.ok(residents.includes(c), arc.id + " " + key);
-      if (allowPending && arc.id === "fishman_island" && !c.fullBody) {
-        // Fish-Man Island renders a named interactive marker for pending art.
+      if (allowPending && ["fishman_island", "elbaf"].includes(arc.id) && !c.fullBody) {
+        // Arc maps render a named interactive marker for pending art.
         pendingSceneArt.add(key);
       } else {
         assert.ok(c.fullBody && c.evolutions.every(st => !st.png.includes("archetypes")), key);
@@ -85,7 +85,7 @@ for (const saga of ONEPIECE_SAGAS) {
     for (const building of arc.locations) {
       assert.ok(!scenes.has(building.id), building.id);
       scenes.add(building.id);
-      assert.ok(building.cast?.length || (arc.id === "fishman_island" && building.laterCast?.length), building.id);
+      assert.ok(building.cast?.length || (["fishman_island", "elbaf"].includes(arc.id) && building.laterCast?.length), building.id);
       assert.equal(new Set(building.cast).size, building.cast.length, building.id);
       building.cast.forEach(key => checkPerson(key, true));
       const profile = ONEPIECE_INDOORS.getIndoorProfile(building, arc);
@@ -123,7 +123,7 @@ for (const saga of ONEPIECE_SAGAS) {
             assert.ok(x > 0 && x < 100 && y > 0 && y < 100 && label, level.name);
           }
           for (const [key, [x, y]] of Object.entries(level.residents || {})) {
-            assert.ok(building.cast.includes(key) || (arc.id === "fishman_island" && building.laterCast?.includes(key)), level.name + " unknown resident " + key);
+            assert.ok(building.cast.includes(key) || (["fishman_island", "elbaf"].includes(arc.id) && building.laterCast?.includes(key)), level.name + " unknown resident " + key);
             assert.ok(x > 0 && x < 100 && y > 0 && y < 100, level.name);
           }
         }

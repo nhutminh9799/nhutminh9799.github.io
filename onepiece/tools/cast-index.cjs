@@ -8,7 +8,7 @@ require("../data/characters_db.js");
 require("../data/voyage_arcs.js");
 const characters = ONEPIECE_CHARACTERS;
 const files = new Set(fs.readdirSync("assets/fullbody"));
-const used = new Set(["child_ace.png", "child_sabo.png", "child_zoro.png", "child_koby.png", "child_luffy.png", "young_shanks.png", "pacifista.png", "fishman_koala_child.png"]);
+const used = new Set(["child_ace.png", "child_sabo.png", "child_zoro.png", "child_koby.png", "child_luffy.png", "young_shanks.png", "pacifista.png", "fishman_koala_child.png", "elbaf_child_linlin.png", "elbaf_jarul_past.png"]);
 const fishmanFileNames = {
   minister_of_the_left_c612_938: "fishman_minister_left.png",
   minister_of_the_right_c612_939: "fishman_minister_right.png",

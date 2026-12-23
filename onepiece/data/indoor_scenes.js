@@ -2145,12 +2145,104 @@ window.ONEPIECE_INDOORS = (function () {
     };
   }
 
+  // Elbaph locations are linked across the three levels. The small Yggdrasil
+  // inside Road's model is separate from the real Treasure Tree Adam.
+  const ELBAF_MAPS = {
+    yggdrasil_tree: {
+      points: [[26,48,"Bảo Thụ Adam · bích họa cổ"], [70,54,"Dương Giới · Trường Hải Tượng","walrus_school"], [15,78,"Minh Giới · nơi giam Loki","loki_chains"], [64,22,"Đường lên Thiên Giới"]],
+      artifacts: ["Bức bích họa cổ trên vỏ Bảo Thụ Adam"],
+      events: "Franky và Ripley tìm thấy bức bích họa cổ trên cây trong chương 1138.",
+    },
+    aurust_castle: {
+      points: [[76,36,"Lâu đài Aurust · đại sảnh"], [55,66,"Sân hoàng gia"], [27,53,"Làng Phía Tây","western_village_b"]],
+      artifacts: ["Ngai vàng của vua Harald", "Vòng triệu hồi Abyss"],
+      events: "Shamrock và Gunko xuất hiện trong lâu đài; Luffy và Zoro gặp Gaban khi tìm chìa khóa xiềng xích Loki.",
+    },
+    owl_library: {
+      points: [[63,38,"Thư Viện Cú · phòng đọc"], [68,63,"Sân vận chuyển sách"], [37,40,"Trường Hải Tượng","walrus_school"]],
+      artifacts: ["Sách được cứu khỏi Ohara", "Thánh thư Harley"],
+      events: "Saul giới thiệu thư viện và cuốn Harley cho Robin; Biblo dùng năng lực Iku Iku no Mi phóng to sách.",
+    },
+    walrus_school: {
+      points: [[58,37,"Trường Hải Tượng · phòng học"], [49,55,"Sân chơi và xích đu"], [34,80,"Cầu đến Thư Viện Cú","owl_library"]],
+      events: "Trường được Saul thành lập theo mong muốn hòa bình của Harald. Kỵ Sĩ Thánh nhắm vào các học sinh.",
+    },
+    sheeps_house: {
+      points: [[57,39,"Sheep’s House · nhà trẻ"], [64,58,"Vườn và sân chơi"], [49,69,"Cổng về Làng Phía Tây","western_village_b"]],
+      events: "Hồi tưởng chương 866–868: Carmel nuôi Linlin lúc nhỏ tại Elbaph. Căn nhà đã rời đảo sau biến cố; bố cục minh họa.",
+    },
+    western_village_b: {
+      points: [[59,40,"Nhà dài Viking · đại tiệc"], [86,41,"Làng nấu rượu"], [24,68,"Sheep’s House · hồi tưởng","sheeps_house"], [23,20,"Lâu đài Aurust","aurust_castle"]],
+      events: "Các chiến binh khổng lồ tổ chức tiệc chào mừng băng Mũ Rơm và cảm ơn những ân tình trong quá khứ.",
+    },
+    land_of_gods: {
+      points: [[87,17,"Đền Thần Mặt Trời · phòng mô hình"], [22,27,"Bigstein Castle"], [58,49,"Yggdrasil trong mô hình","land_of_gods_yggdrasil"], [52,84,"Lối ra Minh Giới","loki_chains"]],
+      events: "Road nhốt sáu thành viên Mũ Rơm trong một mô hình vương quốc. Khi hiểu bản chất nơi này, họ tìm cách thoát khỏi lâu đài.",
+    },
+    land_of_gods_yggdrasil: {
+      points: [[62,40,"Yggdrasil · cây thật trong mô hình"], [40,63,"Phố khối ghép"], [76,67,"Đền Thần Mặt Trời","land_of_gods"]],
+      events: "Cư dân của mô hình lo sợ cây thiêng bốc cháy. Yggdrasil ở đây là cây trong mô hình, mô phỏng Bảo Thụ Adam.",
+    },
+    loki_chains: {
+      points: [[54,39,"Nơi xiềng xích Loki"], [33,64,"Rừng tuyết Minh Giới"], [70,83,"Lối đến Land of Gods","land_of_gods"]],
+      artifacts: ["Xiềng xích Đá Biển", "Búa Ragnir"],
+      events: "Luffy gặp Loki ở Minh Giới. Shamrock và Gunko cũng đến đây để tìm cách chiêu mộ Loki.",
+    },
+  };
+  const elbafRoom = (name, file, rooms, residents, outdoor = false) => ({
+    name, image: `assets/${outdoor ? "submaps" : "indoors"}/${file}.webp`,
+    scene: true, dense: true, outdoor, rooms, residents,
+  });
+  Object.assign(PIN_INTERIORS, {
+    aurust_castle: { 0: elbafRoom("Aurust · Đại sảnh hoàng gia", "elbaf_aurust_hall",
+      [[51,25,"Ngai vàng"], [52,52,"Vòng Abyss"], [40,76,"Lối đi đại sảnh"]],
+      { luffy:[31,66], zoro:[43,72], nami:[29,80], road_c898_1256:[71,75], gaban:[54,44], shamrock:[63,53], gunko:[73,53], killingham:[65,66], shepherd_sommers_c1140_1354:[80,67], imu:[51,42], harald_c1136_570:[51,42], loki:[65,66], jarul:[35,67] }) },
+    owl_library: { 0: elbafRoom("Owl Library · Sảnh sách Ohara", "elbaf_owl_library",
+      [[60,37,"Sách Harley"], [30,58,"Kho sách Ohara"], [49,80,"Lối đọc sách"]],
+      { saul:[48,57], robin:[53,72], biblo_c1134_101:[60,43], ange_c1131_33:[36,58], nami:[33,74], chopper:[42,82], bonney:[51,82], lilith_c1061_852:[64,72], franky:[72,80], brook:[74,59], usopp:[62,82] }) },
+    walrus_school: { 0: elbafRoom("Walrus School · Phòng học của Ange và Ripley", "elbaf_walrus_classroom",
+      [[50,23,"Bảng và bàn giáo viên"], [27,48,"Khu bàn học"], [50,74,"Lối đi lớp học"]],
+      { ripley_c1134_1252:[45,38], ange_c1131_33:[53,38], kiba_c1142_762:[68,38], blade_c1142_117:[34,38], ronja_c1134_1269:[32,54], bjorn_c1118_113:[42,55], skaldi_c1134_1382:[58,55], emil_c1134_420:[68,55], ylva_c1134_1593:[29,65], aegir_c1134_6:[40,65], bent_c1134_97:[52,65], mag_c1134_874:[65,65], olav_c1134_1086:[73,65], karin_c1134_743:[28,77], johanna_c1135_704:[40,77], axel_c1134_54:[52,77], gustav_c1134_543:[65,77], wolf_c1142_1578:[73,77], alvar_c1142_25:[53,87] }) },
+    sheeps_house: { 0: elbafRoom("Sheep’s House · Trại trẻ Carmel (Hồi tưởng)", "elbaf_sheeps_house",
+      [[25,35,"Khu giường ngủ"], [78,43,"Bếp và kho đồ"], [51,47,"Không gian sinh hoạt"]],
+      { carmel_c866_182:[59,35], big_mom:[41,57] }) },
+    western_village_b: { 0: elbafRoom("Làng Phía Tây · Nhà dài đại tiệc", "elbaf_viking_hall",
+      [[23,43,"Bàn tiệc chiến binh"], [50,27,"Lò sưởi"], [70,65,"Bàn tiệc Mũ Rơm"]]) },
+    land_of_gods: { 0: elbafRoom("Land of Gods · Đền của Road và mô hình khổng lồ", "elbaf_land_of_gods_temple",
+      [[82,34,"Mô hình đất nước"], [23,24,"Khu vực sinh vật canh giữ"], [62,23,"Cửa thoát khỏi đền"]],
+      { road_c898_1256:[67,56], luffy:[57,65], nami:[48,75], zoro:[57,76], usopp:[40,83], sanji:[68,76], chopper:[45,68], hilmungardr_c1128_597:[77,42], muginn_c1128_1018:[82,62] }) },
+    loki_chains: { 0: elbafRoom("Minh Giới · Khoảng đất giam Loki dưới Bảo Thụ Adam", "submap_loki_chains_detail_style",
+      [[45,31,"Rễ cây và xiềng xích"], [82,34,"Búa Ragnir"], [49,65,"Khoảng đất tuyết"]],
+      { loki:[50,47], luffy:[45,67], shamrock:[32,60], gunko:[24,69], zoro:[58,74], sanji:[69,77], ragnir_c1130_1221:[69,51], hajrudin_c706_551:[37,82], goldberg_c899_526:[51,84], stansen_c500_1411:[62,84], road_c898_1256:[75,84], gerd_c866_501:[26,83] }, true) },
+  });
+
+  function elbafProfile(building) {
+    const config = ELBAF_MAPS[building.id];
+    const submapImage = building.map || SUBMAP_BY_ID[building.id];
+    const floor = PIN_INTERIORS[building.id]?.[0];
+    return {
+      region: "elbaf", focus: 0, submapImage,
+      image: floor?.image || submapImage,
+      indoorTitle: floor?.name || building.name,
+      atmosphere: building.village, summary: building.desc,
+      rooms: config.points.map(([, , title]) => title),
+      zones: config.points.map(([x, y]) => [(x - 8) / 8.4 + 0.5, (y - 12) / 7.8 + 0.5]),
+      destinations: config.points.map(([, , , target], i) => target || (i === 0 ? building.id : null)),
+      laterPositions: building.laterCast?.map(() => null),
+      laterCostumes: building.id === "sheeps_house"
+        ? { big_mom: "assets/fullbody/elbaf_child_linlin.png", jarul: "assets/fullbody/elbaf_jarul_past.png" }
+        : building.id === "aurust_castle" ? { jarul: "assets/fullbody/elbaf_jarul_past.png" } : undefined,
+      artifacts: config.artifacts || [], events: config.events || "",
+    };
+  }
+
   function getIndoorProfile(building, arc) {
     if (!building) return null;
     const submapImage = building.map || SUBMAP_BY_ID[building.id];
     const exact = BY_BUILDING_ID[building.id];
     if (arc?.id === "skypiea") return skyProfile(building, exact);
     if (arc?.id === "fishman_island" && FISHMAN_MAPS[building.id]) return fishmanProfile(building, exact);
+    if (arc?.id === "elbaf" && ELBAF_MAPS[building.id]) return elbafProfile(building);
     const indoorImage = BULK_INDOORS[building.id];
     const costumes = building.id === "dadan_hut" ? {
       ace: "assets/fullbody/child_ace.png",

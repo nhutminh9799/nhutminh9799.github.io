@@ -4211,7 +4211,7 @@ dialog.landmark-modal { inline-size: min(1300px,96dvw); }
   display:block;
   z-index:2;
 }
-#floorDialog.fishman-cast #floorActors button {
+#floorDialog.scaled-cast #floorActors button {
   height:calc(var(--floor-sprite,6.2cqw) * var(--actor-scale,1));
   width:calc(var(--floor-sprite,6.2cqw) * .82 * var(--actor-scale,1));
 }
