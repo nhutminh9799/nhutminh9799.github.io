@@ -4202,6 +4202,105 @@ dialog.landmark-modal { inline-size: min(1300px,96dvw); }
   .tower-section #floorPins button { min-width:24px; height:24px; z-index:1; }
 }
 
+/* The button origin is the actor's feet. Labels do not move that origin. */
+#floorDialog .floor-plan { container-type:inline-size; }
+#floorDialog #floorActors button {
+  transform:translate(-50%,-100%);
+  height:var(--floor-sprite,6.2cqw);
+  width:calc(var(--floor-sprite,6.2cqw) * .82);
+  display:block;
+  z-index:2;
+}
+#floorDialog.fishman-cast #floorActors button {
+  height:calc(var(--floor-sprite,6.2cqw) * var(--actor-scale,1));
+  width:calc(var(--floor-sprite,6.2cqw) * .82 * var(--actor-scale,1));
+}
+#floorDialog #floorActors .floor-art-pending,
+.lm-art-pending {
+  display:grid;
+  place-items:center;
+  border:1px solid var(--actor-color,#64748b);
+  border-radius:50%;
+  color:#f8fafc;
+  background:#0b172b;
+  font-weight:800;
+  font-style:normal;
+}
+#floorDialog #floorActors .floor-art-pending {
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:clamp(18px,2.5cqw,32px);
+  aspect-ratio:1;
+  z-index:1;
+}
+.lm-art-pending {
+  width:42px;
+  height:42px;
+  margin:8px auto;
+  font-size:20px;
+  border-color:var(--rc,#64748b);
+}
+#floorDialog #floorActors img {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+}
+#floorDialog #floorActors .floor-actor-label {
+  position:absolute;
+  top:100%;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  gap:3px;
+  max-width:10cqw;
+  box-sizing:border-box;
+  padding:1px 3px;
+  border-radius:4px;
+  background:#08172be8;
+  font-size:clamp(8px,.8cqw,10px);
+  line-height:1.25;
+  white-space:nowrap;
+  z-index:3;
+}
+#floorDialog #floorActors .floor-actor-label > span {
+  position:static;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  padding:0;
+  background:transparent;
+  font:inherit;
+  font-weight:700;
+}
+#floorDialog #floorActors .floor-actor-label .floor-rank {
+  position:static;
+  padding:0 2px;
+  font:inherit;
+  font-weight:700;
+}
+#floorDialog #floorActors .floor-actor-label .floor-score {
+  position:static;
+  padding:0;
+  background:transparent;
+  font:inherit;
+}
+#floorDialog #floorActors .floor-actor-ring { bottom:-4%; }
+#floorDialog #floorActors button:is(:hover,:focus-visible) { z-index:5; }
+#floorDialog #floorPins button { z-index:1; }
+@container (max-width:580px) {
+  #floorDialog #floorActors .floor-actor-label > span { display:none; }
+  #floorDialog #floorActors button:is(:hover,:focus-visible) .floor-actor-label > span { display:inline; }
+  #floorDialog #floorActors .floor-score { display:none; }
+  #floorDialog #floorActors button:is(:hover,:focus-visible) .floor-score { display:inline; }
+  #floorDialog #floorActors .floor-actor-label { max-width:none; }
+}
+
 #regionLinks:not([hidden]) { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
 #regionLinks button { padding:7px 10px; border:1px solid #35506d; border-radius:8px; color:#f1f5ff; background:#102541; font:inherit; font-size:.82rem; cursor:pointer; }
 #regionLinks button:hover, #regionLinks button:focus-visible { border-color:#ffce56; }

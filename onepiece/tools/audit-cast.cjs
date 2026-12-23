@@ -13,6 +13,7 @@ const scenes = new Set();
 const maps = new Set();
 const perspectives = new Set();
 const cast = new Set();
+const pendingSceneArt = new Set();
 const checked = new Set();
 const artwork = file => {
   if (checked.has(file)) return;
@@ -69,10 +70,15 @@ for (const saga of ONEPIECE_SAGAS) {
       }
       missing.push("</details>", "");
     }
-    function checkPerson(key) {
+    function checkPerson(key, allowPending = false) {
       const c = byId.get(key);
       assert.ok(residents.includes(c), arc.id + " " + key);
-      assert.ok(c.fullBody && c.evolutions.every(st => !st.png.includes("archetypes")), key);
+      if (allowPending && arc.id === "fishman_island" && !c.fullBody) {
+        // Fish-Man Island renders a named interactive marker for pending art.
+        pendingSceneArt.add(key);
+      } else {
+        assert.ok(c.fullBody && c.evolutions.every(st => !st.png.includes("archetypes")), key);
+      }
       cast.add(key);
     }
     arc.pirates.forEach(p => checkPerson(p.key));
@@ -81,14 +87,14 @@ for (const saga of ONEPIECE_SAGAS) {
       scenes.add(building.id);
       assert.ok(building.cast?.length, building.id);
       assert.equal(new Set(building.cast).size, building.cast.length, building.id);
-      building.cast.forEach(checkPerson);
+      building.cast.forEach(key => checkPerson(key, true));
       const profile = ONEPIECE_INDOORS.getIndoorProfile(building, arc);
       if (building.laterCast) {
         assert.equal(new Set(building.laterCast).size, building.laterCast.length, building.id);
-        building.laterCast.forEach(checkPerson);
+        building.laterCast.forEach(key => checkPerson(key, true));
         assert.equal(building.laterCast.length, profile.laterPositions.length);
       }
-      assert.match(profile.submapImage, /^assets\/submaps\/submap_/, building.id);
+      assert.match(profile.submapImage, arc.id === "fishman_island" ? /^assets\/submaps\/(?:submap_|fishman_)/ : /^assets\/submaps\/submap_/, building.id);
       // Regional maps share the artwork but must open on distinct landmarks.
       const view = profile.region ? profile.submapImage + "#" + profile.focus : profile.submapImage;
       assert.ok(!maps.has(view), "Duplicate map destination " + view);
@@ -117,7 +123,7 @@ for (const saga of ONEPIECE_SAGAS) {
             assert.ok(x > 0 && x < 100 && y > 0 && y < 100 && label, level.name);
           }
           for (const [key, [x, y]] of Object.entries(level.residents || {})) {
-            assert.ok(building.cast.includes(key), level.name + " unknown resident " + key);
+            assert.ok(building.cast.includes(key) || (arc.id === "fishman_island" && building.laterCast?.includes(key)), level.name + " unknown resident " + key);
             assert.ok(x > 0 && x < 100 && y > 0 && y < 100, level.name);
           }
         }
@@ -130,6 +136,10 @@ for (const saga of ONEPIECE_SAGAS) {
         assert.equal(byId.get(key).earlyLook.png, file);
         artwork(file);
       }
+      for (const [key, file] of Object.entries(profile.laterCostumes || {})) {
+        assert.ok(building.laterCast?.includes(key), key);
+        artwork(file);
+      }
       if (profile.positions) assert.equal(building.cast.length, profile.positions.length);
     }
     rows.push([saga.nameVi, arc.nameVi, arc.locations.length, residents.length,
@@ -139,7 +149,7 @@ for (const saga of ONEPIECE_SAGAS) {
 }
 const count = test => ONEPIECE_CHARACTERS.filter(test).length;
 const stats = {
-  sagas: ONEPIECE_SAGAS.length, maps: islands.size, places: scenes.size, featured: cast.size,
+  sagas: ONEPIECE_SAGAS.length, maps: islands.size, places: scenes.size, featured: cast.size, pendingSceneArt: pendingSceneArt.size,
   profiles: byId.size, full: count(c => c.fullBody), portraits: count(c => c.portrait),
   distinct: new Set(ONEPIECE_CHARACTERS.filter(c => c.fullBody).map(c => c.png)).size,
   common: count(c => !c.portrait && !c.fullBody), checked: checked.size, previews: previews.size,
@@ -148,7 +158,7 @@ console.log(stats);
 if (process.argv.includes("--report")) {
   fs.writeFileSync("cast-audit.md", [
     "# Ảnh nhân vật theo bản đồ", "",
-    `Đã kiểm tra ${stats.places} địa điểm trên ${stats.maps} bản đồ thuộc ${stats.sagas} saga. Cả ${stats.featured} hồ sơ được chọn cho các địa điểm và các vị trí chính trên đảo đều dùng PNG toàn thân.`, "",
+    `Đã kiểm tra ${stats.places} địa điểm trên ${stats.maps} bản đồ thuộc ${stats.sagas} saga. Trong ${stats.featured} hồ sơ được chọn cho các địa điểm và các vị trí chính trên đảo, ${stats.pendingSceneArt} hồ sơ còn chờ PNG riêng.`, "",
     `Trong ${stats.profiles} hồ sơ có ${stats.full} hồ sơ với ảnh toàn thân, ${stats.portraits} hồ sơ có chân dung và ${stats.common} hồ sơ còn dùng hình chung. Nhóm cuối gồm 50 đơn vị Pacifista Mark III cùng mẫu. Một hồ sơ có thể xuất hiện trên nhiều đảo.`, "",
     `Có ${stats.distinct} tệp ảnh toàn thân chính. Các hồ sơ trùng nhân vật dùng chung một ảnh. Số này không tính trang phục bổ sung và các giai đoạn khác. Ảnh mới là tranh minh họa tạo bằng AI, có thể khác nguyên tác. Kiểm tra tự động xác nhận liên kết và định dạng tệp, chưa xác minh ngoại hình từng nhân vật.`, "",
     "| Saga | Đảo | Địa điểm | Cư dân | Toàn thân | Chân dung | Hình chung |", "|---|---|---:|---:|---:|---:|---:|",

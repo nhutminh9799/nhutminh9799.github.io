@@ -851,10 +851,16 @@ window.ONEPIECE_ARCS = [
       { id: "gyoncorde", name: "Quảng Trường Gyoncorde & Rừng Biển", gx: 7.8, gy: 6.4, desc: "Chiến trường 10 vs 100.000 và nơi đặt Poneglyph lời xin lỗi của Joy Boy." }
     ],
     buildings: [
-      { id: "ryugu_palace", name: "Long Cung Ryugu (Vua Neptune)", type: "palace", gx: 5.5, gy: 2.6, w: 3.0, d: 2.4, h: 4.0, color: "#fda4af", roofColor: "#14b8a6", village: "Long Cung", desc: "Cung điện san hô khổng lồ với Tháp Vỏ Cứng bảo vệ Công chúa Shirahoshi." },
-      { id: "noah_ark", name: "Con Tàu Lời Hứa Noah (Joy Boy)", type: "ship", gx: 8.6, gy: 3.4, w: 2.8, d: 1.5, h: 2.4, color: "#78350f", roofColor: "#f59e0b", village: "Khu Người Cá", desc: "Con tàu khổng lồ nửa kích thước hòn đảo mang lời hứa 800 năm của Joy Boy." },
+      { id: "ryugu_palace", name: "Long Cung Ryugu (Vua Neptune)", type: "palace", gx: 6.0, gy: 2.8, w: 3.0, d: 2.4, h: 4.0, color: "#fda4af", roofColor: "#14b8a6", village: "Long Cung", desc: "Cung điện san hô khổng lồ với Tháp Vỏ Cứng bảo vệ Công chúa Shirahoshi." },
+      { id: "noah_ark", name: "Con Tàu Lời Hứa Noah (Joy Boy)", type: "ship", gx: 11.2, gy: 2.9, w: 2.8, d: 1.5, h: 2.4, color: "#78350f", roofColor: "#f59e0b", village: "Khu Người Cá", desc: "Con tàu khổng lồ nửa kích thước hòn đảo mang lời hứa 800 năm của Joy Boy." },
       { id: "coral_village", name: "Phố Đồi San Hô & Vịnh Nhân Ngư", type: "village_cluster", gx: 2.8, gy: 7.2, w: 2.0, d: 1.6, h: 1.5, color: "#fbcfe8", roofColor: "#ec4899", village: "Đồi San Hô", desc: "Khu dân cư bong bóng san hô rực rỡ dưới đáy đại dương." },
-      { id: "sea_forest", name: "Rừng Biển & Poneglyph Joy Boy", type: "tree", gx: 7.6, gy: 7.6, w: 2.2, d: 1.8, h: 3.2, color: "#0f766e", roofColor: "#38bdf8", village: "Rừng Biển", desc: "Nghĩa địa tàu đắm nơi Robin lần đầu đọc thấy cái tên huyền thoại 'Joy Boy'." }
+      { id: "sea_forest", name: "Rừng Biển & Poneglyph Joy Boy", type: "tree", gx: 9.2, gy: 8.2, w: 2.2, d: 1.8, h: 3.2, color: "#0f766e", roofColor: "#38bdf8", village: "Rừng Biển", desc: "Nghĩa địa tàu đắm nơi Robin lần đầu đọc thấy cái tên huyền thoại 'Joy Boy'." },
+      { id: "gyoncorde_plaza", name: "Quảng Trường Gyoncorde", type: "village_cluster", gx: 6.0, gy: 7.8, w: 2.0, d: 1.6, h: 1.2, color: "#fbcfe8", village: "Trung tâm đảo", desc: "Quảng trường trung tâm, nơi Otohime vận động hòa bình và băng Mũ Rơm giao chiến với Tân Băng Hải Tặc Người Cá.", map: "assets/submaps/fishman_gyoncorde.webp" },
+      { id: "fishman_district", name: "Khu Phố Người Cá", type: "village_cluster", gx: 6.1, gy: 10.1, w: 2.0, d: 1.6, h: 1.3, color: "#0f766e", village: "Khu Người Cá", desc: "Khu dân cư cũ gắn với quá khứ của Fisher Tiger, Jinbe, Arlong và Hody Jones, gần nơi con tàu Noah neo đậu.", map: "assets/submaps/fishman_district.webp" }
+    ],
+    subLocations: [
+      { id: "mermaid_cove", name: "Vịnh Nhân Ngư (Mermaid Cove)", village: "Đồi San Hô", desc: "Vịnh nơi các nàng tiên cá sinh sống và gặp băng Mũ Rơm khi họ vừa đến đảo.", map: "assets/submaps/fishman_mermaid_cove.webp", cast: ["camie_c195_171", "ishilly_c608_662", "pappag_c195_1109", "luffy", "sanji", "chopper", "usopp", "caribou_c600_181"] },
+      { id: "fishman_candy_factory", name: "Thị Trấn & Nhà Máy Kẹo", village: "Candy Factory Town", desc: "Khu sản xuất bánh kẹo phục vụ lãnh địa của Big Mom, nơi Luffy gặp sứ giả của bà.", map: "assets/submaps/fishman_candy_factory.webp", cast: ["luffy", "zoro", "sanji", "tamago_c651_1444", "pekoms_c651_1120", "neptune_c611_1046", "minister_of_the_left_c612_938"] }
     ],
     pirates: [
       { key: "luffy", name: "Monkey D. Luffy", faction: "strawhat", role: "Hạ 50.000 quân bằng Haki Bá Vương", bounty: "400,000,000 Belly", gx: 5.6, gy: 5.8, quote: "Đảo Người Cá sẽ trở thành lãnh địa của ta, Big Mom!" },

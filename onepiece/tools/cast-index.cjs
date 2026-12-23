@@ -8,7 +8,12 @@ require("../data/characters_db.js");
 require("../data/voyage_arcs.js");
 const characters = ONEPIECE_CHARACTERS;
 const files = new Set(fs.readdirSync("assets/fullbody"));
-const used = new Set(["child_ace.png", "child_sabo.png", "child_zoro.png", "child_koby.png", "child_luffy.png", "young_shanks.png", "pacifista.png"]);
+const used = new Set(["child_ace.png", "child_sabo.png", "child_zoro.png", "child_koby.png", "child_luffy.png", "young_shanks.png", "pacifista.png", "fishman_koala_child.png"]);
+const fishmanFileNames = {
+  minister_of_the_left_c612_938: "fishman_minister_left.png",
+  minister_of_the_right_c612_939: "fishman_minister_right.png",
+  donquixote_mjosgard_c625_390: "fishman_mjosgard.png",
+};
 const index = {};
 const normalize = text => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(" ").sort().join(" ");
@@ -21,7 +26,8 @@ for (const file of fs.readdirSync("assets/characters")) {
 for (const c of characters) {
   if (!c.png.startsWith("assets/archetypes/")) continue;
   const base = c.key.replace(/_c\d+_\d+$/, "");
-  const file = [c.key + ".png", base + ".png"].find(f => files.has(f));
+  const fishmanFile = c.debutArc === "fishman_island" ? "fishman_" + base + ".png" : null;
+  const file = [c.key + ".png", base + ".png", fishmanFileNames[c.key], fishmanFile].find(f => f && files.has(f));
   if (file) {
     if (used.has(file)) throw Error("Ambiguous full-body art " + file);
     used.add(file);

@@ -177,6 +177,22 @@
     ctx.textBaseline = "alphabetic";
   }
 
+  function actorLabelLayout(entries) {
+    const sprites = entries.map(({ key, x, y, size }) => ({
+      key, rect: [x - size * 0.4, y - size * 1.2, x + size * 0.4, y + 4],
+    }));
+    const labels = [];
+    const intersects = (a, b) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+    return (key, x, y, name, rank, active) => {
+      const width = Math.max(22, String(rank || "C").length * 5 + 8) + name.length * 5.2 + 12;
+      const rect = [x - width / 2, y + 6, x + width / 2, y + 24];
+      if (!active && (sprites.some(s => s.key !== key && intersects(rect, s.rect)) ||
+        labels.some(r => intersects(rect, r)))) return false;
+      labels.push(rect);
+      return true;
+    };
+  }
+
   function roundedRectPath(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -221,6 +237,58 @@
       x: rect.x + rect.w / 2 + (rotation === 1 ? -dx : dx * Math.cos(angle) - dy * Math.sin(angle)),
       y: rect.y + rect.h / 2 + dy * Math.cos(angle) + dx * Math.sin(angle),
     };
+  }
+
+  function placeGridResidents(actors, path, grid, projection, landmarks, options = {}) {
+    const layout = window.OnePieceStandingLayout;
+    const [left, top, spanX, spanY] = projection;
+    const toImage = (gx, gy) => layout.gridToImage(gx, gy, grid, left, top, spanX, spanY);
+    const obstacles = (landmarks || []).map(b => {
+      const [x, y] = toImage(b.gx, b.gy);
+      return layout.obstacle(x, y, 4.2, 6);
+    });
+    // Sea creatures accompanying Noah or Neptune occupy the surrounding water.
+    const aquaticKeys = new Set(["hoe_c611_614", "ankoro_c606_35", "underbite_c625_1516", "scales_c647_1323"]);
+    const waterByMap = {
+      "assets/islands/fishman_island.webp": [[74,19,93,35],[88,48,94,70]],
+      "assets/submaps/submap_noah_ark_atlas.webp": [[10,25,31,48],[68,63,87,80]],
+      "assets/submaps/submap_ryugu_palace_atlas.webp": [[65,18,87,33],[6,35,17,55]],
+    };
+    const water = waterByMap[(path || "").split("?")[0]];
+    const preferred = actors.map(a => ({
+      point: toImage(a.gx, a.gy),
+      areas: aquaticKeys.has(a.key) ? water : undefined,
+    }));
+    const count = actors.length;
+    const points = layout.place(preferred, path, {
+      obstacles,
+      width: count > 65 ? 2.8 : count > 25 ? 4.2 : 5.2,
+      height: count > 65 ? 5.5 : count > 25 ? 8 : 9.5,
+      below: count > 65 ? 1 : 2,
+      ...options,
+    });
+    return actors.map((a, i) => {
+      const [gx, gy] = layout.imageToGrid(points[i][0], points[i][1], grid, left, top, spanX, spanY);
+      return { ...a, gx, gy };
+    });
+  }
+
+  function drawPendingCharacter(ctx, x, y, size, color) {
+    ctx.save();
+    const radius = Math.max(8, Math.min(15, size * 0.23));
+    ctx.beginPath();
+    ctx.arc(x, y - radius, radius, 0, Math.PI * 2);
+    ctx.fillStyle = "#0b172bea";
+    ctx.fill();
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.fillStyle = "#f8fafc";
+    ctx.font = `bold ${Math.round(radius * 1.25)}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("?", x, y - radius);
+    ctx.restore();
   }
 
   function centerCamera(view, gx, gy, zoom) {
@@ -698,6 +766,18 @@
       if (key === "makino_c1_881" && this.arc.id === "romance_dawn") {
         return this.arc.buildings.find(b => b.id === "partys_bar");
       }
+      if (this.arc.id === "fishman_island") {
+        const home = this.charLookup[key]?.homePlace || "";
+        const preferred = [
+          ["Vịnh Nhân Ngư", "coral_village"], ["Đồi San Hô", "coral_village"],
+          ["Rừng Biển", "sea_forest"], ["Long Cung Ryugu", "ryugu_palace"],
+          ["Khu Phố Người Cá", "fishman_district"], ["Tàu Noah", "noah_ark"],
+        ].find(([name]) => home.startsWith(name));
+        return this.arc.buildings.find(b => b.id === preferred?.[1]) ||
+          this.arc.buildings.find(b => b.cast.includes(key)) ||
+          (this.arc.subLocations?.some(b => b.cast.includes(key))
+            ? this.arc.buildings.find(b => b.id === "coral_village") : null);
+      }
       return this.arc.buildings.find(b => b.cast.includes(key) || b.laterCast?.includes(key));
     }
 
@@ -750,7 +830,10 @@
       }
 
       // 2. Populate Canon Residents across ALL villages & districts!
+      const localFishmanCast = arc.id === "fishman_island"
+        ? new Set(arc.locations.flatMap(place => place.cast)) : null;
       const extraCandidates = this.allIslandResidents.filter(c => !usedKeys.has(c.key) &&
+        (!localFishmanCast || localFishmanCast.has(c.key)) &&
         (this.crowdMode === "all" || c.fullBody));
       extraCandidates.sort((a, b) => Number(b.fullBody) - Number(a.fullBody) || a.rankOrder - b.rankOrder);
 
@@ -759,6 +842,7 @@
           ? result.length + extraCandidates.length
           : this.crowdMode === "medium"
           ? Math.max(result.length + 18, 42)
+          : arc.id === "fishman_island" ? Math.max(result.length, 26)
           : Math.min(Math.max(result.length, 22), result.length + 12);
 
       const anchors = [
@@ -793,6 +877,7 @@
           homeGx: anchor.gx,
           homeGy: anchor.gy,
           png: eraPng,
+          pendingArt: arc.id === "fishman_island" && !ch.fullBody,
           rank: era ? era.rank : ch.rank,
           rankGroup: era ? era.rankGroup : ch.rankGroup,
           stageIdx: era ? era.stageIdx : 0,
@@ -802,46 +887,10 @@
         idx++;
       }
 
-      // Gentle multi-pass relaxation so scattered residents breathe across the entire island
-      // without overlapping each other or covering golden landmark number pins
-      if (result.length <= 70) {
-        const minSep = result.length > 26 ? 1.18 : 1.38;
-        const pinClear = 0.78;
-        for (let pass = 0; pass < 5; pass++) {
-          for (let i = 0; i < result.length; i++) {
-            const a = result[i];
-            // Repel from landmark pins so pins stay crisp & clickable
-            for (const b of buildings) {
-              const dx = a.gx - b.gx;
-              const dy = a.gy - b.gy;
-              const d = Math.hypot(dx, dy);
-              if (d < pinClear) {
-                const ang = d > 0.01 ? Math.atan2(dy, dx) : (i * 2.39996);
-                const push = (pinClear - d) * 0.65;
-                a.gx = Math.max(0.65, Math.min(10.35, a.gx + Math.cos(ang) * push));
-                a.gy = Math.max(0.75, Math.min(10.15, a.gy + Math.sin(ang) * push));
-              }
-            }
-            // Repel from nearby characters
-            for (let j = i + 1; j < result.length; j++) {
-              const b = result[j];
-              const dx = a.gx - b.gx;
-              const dy = a.gy - b.gy;
-              const d = Math.hypot(dx, dy);
-              if (d < minSep) {
-                const ang = d > 0.01 ? Math.atan2(dy, dx) : ((i + j) * 2.39996);
-                const push = (minSep - d) * 0.42;
-                a.gx = Math.max(0.65, Math.min(10.35, a.gx + Math.cos(ang) * push));
-                a.gy = Math.max(0.75, Math.min(10.15, a.gy + Math.sin(ang) * push));
-                b.gx = Math.max(0.65, Math.min(10.35, b.gx - Math.cos(ang) * push));
-                b.gy = Math.max(0.75, Math.min(10.15, b.gy - Math.sin(ang) * push));
-              }
-            }
-          }
-        }
-      }
+      // Place feet on the illustrated ground, keeping landmark pins clear.
+      this.placedResidents = placeGridResidents(result, `assets/islands/${arc.id}.webp`,
+        this.gridSize, [0.1, 0.12, 0.8, 0.76], buildings);
 
-      this.placedResidents = result;
     }
 
     // Smoothly pan & zoom directly to a character's house/location on the 3D island!
@@ -867,6 +916,7 @@
           homeGx: b.gx,
           homeGy: b.gy,
           png: eraPng,
+          pendingArt: this.arc.id === "fishman_island" && !ch.fullBody,
           rank: era ? era.rank : ch.rank,
           rankGroup: era ? era.rankGroup : ch.rankGroup,
           stageIdx: era ? era.stageIdx : 0,
@@ -874,6 +924,9 @@
           isStoryLead: true,
         };
         this.placedResidents.push(target);
+        this.placedResidents = placeGridResidents(this.placedResidents, `assets/islands/${this.arc.id}.webp`,
+          this.gridSize, [0.1, 0.12, 0.8, 0.76], this.arc.buildings);
+        target = this.placedResidents[this.placedResidents.length - 1];
         if (this.showPirates && eraPng) getImg(`${eraPng}?v=5`);
       }
 
@@ -1199,6 +1252,14 @@
       this.hitRegions.push({ kind: "building", data: b, x: x-hit, y: y-2*r-10, w: 2*hit, h: 2*r+17 });
     }
 
+    residentSize(p) {
+      const ultra = this.placedResidents.length > 65;
+      const scale = Math.min(1.6, Math.max(0.72, this.zoom * (ultra ? 0.62 : 0.80)));
+      const active = this.highlightedCharKey === p.key ||
+        (this.hoveredItem?.kind === "pirate" && this.hoveredItem.data.key === p.key);
+      return (active ? 92 : p.isStoryLead ? 64 : ultra ? 44 : 52) * scale;
+    }
+
     drawResidentToken(p) {
       const ctx = this.ctx;
       const base = this.projectPoint(p.gx, p.gy);
@@ -1226,7 +1287,7 @@
       // Smart responsive sprite sizing (auto-adjusts neatly when 100–280+ residents are on screen!)
       const isUltraCrowd = this.placedResidents.length > 65;
       const scaleFactor = Math.min(1.6, Math.max(0.72, this.zoom * (isUltraCrowd ? 0.62 : 0.80)));
-      const size = (isHovered || isHighlighted ? 92 : p.isStoryLead ? 64 : isUltraCrowd ? 44 : 52) * scaleFactor;
+      const size = this.residentSize(p);
 
       ctx.save();
       // Full-body transparent PNG sprite with ERA-ACCURATE Tier-Scaled Aura (EX -> F)!
@@ -1245,7 +1306,8 @@
         ctx.stroke();
       }
 
-      const img = p.png ? getImg(`${p.png}?v=5`) : null;
+      const img = p.png && !p.pendingArt ? getImg(`${p.png}?v=5`) : null;
+      if (p.pendingArt) drawPendingCharacter(ctx, base.x, base.y, size, ts.color);
       if (img && img.complete && img.naturalWidth > 0) {
         const ratio = Math.min(size / img.naturalWidth, (size * 1.25) / img.naturalHeight);
         const rw = img.naturalWidth * ratio;
@@ -1261,7 +1323,8 @@
       if (showLabel) {
         const rawShort = p.name.split("(")[0].replace(/^(Hoàng Tử|Thánh|Đô Đốc|Phó Đô Đốc|Đại Tá|Thuyền Trưởng|Tứ Hoàng|Thị Trưởng|Tiểu Thư|Công Chúa|Bác Sĩ|Lão Trưởng|Chị|Ông Lão|Bà Trùm Sơn Tặc|Trưởng Làng|Sơn Tặc|Cô Bé)\s+/i, "").trim();
         const shortName = rawShort.length > 12 ? rawShort.slice(0, 10) + "…" : rawShort;
-        drawRankNameplate(ctx, base.x, base.y, rank, rankGrp, shortName, isHovered || isHighlighted);
+        if (this.actorLabels(p.key, base.x, base.y, shortName, rank, isHovered || isHighlighted))
+          drawRankNameplate(ctx, base.x, base.y, rank, rankGrp, shortName, isHovered || isHighlighted);
       }
       ctx.restore();
 
@@ -1462,6 +1525,10 @@
       // Depth-sorted Spacious Full-Body PNG Residents
       if (this.showPirates) {
         const sorted = this.placedResidents.slice().sort((a, b) => this.projectPoint(a.gx, a.gy).y - this.projectPoint(b.gx, b.gy).y);
+        this.actorLabels = actorLabelLayout(sorted.map(p => {
+          const pt = this.projectPoint(p.gx, p.gy);
+          return { key: p.key, ...pt, size: this.residentSize(p) };
+        }));
         for (const p of sorted) this.drawResidentToken(p);
       }
 
@@ -1631,7 +1698,7 @@
       const spacing = actors.length > 18 ? 1.05 : actors.length > 10 ? 1.3 : 1.6;
       const distance = (x, y, otherX, otherY) => Math.hypot(x - otherX, (y - otherY) * 0.7);
       this.actors = (actors || []).map((a, i) => {
-        const roomIdx = a.room ?? (i % anchors.length);
+        const roomIdx = Number.isInteger(a.room) && anchors[a.room] ? a.room : i % anchors.length;
         const room = anchors[roomIdx];
         let gx = a.gx;
         let gy = a.gy;
@@ -1664,12 +1731,23 @@
         };
       });
 
+      this.actorAnchors = this.actors;
+      this.positionActors();
       this.resize();
+    }
+
+    positionActors() {
+      if (!this.actorAnchors) return;
+      const scene = this.viewMode === "scene" && this.sceneImageUrl;
+      this.actors = placeGridResidents(this.actorAnchors,
+        scene || this.submapImageUrl, this.gridSize, [0.08, 0.12, 0.84, 0.78],
+        scene ? [] : this.rooms);
     }
 
     setViewMode(mode) {
       this.resetCamera();
       this.viewMode = mode === "scene" ? "scene" : "submap";
+      this.positionActors();
     }
 
     rotateCamera(delta = 1) {
@@ -1969,6 +2047,13 @@
       if (this.showActors) {
         const sorted = this.actors.slice().sort((a, b) => this.projectPoint(a.gx, a.gy).y - this.projectPoint(b.gx, b.gy).y);
         const crowdScale = sorted.length > 18 ? 0.62 : sorted.length > 14 ? 0.7 : sorted.length > 10 ? 0.77 : sorted.length > 7 ? 0.86 : 1;
+        const labelLayout = actorLabelLayout(sorted.map(a => {
+          const pt = this.projectPoint(a.gx, a.gy);
+          const active = this.highlightedKey === a.key ||
+            (this.hoveredItem?.kind === "actor" && this.hoveredItem.data.key === a.key);
+          const scale = Math.min(1.55, this.zoom * Math.min(1, w / 960));
+          return { key: a.key, ...pt, size: (active ? 104 : 84) * scale * crowdScale * (a.spriteScale || 1) };
+        }));
         for (const a of sorted) {
           const p = this.projectPoint(a.gx, a.gy);
           const homeP = this.projectPoint(a.homeGx, a.homeGy);
@@ -1996,7 +2081,8 @@
           const aGrp = a.rankGroup || aRank.replace(/[+-]$/, "");
           const ts = drawTierAura(ctx, p.x, p.y, spriteSize, aGrp, this.time, scale, a.gx * 2.1 + a.gy, isHov || isHi, aRank, true);
 
-          const img = a.png ? getImg(`${a.png}?v=10`) : null;
+          const img = a.png && !a.pendingArt ? getImg(`${a.png}?v=10`) : null;
+          if (a.pendingArt) drawPendingCharacter(ctx, p.x, p.y, spriteSize, ts.color);
           if (img && img.complete && img.naturalWidth > 0) {
             const ratio = Math.min(spriteSize / img.naturalWidth, (spriteSize * 1.25) / img.naturalHeight);
             const rw = img.naturalWidth * ratio;
@@ -2028,7 +2114,8 @@
           // Always show crisp colored [RANK] + Nameplate inside Submaps!
           const shortN = a.shortName || a.name.split("(")[0].trim();
           const dispName = shortN.length > 13 ? shortN.slice(0, 11) + "…" : shortN;
-          drawRankNameplate(ctx, p.x, p.y, aRank, aGrp, dispName, isHov || isHi);
+          if (labelLayout(a.key, p.x, p.y, dispName, aRank, isHov || isHi))
+            drawRankNameplate(ctx, p.x, p.y, aRank, aGrp, dispName, isHov || isHi);
           ctx.restore();
 
           this.hitRegions.push({

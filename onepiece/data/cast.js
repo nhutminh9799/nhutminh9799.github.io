@@ -149,9 +149,64 @@
     }
   }
 
+  const fishmanProfiles = {
+    den_c616_363: ["Thợ đóng tàu và nghiên cứu Rừng Biển", "Rừng Biển", "Em trai của Tom. Den nghiên cứu Rừng Biển và phủ lại lớp bong bóng cho Thousand Sunny theo nhờ vả của Franky."],
+    hoe_c611_614: ["Cá voi của vua Neptune", "Long Cung Ryugu", "Cá voi đồng hành cùng vua Neptune."],
+    minister_of_the_left_c612_938: ["Tả đại thần", "Long Cung Ryugu", "Nhân ngư cá trê phụ trách chính sự của vương quốc, hỗ trợ Neptune và quân đội hoàng gia."],
+    minister_of_the_right_c612_939: ["Hữu đại thần", "Long Cung Ryugu", "Nhân ngư cá ngựa, sĩ quan của quân Neptune và người phụ trách an ninh hoàng gia."],
+    junan_c611_720: ["Nhân viên cửa hàng Criminal", "Đồi San Hô · Cửa hàng Criminal", "Người cá tuyết làm thu ngân trong cửa hàng thời trang của Pappag."],
+    togare_c628_1469: ["Cư dân ủng hộ Otohime", "Đồi San Hô", "Togare ký đơn ủng hộ hòa bình giữa người cá và con người, sau đó bị Hody đe dọa."],
+    splash_c610_1405: ["Hải tặc hiến máu", "Đồi San Hô · Mermaid Café", "Splash và Splatter đã hiến máu cho Sanji khi anh bị mất máu nghiêm trọng."],
+    splatter_c610_1406: ["Hải tặc hiến máu", "Đồi San Hô · Mermaid Café", "Splatter là anh em sinh đôi của Splash. Họ cùng giúp Chopper cứu Sanji."],
+    maria_napole_c649_894: ["Ca sĩ của Đảo Người Cá", "Long Cung Ryugu · Sảnh tiệc", "Nữ ca sĩ nổi tiếng trình diễn tại bữa tiệc mừng chiến thắng của băng Mũ Rơm."],
+    blakey_c649_118: ["Nhạc công tiệc hoàng gia", "Long Cung Ryugu · Sảnh tiệc", "Nhạc công trong ban nhạc đệm cho Maria Napole tại tiệc mừng."],
+    miles_c649_932: ["Nhạc công tiệc hoàng gia", "Long Cung Ryugu · Sảnh tiệc", "Nhân ngư thuộc loài cá kèn, tham gia ban nhạc biểu diễn cùng Maria Napole."],
+    kasagoba_c607_747: ["Tân Băng Hải Tặc Người Cá", "Khu Phố Người Cá", "Người cá đá cẩm thạch, cùng Hammond và Hyouzou chặn đường Thousand Sunny.", "villain", "Tân Băng Hải Tặc Người Cá"],
+    jean_noueilles_c617_687: ["Đội trưởng đội giáp gai", "Khu Phố Người Cá · Gyoncorde", "Chỉ huy đội quân giáp gai của Hody, từng đối đầu Sanji tại Gyoncorde.", "villain", "Tân Băng Hải Tặc Người Cá"],
+    gyro_c611_548: ["Thuyền trưởng Tay Cua Gyro", "South Blue · Tàu băng Gyro", "Thuyền trưởng hải tặc dùng càng cua, bị Hody tấn công khi tìm cách rời Đảo Người Cá.", "villain", "Băng Hải Tặc Gyro", "73.000.000 Belly"],
+    ankoro_c606_35: ["Cá cần câu của băng Flying", "Tàu Noah · Vùng biển lân cận", "Sinh vật biển khổng lồ đồng hành cùng băng Flying của Vander Decken IX."],
+    underbite_c625_1516: ["Hải Vương", "Vùng biển quanh Noah", "Một trong các Hải Vương đáp lại lời Shirahoshi và giữ con tàu Noah."],
+    scales_c647_1323: ["Hải Vương", "Vùng biển quanh Noah", "Hải Vương tham gia ngăn Noah rơi xuống Đảo Người Cá."],
+    papaneel_c621_1107: ["Cư dân trong hồi tưởng Otohime", "Đồi San Hô", "Papaneel từng cướp của vì khó khăn gia đình. Otohime thuyết phục ông từ bỏ hành vi phạm tội."],
+    zururin_c621_1623: ["Cậu bé trong hồi tưởng", "Đồi San Hô", "Zururin xuất hiện khi còn nhỏ trong hồi tưởng về những lần Otohime tiếp xúc với người dân."],
+    daidalos_c630_344: ["Bạn thời thơ ấu của Ikaros", "Khu Phố Người Cá · Hồi tưởng", "Chú mực khổng lồ Daidalos là người bạn thời thơ ấu của Ikaros Much."],
+    donquixote_mjosgard_c625_390: ["Thiên Long Nhân Mjosgard", "Mary Geoise · Long Cung Ryugu (hồi tưởng)", "Từng gặp nạn ở Đảo Người Cá và được Otohime bảo vệ, sau đó thay đổi quan điểm về người cá."],
+    kadar_c622_722: ["Hồi tưởng sự kiện băng Mặt Trời", "Đảo Người Cá · Hồi tưởng", "Sĩ quan Hải Quân từng đối đầu băng Hải Tặc Mặt Trời thời Fisher Tiger.", "marine", "Hải Quân"],
+  };
+  for (const key of ["ishilly", "seira", "kairen", "hiramera", "mero", "lulis", "fillonce", "adele", "sora"]) {
+    const member = characters.find(c => c.key.startsWith(key + "_c608_"));
+    if (member) fishmanProfiles[member.key] = ["Vũ công Mermaid Café", "Vịnh Nhân Ngư · Mermaid Café", "Nàng tiên cá sống ở Đảo Người Cá và làm việc tại Mermaid Café ở Đồi San Hô."];
+  }
+  for (const key of ["ichika", "nika", "sanka", "yonka", "yonka_two"]) {
+    const member = characters.find(c => c.key.startsWith(key + "_c608_"));
+    if (member) fishmanProfiles[member.key] = ["Tiên cá sinh năm Medaka", "Vịnh Nhân Ngư · Nhà Camie", "Một trong năm chị em tiên cá Medaka, là bạn của Camie và gặp băng Mũ Rơm khi họ đặt chân tới đảo."];
+  }
+  for (const [key, [epithet, homePlace, bio, faction, factionVi, bounty]] of Object.entries(fishmanProfiles)) {
+    const c = byId.get(key);
+    if (!c) continue;
+    Object.assign(c, { epithet, homePlace, bio });
+    if (faction) Object.assign(c, { faction, factionVi });
+    if (bounty) c.bounty = bounty;
+    const stage = c.evolutions[0];
+    if (stage) Object.assign(stage, { stage: epithet, desc: bio, power: epithet, ...(bounty ? { bounty } : {}) });
+  }
+  // These characters appear elsewhere or in recollections during chapters
+  // 603–653. Keep their profiles searchable for the arc.
+  for (const key of ["big_mom", "pudding", "smoker", "tashigi", "coribou_c600_324",
+    "demalo_black_c598_361", "kuma", "whitebeard", "rayleigh", "strawberry_c420_1417"]) {
+    const c = byId.get(key);
+    if (c && !c.arcs.includes("fishman_island")) c.arcs.push("fishman_island");
+  }
+
   // Characters associated with the place across the story, not a single scene.
   // Keep the later time period separate from the childhood cast.
-  const laterCast = { partys_bar: ["makino_c1_881", "makino_s_child_c614_882", "woop_slap_c1_1579"] };
+  const laterCast = {
+    partys_bar: ["makino_c1_881", "makino_s_child_c614_882", "woop_slap_c1_1579"],
+    ryugu_palace: ["otohime_c621_1095", "neptune_c611_1046", "fukaboshi_c609_461", "ryuboshi_c609_1285", "manboshi_c609_884", "shirahoshi", "minister_of_the_left_c612_938", "minister_of_the_right_c612_939", "donquixote_mjosgard_c625_390"],
+    coral_village: ["otohime_c621_1095", "papaneel_c621_1107", "zururin_c621_1623", "togare_c628_1469"],
+    gyoncorde_plaza: ["otohime_c621_1095", "neptune_c611_1046", "shirahoshi", "fukaboshi_c609_461", "ryuboshi_c609_1285", "manboshi_c609_884", "papaneel_c621_1107", "togare_c628_1469", "donquixote_mjosgard_c625_390"],
+    fishman_district: ["fisher_tiger_c521_444", "jinbe", "arlong", "hatchan_c69_577", "kuroobi_c69_827", "chew_c69_288", "aladine_c620_19", "kadar_c622_722", "koala_c622_786", "macro_c197_871", "tansui_c197_1448", "gyaro_c197_544", "hody", "ikaros_much_c611_646", "daidalos_c630_344"],
+  };
   const places = {
     windmill_foosha: "luffy makino_c1_881 woop_slap_c1_1579 gyoru_c1_547 chicken_c1_290",
     partys_bar: "makino_c1_881 luffy shanks higuma_c1_592 benn_beckman_c1_96 lucky_roux_c1_867 yasopp_c1_1590 woop_slap_c1_1579 hongo_c1_622 limejuice_c1_854 bonk_punch_c1_138 monster_c1_977",
@@ -279,6 +334,9 @@
     noah_ark: "vander_decken_ix_c606_1538 hody shirahoshi luffy wadatsumi_c606_1557",
     coral_village: "camie_c195_171 pappag_c195_1109 shyarly_c610_1377 luffy",
     sea_forest: "jinbe shirahoshi robin luffy aladine_c620_19",
+    gyoncorde_plaza: "luffy zoro sanji nami usopp chopper robin franky brook jinbe hody dosun_c611_396 zeo_c611_1616 ikaros_much_c611_646 daruma_c611_353 hyouzou_c607_637 wadatsumi_c606_1557 shirahoshi neptune_c611_1046 fukaboshi_c609_461",
+    fishman_district: "hody dosun_c611_396 zeo_c611_1616 ikaros_much_c611_646 daruma_c611_353 hammond_c607_557 hyouzou_c607_637 vander_decken_ix_c606_1538 jinbe",
+    mermaid_cove: "camie_c195_171 ishilly_c608_662 seira_c608_1335 kairen_c608_726 hiramera_c608_605 mero_c608_924 lulis_c608_869 fillonce_c608_441 adele_c608_5 sora_c608_1393 ichika_c608_641 nika_c608_1055 sanka_c608_1310 yonka_c608_1597 yonka_two_c608_1598 pappag_c195_1109 luffy sanji chopper usopp caribou_c600_181 hammond_c607_557 hyouzou_c607_637 kasagoba_c607_747 fukaboshi_c609_461 ryuboshi_c609_1285 manboshi_c609_884",
     fire_volcano: "luffy zoro usopp robin kinemon brownbeard_ph",
     biscuits_room: "nami chopper franky sanji caesar mocha_c657_964",
     royal_palace_dr: "doflamingo law luffy riku_doldo_iii_c706_1248 viola_c703_1553 trebol_c700_1491 pica_c700_1128 diamante_c700_366 gladius_c682_518",
@@ -400,10 +458,12 @@
     grove_46: "zoro sanji sentomaru_c497_1340 demalo_black_c598_361 chopper",
     sunny_coated: "rayleigh duval_c491_407 shakuyaku_c498_1345",
     sabaody_concert: "sanji zoro luffy demalo_black_c598_361",
-    ryugu_palace: "zoro nami usopp brook robin otohime_c621_1095 dosun_c611_396",
-    noah_ark: "fukaboshi_c609_461 ryuboshi_c609_1285 manboshi_c609_884 megalo_c605_923",
-    coral_village: "sanji chopper nami hatchan_c69_577 megalo_c605_923",
-    sea_forest: "nami franky otohime_c621_1095 joy_boy_c628_712",
+    ryugu_palace: "zoro nami usopp brook robin dosun_c611_396 luffy minister_of_the_left_c612_938 minister_of_the_right_c612_939 hoe_c611_614 maria_napole_c649_894 blakey_c649_118 miles_c649_932 jean_noueilles_c617_687 camie_c195_171 seira_c608_1335 kairen_c608_726 hiramera_c608_605 mero_c608_924 ishilly_c608_662",
+    noah_ark: "fukaboshi_c609_461 ryuboshi_c609_1285 manboshi_c609_884 megalo_c605_923 ankoro_c606_35 underbite_c625_1516 scales_c647_1323",
+    coral_village: "sanji chopper nami hatchan_c69_577 megalo_c605_923 ishilly_c608_662 caribou_c600_181 seira_c608_1335 kairen_c608_726 hiramera_c608_605 mero_c608_924 lulis_c608_869 fillonce_c608_441 adele_c608_5 sora_c608_1393 splash_c610_1405 splatter_c610_1406 junan_c611_720 togare_c628_1469",
+    sea_forest: "nami franky den_c616_363 camie_c195_171 hatchan_c69_577 megalo_c605_923",
+    gyoncorde_plaza: "ryuboshi_c609_1285 manboshi_c609_884 megalo_c605_923 surume_c604_1432 jean_noueilles_c617_687 minister_of_the_left_c612_938 minister_of_the_right_c612_939 kasagoba_c607_747 togare_c628_1469",
+    fishman_district: "hatchan_c69_577 aladine_c620_19 kasagoba_c607_747 gyro_c611_548 jean_noueilles_c617_687",
     caesar_lab: "luffy smoker tashigi chopper nami franky momonosuke",
     fire_volcano: "brook law smoker",
     biscuits_room: "law smoker tashigi monet_c657_971 momonosuke",
