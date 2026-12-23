@@ -90963,3 +90963,4187 @@ window.ONEPIECE_CHARACTERS.push({
     }
   ]
 });
+
+// Thriller Bark zombie gallery roster.
+window.ONEPIECE_CHARACTERS.push(...[
+  {
+    "key": "tb_zombie_lola",
+    "name": "Lola (Zombie)",
+    "originalName": "Lola (Zombie)",
+    "epithet": "Zombie hoang dã",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Lola (Zombie) thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Lola (Zombie) thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_risky_brothers",
+    "name": "Risky Brothers (Zombies)",
+    "originalName": "Risky Brothers (Zombies)",
+    "epithet": "Zombie hoang dã",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Risky Brothers (Zombies) thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Risky Brothers (Zombies) thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_penguin_zombie_duo",
+    "name": "Penguin Zombie Duo",
+    "originalName": "Penguin Zombie Duo",
+    "epithet": "Zombie hoang dã",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Penguin Zombie Duo thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Penguin Zombie Duo thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_27",
+    "name": "Zombie 27",
+    "originalName": "Zombie 27",
+    "epithet": "Zombie hoang dã · #27",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 27 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 27 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_28",
+    "name": "Zombie 28",
+    "originalName": "Zombie 28",
+    "epithet": "Zombie hoang dã · #28",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 28 thuộc nhóm Zombie hoang dã trên Thriller Bark. Số hiệu khác trong anime: 28, 29, 128.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 28 thuộc nhóm Zombie hoang dã trên Thriller Bark. Số hiệu khác trong anime: 28, 29, 128.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_36",
+    "name": "Zombie 36",
+    "originalName": "Zombie 36",
+    "epithet": "Zombie hoang dã · #36",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 36 thuộc nhóm Zombie hoang dã trên Thriller Bark. Số hiệu khác trong anime: 36, 38.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 36 thuộc nhóm Zombie hoang dã trên Thriller Bark. Số hiệu khác trong anime: 36, 38.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_36_b",
+    "name": "Zombie 36 (B)",
+    "originalName": "Zombie 36 (B)",
+    "epithet": "Zombie hoang dã · #36",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 36 (B) thuộc nhóm Zombie hoang dã trên Thriller Bark. Hồ sơ riêng cho hình B trùng số trong thư viện. Số hiệu khác trong anime: 31, 36, 96.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 36 (B) thuộc nhóm Zombie hoang dã trên Thriller Bark. Hồ sơ riêng cho hình B trùng số trong thư viện. Số hiệu khác trong anime: 31, 36, 96.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_37",
+    "name": "Zombie 37",
+    "originalName": "Zombie 37",
+    "epithet": "Zombie hoang dã · #37",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 37 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 37 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_38",
+    "name": "Zombie 38",
+    "originalName": "Zombie 38",
+    "epithet": "Zombie hoang dã · #38",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 38 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 38 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_43",
+    "name": "Zombie 43",
+    "originalName": "Zombie 43",
+    "epithet": "Zombie hoang dã · #43",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 43 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 43 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_50_anime",
+    "name": "Zombie 50 (Anime)",
+    "originalName": "Zombie 50 (Anime)",
+    "epithet": "Zombie hoang dã · #50",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 50 (Anime) thuộc nhóm Zombie hoang dã trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 50 (Anime) thuộc nhóm Zombie hoang dã trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_52",
+    "name": "Zombie 52",
+    "originalName": "Zombie 52",
+    "epithet": "Zombie hoang dã · #52",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 52 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 52 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_52_b",
+    "name": "Zombie 52 (B)",
+    "originalName": "Zombie 52 (B)",
+    "epithet": "Zombie hoang dã · #52",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 52 (B) thuộc nhóm Zombie hoang dã trên Thriller Bark. Hồ sơ riêng cho hình B trùng số trong thư viện.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 52 (B) thuộc nhóm Zombie hoang dã trên Thriller Bark. Hồ sơ riêng cho hình B trùng số trong thư viện.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_55",
+    "name": "Zombie 55",
+    "originalName": "Zombie 55",
+    "epithet": "Zombie hoang dã · #55",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 55 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 55 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_60_anime",
+    "name": "Zombie 60 (Anime)",
+    "originalName": "Zombie 60 (Anime)",
+    "epithet": "Zombie hoang dã · #60",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 60 (Anime) thuộc nhóm Zombie hoang dã trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 60 (Anime) thuộc nhóm Zombie hoang dã trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_61",
+    "name": "Zombie 61",
+    "originalName": "Zombie 61",
+    "epithet": "Zombie hoang dã · #61",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 61 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 61 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_63",
+    "name": "Zombie 63",
+    "originalName": "Zombie 63",
+    "epithet": "Zombie hoang dã · #63",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 63 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 63 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_69",
+    "name": "Zombie 69",
+    "originalName": "Zombie 69",
+    "epithet": "Zombie hoang dã · #69",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 69 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 69 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_83",
+    "name": "Zombie 83",
+    "originalName": "Zombie 83",
+    "epithet": "Zombie hoang dã · #83",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 83 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 83 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_159",
+    "name": "Zombie 159",
+    "originalName": "Zombie 159",
+    "epithet": "Zombie hoang dã · #159",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 159 thuộc nhóm Zombie hoang dã trên Thriller Bark. Số hiệu khác trong anime: 151, 153.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 159 thuộc nhóm Zombie hoang dã trên Thriller Bark. Số hiệu khác trong anime: 151, 153.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_154",
+    "name": "Zombie 154",
+    "originalName": "Zombie 154",
+    "epithet": "Zombie hoang dã · #154",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 154 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 154 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_193",
+    "name": "Zombie 193",
+    "originalName": "Zombie 193",
+    "epithet": "Zombie hoang dã · #193",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie hoang dã",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie hoang dã",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 193 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 193 thuộc nhóm Zombie hoang dã trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_204",
+    "name": "Zombie 204",
+    "originalName": "Zombie 204",
+    "epithet": "Zombie bất ngờ · #204",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie bất ngờ",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie bất ngờ",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 204 thuộc nhóm Zombie bất ngờ trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 204 thuộc nhóm Zombie bất ngờ trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_217",
+    "name": "Zombie 217",
+    "originalName": "Zombie 217",
+    "epithet": "Zombie bất ngờ · #217",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie bất ngờ",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie bất ngờ",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 217 thuộc nhóm Zombie bất ngờ trên Thriller Bark. Số hiệu khác trong anime: 207, 217.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 217 thuộc nhóm Zombie bất ngờ trên Thriller Bark. Số hiệu khác trong anime: 207, 217.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_260",
+    "name": "Zombie 260",
+    "originalName": "Zombie 260",
+    "epithet": "Zombie bất ngờ · #260",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie bất ngờ",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie bất ngờ",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 260 thuộc nhóm Zombie bất ngờ trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 260 thuộc nhóm Zombie bất ngờ trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_329",
+    "name": "Zombie 329",
+    "originalName": "Zombie 329",
+    "epithet": "Zombie bất ngờ · #329",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie bất ngờ",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie bất ngờ",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 329 thuộc nhóm Zombie bất ngờ trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 329 thuộc nhóm Zombie bất ngờ trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_353_anime",
+    "name": "Zombie 353 (Anime)",
+    "originalName": "Zombie 353 (Anime)",
+    "epithet": "Zombie bất ngờ · #353",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie bất ngờ",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie bất ngờ",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 353 (Anime) thuộc nhóm Zombie bất ngờ trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 353 (Anime) thuộc nhóm Zombie bất ngờ trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_401_anime",
+    "name": "Zombie 401 (Anime)",
+    "originalName": "Zombie 401 (Anime)",
+    "epithet": "Zombie binh lính · #401",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 401 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 401 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_405",
+    "name": "Zombie 405",
+    "originalName": "Zombie 405",
+    "epithet": "Zombie binh lính · #405",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 405 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 405 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_408",
+    "name": "Zombie 408",
+    "originalName": "Zombie 408",
+    "epithet": "Zombie binh lính · #408",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 408 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 408 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_409",
+    "name": "Zombie 409",
+    "originalName": "Zombie 409",
+    "epithet": "Zombie binh lính · #409",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 409 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 409 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_413",
+    "name": "Zombie 413",
+    "originalName": "Zombie 413",
+    "epithet": "Zombie binh lính · #413",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 413 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 413 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_415",
+    "name": "Zombie 415",
+    "originalName": "Zombie 415",
+    "epithet": "Zombie binh lính · #415",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 415 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 415 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_417",
+    "name": "Zombie 417",
+    "originalName": "Zombie 417",
+    "epithet": "Zombie binh lính · #417",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 417 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 417 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_420",
+    "name": "Zombie 420",
+    "originalName": "Zombie 420",
+    "epithet": "Zombie binh lính · #420",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 420 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 420 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_422",
+    "name": "Zombie 422",
+    "originalName": "Zombie 422",
+    "epithet": "Zombie binh lính · #422",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 422 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 422 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_426_anime",
+    "name": "Zombie 426 (Anime)",
+    "originalName": "Zombie 426 (Anime)",
+    "epithet": "Zombie binh lính · #426",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 426 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 426 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_437",
+    "name": "Zombie 437",
+    "originalName": "Zombie 437",
+    "epithet": "Zombie binh lính · #437",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 437 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 437 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_466",
+    "name": "Zombie 466",
+    "originalName": "Zombie 466",
+    "epithet": "Zombie binh lính · #466",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 466 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 466 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_468",
+    "name": "Zombie 468",
+    "originalName": "Zombie 468",
+    "epithet": "Zombie binh lính · #468",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 468 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 468 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_476",
+    "name": "Zombie 476",
+    "originalName": "Zombie 476",
+    "epithet": "Zombie binh lính · #476",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 476 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 476 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_483",
+    "name": "Zombie 483",
+    "originalName": "Zombie 483",
+    "epithet": "Zombie binh lính · #483",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 483 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 483 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_501",
+    "name": "Zombie 501",
+    "originalName": "Zombie 501",
+    "epithet": "Zombie binh lính · #501",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 501 thuộc nhóm Zombie binh lính trên Thriller Bark. Số hiệu khác trong anime: 105.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 501 thuộc nhóm Zombie binh lính trên Thriller Bark. Số hiệu khác trong anime: 105.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_518",
+    "name": "Zombie 518",
+    "originalName": "Zombie 518",
+    "epithet": "Zombie binh lính · #518",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 518 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 518 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_521",
+    "name": "Zombie 521",
+    "originalName": "Zombie 521",
+    "epithet": "Zombie binh lính · #521",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 521 thuộc nhóm Zombie binh lính trên Thriller Bark. Số hiệu khác trong anime: 521, 524.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 521 thuộc nhóm Zombie binh lính trên Thriller Bark. Số hiệu khác trong anime: 521, 524.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_522",
+    "name": "Zombie 522",
+    "originalName": "Zombie 522",
+    "epithet": "Zombie binh lính · #522",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 522 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 522 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_529",
+    "name": "Zombie 529",
+    "originalName": "Zombie 529",
+    "epithet": "Zombie binh lính · #529",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 529 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 529 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_563",
+    "name": "Zombie 563",
+    "originalName": "Zombie 563",
+    "epithet": "Zombie binh lính · #563",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 563 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 563 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_578_anime",
+    "name": "Zombie 578 (Anime)",
+    "originalName": "Zombie 578 (Anime)",
+    "epithet": "Zombie binh lính · #578",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 578 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 578 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_584",
+    "name": "Zombie 584",
+    "originalName": "Zombie 584",
+    "epithet": "Zombie binh lính · #584",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 584 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 584 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_597",
+    "name": "Zombie 597",
+    "originalName": "Zombie 597",
+    "epithet": "Zombie binh lính · #597",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 597 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 597 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_597_anime",
+    "name": "Zombie 597 (Anime)",
+    "originalName": "Zombie 597 (Anime)",
+    "epithet": "Zombie binh lính · #597",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 597 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 597 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_606",
+    "name": "Zombie 606",
+    "originalName": "Zombie 606",
+    "epithet": "Zombie binh lính · #606",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 606 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 606 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_616",
+    "name": "Zombie 616",
+    "originalName": "Zombie 616",
+    "epithet": "Zombie binh lính · #616",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 616 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 616 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_620",
+    "name": "Zombie 620",
+    "originalName": "Zombie 620",
+    "epithet": "Zombie binh lính · #620",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 620 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 620 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_629",
+    "name": "Zombie 629",
+    "originalName": "Zombie 629",
+    "epithet": "Zombie binh lính · #629",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 629 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 629 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_638",
+    "name": "Zombie 638",
+    "originalName": "Zombie 638",
+    "epithet": "Zombie binh lính · #638",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 638 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 638 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_638_anime",
+    "name": "Zombie 638 (Anime)",
+    "originalName": "Zombie 638 (Anime)",
+    "epithet": "Zombie binh lính · #638",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 638 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 638 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_655_754_anime",
+    "name": "Zombies 655 và 754 (Anime)",
+    "originalName": "Zombies 655 và 754 (Anime)",
+    "epithet": "Zombie binh lính · #655",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombies 655 và 754 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombies 655 và 754 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_660_anime",
+    "name": "Zombie 660 (Anime)",
+    "originalName": "Zombie 660 (Anime)",
+    "epithet": "Zombie binh lính · #660",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 660 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 660 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_681",
+    "name": "Zombie 681",
+    "originalName": "Zombie 681",
+    "epithet": "Zombie binh lính · #681",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 681 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 681 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_687_anime",
+    "name": "Zombie 687 (Anime)",
+    "originalName": "Zombie 687 (Anime)",
+    "epithet": "Zombie binh lính · #687",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 687 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 687 (Anime) thuộc nhóm Zombie binh lính trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_696",
+    "name": "Zombie 696",
+    "originalName": "Zombie 696",
+    "epithet": "Zombie binh lính · #696",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 696 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 696 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_730",
+    "name": "Zombie 730",
+    "originalName": "Zombie 730",
+    "epithet": "Zombie binh lính · #730",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 730 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 730 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_741",
+    "name": "Zombie 741",
+    "originalName": "Zombie 741",
+    "epithet": "Zombie binh lính · #741",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 741 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 741 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_767",
+    "name": "Zombie 767",
+    "originalName": "Zombie 767",
+    "epithet": "Zombie binh lính · #767",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie binh lính",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie binh lính",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 767 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 767 thuộc nhóm Zombie binh lính trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_824",
+    "name": "Zombie 824",
+    "originalName": "Zombie 824",
+    "epithet": "Zombie tướng quân · #824",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie tướng quân",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie tướng quân",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 824 thuộc nhóm Zombie tướng quân trên Thriller Bark. Số hiệu khác trong anime: 829, 824.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 824 thuộc nhóm Zombie tướng quân trên Thriller Bark. Số hiệu khác trong anime: 829, 824.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_831",
+    "name": "Zombie 831",
+    "originalName": "Zombie 831",
+    "epithet": "Zombie tướng quân · #831",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie tướng quân",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie tướng quân",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 831 thuộc nhóm Zombie tướng quân trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 831 thuộc nhóm Zombie tướng quân trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_847",
+    "name": "Zombie 847",
+    "originalName": "Zombie 847",
+    "epithet": "Zombie tướng quân · #847",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie tướng quân",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie tướng quân",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 847 thuộc nhóm Zombie tướng quân trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 847 thuộc nhóm Zombie tướng quân trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_860",
+    "name": "Zombie 860",
+    "originalName": "Zombie 860",
+    "epithet": "Zombie tướng quân · #860",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie tướng quân",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie tướng quân",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 860 thuộc nhóm Zombie tướng quân trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 860 thuộc nhóm Zombie tướng quân trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_876",
+    "name": "Zombie 876",
+    "originalName": "Zombie 876",
+    "epithet": "Zombie tướng quân · #876",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie tướng quân",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie tướng quân",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie 876 thuộc nhóm Zombie tướng quân trên Thriller Bark. Số hiệu khác trong anime: 818, 876.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie 876 thuộc nhóm Zombie tướng quân trên Thriller Bark. Số hiệu khác trong anime: 818, 876.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_gill_bastar",
+    "name": "Gill Bastar (Zombie)",
+    "originalName": "Gill Bastar (Zombie)",
+    "epithet": "Zombie tướng quân",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie tướng quân",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie tướng quân",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Gill Bastar (Zombie) thuộc nhóm Zombie tướng quân trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Gill Bastar (Zombie) thuộc nhóm Zombie tướng quân trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_zombie_ganzui",
+    "name": "Ganzui (Zombie)",
+    "originalName": "Ganzui (Zombie)",
+    "epithet": "Zombie tướng quân · #889",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie tướng quân",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie tướng quân",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Ganzui (Zombie) thuộc nhóm Zombie tướng quân trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Ganzui (Zombie) thuộc nhóm Zombie tướng quân trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_spider_mice",
+    "name": "Spider Mice",
+    "originalName": "Spider Mice",
+    "epithet": "Zombie khác",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie khác",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie khác",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Spider Mice thuộc nhóm Zombie khác trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Spider Mice thuộc nhóm Zombie khác trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_dressing_zombie",
+    "name": "Zombie thay đồ · Chưa rõ tên",
+    "originalName": "Zombie thay đồ · Chưa rõ tên",
+    "epithet": "Zombie khác",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie khác",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie khác",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Zombie thay đồ · Chưa rõ tên thuộc nhóm Zombie khác trên Thriller Bark.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Zombie thay đồ · Chưa rõ tên thuộc nhóm Zombie khác trên Thriller Bark.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  },
+  {
+    "key": "tb_pre_and_tea",
+    "name": "Pre and Tea",
+    "originalName": "Pre and Tea",
+    "epithet": "Zombie khác",
+    "role": "SUPPORTING",
+    "faction": "warlord",
+    "factionVi": "Băng Thriller Bark",
+    "bounty": "—",
+    "devilFruit": "Được hồi sinh nhờ Kage Kage no Mi",
+    "haki": "—",
+    "debutArc": "thriller_bark",
+    "debutLabel": "Thriller Bark · Thư viện Zombies",
+    "homePlace": "Thriller Bark",
+    "arcs": [
+      "thriller_bark"
+    ],
+    "fullBody": false,
+    "png": "assets/archetypes/arch_pirate.png",
+    "hasCustomEvo": false,
+    "evolutions": [
+      {
+        "stage": "Zombie khác",
+        "arc": "Thriller Bark",
+        "bounty": "—",
+        "power": "Zombie khác",
+        "png": "assets/archetypes/arch_pirate.png",
+        "desc": "Pre and Tea thuộc nhóm Zombie khác trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+        "rank": "?",
+        "stats": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "bio": "Pre and Tea thuộc nhóm Zombie khác trên Thriller Bark. Biến thể riêng của anime theo thư viện Zombies.",
+    "rank": "?",
+    "rankGroup": "?",
+    "rankMod": "",
+    "rankOrder": 99,
+    "fx": "darkness",
+    "stats": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "powerScore": 0
+  }
+]);

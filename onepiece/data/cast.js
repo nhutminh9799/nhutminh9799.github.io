@@ -476,7 +476,7 @@
     courthouse: "usopp nami franky paulie_c323_1113",
     gates_of_justice: "luffy sanji nami zoro onigumo_c420_1090 momonga_c420_968",
     bridge_hesitation: "luffy rob_lucci zoro sanji nami chopper kokoro_c322_793 chimney_c322_293",
-    mast_castle: "victoria_cindry_c468_1544 luffy sanji zoro nami kuma",
+    mast_castle: "victoria_cindry_c468_1544 luffy sanji zoro nami kuma robin chopper",
     perona_garden: "nami chopper zoro franky",
     ryuma_tower: "franky hogback_c446_616",
     graveyard_huts: "nami usopp chopper charlotte_lola_c476_244",
@@ -597,4 +597,1031 @@
       }
     }
   }
+})();
+
+// Complete Thriller Bark zombie membership and scene placement.
+(() => {
+  const roster = [
+  {
+    "key": "hildon_c444_596",
+    "name": "Hildon",
+    "group": "wild",
+    "number": 21,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "hippo_gentleman_c451_604",
+    "name": "Hippo Gentleman",
+    "group": "wild",
+    "number": 28,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_lola",
+    "name": "Lola (Zombie)",
+    "group": "wild",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "kumashi_c449_820",
+    "name": "Kumashi",
+    "group": "wild",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "inuppe_c451_656",
+    "name": "Inuppe",
+    "group": "wild",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "unigaro_c445_1519",
+    "name": "Unigaro",
+    "group": "wild",
+    "number": 42,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "mocdonald_c445_963",
+    "name": "MocDonald",
+    "group": "wild",
+    "number": 115,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "cerberus_c444_190",
+    "name": "Cerberus",
+    "group": "wild",
+    "number": 82,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_risky_brothers",
+    "name": "Risky Brothers (Zombies)",
+    "group": "wild",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_penguin_zombie_duo",
+    "name": "Penguin Zombie Duo",
+    "group": "wild",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_27",
+    "name": "Zombie 27",
+    "group": "wild",
+    "number": 27,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_28",
+    "name": "Zombie 28",
+    "group": "wild",
+    "number": 28,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [
+      28,
+      29,
+      128
+    ],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_36",
+    "name": "Zombie 36",
+    "group": "wild",
+    "number": 36,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [
+      36,
+      38
+    ],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_36_b",
+    "name": "Zombie 36 (B)",
+    "group": "wild",
+    "number": 36,
+    "variant": "B",
+    "animeOnly": false,
+    "numberAliases": [
+      31,
+      36,
+      96
+    ],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_37",
+    "name": "Zombie 37",
+    "group": "wild",
+    "number": 37,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_38",
+    "name": "Zombie 38",
+    "group": "wild",
+    "number": 38,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_43",
+    "name": "Zombie 43",
+    "group": "wild",
+    "number": 43,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_50_anime",
+    "name": "Zombie 50 (Anime)",
+    "group": "wild",
+    "number": 50,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_52",
+    "name": "Zombie 52",
+    "group": "wild",
+    "number": 52,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_52_b",
+    "name": "Zombie 52 (B)",
+    "group": "wild",
+    "number": 52,
+    "variant": "B",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_55",
+    "name": "Zombie 55",
+    "group": "wild",
+    "number": 55,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_60_anime",
+    "name": "Zombie 60 (Anime)",
+    "group": "wild",
+    "number": 60,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_61",
+    "name": "Zombie 61",
+    "group": "wild",
+    "number": 61,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_63",
+    "name": "Zombie 63",
+    "group": "wild",
+    "number": 63,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_69",
+    "name": "Zombie 69",
+    "group": "wild",
+    "number": 69,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_83",
+    "name": "Zombie 83",
+    "group": "wild",
+    "number": 83,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_159",
+    "name": "Zombie 159",
+    "group": "wild",
+    "number": 159,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [
+      151,
+      153
+    ],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_154",
+    "name": "Zombie 154",
+    "group": "wild",
+    "number": 154,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_193",
+    "name": "Zombie 193",
+    "group": "wild",
+    "number": 193,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_204",
+    "name": "Zombie 204",
+    "group": "surprise",
+    "number": 204,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_217",
+    "name": "Zombie 217",
+    "group": "surprise",
+    "number": 217,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [
+      207,
+      217
+    ],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_260",
+    "name": "Zombie 260",
+    "group": "surprise",
+    "number": 260,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_329",
+    "name": "Zombie 329",
+    "group": "surprise",
+    "number": 329,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_353_anime",
+    "name": "Zombie 353 (Anime)",
+    "group": "surprise",
+    "number": 353,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_401_anime",
+    "name": "Zombie 401 (Anime)",
+    "group": "soldier",
+    "number": 401,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_405",
+    "name": "Zombie 405",
+    "group": "soldier",
+    "number": 405,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_408",
+    "name": "Zombie 408",
+    "group": "soldier",
+    "number": 408,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_409",
+    "name": "Zombie 409",
+    "group": "soldier",
+    "number": 409,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_413",
+    "name": "Zombie 413",
+    "group": "soldier",
+    "number": 413,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_415",
+    "name": "Zombie 415",
+    "group": "soldier",
+    "number": 415,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_417",
+    "name": "Zombie 417",
+    "group": "soldier",
+    "number": 417,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_420",
+    "name": "Zombie 420",
+    "group": "soldier",
+    "number": 420,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_422",
+    "name": "Zombie 422",
+    "group": "soldier",
+    "number": 422,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_426_anime",
+    "name": "Zombie 426 (Anime)",
+    "group": "soldier",
+    "number": 426,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_437",
+    "name": "Zombie 437",
+    "group": "soldier",
+    "number": 437,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_466",
+    "name": "Zombie 466",
+    "group": "soldier",
+    "number": 466,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_468",
+    "name": "Zombie 468",
+    "group": "soldier",
+    "number": 468,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_476",
+    "name": "Zombie 476",
+    "group": "soldier",
+    "number": 476,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_483",
+    "name": "Zombie 483",
+    "group": "soldier",
+    "number": 483,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_501",
+    "name": "Zombie 501",
+    "group": "soldier",
+    "number": 501,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [
+      105
+    ],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_518",
+    "name": "Zombie 518",
+    "group": "soldier",
+    "number": 518,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_521",
+    "name": "Zombie 521",
+    "group": "soldier",
+    "number": 521,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [
+      521,
+      524
+    ],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_522",
+    "name": "Zombie 522",
+    "group": "soldier",
+    "number": 522,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_529",
+    "name": "Zombie 529",
+    "group": "soldier",
+    "number": 529,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_563",
+    "name": "Zombie 563",
+    "group": "soldier",
+    "number": 563,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_578_anime",
+    "name": "Zombie 578 (Anime)",
+    "group": "soldier",
+    "number": 578,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_584",
+    "name": "Zombie 584",
+    "group": "soldier",
+    "number": 584,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_597",
+    "name": "Zombie 597",
+    "group": "soldier",
+    "number": 597,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_597_anime",
+    "name": "Zombie 597 (Anime)",
+    "group": "soldier",
+    "number": 597,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_606",
+    "name": "Zombie 606",
+    "group": "soldier",
+    "number": 606,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_616",
+    "name": "Zombie 616",
+    "group": "soldier",
+    "number": 616,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_620",
+    "name": "Zombie 620",
+    "group": "soldier",
+    "number": 620,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_629",
+    "name": "Zombie 629",
+    "group": "soldier",
+    "number": 629,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_638",
+    "name": "Zombie 638",
+    "group": "soldier",
+    "number": 638,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_638_anime",
+    "name": "Zombie 638 (Anime)",
+    "group": "soldier",
+    "number": 638,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_655_754_anime",
+    "name": "Zombies 655 và 754 (Anime)",
+    "group": "soldier",
+    "number": 655,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_660_anime",
+    "name": "Zombie 660 (Anime)",
+    "group": "soldier",
+    "number": 660,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_681",
+    "name": "Zombie 681",
+    "group": "soldier",
+    "number": 681,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_687_anime",
+    "name": "Zombie 687 (Anime)",
+    "group": "soldier",
+    "number": 687,
+    "variant": "Anime",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_696",
+    "name": "Zombie 696",
+    "group": "soldier",
+    "number": 696,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_730",
+    "name": "Zombie 730",
+    "group": "soldier",
+    "number": 730,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_741",
+    "name": "Zombie 741",
+    "group": "soldier",
+    "number": 741,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_767",
+    "name": "Zombie 767",
+    "group": "soldier",
+    "number": 767,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_824",
+    "name": "Zombie 824",
+    "group": "general",
+    "number": 824,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [
+      829,
+      824
+    ],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_831",
+    "name": "Zombie 831",
+    "group": "general",
+    "number": 831,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_847",
+    "name": "Zombie 847",
+    "group": "general",
+    "number": 847,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_860",
+    "name": "Zombie 860",
+    "group": "general",
+    "number": 860,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_876",
+    "name": "Zombie 876",
+    "group": "general",
+    "number": 876,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [
+      818,
+      876
+    ],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "buhichuck_c446_159",
+    "name": "Buhichuck",
+    "group": "surprise",
+    "number": 298,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "rug_bear_c446_1281",
+    "name": "Rug Bear",
+    "group": "surprise",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "wall_zombie_c452_1559",
+    "name": "Wall Zombie",
+    "group": "surprise",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "jack_in_the_box_c448_675",
+    "name": "Jack-in-the-Box",
+    "group": "surprise",
+    "number": 256,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "victoria_cindry_c468_1544",
+    "name": "Victoria Cindry",
+    "group": "soldier",
+    "number": 400,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "gyoro_c449_546",
+    "name": "Gyoro",
+    "group": "soldier",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "nin_c449_1057",
+    "name": "Nin",
+    "group": "soldier",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "bao_c449_70",
+    "name": "Bao",
+    "group": "soldier",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "shimotsuki_ryuma_c1023_1361",
+    "name": "Ryuma (Zombie)",
+    "group": "general",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "jigoro_c452_699",
+    "name": "Jigoro",
+    "group": "general",
+    "number": 850,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tararan_c452_1450",
+    "name": "Tararan",
+    "group": "general",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "captain_john",
+    "name": "John (Zombie)",
+    "group": "general",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_gill_bastar",
+    "name": "Gill Bastar (Zombie)",
+    "group": "general",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_zombie_ganzui",
+    "name": "Ganzui (Zombie)",
+    "group": "general",
+    "number": 889,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "oars_c456_1077",
+    "name": "Oars",
+    "group": "special",
+    "number": 900,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_spider_mice",
+    "name": "Spider Mice",
+    "group": "other",
+    "number": null,
+    "variant": "",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_dressing_zombie",
+    "name": "Zombie thay đồ · Chưa rõ tên",
+    "group": "other",
+    "number": null,
+    "variant": "Số hiệu chưa rõ",
+    "animeOnly": false,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  },
+  {
+    "key": "tb_pre_and_tea",
+    "name": "Pre and Tea",
+    "group": "other",
+    "number": null,
+    "variant": "",
+    "animeOnly": true,
+    "numberAliases": [],
+    "source": "https://onepiece.fandom.com/wiki/Zombies"
+  }
+];
+  const arc = window.ONEPIECE_ARCS.find(a => a.id === "thriller_bark");
+  const byId = new Map(window.ONEPIECE_CHARACTERS.map(c => [c.key,c]));
+  const sceneGroups = {
+    wild: ["dead_forest", "perona_garden"],
+    surprise: ["thriller_mansion", "perona_room"],
+    soldier: ["graveyard_huts", "mast_castle", "hogback_lab"],
+    general: ["ryuma_tower", "mast_castle"],
+    special: ["mast_castle"],
+    other: ["thriller_mansion", "perona_garden"],
+  };
+  const counts = {};
+  for (const row of roster) {
+    const c = byId.get(row.key);
+    c.zombie = row;
+    if (!c.arcs.includes("thriller_bark")) c.arcs.push("thriller_bark");
+    const scenes = sceneGroups[row.group];
+    const index = counts[row.group] || 0;
+    counts[row.group] = index + 1;
+    const place = arc.locations.find(p => p.id === scenes[index % scenes.length]);
+    if (!place.cast.includes(c.key)) place.cast.push(c.key);
+  }
+  // These zombie forms belong at the locations where their shadows fought.
+  for (const [id, keys] of Object.entries({
+    mast_castle: ["gyoro_c449_546", "nin_c449_1057", "bao_c449_70", "tb_zombie_gill_bastar", "tb_zombie_ganzui"],
+    thriller_mansion: ["buhichuck_c446_159", "rug_bear_c446_1281", "wall_zombie_c452_1559", "jack_in_the_box_c448_675"],
+    perona_garden: ["tb_zombie_lola", "inuppe_c451_656", "hippo_gentleman_c451_604", "tb_zombie_risky_brothers", "tb_penguin_zombie_duo"],
+    dead_forest: ["unigaro_c445_1519", "mocdonald_c445_963", "cerberus_c444_190"],
+    hogback_lab: ["jigoro_c452_699", "inuppe_c451_656", "victoria_cindry_c468_1544"],
+  })) {
+    const place = arc.locations.find(p => p.id === id);
+    for (const key of keys) if (!place.cast.includes(key)) place.cast.push(key);
+  }
+  window.THRILLER_ZOMBIES = roster;
 })();

@@ -1527,3 +1527,99 @@ const TOTTO_ISLANDS = [
       map: "assets/submaps/" + map + ".webp", cast, mapZones: zones, desc });
   }
 }
+
+// Local destinations on Thriller Bark.
+{
+ const arc = window.ONEPIECE_ARCS.find(a => a.id === "thriller_bark");
+ arc.buildings.find(p => p.id === "mast_castle").map = "assets/submaps/submap_mast_castle_tb.webp";
+ arc.buildings.find(p => p.id === "perona_garden").map = "assets/submaps/submap_perona_garden_tb.webp";
+ arc.buildings.find(p => p.id === "graveyard_huts").map = "assets/submaps/submap_graveyard_huts_tb.webp";
+ Object.assign(arc.buildings.find(p => p.id === "mast_castle"), { name:"Mast Mansion · Dinh Thự Cột Buồm", desc:"Dinh thự của Moria tạo thành cột buồm chính, có đại sảnh, nhà nguyện và hầm đông lạnh Oars." });
+ Object.assign(arc.buildings.find(p => p.id === "ryuma_tower"), { name:"Mái Dinh Thự · Nơi Ryuma đấu Zoro", map:"assets/submaps/submap_ryuma_tower_tb.webp", desc:"Khu mái và tháp Gothic của dinh thự Hogback, nơi Zoro giao đấu với zombie Ryuma." });
+ arc.subLocations = [
+  {
+    "id": "dead_forest",
+    "name": "Rừng Chết · Dead Forest",
+    "village": "Rừng sương mù",
+    "cast": [
+      "luffy",
+      "nami",
+      "usopp",
+      "chopper",
+      "robin",
+      "franky",
+      "hildon_c444_596",
+      "cerberus_c444_190"
+    ],
+    "map": "assets/submaps/submap_dead_forest_tb.webp",
+    "desc": "Rừng cây chết và đường xe ngựa dẫn đến dinh thự Hogback."
+  },
+  {
+    "id": "thriller_mansion",
+    "name": "Dinh Thự Thriller Bark · Hogback",
+    "village": "Dinh thự Hogback",
+    "cast": [
+      "hogback_c446_616",
+      "victoria_cindry_c468_1544",
+      "nami",
+      "usopp",
+      "chopper",
+      "brook",
+      "hildon_c444_596"
+    ],
+    "map": "assets/submaps/submap_thriller_mansion_tb.webp",
+    "desc": "Dinh thự Gothic của Hogback, có phòng ăn, hành lang tranh và phòng nghiên cứu trên tầng cao."
+  },
+  {
+    "id": "hogback_lab",
+    "name": "Phòng Thí Nghiệm Hogback",
+    "village": "Tầng trên · Dinh thự Hogback",
+    "cast": [
+      "hogback_c446_616",
+      "victoria_cindry_c468_1544",
+      "chopper",
+      "robin",
+      "brook"
+    ],
+    "map": "assets/submaps/submap_hogback_lab_tb.webp",
+    "desc": "Nơi Hogback sửa chữa và chuẩn bị các cơ thể zombie; bố cục phòng minh họa."
+  },
+  {
+    "id": "perona_room",
+    "name": "Phòng Riêng Perona",
+    "village": "Mast Mansion",
+    "cast": [
+      "perona",
+      "kumashi_c449_820",
+      "usopp",
+      "nami"
+    ],
+    "map": "assets/submaps/submap_perona_room_tb.webp",
+    "desc": "Phòng ngủ và nơi Perona điều khiển hồn ma, nối với hệ thống cầu thang Mast Mansion."
+  },
+  {
+    "id": "tb_escape_ship",
+    "name": "Tàu Đào Thoát · Escapee Ship",
+    "village": "Ngoài Thriller Bark",
+    "cast": [
+      "moria",
+      "hogback_c446_616",
+      "absalom_c444_2"
+    ],
+    "map": "assets/submaps/submap_tb_escape_ship_tb.webp",
+    "desc": "Tàu nhỏ buồm đen và đầu dơi chở Moria, Hogback và Absalom rời Thriller Bark sau trận chiến."
+  },
+  {
+    "id": "tb_former_ship",
+    "name": "Tàu Cũ · Former Ship (Hồi tưởng)",
+    "village": "Hồi tưởng của Hogback",
+    "cast": [
+      "moria",
+      "hogback_c446_616",
+      "absalom_c444_2"
+    ],
+    "map": "assets/submaps/submap_tb_former_ship_tb.webp",
+    "desc": "Tàu buồm thông thường xuất hiện trong hồi tưởng của Hogback. Bố cục và khoang tàu là minh họa vì tư liệu nguyên tác hạn chế."
+  }
+];
+}

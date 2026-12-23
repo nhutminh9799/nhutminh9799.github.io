@@ -425,9 +425,11 @@
 
   function locateResident(key) {
     const arc = ARCS.find(a => a.id === currentArcId);
-    if (["fishman_island", "elbaf"].includes(arc?.id)) {
+    if (["fishman_island", "elbaf", "thriller_bark"].includes(arc?.id)) {
       const locations = arc.locations;
-      const priority = arc.id === "elbaf"
+      const priority = arc.id === "thriller_bark"
+        ? ["hogback_lab", "perona_room", "dead_forest", "graveyard_huts", "ryuma_tower", "perona_garden", "thriller_mansion", "mast_castle", "tb_escape_ship", "tb_former_ship"]
+        : arc.id === "elbaf"
         ? ["walrus_school", "owl_library", "sheeps_house", "land_of_gods", "land_of_gods_yggdrasil", "loki_chains", "aurust_castle", "western_village_b", "yggdrasil_tree"]
         : ["gyoverly_hills", "johns_candies", "mermaid_cove", "coral_village", "fishman_candy_factory", "sea_forest", "fishman_district", "noah_ark", "ryugu_palace", "gyoncorde_plaza"];
       const place = priority.map(id => locations.find(location => location.id === id))
@@ -550,7 +552,7 @@
         </button>
         <button type="button" class="btn-locate-pin" data-action="locate" aria-label="Tìm vị trí nhà của ${ch.name} trên bản đồ 3D">📍</button>
       `;
-      if (["fishman_island", "elbaf"].includes(arc.id) && !ch.fullBody && !ch.portrait) {
+      if (["fishman_island", "elbaf", "thriller_bark"].includes(arc.id) && !ch.fullBody && !ch.portrait) {
         const pending = document.createElement("span");
         pending.className = "lm-art-pending";
         pending.textContent = "?";
@@ -781,7 +783,7 @@
 
     bList.innerHTML = "";
     bList.scrollTop = 0;
-    const visiblePlaces = arc.archipelago || ["fishman_island", "elbaf"].includes(arc.id) ? arc.locations : arc.buildings;
+    const visiblePlaces = arc.archipelago || ["fishman_island", "elbaf", "thriller_bark"].includes(arc.id) ? arc.locations : arc.buildings;
     document.getElementById("buildingCount").textContent = String(visiblePlaces.length);
     for (const b of visiblePlaces) {
       const li = document.createElement("li");
@@ -1497,8 +1499,8 @@
 
   function floorAt(place, point) {
     if (point.destination) {
-      if (["fishman_island", "elbaf"].includes(activeSubmapArc?.id) && point.destination !== place.id) return null;
-      return INDOORS.PIN_INTERIORS[point.destination]?.[0];
+      if (["fishman_island", "elbaf", "thriller_bark"].includes(activeSubmapArc?.id) && point.destination !== place.id) return null;
+      return INDOORS.PIN_INTERIORS[point.destination]?.[activeSubmapArc?.id === "thriller_bark" ? point.idx : 0];
     }
     if (place.links) return null;
     const floor = INDOORS.PIN_INTERIORS[place.id]?.[point.idx];
@@ -1519,7 +1521,7 @@
   function enterLandmark(place, arc) {
     openLandmarkModal(place, arc);
     const floor = INDOORS.PIN_INTERIORS[place.id]?.[0];
-    if (floor?.scene && (place.id === "gan_fall_home" || (!["whole_cake", "fishman_island", "elbaf"].includes(arc.id) && !arc.buildings.some(b => b.id === place.id)))) showFloorPlan(floor);
+    if (floor?.scene && (place.id === "gan_fall_home" || (!["whole_cake", "fishman_island", "elbaf", "thriller_bark"].includes(arc.id) && !arc.buildings.some(b => b.id === place.id)))) showFloorPlan(floor);
   }
 
   function renderRegionLinks(info, place) {
@@ -1535,7 +1537,7 @@
       const indoor = id ? INDOORS.PIN_INTERIORS[id]?.[0] : INDOORS.PIN_INTERIORS[place.id]?.[i];
       button.textContent = (i + 1) + " · " + label + (indoor ? " ↗" : "");
       button.addEventListener("click", () => {
-        if (["fishman_island", "elbaf"].includes(activeSubmapArc.id)) {
+        if (["fishman_island", "elbaf", "thriller_bark"].includes(activeSubmapArc.id)) {
           if (id && id !== place.id) {
             const target = activeSubmapArc.locations.find(location => location.id === id);
             if (target) openLandmarkModal(target, activeSubmapArc);
@@ -1616,7 +1618,7 @@
     dialog.classList.toggle("tower-section", !!floor.section);
     dialog.classList.toggle("interior-scene", !!floor.scene);
     dialog.classList.toggle("dense-interior", !!floor.dense);
-    dialog.classList.toggle("scaled-cast", ["fishman_island", "elbaf"].includes(activeSubmapArc?.id));
+    dialog.classList.toggle("scaled-cast", ["fishman_island", "elbaf", "thriller_bark"].includes(activeSubmapArc?.id));
     const floorActors = floor.residents
       ? submap25D.actors.filter(actor => floor.residents[actor.key])
       : submap25D.actors;
@@ -1754,7 +1756,8 @@
     lmAtmosphere.textContent = `🗺️ ${info.atmosphere}`;
     lmTitle.textContent = building.name;
     lmIndoorTitle.textContent = info.indoorTitle;
-    lmSummary.textContent = info.summary;
+    const pendingZombies = (building.cast || []).filter(key => charByKey[key]?.zombie && !charByKey[key].fullBody).length;
+    lmSummary.textContent = info.summary + (pendingZombies ? ` · ${pendingZombies} zombie đang chờ PNG riêng.` : "");
     renderRegionLinks(info, building);
     lmRoomsList.closest(".lm-box").hidden = !!info.region;
     lmEvents.closest(".lm-box").hidden = !info.events && !!info.region;
@@ -1798,7 +1801,7 @@
     lmResidentsGrid.innerHTML = "";
     const quoteByKey = Object.fromEntries(activeSubmapArc.pirates.map(p => [p.key, p.quote]));
     castEra.hidden = !building.laterCast;
-    const hasHistoricalCast = ["fishman_island", "elbaf"].includes(activeSubmapArc.id);
+    const hasHistoricalCast = ["fishman_island", "elbaf", "thriller_bark"].includes(activeSubmapArc.id);
     castEra.options[0].textContent = hasHistoricalCast ? "Thời điểm arc" : "Luffy lúc nhỏ";
     castEra.options[1].textContent = hasHistoricalCast ? "Hồi tưởng" : "Sau hai năm";
     castEra.setAttribute("aria-label", hasHistoricalCast ? "Thời điểm nhân vật" : "Thời điểm ở quán");
@@ -1830,7 +1833,7 @@
         key: ch.key,
         name: ch.name,
         png: eraPng,
-        pendingArt: ["fishman_island", "elbaf"].includes(activeSubmapArc.id) && !ch.fullBody && !costume,
+        pendingArt: ["fishman_island", "elbaf", "thriller_bark"].includes(activeSubmapArc.id) && !ch.fullBody && !costume,
         rank: eraRank,
         rankGroup: eraGroup,
         spriteScale: activeSubmapArc.id === "skypiea" ? SKY_SPRITE_SCALE[ch.key] || 1 :
@@ -1853,7 +1856,7 @@
         </button>
         <button type="button" class="lm-res-locate" data-act="focus" title="Phóng bản đồ con tới nhân vật này">⌖ Định vị</button>
       `;
-      if (["fishman_island", "elbaf"].includes(activeSubmapArc.id) && !ch.fullBody && !costume) {
+      if (["fishman_island", "elbaf", "thriller_bark"].includes(activeSubmapArc.id) && !ch.fullBody && !costume) {
         const artwork = wrap.querySelector("img");
         artwork.title = "Chưa có PNG riêng";
         if (!ch.portrait) {

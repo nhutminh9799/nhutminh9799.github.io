@@ -2236,7 +2236,132 @@ window.ONEPIECE_INDOORS = (function () {
     };
   }
 
+
+  const THRILLER_ROOMS = {
+  "ryuma_tower": [],
+  "mast_castle": [
+    [
+      "Đại sảnh Moria",
+      "tb_moria_hall"
+    ],
+    [
+      "Nhà nguyện Absalom",
+      "tb_wedding_chapel"
+    ],
+    [
+      "Hầm đông lạnh Oars",
+      "tb_oars_freezer"
+    ]
+  ],
+  "perona_garden": [],
+  "graveyard_huts": [],
+  "dead_forest": [],
+  "thriller_mansion": [
+    [
+      "Phòng ăn và hành lang",
+      "tb_mansion_hall"
+    ]
+  ],
+  "hogback_lab": [
+    [
+      "Phòng nghiên cứu Hogback",
+      "tb_hogback_lab"
+    ]
+  ],
+  "perona_room": [
+    [
+      "Phòng ngủ Perona",
+      "tb_perona_bedroom"
+    ]
+  ],
+  "tb_escape_ship": [],
+  "tb_former_ship": []
+};
+  const THRILLER_LINKS = {
+  "ryuma_tower": ["hogback_lab", "thriller_mansion"],
+  "mast_castle": [
+    "thriller_mansion",
+    "perona_garden",
+    "perona_room"
+  ],
+  "thriller_mansion": [
+    "hogback_lab",
+    "dead_forest"
+  ],
+  "hogback_lab": [
+    "thriller_mansion"
+  ],
+  "perona_garden": [
+    "perona_room",
+    "mast_castle"
+  ],
+  "perona_room": [
+    "perona_garden"
+  ],
+  "graveyard_huts": [
+    "dead_forest"
+  ],
+  "dead_forest": [
+    "graveyard_huts",
+    "thriller_mansion"
+  ],
+  "tb_escape_ship": [
+    "mast_castle"
+  ],
+  "tb_former_ship": []
+};
+  for (const [id, rooms] of Object.entries(THRILLER_ROOMS)) {
+    PIN_INTERIORS[id] = Object.fromEntries(rooms.map(([name, file], i) => [i, {
+      name, image: "assets/indoors/" + file + ".webp", scene: true, dense: true,
+      rooms: [[49,72,"Lối đi"], [30,60,"Cánh trái"], [70,60,"Cánh phải"]],
+    }]));
+  }
+  const thrillerFloorCast = {
+    tb_moria_hall: ["moria", "luffy", "sanji", "zoro", "perona", "absalom_c444_2", "hogback_c446_616"],
+    tb_wedding_chapel: ["absalom_c444_2", "nami", "sanji"],
+    tb_oars_freezer: ["moria", "oars_c456_1077", "hogback_c446_616"],
+    tb_mansion_hall: ["hogback_c446_616", "victoria_cindry_c468_1544", "nami", "usopp", "chopper", "hildon_c444_596"],
+    tb_hogback_lab: ["hogback_c446_616", "victoria_cindry_c468_1544", "chopper", "robin", "brook"],
+    tb_perona_bedroom: ["perona", "kumashi_c449_820", "usopp", "nami"],
+  };
+  for (const [id, floors] of Object.entries(THRILLER_ROOMS)) {
+    for (const [index, [, file]] of floors.entries()) {
+      const floor = PIN_INTERIORS[id][index];
+      floor.residents = Object.fromEntries(thrillerFloorCast[file].map((key, i) => [key, [30 + (i % 4) * 13, 61 + Math.floor(i / 4) * 15]]));
+    }
+  }
+  for (const [id, keys] of Object.entries({
+    mast_castle: ["gyoro_c449_546", "nin_c449_1057", "bao_c449_70", "tb_zombie_gill_bastar", "tb_zombie_ganzui"],
+    thriller_mansion: ["buhichuck_c446_159", "rug_bear_c446_1281", "wall_zombie_c452_1559", "jack_in_the_box_c448_675"],
+    hogback_lab: ["jigoro_c452_699", "inuppe_c451_656"],
+  })) {
+    const floor = PIN_INTERIORS[id][0];
+    for (const [index, key] of keys.entries()) floor.residents[key] = [27 + (index % 4) * 15, 77 + Math.floor(index / 4) * 7];
+  }
+  function thrillerProfile(building) {
+    const rooms = THRILLER_ROOMS[building.id];
+    const titles = rooms.map(([title]) => title);
+    const targets = rooms.map(() => building.id);
+    if (!rooms.length) { titles.push(building.name); targets.push(building.id); }
+    const arc = window.ONEPIECE_ARCS.find(a => a.id === "thriller_bark");
+    for (const id of THRILLER_LINKS[building.id]) {
+      titles.push(arc.locations.find(p => p.id === id).name);
+      targets.push(id);
+    }
+    if (!titles.length) { titles.push("Boong tàu · Hồi tưởng"); targets.push(building.id); }
+    return { region:"thriller_bark", focus:0, submapImage:building.map,
+      image:PIN_INTERIORS[building.id]?.[0]?.image || building.map,
+      indoorTitle:building.name, atmosphere:building.village, summary:building.desc,
+      rooms:titles, destinations:targets,
+      zones:titles.map((_,i) => {
+        const [x,y] = (building.id === "mast_castle" ? [[50,51],[80,53],[72,84],[21,67],[84,31],[85,41]] : [[50,55],[28,70],[73,72],[48,85]])[i % (building.id === "mast_castle" ? 6 : 4)];
+        return [0.5 + (x-8)/8.4, 0.5 + (y-12)/7.8];
+      }),
+      artifacts:[], events:building.desc };
+  }
+
   function getIndoorProfile(building, arc) {
+    if (arc?.id === "thriller_bark" && THRILLER_ROOMS[building.id]) return thrillerProfile(building);
     if (!building) return null;
     const submapImage = building.map || SUBMAP_BY_ID[building.id];
     const exact = BY_BUILDING_ID[building.id];

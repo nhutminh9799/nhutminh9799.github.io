@@ -1,6 +1,22 @@
 // Standing areas in image percentages: [left, top, right, bottom].
 // Areas describe ground and floors. Coordinates are independent of viewport size.
 window.ONEPIECE_STANDING_AREAS = {
+    "assets/indoors/tb_hogback_lab.webp": [[23,59,29,73],[31,73,51,79],[57,73,76,80],[56,53,65,58],[77,73,86,79],[47,82,57,91]],
+    "assets/indoors/tb_oars_freezer.webp": [[34,38,57,56],[27,64,43,72],[56,50,72,60],[47,74,59,81],[24,50,33,57]],
+    "assets/indoors/tb_mansion_hall.webp": [[22,36,39,42],[20,59,46,65],[43,42,53,49],[61,50,67,75],[78,39,86,46]],
+    "assets/indoors/tb_moria_hall.webp": [[31,51,67,71],[42,37,56,43],[43,74,58,79],[16,60,24,68],[75,60,83,68]],
+    "assets/indoors/tb_perona_bedroom.webp": [[41,52,64,68],[37,70,59,79],[30,40,46,45],[18,38,23,63]],
+    "assets/indoors/tb_wedding_chapel.webp": [[47,43,53,77],[33,35,67,39],[24,43,29,70],[70,43,75,70]],
+    "assets/submaps/submap_mast_castle_tb.webp": [[37,82,50,88],[42,63,54,69],[60,72,67,77],[76,46,87,53],[18,68,29,73]],
+    "assets/submaps/submap_hogback_lab_tb.webp": [[44,70,56,84],[17,46,32,52],[51,52,60,62],[68,68,78,77]],
+    "assets/submaps/submap_thriller_mansion_tb.webp": [[44,65,57,73],[43,78,55,86],[20,56,32,61],[68,55,78,61]],
+    "assets/submaps/submap_tb_escape_ship_tb.webp": [[32,55,49,62],[51,45,67,50],[29,67,42,73],[58,58,67,64]],
+    "assets/submaps/submap_ryuma_tower_tb.webp": [[39,43,63,59],[35,61,58,67],[67,63,78,71]],
+    "assets/submaps/submap_dead_forest_tb.webp": [[42,36,52,48],[40,55,54,62],[47,68,60,77],[29,70,38,76],[64,54,77,61]],
+    "assets/submaps/submap_perona_garden_tb.webp": [[43,57,57,64],[31,66,40,73],[54,70,64,75],[23,40,34,47],[69,44,77,52]],
+    "assets/submaps/submap_tb_former_ship_tb.webp": [[29,57,43,64],[48,48,61,54],[31,71,42,77],[60,56,69,62]],
+    "assets/submaps/submap_perona_room_tb.webp": [[23,43,38,49],[43,50,65,57],[63,63,77,68],[17,70,28,77]],
+    "assets/submaps/submap_graveyard_huts_tb.webp": [[40,45,49,52],[47,60,62,65],[39,75,54,81],[17,66,29,73],[67,70,77,77]],
     "assets/indoors/fishman_ryugu_hall_v2.webp": [[21,47,43,53],[48,48,78,55],[14,57,85,64],[22,66,78,73],[34,75,64,80]],
     "assets/submaps/fishman_johns_candies.webp": [[34,62,62,66],[37,68,59,74],[43,77,54,82],[75,71,80,74]],
     "assets/indoors/fishman_johns_candies_shop.webp": [[40,48,78,58],[29,61,79,71],[22,74,78,86]],
