@@ -2081,13 +2081,13 @@ window.ONEPIECE_INDOORS = (function () {
     },
     noah_ark: {
       0: fishmanScene("Tàu Noah · Khoang và boong bên trong", "fishman_noah_hold",
-        [[23,44,"Khoang hàng"], [87,70,"Kho xích neo"], [52,69,"Boong bên trong"]],
-        { vander_decken_ix_c606_1538:[52,68], hody:[65,53], luffy:[44,82], fukaboshi_c609_461:[68,42], ryuboshi_c609_1285:[33,29], manboshi_c609_884:[42,76] }),
+        [[25,56,"Khoang hàng"], [79,77,"Kho xích neo"], [57,57,"Boong bên trong"]],
+        { vander_decken_ix_c606_1538:[53,67], hody:[65,50], luffy:[40,78], fukaboshi_c609_461:[77,36], ryuboshi_c609_1285:[67,43], manboshi_c609_884:[48,60] }),
     },
     coral_village: {
       0: fishmanScene("Mermaid Café · Quán của Madame Shyarly", "fishman_mermaid_cafe",
-        [[22,34,"Quầy phục vụ"], [86,78,"Góc tiên tri"], [50,53,"Sảnh khách"]],
-        { shyarly_c610_1377:[80,85], camie_c195_171:[44,56], pappag_c195_1109:[50,63], ishilly_c608_662:[61,48], seira_c608_1335:[31,43], kairen_c608_726:[39,54], hiramera_c608_605:[65,47], mero_c608_924:[55,65], lulis_c608_869:[23,65], fillonce_c608_441:[48,57], adele_c608_5:[34,42], sora_c608_1393:[76,86] }),
+        [[25,34,"Quầy phục vụ"], [89,72,"Góc tiên tri"], [51,61,"Sảnh khách"]],
+        { shyarly_c610_1377:[81,85], camie_c195_171:[32,48], pappag_c195_1109:[46,64], ishilly_c608_662:[66,52], seira_c608_1335:[24,49], kairen_c608_726:[39,59], hiramera_c608_605:[74,53], mero_c608_924:[57,64], lulis_c608_869:[33,70], fillonce_c608_441:[51,72], adele_c608_5:[40,44], sora_c608_1393:[70,85] }),
     },
     sea_forest: { 0: forestMemorial, 1: forestMemorial },
     fishman_district: {
@@ -2097,7 +2097,7 @@ window.ONEPIECE_INDOORS = (function () {
     },
     fishman_candy_factory: {
       0: fishmanScene("Nhà máy kẹo · Xưởng sản xuất", "fishman_candy_workshop",
-        [[27,41,"Nồi nấu kẹo"], [75,45,"Máy đóng gói"], [51,72,"Sàn đóng hàng"]]),
+        [[37,27,"Nồi nấu kẹo"], [80,53,"Máy đóng gói"], [50,70,"Sàn đóng hàng"]]),
     },
     gyoverly_hills: {
       0: fishmanScene("Dinh thự Pappag · Cửa hàng Criminal", "fishman_criminal_boutique",
@@ -2116,8 +2116,8 @@ window.ONEPIECE_INDOORS = (function () {
   ];
   PIN_INTERIORS.coral_village[0].levels = [
     fishmanScene("Mermaid Café · Sanji hồi phục", "fishman_mermaid_cafe",
-      [[22,34,"Quầy phục vụ"], [86,78,"Phòng nghỉ"], [50,53,"Sảnh khách"]],
-      { sanji:[81,85], chopper:[69,46], splash_c610_1405:[49,63], splatter_c610_1406:[51,66], luffy:[42,56], camie_c195_171:[30,42], shyarly_c610_1377:[60,45], nami:[22,65], hatchan_c69_577:[27,64] }),
+      [[25,34,"Quầy phục vụ"], [89,72,"Góc nghỉ của Sanji"], [51,61,"Sảnh khách"]],
+      { sanji:[70,85], chopper:[79,82], splash_c610_1405:[47,66], splatter_c610_1406:[58,65], luffy:[38,59], camie_c195_171:[30,48], shyarly_c610_1377:[81,86], nami:[30,70], hatchan_c69_577:[67,52] }),
   ];
 
   function fishmanProfile(building, exact) {
