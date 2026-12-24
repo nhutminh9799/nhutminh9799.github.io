@@ -305,7 +305,7 @@
       },
       onSelectPirate: (p) => {
         const ch = charByKey[p.key];
-        if (ch) openCharModal(ch, typeof p.stageIdx === "number" ? p.stageIdx : undefined);
+        if (ch) openCharModal(ch, typeof p.stageIdx === "number" ? p.stageIdx : undefined, currentArcId === "thriller_bark" ? p.png : null);
       },
       onZoomChange: (z) => {
         const pct = Math.round(z * 100);
@@ -441,7 +441,10 @@
         submap25D.focusOnActor(key);
       } else {
         const ch = charByKey[key];
-        if (ch) openCharModal(ch, resolveCharStageForArc?.(ch, arc.order)?.stageIdx);
+        if (ch) {
+          const era = resolveCharStageForArc?.(ch, arc.order);
+          openCharModal(ch, era?.stageIdx, arc.id === "thriller_bark" ? era?.png : null);
+        }
       }
       return;
     }
@@ -559,7 +562,7 @@
         pending.title = "Chưa có PNG riêng";
         li.querySelector("img").replaceWith(pending);
       }
-      li.querySelector('[data-action="info"]').addEventListener("click", () => openCharModal(ch, eraIdx));
+      li.querySelector('[data-action="info"]').addEventListener("click", () => openCharModal(ch, eraIdx, arc.id === "thriller_bark" ? eraPng : null));
       li.querySelector('[data-action="locate"]').addEventListener("click", () => {
         locateResident(ch.key);
         calloutEl.hidden = false;
@@ -1289,7 +1292,7 @@
     return Math.round(stats.reduce((sum, value) => sum + value, 0) / stats.length);
   }
 
-  function setModalStage(ch, stageIdx) {
+  function setModalStage(ch, stageIdx, artOverride = null) {
     const look = stageIdx === ch.evolutions.length ? ch.earlyLook : null;
     const st = ch.evolutions[stageIdx] || ch.evolutions[0];
     const stRank = st.rank || ch.rank;
@@ -1310,7 +1313,7 @@
     modalHaki.textContent = look ? "—" : ch.haki;
     modalRankBadge.hidden = modalOvrPill.closest(".hex-radar-card").hidden = !!look;
     modalBounty.closest(".wanted-strip").hidden = modalStagePower.hidden = !!look;
-    modalCharImg.src = `${look?.png || ch.portrait || st.png}?v=10`;
+    modalCharImg.src = `${artOverride || look?.png || ch.portrait || st.png}?v=11`;
     modalCharImg.alt = look?.label || `${ch.name} — ${st.stage}`;
     modalRankBadge.textContent = stRank;
     modalRankBadge.className = `rank-badge-lg rank-${stGroup}`;
@@ -1374,7 +1377,8 @@
       btn.addEventListener("click", () => setModalStage(ch, ch.evolutions.length));
       modalEvoTabs.appendChild(btn);
     }
-    setModalStage(ch, costume && costume === ch.earlyLook?.png ? ch.evolutions.length : targetStageIdx);
+    const artOverride = costume && costume !== ch.earlyLook?.png ? costume : null;
+    setModalStage(ch, costume && costume === ch.earlyLook?.png ? ch.evolutions.length : targetStageIdx, artOverride);
     if (!charModal.open) charModal.showModal();
     if (modalVfxStage) {
       requestAnimationFrame(() => {
@@ -1479,7 +1483,7 @@
         },
         onSelectActor: (a) => {
           const ch = charByKey[a.key];
-          if (ch) openCharModal(ch, a.stageIdx, a.costume);
+          if (ch) openCharModal(ch, a.stageIdx, activeSubmapArc?.id === "thriller_bark" ? a.png : a.costume);
         },
         onZoomChange: (z) => {
           const pct = Math.round(z * 100);
@@ -1718,6 +1722,7 @@
       } else {
         sprite.src = actor.png + "?v=10";
         sprite.alt = "";
+        if (activeSubmapArc?.id === "thriller_bark" && !window.THRILLER_ART?.[actor.key]) sprite.dataset.tbPolish = "true";
       }
       const name = document.createElement("span");
       name.textContent = floor.image.includes("bulk_whole_cake_chateau") ? CHATEAU_NAMES[actor.key] || actor.shortName : actor.shortName;
@@ -1734,7 +1739,7 @@
       actorLabel.className = "floor-actor-label";
       actorLabel.append(name, badge);
       button.append(halo, ring, sprite, actorLabel);
-      button.onclick = () => openCharModal(charByKey[actor.key], actor.stageIdx, actor.costume);
+      button.onclick = () => openCharModal(charByKey[actor.key], actor.stageIdx, activeSubmapArc?.id === "thriller_bark" ? actor.png : actor.costume);
       residents.appendChild(button);
     }
     if (!dialog.open) dialog.showModal();
@@ -1750,6 +1755,7 @@
     if (!info) return;
 
     activeSubmapArc = arc || ARCS.find((a) => a.id === currentArcId) || ARCS[0];
+    submap25D.arcId = activeSubmapArc?.id;
     const bListArr = activeSubmapArc?.locations || [];
     const bIdx = bListArr.findIndex((x) => x.id === building.id);
     activeSubmapBuildingIdx = bIdx >= 0 ? bIdx : 0;
@@ -1873,7 +1879,7 @@
         }
         wrap.querySelector("strong").title = "Chưa có PNG riêng";
       }
-      wrap.querySelector('[data-act="profile"]').addEventListener("click", () => openCharModal(ch, eraIdx, costume));
+      wrap.querySelector('[data-act="profile"]').addEventListener("click", () => openCharModal(ch, eraIdx, activeSubmapArc.id === "thriller_bark" ? eraPng : costume));
       wrap.querySelector('[data-act="focus"]').addEventListener("click", () => {
         setSubmapMode("submap");
         if (!submap25D.showActors) btnSubmapChars.click();

@@ -636,6 +636,7 @@
 
   function resolveCharStageForArc(ch, arcOrder) {
     if (!ch) return null;
+    const thrillerArt = Number(arcOrder) === 17 ? window.THRILLER_ART?.[ch.key] : null;
     const evos = Array.isArray(ch.evolutions) && ch.evolutions.length ? ch.evolutions : null;
     if (!evos || evos.length === 1) {
       const st = evos ? evos[0] : null;
@@ -644,7 +645,7 @@
       return {
         stageIdx: 0,
         stage: st,
-        png: (st && st.png) || ch.png,
+        png: thrillerArt || (st && st.png) || ch.png,
         rank: rk,
         rankGroup: rk.replace(/[+-]$/, ""),
         bounty: (st && st.bounty) || ch.bounty,
@@ -671,7 +672,7 @@
     return {
       stageIdx,
       stage: st,
-      png: st.png || ch.png,
+      png: thrillerArt || st.png || ch.png,
       rank: rk,
       rankGroup: rk.replace(/[+-]$/, ""),
       bounty: st.bounty || ch.bounty,
@@ -1325,7 +1326,9 @@
         const rh = img.naturalHeight * ratio;
         ctx.shadowColor = isHighlighted ? "#fde047" : ts.color;
         ctx.shadowBlur = isHovered || isHighlighted ? 18 : ts.shadow;
+        if (this.arc.id === "thriller_bark" && !window.THRILLER_ART?.[p.key]) ctx.filter = "contrast(1.1) saturate(1.14)";
         ctx.drawImage(img, base.x - rw / 2, base.y - rh + 4, rw, rh);
+        ctx.filter = "none";
         ctx.shadowBlur = 0;
       }
 
@@ -2100,7 +2103,9 @@
             const rh = img.naturalHeight * ratio;
             ctx.shadowColor = ts.color;
             ctx.shadowBlur = (ts.shadow + (isHov || isHi ? 12 : 6)) * ctx.getTransform().a;
+            if (this.arcId === "thriller_bark" && !window.THRILLER_ART?.[a.key]) ctx.filter = "contrast(1.1) saturate(1.14)";
             ctx.drawImage(img, p.x - rw / 2, p.y - rh + 5, rw, rh);
+            ctx.filter = "none";
             ctx.shadowBlur = 0;
           }
 
