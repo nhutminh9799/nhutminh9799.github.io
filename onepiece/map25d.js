@@ -638,7 +638,8 @@
     if (!ch) return null;
     const order = Number(arcOrder);
     const arcArt = order === 17 ? window.THRILLER_ART?.[ch.key]
-      : order === 1 ? window.ROMANCE_DAWN_ART?.[ch.key] : null;
+      : order === 1 ? window.ROMANCE_DAWN_ART?.[ch.key]
+      : order >= 2 && order <= 16 ? (window.EARLY_SAGA_ART?.[ch.key] || window.ROMANCE_DAWN_ART?.[ch.key]) : null;
     const evos = Array.isArray(ch.evolutions) && ch.evolutions.length ? ch.evolutions : null;
     if (!evos || evos.length === 1) {
       const st = evos ? evos[0] : null;
@@ -1328,9 +1329,11 @@
         const rh = img.naturalHeight * ratio;
         ctx.shadowColor = isHighlighted ? "#fde047" : ts.color;
         ctx.shadowBlur = isHovered || isHighlighted ? 18 : ts.shadow;
+        const artRequired = ["thriller_bark", "romance_dawn"].includes(this.arc.id) || (this.arc.order >= 2 && this.arc.order <= 16);
         const hasArcArt = this.arc.id === "thriller_bark" ? !!window.THRILLER_ART?.[p.key]
-          : this.arc.id === "romance_dawn" ? !!window.ROMANCE_DAWN_ART?.[p.key] : true;
-        if (["thriller_bark", "romance_dawn"].includes(this.arc.id) && !hasArcArt) ctx.filter = "contrast(1.1) saturate(1.14)";
+          : this.arc.id === "romance_dawn" ? !!window.ROMANCE_DAWN_ART?.[p.key]
+          : !!(window.EARLY_SAGA_ART?.[p.key] || window.ROMANCE_DAWN_ART?.[p.key]);
+        if (artRequired && !hasArcArt) ctx.filter = "contrast(1.1) saturate(1.14)";
         ctx.drawImage(img, base.x - rw / 2, base.y - rh + 4, rw, rh);
         ctx.filter = "none";
         ctx.shadowBlur = 0;
@@ -2107,9 +2110,11 @@
             const rh = img.naturalHeight * ratio;
             ctx.shadowColor = ts.color;
             ctx.shadowBlur = (ts.shadow + (isHov || isHi ? 12 : 6)) * ctx.getTransform().a;
+            const artRequired = ["thriller_bark", "romance_dawn"].includes(this.arcId) || (this.arcOrder >= 2 && this.arcOrder <= 16);
             const hasArcArt = this.arcId === "thriller_bark" ? !!window.THRILLER_ART?.[a.key]
-              : this.arcId === "romance_dawn" ? !!window.ROMANCE_DAWN_ART?.[a.key] : true;
-            if (["thriller_bark", "romance_dawn"].includes(this.arcId) && !hasArcArt) ctx.filter = "contrast(1.1) saturate(1.14)";
+              : this.arcId === "romance_dawn" ? !!window.ROMANCE_DAWN_ART?.[a.key]
+              : !!(window.EARLY_SAGA_ART?.[a.key] || window.ROMANCE_DAWN_ART?.[a.key]);
+            if (artRequired && !hasArcArt) ctx.filter = "contrast(1.1) saturate(1.14)";
             ctx.drawImage(img, p.x - rw / 2, p.y - rh + 5, rw, rh);
             ctx.filter = "none";
             ctx.shadowBlur = 0;
