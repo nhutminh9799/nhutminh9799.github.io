@@ -1602,9 +1602,38 @@
     other: ["thriller_mansion", "perona_garden"],
   };
   const counts = {};
+  // The source roster does not rate anonymous zombies, so use a consistent
+  // game-only tier by zombie class instead of showing a question-mark badge.
+  const zombieClassRatings = {
+    wild:     { rank:"D+", group:"D", stats:[36,35,27,25,39,29], order:70 },
+    surprise: { rank:"C",  group:"C", stats:[45,43,34,33,49,38], order:60 },
+    soldier:  { rank:"C+", group:"C", stats:[57,55,48,46,60,44], order:55 },
+    general:  { rank:"B",  group:"B", stats:[72,74,62,64,80,58], order:45 },
+    special:  { rank:"S-", group:"S", stats:[95,92,88,90,94,87], order:20 },
+    other:    { rank:"D+", group:"D", stats:[38,36,30,33,43,31], order:72 },
+  };
   for (const row of roster) {
     const c = byId.get(row.key);
     c.zombie = row;
+    if (c.rank === "?" || c.rankGroup === "?") {
+      const rating = zombieClassRatings[row.group] || zombieClassRatings.other;
+      const stats = rating.stats.slice();
+      const powerScore = Math.round(stats.reduce((sum, value) => sum + value, 0) / stats.length);
+      const rankMod = rating.rank.endsWith("+") ? "+" : rating.rank.endsWith("-") ? "-" : "";
+      Object.assign(c, {
+        rank: rating.rank,
+        rankGroup: rating.group,
+        rankMod,
+        rankOrder: rating.order,
+        stats,
+        powerScore,
+      });
+      for (const stage of c.evolutions || []) {
+        if (stage.rank === "?" || !stage.rank) {
+          Object.assign(stage, { rank: rating.rank, rankGroup: rating.group, stats: stats.slice(), powerScore });
+        }
+      }
+    }
     if (!c.arcs.includes("thriller_bark")) c.arcs.push("thriller_bark");
     const scenes = sceneGroups[row.group];
     const index = counts[row.group] || 0;

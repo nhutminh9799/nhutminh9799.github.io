@@ -54,9 +54,11 @@ Tàu cũ và cách sắp xếp chi tiết nội thất là bố cục minh họa
 
 ## Zombie Thriller Bark
 
-Nguồn danh sách là https://onepiece.fandom.com/wiki/Zombies. Hồ sơ gồm 96 mục, với biến thể trùng số và anime được ghi riêng trong `c.zombie`. Nhóm chưa có ảnh riêng hiện bằng dấu chờ PNG trên map.
+Nguồn danh sách là https://onepiece.fandom.com/wiki/Zombies. Hồ sơ gồm 96 mục, với biến thể trùng số và anime được ghi riêng trong `c.zombie`. Mỗi mục đều có PNG toàn thân để dùng trên map, indoor và hồ sơ nhân vật.
 
-Các PNG mới được tạo bằng imagegen tích hợp. Prompt chung yêu cầu toàn thân, nền trong suốt, nét anime 2D mảnh, màu phẳng của Thriller Bark, giữ đặc điểm trang phục và hình thể. Sau tạo, số hiệu tự phát sinh được loại bỏ qua lượt sửa ảnh. Các mô tả dùng cho từng ảnh
+Các PNG mới được tạo bằng imagegen tích hợp. Prompt chung yêu cầu toàn thân, nền trong suốt, nét anime 2D mảnh, màu phẳng của Thriller Bark và giữ hình thể dễ đọc ở kích thước sprite. Các zombie được đánh số không có mô tả tạo hình riêng trong roster nên dùng các biến thể zombie theo nhóm; ảnh là diễn giải minh họa, không khẳng định là khung hình nguyên tác. Hạng và chỉ số trong ứng dụng được ước lượng theo nhóm wild, surprise, soldier, general, special và other để không còn badge `?`; đây là chỉ số gameplay của app, không phải xếp hạng chính thức trong truyện.
+
+Các mô tả dùng cho từng ảnh
 
 - `hippo_gentleman_c451_604` — Hippo Gentleman (zombie 28), upright patchwork anthropomorphic hippopotamus zombie, gentleman attire, top hat, sword and shield, characteristic broad hippo muzzle.
 - `inuppe_c451_656` — Inuppe, small patchwork penguin zombie with a bulldog muzzle and floppy bulldog ears, short penguin flippers and feet, Sanji-like curled eyebrow and annoyed expression.
