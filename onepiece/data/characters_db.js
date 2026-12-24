@@ -79267,12 +79267,12 @@ window.ONEPIECE_CHARACTERS = [
     "key": "hogback_c446_616",
     "name": "Hogback",
     "originalName": "Hogback",
-    "epithet": "Nhân vật Canon (Chap 446 · Tập 340 (2007))",
+    "epithet": "Bác sĩ phẫu thuật thiên tài · Nhà khoa học zombie",
     "role": "SUPPORTING",
     "faction": "villain",
     "factionVi": "Phản Diện & Thế Lực Đối Địch",
     "bounty": "Nhân vật Canon · Con Tàu Ma Thriller Bark",
-    "devilFruit": "Không (Bác Sĩ Phẫu Thuật Thiên Tài · Không Biết Chiến Đấu)",
+    "devilFruit": "Không (Phẫu thuật cơ thể · Nghiên cứu và điều khiển zombie)",
     "haki": "—",
     "debutArc": "thriller_bark",
     "debutLabel": "Chap 446 · Tập 340 (2007) · Con Tàu Ma Thriller Bark",
@@ -79285,38 +79285,38 @@ window.ONEPIECE_CHARACTERS = [
     "hasCustomEvo": false,
     "evolutions": [
       {
-        "stage": "Hồ Sơ Toàn Thân PNG · Chap 446 · Tập 340 (2007)",
+        "stage": "Bác sĩ phẫu thuật thiên tài · Thriller Bark",
         "arc": "Con Tàu Ma Thriller Bark",
         "bounty": "Nhân vật Canon · Con Tàu Ma Thriller Bark",
-        "power": "Thất Vũ Hải & Cross Guild · Cư trú: Đại Dinh Thự Cột Buồm",
+        "power": "Phẫu thuật bậc thầy · Chỉ huy zombie · Thể lực chiến đấu hạn chế",
         "png": "assets/archetypes/arch_pirate_v1.png",
-        "desc": "He was first mentioned by Hildon in Chapter 444.",
-        "rank": "D",
+        "desc": "Bác sĩ phẫu thuật lừng danh, giúp Gecko Moria tạo và duy trì đội quân zombie. Hogback nổi bật ở kỹ năng y thuật và chỉ huy; khả năng cận chiến trực tiếp thấp.",
+        "rank": "C-",
         "stats": [
-          31,
-          30,
-          20,
-          42,
-          31,
-          55
+          28,
+          26,
+          16,
+          74,
+          35,
+          78
         ]
       }
     ],
-    "bio": "He was first mentioned by Hildon in Chapter 444.",
-    "rank": "D",
-    "rankGroup": "D",
-    "rankMod": "",
-    "rankOrder": 22,
+    "bio": "Bác sĩ phẫu thuật lừng danh, giúp Gecko Moria tạo và duy trì đội quân zombie. Hogback nổi bật ở kỹ năng y thuật và chỉ huy; khả năng cận chiến trực tiếp thấp.",
+    "rank": "C-",
+    "rankGroup": "C",
+    "rankMod": "-",
+    "rankOrder": 20,
     "fx": "shadow",
     "stats": [
-      31,
-      30,
-      20,
-      42,
-      31,
-      55
+      28,
+      26,
+      16,
+      74,
+      35,
+      78
     ],
-    "powerScore": 36
+    "powerScore": 43
   },
   {
     "key": "ivan_x_c180_668",
