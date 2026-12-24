@@ -305,7 +305,7 @@
       },
       onSelectPirate: (p) => {
         const ch = charByKey[p.key];
-        if (ch) openCharModal(ch, typeof p.stageIdx === "number" ? p.stageIdx : undefined, currentArcId === "thriller_bark" ? p.png : null);
+        if (ch) openCharModal(ch, typeof p.stageIdx === "number" ? p.stageIdx : undefined, ["thriller_bark", "romance_dawn"].includes(currentArcId) ? p.png : null);
       },
       onZoomChange: (z) => {
         const pct = Math.round(z * 100);
@@ -443,7 +443,7 @@
         const ch = charByKey[key];
         if (ch) {
           const era = resolveCharStageForArc?.(ch, arc.order);
-          openCharModal(ch, era?.stageIdx, arc.id === "thriller_bark" ? era?.png : null);
+          openCharModal(ch, era?.stageIdx, ["thriller_bark", "romance_dawn"].includes(arc.id) ? era?.png : null);
         }
       }
       return;
@@ -562,7 +562,7 @@
         pending.title = "Chưa có PNG riêng";
         li.querySelector("img").replaceWith(pending);
       }
-      li.querySelector('[data-action="info"]').addEventListener("click", () => openCharModal(ch, eraIdx, arc.id === "thriller_bark" ? eraPng : null));
+      li.querySelector('[data-action="info"]').addEventListener("click", () => openCharModal(ch, eraIdx, ["thriller_bark", "romance_dawn"].includes(arc.id) ? eraPng : null));
       li.querySelector('[data-action="locate"]').addEventListener("click", () => {
         locateResident(ch.key);
         calloutEl.hidden = false;
@@ -1483,7 +1483,7 @@
         },
         onSelectActor: (a) => {
           const ch = charByKey[a.key];
-          if (ch) openCharModal(ch, a.stageIdx, activeSubmapArc?.id === "thriller_bark" ? a.png : a.costume);
+          if (ch) openCharModal(ch, a.stageIdx, ["thriller_bark", "romance_dawn"].includes(activeSubmapArc?.id) ? a.png : a.costume);
         },
         onZoomChange: (z) => {
           const pct = Math.round(z * 100);
@@ -1722,7 +1722,8 @@
       } else {
         sprite.src = actor.png + "?v=10";
         sprite.alt = "";
-        if (activeSubmapArc?.id === "thriller_bark" && !window.THRILLER_ART?.[actor.key]) sprite.dataset.tbPolish = "true";
+        if ((activeSubmapArc?.id === "thriller_bark" && !window.THRILLER_ART?.[actor.key]) ||
+            (activeSubmapArc?.id === "romance_dawn" && !window.ROMANCE_DAWN_ART?.[actor.key])) sprite.dataset.tbPolish = "true";
       }
       const name = document.createElement("span");
       name.textContent = floor.image.includes("bulk_whole_cake_chateau") ? CHATEAU_NAMES[actor.key] || actor.shortName : actor.shortName;
@@ -1739,7 +1740,7 @@
       actorLabel.className = "floor-actor-label";
       actorLabel.append(name, badge);
       button.append(halo, ring, sprite, actorLabel);
-      button.onclick = () => openCharModal(charByKey[actor.key], actor.stageIdx, activeSubmapArc?.id === "thriller_bark" ? actor.png : actor.costume);
+      button.onclick = () => openCharModal(charByKey[actor.key], actor.stageIdx, ["thriller_bark", "romance_dawn"].includes(activeSubmapArc?.id) ? actor.png : actor.costume);
       residents.appendChild(button);
     }
     if (!dialog.open) dialog.showModal();
@@ -1879,7 +1880,7 @@
         }
         wrap.querySelector("strong").title = "Chưa có PNG riêng";
       }
-      wrap.querySelector('[data-act="profile"]').addEventListener("click", () => openCharModal(ch, eraIdx, activeSubmapArc.id === "thriller_bark" ? eraPng : costume));
+      wrap.querySelector('[data-act="profile"]').addEventListener("click", () => openCharModal(ch, eraIdx, ["thriller_bark", "romance_dawn"].includes(activeSubmapArc.id) ? eraPng : costume));
       wrap.querySelector('[data-act="focus"]').addEventListener("click", () => {
         setSubmapMode("submap");
         if (!submap25D.showActors) btnSubmapChars.click();
