@@ -1593,6 +1593,7 @@
     const hints = rooms.map(([x, y]) => [x, y]);
     const areas = layout.areasFor(floor.image, hints);
     const isChateau = floor.image.includes("bulk_whole_cake_chateau");
+    const isThrillerFloor = activeSubmapArc?.id === "thriller_bark" && floor.image.includes("/tb_");
     const sprite = actors.length > 25 ? 4.5 : actors.length > 12 ? 5.2 : actors.length > 6 ? 6.2 : 8;
     const preferred = actors.map((actor, i) => {
       const area = areas[i % areas.length];
@@ -1604,8 +1605,12 @@
     const obstacles = rooms.map(([x, y]) => layout.obstacle(x, y, 3.2, 5.5));
     return {
       points: layout.place(preferred, floor.image, {
-        hints, obstacles, width: Math.max(8, sprite * 1.92), height: sprite * 1.78,
-        below: 2.7, step: 1.25,
+        hints,
+        obstacles,
+        width: isThrillerFloor ? (actors.length > 7 ? 12.8 : actors.length > 4 ? 14.2 : 16) : Math.max(8, sprite * 1.92),
+        height: isThrillerFloor ? (actors.length > 7 ? 13 : 14.2) : sprite * 1.78,
+        below: isThrillerFloor ? 3.2 : 2.7,
+        step: isThrillerFloor ? 1 : 1.25,
       }),
       sprite,
     };

@@ -2324,10 +2324,30 @@ window.ONEPIECE_INDOORS = (function () {
     tb_hogback_lab: ["hogback_c446_616", "victoria_cindry_c468_1544", "chopper", "robin", "brook"],
     tb_perona_bedroom: ["perona", "kumashi_c449_820", "usopp", "nami"],
   };
+  const thrillerFloorPositions = {
+    tb_moria_hall: {
+      moria: [50, 44], luffy: [35, 64], sanji: [65, 64], zoro: [39, 78],
+      perona: [61, 78], absalom_c444_2: [22, 57], hogback_c446_616: [78, 57],
+    },
+    tb_wedding_chapel: { absalom_c444_2: [37, 61], nami: [50, 80], sanji: [63, 61] },
+    tb_oars_freezer: { moria: [34, 68], oars_c456_1077: [51, 81], hogback_c446_616: [68, 68] },
+    tb_mansion_hall: {
+      hogback_c446_616: [25, 64], victoria_cindry_c468_1544: [38, 71], nami: [59, 69],
+      usopp: [76, 59], chopper: [35, 48], hildon_c444_596: [80, 77],
+    },
+    tb_hogback_lab: {
+      hogback_c446_616: [36, 72], victoria_cindry_c468_1544: [57, 73], chopper: [31, 61],
+      robin: [70, 60], brook: [50, 83],
+    },
+    tb_perona_bedroom: { perona: [68, 57], kumashi_c449_820: [77, 71], usopp: [35, 70], nami: [43, 53] },
+  };
   for (const [id, floors] of Object.entries(THRILLER_ROOMS)) {
     for (const [index, [, file]] of floors.entries()) {
       const floor = PIN_INTERIORS[id][index];
-      floor.residents = Object.fromEntries(thrillerFloorCast[file].map((key, i) => [key, [30 + (i % 4) * 13, 61 + Math.floor(i / 4) * 15]]));
+      const assigned = thrillerFloorPositions[file] || {};
+      floor.residents = Object.fromEntries(thrillerFloorCast[file].map((key, i) => [
+        key, assigned[key] || [30 + (i % 4) * 13, 61 + Math.floor(i / 4) * 15],
+      ]));
     }
   }
   for (const [id, keys] of Object.entries({
@@ -2336,7 +2356,12 @@ window.ONEPIECE_INDOORS = (function () {
     hogback_lab: ["jigoro_c452_699", "inuppe_c451_656"],
   })) {
     const floor = PIN_INTERIORS[id][0];
-    for (const [index, key] of keys.entries()) floor.residents[key] = [27 + (index % 4) * 15, 77 + Math.floor(index / 4) * 7];
+    const positions = id === "mast_castle"
+      ? [[20, 63], [32, 80], [67, 80], [81, 59], [50, 86]]
+      : id === "thriller_mansion"
+        ? [[19, 55], [48, 71], [80, 55], [80, 79]]
+        : [[23, 62], [77, 66]];
+    for (const [index, key] of keys.entries()) floor.residents[key] = positions[index];
   }
   function thrillerProfile(building) {
     const rooms = THRILLER_ROOMS[building.id];

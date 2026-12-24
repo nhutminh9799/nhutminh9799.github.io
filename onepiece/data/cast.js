@@ -355,7 +355,7 @@
     gates_of_justice: "robin spandam_c355_1397 rob_lucci franky",
     bridge_hesitation: "robin franky usopp spandam_c355_1397",
     perona_garden: "perona kumashi_c449_820 usopp",
-    graveyard_huts: "moria absalom_c444_2 victoria_cindry_c468_1544 brook",
+    graveyard_huts: "victoria_cindry_c468_1544 brook",
     yarukiman_1: "rayleigh camie_c195_171 hatchan_c69_577 luffy law kid",
     sabaody_park: "camie_c195_171 pappag_c195_1109 luffy chopper",
     grove_12: "kizaru kuma rayleigh luffy zoro",

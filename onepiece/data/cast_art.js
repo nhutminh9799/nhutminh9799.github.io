@@ -149,7 +149,7 @@ window.CAST_ART = {
   "reuven_c1183_1244": "characters/reuven_400818.png",
   "shachi_c498_1343": "fullbody/shachi.png",
   "thatch_c440_1465": "fullbody/thatch.png",
-  "absalom_c444_2": "fullbody/absalom.png",
+  "absalom_c444_2": "fullbody/absalom_v2.png",
   "bepo_c498_99": "fullbody/bepo.png",
   "charlotte_zuccotto_c862_284": "fullbody/charlotte_zuccotto.png",
   "elizabello_ii_c704_417": "fullbody/elizabello_ii.png",

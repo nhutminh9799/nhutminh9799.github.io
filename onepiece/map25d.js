@@ -260,11 +260,20 @@
       areas: aquaticKeys.has(a.key) ? water : undefined,
     }));
     const count = actors.length;
+    const cleanMapPath = (path || "").split(/[?#]/)[0];
+    const isThrillerMap = cleanMapPath === "assets/islands/thriller_bark.webp" ||
+      /assets\/(?:submaps|indoors)\/(?:submap_.*_tb|tb_).*\.webp$/.test(cleanMapPath);
+    const thrillerSpacing = count > 65
+      ? { width: 4.8, height: 9.2, below: 2.8, step: 1.35 }
+      : count > 25
+        ? { width: 6.0, height: 10.8, below: 3, step: 1.45 }
+        : { width: 7.4, height: 12.2, below: 3.2, step: 1.45 };
     const points = layout.place(preferred, path, {
       obstacles,
-      width: count > 65 ? 2.8 : count > 25 ? 4.2 : 5.2,
-      height: count > 65 ? 5.5 : count > 25 ? 8 : 9.5,
-      below: count > 65 ? 1 : 2,
+      width: isThrillerMap ? thrillerSpacing.width : count > 65 ? 2.8 : count > 25 ? 4.2 : 5.2,
+      height: isThrillerMap ? thrillerSpacing.height : count > 65 ? 5.5 : count > 25 ? 8 : 9.5,
+      below: isThrillerMap ? thrillerSpacing.below : count > 65 ? 1 : 2,
+      step: isThrillerMap ? thrillerSpacing.step : undefined,
       ...options,
     });
     return actors.map((a, i) => {
