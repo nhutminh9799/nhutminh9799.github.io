@@ -987,6 +987,7 @@
       });
       document.getElementById("btnEvoCastSkill")?.addEventListener("click", () => {
         evoVfxStage?.triggerBurst();
+        triggerCharacterStrike(document.querySelector("#evoHeroVisual .evo-hero-img"));
         const bn = document.getElementById("evoSkillBanner");
         if (bn) {
           bn.classList.remove("is-flash");
@@ -1273,9 +1274,18 @@
       : null;
   let evoVfxStage = null;
 
+  function triggerCharacterStrike(img) {
+    if (!img) return;
+    img.classList.remove("skill-strike");
+    void img.offsetWidth;
+    img.classList.add("skill-strike");
+    window.setTimeout(() => img.classList.remove("skill-strike"), 720);
+  }
+
   function fireModalSkillEffect() {
     if (!modalVfxStage) return;
     modalVfxStage.triggerBurst();
+    triggerCharacterStrike(modalCharImg);
     if (modalSkillBanner) {
       modalSkillBanner.hidden = false;
       modalSkillBanner.classList.remove("is-flash");
