@@ -906,4 +906,12 @@ window.EARLY_SAGA_ART = {
   mr_13_c105_1010: "assets/fullbody/early_mr13_reverse_mountain.png",
   laboon_c102_841: "assets/fullbody/early_laboon_reverse_mountain.png",
   vivi: "assets/fullbody/early_vivi_miss_wednesday.png",
+  mikita_c110_931: "assets/fullbody/early_miss_valentine_whisky_peak.png",
+  igaram_c106_645: "assets/fullbody/early_igaram_mr8_whisky_peak.png",
+  miss_monday_c107_951: "assets/fullbody/early_miss_monday_whisky_peak.png",
+  mr_beans_c106_1011: "assets/fullbody/early_mr_beans_whisky_peak.png",
+  gem_c110_495: "assets/fullbody/early_mr5_gem_whisky_peak.png",
+  miss_catherina_c106_948: "assets/fullbody/early_miss_catherina_whisky_peak.png",
+  banchi_c114_65: "assets/fullbody/early_banchi_whisky_peak.png",
+  karoo_c109_745: "assets/fullbody/early_karoo_whisky_peak.png",
 };
