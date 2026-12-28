@@ -1289,7 +1289,7 @@
     if (!skillArt) return;
     if (img._skillArtTimer) window.clearTimeout(img._skillArtTimer);
     if (!img.dataset.baseSkillSrc) img.dataset.baseSkillSrc = img.src;
-    img.src = skillArt + "?v=20261225arc2enies14";
+    img.src = skillArt + "?v=20261225arc2enies15";
     img._skillArtTimer = window.setTimeout(() => {
       img.src = img.dataset.baseSkillSrc || img.src;
       img._skillArtTimer = null;
