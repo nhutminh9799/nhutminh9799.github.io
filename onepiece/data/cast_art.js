@@ -766,6 +766,10 @@ window.CAST_SKILL_ART = {
   smoker: "assets/fullbody/skill_smoker_punkhazard.png",
   caesar: "assets/fullbody/skill_caesar_punkhazard.png",
   monet_c657_971: "assets/fullbody/skill_monet_punkhazard.png",
+  doflamingo: "assets/fullbody/skill_doflamingo_dressrosa.png",
+  sabo: "assets/fullbody/skill_sabo_dressrosa.png",
+  rebecca_c704_1237: "assets/fullbody/skill_rebecca_dressrosa.png",
+  fujitora: "assets/fullbody/skill_fujitora_dressrosa.png",
 };
 
 // Thriller Bark uses arc-specific dramatic sprites without changing later-era art.
