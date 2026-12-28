@@ -987,7 +987,7 @@
       });
       document.getElementById("btnEvoCastSkill")?.addEventListener("click", () => {
         evoVfxStage?.triggerBurst();
-        triggerCharacterStrike(document.querySelector("#evoHeroVisual .evo-hero-img"));
+        triggerSkillPresentation(document.querySelector("#evoHeroVisual .evo-hero-img"), ch.key);
         const bn = document.getElementById("evoSkillBanner");
         if (bn) {
           bn.classList.remove("is-flash");
@@ -1282,10 +1282,24 @@
     window.setTimeout(() => img.classList.remove("skill-strike"), 720);
   }
 
-  function fireModalSkillEffect() {
+  function triggerSkillPresentation(img, characterKey) {
+    if (!img) return;
+    triggerCharacterStrike(img);
+    const skillArt = window.CAST_SKILL_ART?.[characterKey];
+    if (!skillArt) return;
+    if (img._skillArtTimer) window.clearTimeout(img._skillArtTimer);
+    if (!img.dataset.baseSkillSrc) img.dataset.baseSkillSrc = img.src;
+    img.src = skillArt + "?v=20261225arc2enies5";
+    img._skillArtTimer = window.setTimeout(() => {
+      img.src = img.dataset.baseSkillSrc || img.src;
+      img._skillArtTimer = null;
+    }, 1550);
+  }
+
+  function fireModalSkillEffect(showSkillArt = false) {
     if (!modalVfxStage) return;
     modalVfxStage.triggerBurst();
-    triggerCharacterStrike(modalCharImg);
+    if (showSkillArt) triggerSkillPresentation(modalCharImg, activeModalChar?.key);
     if (modalSkillBanner) {
       modalSkillBanner.hidden = false;
       modalSkillBanner.classList.remove("is-flash");
@@ -1293,7 +1307,7 @@
       modalSkillBanner.classList.add("is-flash");
     }
   }
-  btnCastUltimate?.addEventListener("click", fireModalSkillEffect);
+  btnCastUltimate?.addEventListener("click", () => fireModalSkillEffect(true));
 
   function artLabel(ch) {
     if (ch.fullBody) return "Toàn thân";
@@ -1327,6 +1341,7 @@
     modalRankBadge.hidden = modalOvrPill.closest(".hex-radar-card").hidden = !!look;
     modalBounty.closest(".wanted-strip").hidden = modalStagePower.hidden = !!look;
     modalCharImg.src = `${artOverride || look?.png || ch.portrait || st.png}?v=11`;
+    modalCharImg.dataset.baseSkillSrc = modalCharImg.src;
     modalCharImg.alt = look?.label || `${ch.name} — ${st.stage}`;
     modalRankBadge.textContent = stRank;
     modalRankBadge.className = `rank-badge-lg rank-${stGroup}`;

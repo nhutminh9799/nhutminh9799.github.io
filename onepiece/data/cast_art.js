@@ -675,6 +675,38 @@ window.CAST_ART = {
   "tb_pre_and_tea": "fullbody/tb_pre_and_tea.png",
 };
 
+// Alternate action artwork shown only while a character activates a skill.
+window.CAST_SKILL_ART = {
+  mikita_c110_931: "assets/fullbody/early_miss_valentine_whisky_peak.png",
+  igaram_c106_645: "assets/fullbody/early_igaram_mr8_whisky_peak.png",
+  miss_monday_c107_951: "assets/fullbody/early_miss_monday_whisky_peak.png",
+  mr_beans_c106_1011: "assets/fullbody/early_mr_beans_whisky_peak.png",
+  gem_c110_495: "assets/fullbody/early_mr5_gem_whisky_peak.png",
+  miss_catherina_c106_948: "assets/fullbody/early_miss_catherina_whisky_peak.png",
+  banchi_c114_65: "assets/fullbody/early_banchi_whisky_peak.png",
+  karoo_c109_745: "assets/fullbody/early_karoo_whisky_peak.png",
+  mr3: "assets/fullbody/early_mr3_little_garden.png",
+  dorry: "assets/fullbody/early_dorry_little_garden.png",
+  brogy: "assets/fullbody/early_brogy_little_garden.png",
+  marianne_c117_895: "assets/fullbody/early_marianne_little_garden.png",
+  mr_11_c128_1008: "assets/fullbody/early_mr11_little_garden.png",
+  chopper: "assets/fullbody/early_chopper_drum_skill.png",
+  wapol: "assets/fullbody/early_wapol_drum_skill.png",
+  kureha: "assets/fullbody/early_kureha_drum_skill.png",
+  dalton_c132_351: "assets/fullbody/early_dalton_drum_skill.png",
+  hiriluk_c140_606: "assets/fullbody/early_hiriluk_drum_skill.png",
+  chessmarimo_c147_287: "assets/fullbody/early_chessmarimo_drum_skill.png",
+  chess_c131_285: "assets/fullbody/early_chess_drum_skill.png",
+  robson_c135_1258: "assets/fullbody/early_robson_drum_skill.png",
+  kuromarimo_c131_826: "assets/fullbody/early_kuromarimo_drum_skill.png",
+  crocodile: "assets/fullbody/skill_crocodile_alabasta.png",
+  vivi: "assets/fullbody/skill_vivi_alabasta.png",
+  daz_bonez_c160_357: "assets/fullbody/skill_daz_bones_alabasta.png",
+  mr2: "assets/fullbody/skill_bon_clay_alabasta.png",
+  zala_c160_1610: "assets/fullbody/skill_zala_alabasta.png",
+  babe_c160_58: "assets/fullbody/skill_mr4_alabasta.png",
+};
+
 // Thriller Bark uses arc-specific dramatic sprites without changing later-era art.
 window.THRILLER_ART = {
   luffy: "assets/fullbody/tb_luffy_dramatic.png",
