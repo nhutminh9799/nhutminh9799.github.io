@@ -1025,4 +1025,8 @@ window.EARLY_SAGA_ART = {
   chess_c131_285: "assets/fullbody/early_chess_drum_skill.png",
   robson_c135_1258: "assets/fullbody/early_robson_drum_skill.png",
   kuromarimo_c131_826: "assets/fullbody/early_kuromarimo_drum_skill.png",
+  carrot: "assets/fullbody/skill_carrot_zou.png",
+  pedro: "assets/fullbody/skill_pedro_zou.png",
+  inuarashi: "assets/fullbody/skill_inuarashi_zou.png",
+  nekomamushi: "assets/fullbody/skill_nekomamushi_zou.png",
 };
