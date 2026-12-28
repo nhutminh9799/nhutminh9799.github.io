@@ -731,6 +731,10 @@ window.CAST_SKILL_ART = {
   iceburg: "assets/fullbody/skill_iceburg_water7.png",
   kalifa_c323_734: "assets/fullbody/skill_kalifa_water7.png",
   blueno_c325_126: "assets/fullbody/skill_blueno_water7.png",
+  jabra_c375_673: "assets/fullbody/skill_jabra_enies.png",
+  fukurou_c375_464: "assets/fullbody/skill_fukurou_enies.png",
+  kumadori_c375_815: "assets/fullbody/skill_kumadori_enies.png",
+  spandam_c355_1397: "assets/fullbody/skill_spandam_enies.png",
 };
 
 // Thriller Bark uses arc-specific dramatic sprites without changing later-era art.
