@@ -754,6 +754,9 @@ window.CAST_SKILL_ART = {
   ace: "assets/fullbody/skill_ace_marineford.png",
   akainu: "assets/fullbody/skill_akainu_marineford.png",
   aokiji: "assets/fullbody/skill_aokiji_marineford.png",
+  marco: "assets/fullbody/skill_marco_postwar.png",
+  garp: "assets/fullbody/skill_garp_postwar.png",
+  sengoku_c234_1337: "assets/fullbody/skill_sengoku_postwar.png",
 };
 
 // Thriller Bark uses arc-specific dramatic sprites without changing later-era art.
