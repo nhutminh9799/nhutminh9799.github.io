@@ -718,6 +718,13 @@ window.CAST_SKILL_ART = {
   cricket: "assets/fullbody/skill_cricket_jaya.png",
   masira_c219_905: "assets/fullbody/skill_masira_jaya.png",
   sarquiss_c222_1316: "assets/fullbody/skill_sarquiss_jaya.png",
+  enel: "assets/fullbody/skill_enel_skypiea.png",
+  wyper: "assets/fullbody/skill_wyper_skypiea.png",
+  gan_fall_c237_481: "assets/fullbody/skill_gan_fall_skypiea.png",
+  satori_c241_1321: "assets/fullbody/skill_satori_skypiea.png",
+  ohm_c241_1080: "assets/fullbody/skill_ohm_skypiea.png",
+  shura_c241_1376: "assets/fullbody/skill_shura_skypiea.png",
+  gedatsu_c241_494: "assets/fullbody/skill_gedatsu_skypiea.png",
 };
 
 // Thriller Bark uses arc-specific dramatic sprites without changing later-era art.
