@@ -709,6 +709,11 @@ window.CAST_SKILL_ART = {
   pell_c155_1121: "assets/fullbody/skill_pell_alabasta.png",
   chaka_c155_195: "assets/fullbody/skill_chaka_alabasta.png",
   koza_c163_810: "assets/fullbody/skill_koza_alabasta.png",
+  luffy: "assets/fullbody/skill_luffy_alabasta.png",
+  zoro: "assets/fullbody/skill_zoro_alabasta.png",
+  nami: "assets/fullbody/skill_nami_alabasta.png",
+  usopp: "assets/fullbody/skill_usopp_alabasta.png",
+  sanji: "assets/fullbody/skill_sanji_alabasta.png",
 };
 
 // Thriller Bark uses arc-specific dramatic sprites without changing later-era art.
