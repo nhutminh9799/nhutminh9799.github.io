@@ -746,6 +746,10 @@ window.CAST_SKILL_ART = {
   hancock: "assets/fullbody/skill_hancock_amazon.png",
   boa_sandersonia_c516_130: "assets/fullbody/skill_sandersonia_amazon.png",
   boa_marigold_c516_129: "assets/fullbody/skill_marigold_amazon.png",
+  magellan: "assets/fullbody/skill_magellan_impel.png",
+  ivankov: "assets/fullbody/skill_ivankov_impel.png",
+  mr2: "assets/fullbody/skill_bonclay_impel.png",
+  hannyabal_c525_565: "assets/fullbody/skill_hannyabal_impel.png",
 };
 
 // Thriller Bark uses arc-specific dramatic sprites without changing later-era art.
