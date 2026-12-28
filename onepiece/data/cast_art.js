@@ -739,6 +739,10 @@ window.CAST_SKILL_ART = {
   perona: "assets/fullbody/skill_perona_thriller.png",
   absalom_c444_2: "assets/fullbody/skill_absalom_thriller.png",
   oars_c456_1077: "assets/fullbody/skill_oars_thriller.png",
+  rayleigh: "assets/fullbody/skill_rayleigh_sabaody.png",
+  kizaru: "assets/fullbody/skill_kizaru_sabaody.png",
+  kuma: "assets/fullbody/skill_kuma_sabaody.png",
+  camie_c195_171: "assets/fullbody/skill_camie_sabaody.png",
 };
 
 // Thriller Bark uses arc-specific dramatic sprites without changing later-era art.
